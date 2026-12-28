@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>असुर मॉक टेस्ट</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fc; --surface: #ffffff; --surface-soft: #eef2ff;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --primary: #4f46e5; --primary-dark: #4338ca; --primary-soft: rgba(79, 70, 229, 0.08);
+      --done-bg: #f0fdf4; --done-border: #bbf7d0; --done-text: #15803d;
+      --bar: #10b981; --amber: #d97706; --amber-soft: rgba(217, 119, 6, 0.1);
+    }
+    body.dark {
+      --bg: #0b0f19; --surface: #111827; --surface-soft: #1e1b4b;
+      --text: #f8fafc; --muted: #94a3b8; --border: #1e293b;
+      --primary: #818cf8; --primary-dark: #6366f1; --primary-soft: rgba(129, 140, 248, 0.14);
+      --done-bg: #0c1f16; --done-border: #14532d; --done-text: #4ade80;
+      --bar: #10b981; --amber: #fbbf24; --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.06), transparent 36%),
+                        radial-gradient(circle at 88% 10%, rgba(16, 185, 129, 0.05), transparent 30%);
+      color: var(--text); margin: 0; padding: 0; line-height: 1.5; min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Profile Modal */
+    .profile-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px);
+      display: none; justify-content: center; align-items: center; padding: 20px;
+    }
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 32px 26px; max-width: 390px; width: 100%;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .profile-title {
+      font-family: 'Rozha One', serif; font-size: 1.9rem; margin: 0 0 6px 0;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .profile-input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 1rem; margin: 16px 0 12px; outline: none; text-align: center;
+      font-weight: 600;
+    }
+    .profile-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .profile-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-size: 0.98rem;
+      font-weight: 700; cursor: pointer; transition: background 0.2s;
+    }
+    .profile-btn:hover { background: var(--primary-dark); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(246, 248, 252, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 12px 20px;
+    }
+    body.dark .navbar { background: rgba(11, 15, 25, 0.84); }
+    .nav-inner {
+      max-width: 840px; margin: auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Rozha One', serif; font-size: 1.38rem;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      display: flex; align-items: center; gap: 8px; cursor: pointer;
+    }
+    .brand-icon {
+      width: 10px; height: 10px; border-radius: 3px;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      display: inline-block; transform: rotate(45deg);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link-btn {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600; transition: all 0.2s ease; cursor: pointer;
+    }
+    .nav-link-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .saved-nav { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.25); color: var(--amber); }
+    .user-pill { background: var(--primary-soft); border-color: rgba(79,70,229,0.25); color: var(--primary); }
+
+    /* Container & Hero */
+    .container { max-width: 840px; margin: auto; padding: 34px 20px 60px; }
+    .hero { margin-bottom: 26px; }
+    .hero-title {
+      font-family: 'Rozha One', serif; font-size: 2.5rem; font-weight: 400;
+      margin: 0 0 6px 0; line-height: 1.2;
+      background: linear-gradient(135deg, var(--text) 25%, var(--primary) 75%, #0ea5e9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { color: var(--muted); font-size: 0.94rem; font-weight: 500; margin: 0; }
+
+    /* Stats */
+    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; position: relative; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+    }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--primary); }
+    .stat-card.green::before { background: var(--bar); }
+    .stat-card.amber::before { background: var(--amber); }
+    .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+
+    .section-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .folder-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px 22px; cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .folder-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 12px 28px rgba(79, 70, 229, 0.09); }
+    .folder-icon-wrap {
+      width: 46px; height: 46px; border-radius: 12px; background: var(--primary-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 1.45rem; margin-bottom: 14px;
+    }
+    .folder-card h3 { margin: 0 0 4px 0; font-size: 1.08rem; font-weight: 700; }
+    .folder-meta { font-size: 0.83rem; color: var(--muted); font-weight: 500; }
+
+    /* Mock List */
+    .mock-view { display: none; }
+    .back-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 7px 14px;
+      border-radius: 8px; margin-bottom: 18px;
+    }
+    .mock-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .search-input {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; outline: none; width: 260px; max-width: 100%;
+    }
+    .filter-pills { display: flex; gap: 6px; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .mock-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 12px;
+    }
+    .mock-item.attempted { background: var(--done-bg); border-color: var(--done-border); }
+    .mock-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .mock-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mock-num { color: var(--primary); font-size: 0.85rem; font-weight: 700; min-width: 24px; }
+    .mock-item.attempted .mock-num { color: var(--done-text); }
+    .mock-name { font-weight: 600; font-size: 0.96rem; }
+    .badge-done { font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 600; background: rgba(21,128,61,0.12); color: var(--done-text); }
+    .action-btn { text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 8px 16px; border-radius: 8px; background: var(--primary); color: #fff; }
+    .action-btn.reattempt { background: transparent; color: var(--done-text); border: 1px solid var(--done-border); }
+    .meta-info { font-size: 0.8rem; color: var(--muted); margin-top: 8px; padding-left: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .mini-chart {
+      display: flex; align-items: flex-end; gap: 8px; height: 58px; margin-top: 10px;
+      margin-left: 32px; padding: 8px 10px; background: var(--surface);
+      border-radius: 8px; border: 1px solid var(--done-border); overflow-x: auto;
+    }
+    .bar-wrap { display: flex; flex-direction: column; align-items: center; min-width: 30px; }
+    .bar-label { font-size: 0.66rem; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+    .bar { width: 14px; background: linear-gradient(180deg, #34d399, #10b981); border-radius: 3px 3px 0 0; }
+    .bar-date { font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
+    .empty-msg { text-align: center; color: var(--muted); padding: 40px 20px; }
+
+    @media (max-width: 560px) {
+      .stats-strip { gap: 8px; }
+      .hero-title { font-size: 2rem; }
+      .meta-info, .mini-chart { padding-left: 0; margin-left: 0; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Login Modal -->
+  <div id="profileModal" class="profile-overlay">
+    <div class="profile-card">
+      <h2 class="profile-title">असुर मॉक टेस्ट</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin:0;">अपनी अलग प्रोफ़ाइल खोलने के लिए नाम दर्ज करें</p>
+      <input type="text" id="userNameInput" class="profile-input" placeholder="अपना नाम लिखें..." maxlength="30" />
+      <button id="saveProfileBtn" class="profile-btn">आगे बढ़ें →</button>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="goHome()">
+        <span class="brand-icon"></span>
+        असुर मॉक टेस्ट
+      </div>
+      <div class="nav-actions">
+        <button id="switchUserBtn" class="nav-link-btn user-pill">👤 Profile</button>
+        <a href="saved.html" class="nav-link-btn saved-nav">⭐ Saved</a>
+        <button id="themeBtn" class="nav-link-btn" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="folders-view">
+      <div class="hero">
+        <h1 class="hero-title">असुर मॉक टेस्ट</h1>
+        <p class="hero-sub" id="welcomeSub">टेस्ट सीरीज़ डैशबोर्ड</p>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-label">कुल मॉक्स</div>
+          <div class="stat-value" id="statTotalMocks">0</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">अटेम्प्ट किए गए</div>
+          <div class="stat-value" id="statAttemptedMocks">0</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Saved सवाल</div>
+          <div class="stat-value" id="statSavedCount">0</div>
+        </div>
+      </div>
+
+      <div class="section-title">Subjects</div>
+      <div class="folders" id="folders-grid"></div>
+    </section>
+
+    <section id="mocks-view" class="mock-view">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="hero" style="margin-bottom:20px;">
+        <h1 id="subject-title" class="hero-title" style="font-size:1.95rem;"></h1>
+      </div>
+
+      <div class="mock-toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="मॉक खोजें..." />
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="attempted">Attempted</button>
+          <button class="pill" data-filter="pending">Pending</button>
+        </div>
+      </div>
+
+      <div id="mocks-container"></div>
+    </section>
+  </main>
+
+  <script>
+    const data = {
+      hindi: {
+        name: "Hindi Mocks",
+        icon: "📖",
+        mocks: [{ id: "hindi_1", title: "Day-21 (संज्ञा,लिंग, वचन,कारक)", file: "mocks/hindi/Day_21_सजञ,लग,_वचन,करक.html" },
+{ id: "hindi_2", title: "Day-22 (संज्ञा, लिंग, वचन, कारक)", file: "mocks/hindi/Day_22_सजञ,_लग,_वचन,_करक.html" },
+{ id: "hindi_3", title: "Day-23 (संज्ञा, लिंग, वचन, कारक)", file: "mocks/hindi/Day_23_सजञ,_लग,_वचन,_करक.html" },
+{ id: "hindi_4", title: "Day-24 (संज्ञा,लिंग, वचन,कारक)", file: "mocks/hindi/Day_24_सजञ,लग,_वचन,करक.html" },
+{ id: "hindi_5", title: "Day-25 (संज्ञा,लिंग,वचन, कारक)", file: "mocks/hindi/Day_25_सजञ,लग,वचन,_करक.html" },
+{ id: "hindi_6", title: "Day-35 (क्रिया,वाच्य, वृत्ति)", file: "mocks/hindi/Day_35_करय,वचय,_वतत.html" },
+{ id: "hindi_7", title: "Day-36 (क्रिया,वाच्य, वृत्ति)", file: "mocks/hindi/Day_36_करय,वचय,_वतत.html" },
+{ id: "hindi_8", title: "Day-37 (क्रिया,वाच्य, वृत्ति)", file: "mocks/hindi/Day_37_करय,वचय,_वतत.html" },
+{ id: "hindi_9", title: "Day-38 (क्रिया,वाच्य, वृत्ति)", file: "mocks/hindi/Day_38_करय,वचय,_वतत.html" },
+{ id: "hindi_10", title: "Day-46(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_46अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_11", title: "Day-47(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_47अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_12", title: "Day-48(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_48अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_13", title: "Day-49(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_49अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_14", title: "Day-50(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_50अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_15", title: "Day-51(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_51अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_16", title: "Day-52(अनेक शब्दों के लिए एक शब्द)", file: "mocks/hindi/Day_52अनक_शबद_क_लए_एक_शबद.html" },
+{ id: "hindi_17", title: "Day-53(लोकोक्ति एवं मुहावरे)", file: "mocks/hindi/Day_53लककत_एव_महवर.html" },
+{ id: "hindi_18", title: "Day-54(लोकोक्ति एवं मुहावरे)", file: "mocks/hindi/Day_54लककत_एव_महवर.html" },
+{ id: "hindi_19", title: "Day-55(लोकोक्ति एवं मुहावरे)", file: "mocks/hindi/Day_55लककत_एव_महवर.html" },
+{ id: "hindi_20", title: "Day-56(लोकोक्ति एवं मुहावरे)", file: "mocks/hindi/Day_56लककत_एव_महवर.html" },
+{ id: "hindi_21", title: "Day-57(लोकोक्ति एवं मुहावरे)", file: "mocks/hindi/Day_57लककत_एव_महवर.html" },
+{ id: "hindi_22", title: "Day-58(लोकोक्ति एवं मुहावरे)", file: "mocks/hindi/Day_58लककत_एव_महवर.html" },
+{ id: "hindi_23", title: "Day-69(वाक्य संबंधी अशुद्धियाँ)", file: "mocks/hindi/Day_69वकय_सबध_अशदधय.html" },
+{ id: "hindi_24", title: "Day-70(वाक्य संबंधी अशुद्धियाँ)", file: "mocks/hindi/Day_70वकय_सबध_अशदधय.html" },
+{ id: "hindi_25", title: "Day-71(वाक्य संबंधी अशुद्धियाँ)", file: "mocks/hindi/Day_71वकय_सबध_अशदधय.html" },
+{ id: "hindi_26", title: "Day-72(वाक्य संबंधी अशुद्धियाँ)", file: "mocks/hindi/Day_72वकय_सबध_अशदधय.html" },
+{ id: "hindi_27", title: "Day-17 (संज्ञा)", file: "mocks/hindi/Day-17 (सजञ).html" },
+{ id: "hindi_28", title: "Day-18 (संज्ञा)", file: "mocks/hindi/Day-18 (सजञ).html" },
+{ id: "hindi_29", title: "Day-19 (संज्ञा)", file: "mocks/hindi/Day-19 (सजञ).html" },
+{ id: "hindi_30", title: "Day-20 (संज्ञा)", file: "mocks/hindi/Day-20 (सजञ).html" },
+{ id: "hindi_31", title: "Day-26(सर्वनाम)", file: "mocks/hindi/Day-26(सरवनम).html" },
+{ id: "hindi_32", title: "Day-27 (सर्वनाम)", file: "mocks/hindi/Day-27 (सरवनम).html" },
+{ id: "hindi_33", title: "Day-28 (विशेषण)", file: "mocks/hindi/Day-28 (वशषण).html" },
+{ id: "hindi_34", title: "Day-29 (विशेषण)", file: "mocks/hindi/Day-29 (वशषण).html" },
+{ id: "hindi_35", title: "Day-30 (विशेषण)", file: "mocks/hindi/Day-30 (वशषण).html" },
+{ id: "hindi_36", title: "Day-31 (विशेषण)", file: "mocks/hindi/Day-31 (वशषण).html" },
+{ id: "hindi_37", title: "Day-32 (विशेषण)", file: "mocks/hindi/Day-32 (वशषण).html" },
+{ id: "hindi_38", title: "Day-33 (विशेषण)", file: "mocks/hindi/Day-33 (वशषण).html" },
+{ id: "hindi_39", title: "Day-34 (विशेषण)", file: "mocks/hindi/Day-34 (वशषण).html" },
+{ id: "hindi_40", title: "Day-39 (काल)", file: "mocks/hindi/Day-39 (कल).html" },
+{ id: "hindi_41", title: "Day-40 (काल)", file: "mocks/hindi/Day-40 (कल).html" },
+{ id: "hindi_42", title: "Day-41 (अव्यय)", file: "mocks/hindi/Day-41 (अवयय).html" },
+{ id: "hindi_43", title: "Day-42 (अव्यय)", file: "mocks/hindi/Day-42 (अवयय).html" },
+{ id: "hindi_44", title: "Day-43 (अव्यय)", file: "mocks/hindi/Day-43 (अवयय).html" },
+{ id: "hindi_45", title: "Day-44 (वाक्य रचना)", file: "mocks/hindi/Day-44 (वकय रचन).html" },
+{ id: "hindi_46", title: "Day-45(वाक्य रचना)", file: "mocks/hindi/Day-45(वकय रचन).html" },
+{ id: "hindi_47", title: "Day-59 (समास)", file: "mocks/hindi/Day-59 (समस).html" },
+{ id: "hindi_48", title: "Day-60 (समास)", file: "mocks/hindi/Day-60 (समस).html" },
+{ id: "hindi_49", title: "Day-61 (समास)", file: "mocks/hindi/Day-61 (समस).html" },
+{ id: "hindi_50", title: "Day-62 (समास)", file: "mocks/hindi/Day-62 (समस).html" },
+{ id: "hindi_51", title: "Day-63 (समास)", file: "mocks/hindi/Day-63 (समस).html" },
+{ id: "hindi_52", title: "Day-64(वर्तनी)", file: "mocks/hindi/Day-64(वरतन).html" },
+{ id: "hindi_53", title: "Day-65(वर्तनी)", file: "mocks/hindi/Day-65(वरतन).html" },
+{ id: "hindi_54", title: "Day-66(वर्तनी)", file: "mocks/hindi/Day-66(वरतन).html" },
+{ id: "hindi_55", title: "Day-67(वर्तनी)", file: "mocks/hindi/Day-67(वरतन).html" },
+{ id: "hindi_56", title: "Day-68(वर्तनी)", file: "mocks/hindi/Day-68(वरतन).html" },
+{ id: "hindi_57", title: "Day-73(विलोम)", file: "mocks/hindi/Day-73(वलम).html" },
+{ id: "hindi_58", title: "Day-74(विलोम)", file: "mocks/hindi/Day-74(वलम).html" },
+{ id: "hindi_59", title: "Day-75(विलोम)", file: "mocks/hindi/Day-75(वलम).html" },
+{ id: "hindi_60", title: "Day-76(विलोम)", file: "mocks/hindi/Day-76(वलम).html" },
+{ id: "hindi_61", title: "Day-77(विलोम)", file: "mocks/hindi/Day-77(वलम).html" },
+{ id: "hindi_62", title: "Day-78(विलोम)", file: "mocks/hindi/Day-78(वलम).html" },
+{ id: "hindi_63", title: "Day-79(विलोम)", file: "mocks/hindi/Day-79(वलम).html" },
+{ id: "hindi_64", title: "Day-80(पर्यायवाची)", file: "mocks/hindi/Day-80(परययवच).html" },
+{ id: "hindi_65", title: "Day-81(पर्यायवाची)", file: "mocks/hindi/Day-81(परययवच).html" },
+{ id: "hindi_66", title: "Day-82(पर्यायवाची)", file: "mocks/hindi/Day-82(परययवच).html" },
+{ id: "hindi_67", title: "Day-83(पर्यायवाची)", file: "mocks/hindi/Day-83(परययवच).html" },
+{ id: "hindi_68", title: "Day-84(पर्यायवाची)", file: "mocks/hindi/Day-84(परययवच).html" },
+{ id: "hindi_69", title: "Day-85(पर्यायवाची)", file: "mocks/hindi/Day-85(परययवच).html" },
+{ id: "hindi_70", title: "Day-86(पर्यायवाची)", file: "mocks/hindi/Day-86(परययवच).html" },
+{ id: "hindi_71", title: "Day-87(पर्यायवाची)", file: "mocks/hindi/Day-87(परययवच).html" },
+{ id: "hindi_72", title: "Day-88(पर्यायवाची)", file: "mocks/hindi/Day-88(परययवच).html" },
+{ id: "hindi_73", title: "Day-89(तद्भव-तत्सम)", file: "mocks/hindi/Day-89(तदभव-ततसम).html" },
+{ id: "hindi_74", title: "Day-90(तद्भव-तत्सम)", file: "mocks/hindi/Day-90(तदभव-ततसम).html" },
+{ id: "hindi_75", title: "Day-91(तद्भव-तत्सम)", file: "mocks/hindi/Day-91(तदभव-ततसम).html" },
+{ id: "hindi_76", title: "Day-92(तद्भव-तत्सम)", file: "mocks/hindi/Day-92(तदभव-ततसम).html" },
+{ id: "hindi_77", title: "Day-93(तद्भव-तत्सम)", file: "mocks/hindi/Day-93(तदभव-ततसम).html" },
+{ id: "hindi_78", title: "Day-94(तद्भव-तत्सम)", file: "mocks/hindi/Day-94(तदभव-ततसम).html" },
+{ id: "hindi_79", title: "Day-95(तद्भव-तत्सम)", file: "mocks/hindi/Day-95(तदभव-ततसम).html" },
+{ id: "hindi_80", title: "Day-96(तद्भव-तत्सम)", file: "mocks/hindi/Day-96(तदभव-ततसम).html" },
+{ id: "hindi_81", title: "Day-97(संधि)", file: "mocks/hindi/Day-97(सध).html" },
+{ id: "hindi_82", title: "Day-98(संधि)", file: "mocks/hindi/Day-98(सध).html" },
+{ id: "hindi_83", title: "Day-99(संधि)", file: "mocks/hindi/Day-99(सध).html" },
+{ id: "hindi_84", title: "Day-100(संधि)", file: "mocks/hindi/Day-100(सध).html" },
+{ id: "hindi_85", title: "Day-101(रिक्त स्थान)", file: "mocks/hindi/Day-101(रकत सथन).html" },
+{ id: "hindi_86", title: "Day-102(रिक्त स्थान)", file: "mocks/hindi/Day-102(रकत सथन).html" },
+{ id: "hindi_87", title: "Day-103(रिक्त स्थान)", file: "mocks/hindi/Day-103(रकत सथन).html" },
+{ id: "hindi_88", title: "Day-104(युग्म शब्द)", file: "mocks/hindi/Day-104(यगम शबद).html" },
+{ id: "hindi_89", title: "Day-105(अनेकार्थी शब्द)", file: "mocks/hindi/Day-105(अनकरथ शबद).html" },
+{ id: "hindi_90", title: "Day-106(अनेकार्थी शब्द)", file: "mocks/hindi/Day-106(अनकरथ शबद).html" },
+{ id: "hindi_91", title: "Day-107(अनेकार्थी शब्द)", file: "mocks/hindi/Day-107(अनकरथ शबद).html" },
+{ id: "hindi_92", title: "Day-108(अलंकार)", file: "mocks/hindi/Day-108(अलकर).html" },
+{ id: "hindi_93", title: "Day-109(अलंकार)", file: "mocks/hindi/Day-109(अलकर).html" },
+{ id: "hindi_94", title: "Day-110(अलंकार)", file: "mocks/hindi/Day-110(अलकर).html" },
+{ id: "hindi_95", title: "Day-111(अलंकार)", file: "mocks/hindi/Day-111(अलकर).html" },
+{ id: "hindi_96", title: "Day-112(रस)", file: "mocks/hindi/Day-112(रस).html" },
+{ id: "hindi_97", title: "Day-113(रस)", file: "mocks/hindi/Day-113(रस).html" },
+{ id: "hindi_98", title: "Day-114(रस)", file: "mocks/hindi/Day-114(रस).html" },
+{ id: "hindi_99", title: "Day-115(रस)", file: "mocks/hindi/Day-115(रस).html" },
+{ id: "hindi_100", title: "Day-116(छंद)", file: "mocks/hindi/Day-116(छद).html" },
+{ id: "hindi_101", title: "Day-117(छंद)", file: "mocks/hindi/Day-117(छद).html" },
+{ id: "hindi_102", title: "Day-118(पत्रलेखन)", file: "mocks/hindi/Day-118(पतरलखन).html" },
+{ id: "hindi_103", title: "Day-119(पत्रलेखन)", file: "mocks/hindi/Day-119(पतरलखन).html" },
+{ id: "hindi_104", title: "Day-120(हिंदी साहित्य)", file: "mocks/hindi/Day-120(हद सहतय).html" },
+{ id: "hindi_105", title: "Day-121(हिंदी साहित्य)", file: "mocks/hindi/Day-121(हद सहतय).html" },
+{ id: "hindi_106", title: "Day-122(हिंदी साहित्य)", file: "mocks/hindi/Day-122(हद सहतय).html" },
+{ id: "hindi_107", title: "Day-123(हिंदी साहित्य)", file: "mocks/hindi/Day-123(हद सहतय).html" },
+{ id: "hindi_108", title: "Day-124(हिंदी साहित्य)", file: "mocks/hindi/Day-124(हद सहतय).html" },
+{ id: "hindi_109", title: "Day-125(हिंदी साहित्य)", file: "mocks/hindi/Day-125(हद सहतय).html" },
+{ id: "hindi_110", title: "Day-126(हिंदी साहित्य)", file: "mocks/hindi/Day-126(हद सहतय).html" },
+{ id: "hindi_111", title: "Day-127(हिंदी साहित्य)", file: "mocks/hindi/Day-127(हद सहतय).html" },
+{ id: "hindi_112", title: "Day-128(हिंदी साहित्य)", file: "mocks/hindi/Day-128(हद सहतय).html" },
+{ id: "hindi_113", title: "Day-129(हिंदी साहित्य)", file: "mocks/hindi/Day-129(हद सहतय).html" },
+{ id: "hindi_114", title: "Day-130(हिंदी साहित्य)", file: "mocks/hindi/Day-130(हद सहतय).html" },
+{ id: "hindi_115", title: "Day-131(हिंदी साहित्य)", file: "mocks/hindi/Day-131(हद सहतय).html" },
+{ id: "hindi_116", title: "Day-132(हिंदी साहित्य)", file: "mocks/hindi/Day-132(हद सहतय).html" },
+{ id: "hindi_117", title: "Day-133(अपठित गद्यांश)", file: "mocks/hindi/Day-133(अपठत गदयश).html" },
+{ id: "hindi_118", title: "Day-134(अपठित गद्यांश)", file: "mocks/hindi/Day-134(अपठत गदयश).html" },
+{ id: "hindi_119", title: "Test -12 (शब्द रचना)", file: "mocks/hindi/Test -12 (शबद रचन).html" },
+{ id: "hindi_120", title: "Test 01 ( हिन्दी भाषा का सामान्य परिचय एवं प्रमुख बोलियाँ)", file: "mocks/hindi/Test_01_हनद_भष_क_समनय_परचय_एव_परमख_बलय.html" },
+{ id: "hindi_121", title: "Test 02( हिन्दी भाषा का सामान्य परिचय एवं प्रमुख बोलियाँ)", file: "mocks/hindi/Test_02_हनद_भष_क_समनय_परचय_एव_परमख_बलय.html" },
+{ id: "hindi_122", title: "Test 03 (हिन्दी भाषा का सामान्य परिचय एवं प्रमुख बोलियाँ)", file: "mocks/hindi/Test_03_हनद_भष_क_समनय_परचय_एव_परमख_बलय.html" },
+{ id: "hindi_123", title: "Test 04 (हिन्दी भाषा का सामान्य परिचय एवं प्रमुख बोलियाँ)", file: "mocks/hindi/Test_04_हनद_भष_क_समनय_परचय_एव_परमख_बलय.html" },
+{ id: "hindi_124", title: "Test - 05 (हिन्दी भाषा का सामान्य परिचय एवं प्रमुख बोलियाँ)", file: "mocks/hindi/Test_05_हनद_भष_क_समनय_परचय_एव_परमख_बलय.html" },
+{ id: "hindi_125", title: "Test-06 (वर्णमाला एवं विराम चिह्न)", file: "mocks/hindi/Test_06_वरणमल_एव_वरम_चहन.html" },
+{ id: "hindi_126", title: "Test-07 (वर्णमाला एवं विराम चिह्न)", file: "mocks/hindi/Test_07_वरणमल_एव_वरम_चहन.html" },
+{ id: "hindi_127", title: "Test-08 (वर्णमाला एवं विराम चिह्न)", file: "mocks/hindi/Test_08_वरणमल_एव_वरम_चहन.html" },
+{ id: "hindi_128", title: "Test-09 (वर्णमाला एवं विराम चिह्न)", file: "mocks/hindi/Test_09_वरणमल_एव_वरम_चहन.html" },
+{ id: "hindi_129", title: "Test-10 (वर्णमाला एवं विराम चिह्न)", file: "mocks/hindi/Test_10_वरणमल_एव_वरम_चहन.html" },
+{ id: "hindi_130", title: "Test-11 (वर्णमाला एवं विराम चिह्न)", file: "mocks/hindi/Test_11_वरणमल_एव_वरम_चहन.html" },
+{ id: "hindi_131", title: "Test-13 (शब्द रचना)", file: "mocks/hindi/Test-13 (शबद रचन).html" },
+{ id: "hindi_132", title: "Test-14 (शब्द रचना)", file: "mocks/hindi/Test-14 (शबद रचन).html" },
+{ id: "hindi_133", title: "Test-15 (शब्द रचना)", file: "mocks/hindi/Test-15 (शबद रचन).html" },
+{ id: "hindi_134", title: "Test-16 (शब्द रचना)", file: "mocks/hindi/Test-16 (शबद रचन).html" },
+
+
+
+        ]
+      },
+      maths: {
+        name: "Maths Mocks",
+        icon: "📐",
+        mocks: []
+      }
+    };
+
+    let currentSubjectKey = null;
+    let currentFilter = 'all';
+
+    // --- Profile Isolation Logic ---
+    function getActiveUser() {
+      return (localStorage.getItem('asur_active_user') || '').trim();
+    }
+    function getUserKey(name) {
+      return encodeURIComponent(name.toLowerCase().replace(/\s+/g, '_'));
+    }
+    function historyKey(mockId) {
+      const u = getActiveUser();
+      return u ? `asur_u_${getUserKey(u)}_history_${mockId}` : `history_${mockId}`;
+    }
+    function savedKey() {
+      const u = getActiveUser();
+      return u ? `asur_u_${getUserKey(u)}_saved` : 'saved_questions_library';
+    }
+
+    function applyUserUI() {
+      const u = getActiveUser();
+      const modal = document.getElementById('profileModal');
+      if (!u) {
+        modal.style.display = 'flex';
+        document.getElementById('userNameInput').focus();
+      } else {
+        modal.style.display = 'none';
+        document.getElementById('switchUserBtn').textContent = `👤 ${u}`;
+        document.getElementById('welcomeSub').textContent = `नमस्ते, ${u} — आपका पर्सनल डैशबोर्ड`;
+      }
+      renderFolders();
+    }
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      const val = document.getElementById('userNameInput').value.trim();
+      if (!val) { alert('कृपया अपना नाम दर्ज करें'); return; }
+      localStorage.setItem('asur_active_user', val);
+      applyUserUI();
+    });
+    document.getElementById('userNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('saveProfileBtn').click();
+    });
+    document.getElementById('switchUserBtn').addEventListener('click', () => {
+      document.getElementById('userNameInput').value = getActiveUser();
+      document.getElementById('profileModal').style.display = 'flex';
+      document.getElementById('userNameInput').focus();
+    });
+
+    // Theme Setup
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('asur_home_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('asur_home_theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    function getHistory(id) {
+      return JSON.parse(localStorage.getItem(historyKey(id))) || [];
+    }
+
+    function updateTopStats() {
+      let total = 0, done = 0;
+      Object.values(data).forEach(sub => {
+        total += sub.mocks.length;
+        sub.mocks.forEach(m => { if (getHistory(m.id).length > 0) done++; });
+      });
+      const saved = JSON.parse(localStorage.getItem(savedKey())) || [];
+      document.getElementById('statTotalMocks').textContent = total;
+      document.getElementById('statAttemptedMocks').textContent = done;
+      document.getElementById('statSavedCount').textContent = saved.length;
+    }
+
+    function renderFolders() {
+      const grid = document.getElementById('folders-grid');
+      grid.innerHTML = '';
+      Object.keys(data).forEach(key => {
+        const sub = data[key];
+        const doneCount = sub.mocks.filter(m => getHistory(m.id).length > 0).length;
+        grid.innerHTML += `
+          <div class="folder-card" onclick="openSubject('${key}')">
+            <div class="folder-icon-wrap">${sub.icon}</div>
+            <h3>${sub.name}</h3>
+            <div class="folder-meta">${sub.mocks.length} Mocks • ${doneCount} Completed</div>
+          </div>`;
+      });
+      updateTopStats();
+    }
+
+    function openSubject(key) {
+      currentSubjectKey = key;
+      currentFilter = 'all';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.filter === 'all'));
+      document.getElementById('folders-view').style.display = 'none';
+      document.getElementById('mocks-view').style.display = 'block';
+      document.getElementById('subject-title').textContent = data[key].name;
+      renderMockList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMockList() {
+      const sub = data[currentSubjectKey];
+      const container = document.getElementById('mocks-container');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = sub.mocks.filter(m => {
+        const isDone = getHistory(m.id).length > 0;
+        if (!m.title.toLowerCase().includes(query)) return false;
+        if (currentFilter === 'attempted') return isDone;
+        if (currentFilter === 'pending') return !isDone;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-msg">कोई मॉक नहीं मिला।</div>';
+        return;
+      }
+
+      filtered.forEach((m, idx) => {
+        const history = getHistory(m.id);
+        const isAttempted = history.length > 0;
+        const url = `${m.file}?id=${encodeURIComponent(m.id)}&title=${encodeURIComponent(m.title)}`;
+        let metaHTML = '', chartHTML = '';
+
+        if (isAttempted) {
+          const latest = history[0];
+          metaHTML = `
+            <div class="meta-info">
+              <span>${latest.date} • ${latest.time}</span>
+              <span>Score: <b>${latest.score}/${latest.total}</b></span>
+              <span>Attempts: ${history.length}</span>
+            </div>`;
+          const bars = [...history].reverse().map((h, i) => {
+            const pct = Math.max(10, Math.round((h.score / h.total) * 100));
+            const heightPx = Math.round((pct / 100) * 32);
+            return `
+              <div class="bar-wrap" title="Attempt #${i+1}: ${h.score}/${h.total}">
+                <span class="bar-label">${h.score}</span>
+                <div class="bar" style="height:${heightPx}px;"></div>
+                <span class="bar-date">${h.date.slice(0, 5)}</span>
+              </div>`;
+          }).join('');
+          chartHTML = `<div class="mini-chart">${bars}</div>`;
+        }
+
+        container.innerHTML += `
+          <div class="mock-item ${isAttempted ? 'attempted' : ''}">
+            <div class="mock-top">
+              <div class="mock-title-row">
+                <span class="mock-num">${idx + 1}.</span>
+                <span class="mock-name">${m.title}</span>
+                ${isAttempted ? '<span class="badge-done">Completed</span>' : ''}
+              </div>
+              <a href="${url}" class="action-btn ${isAttempted ? 'reattempt' : ''}">
+                ${isAttempted ? '↻ Re-attempt' : 'Start Mock'}
+              </a>
+            </div>
+            ${metaHTML}
+            ${chartHTML}
+          </div>`;
+      });
+    }
+
+    function goHome() {
+      document.getElementById('mocks-view').style.display = 'none';
+      document.getElementById('folders-view').style.display = 'block';
+      renderFolders();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderMockList);
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderMockList();
+      });
+    });
+
+    applyUserUI();
+  </script>
+</body>
+</html>
