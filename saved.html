@@ -12,11 +12,13 @@
       --bg: #f6f8fc; --surface: #ffffff; --text: #0f172a;
       --muted: #64748b; --border: #e2e8f0; --primary: #4f46e5;
       --amber: #d97706; --opt-bg: #f8fafc;
+      --badge-bg: #eef2ff; --badge-text: #4338ca;
     }
     body.dark {
       --bg: #0b0f19; --surface: #111827; --text: #f8fafc;
       --muted: #94a3b8; --border: #1e293b; --primary: #818cf8;
       --amber: #fbbf24; --opt-bg: #1e293b;
+      --badge-bg: rgba(129, 140, 248, 0.16); --badge-text: #c7d2fe;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -66,9 +68,19 @@
       padding: 16px 18px; margin-bottom: 14px;
     }
     .meta {
-      font-size: 0.78rem; color: var(--muted); margin-bottom: 8px;
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center;
       gap: 8px; flex-wrap: wrap;
+    }
+    .mock-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--badge-bg); color: var(--badge-text);
+      font-weight: 700; font-size: 0.82rem;
+      padding: 4px 10px; border-radius: 7px;
+      word-break: break-word;
+    }
+    .date-text {
+      font-size: 0.74rem; color: var(--muted); font-weight: 500;
     }
     .q-text {
       font-weight: 600; margin-bottom: 10px; line-height: 1.55;
@@ -142,7 +154,7 @@
       const filtered = list
         .map((item, originalIndex) => ({ item, originalIndex }))
         .filter(({ item }) => {
-          const haystack = `${item.mockName || ''} ${item.question || ''} ${(item.options || []).join(' ')}`.toLowerCase();
+          const haystack = `${item.mockName || item.mockTitle || ''} ${item.qLabel || ''} ${item.question || ''} ${(item.options || []).join(' ')}`.toLowerCase();
           return haystack.includes(query);
         });
 
@@ -156,16 +168,24 @@
         return;
       }
 
-      container.innerHTML = filtered.map(({ item, originalIndex }) => `
+      container.innerHTML = filtered.map(({ item, originalIndex }) => {
+        const mockTitle = item.mockName || item.mockTitle || 'Unknown Mock';
+        const qLabelPart = item.qLabel ? ` • ${item.qLabel}` : '';
+        const datePart = item.date ? ` (${escapeHtml(item.date)})` : '';
+        return `
         <div class="card">
           <div class="meta">
-            <span>📁 ${escapeHtml(item.mockName)} • ${escapeHtml(item.qLabel)} (${escapeHtml(item.date)})</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="mock-badge">📘 मॉक: ${escapeHtml(mockTitle)}${escapeHtml(qLabelPart)}</span>
+              <span class="date-text">${datePart}</span>
+            </div>
             <button class="del-btn" onclick="removeItem(${originalIndex})">Remove</button>
           </div>
           <div class="q-text">${escapeHtml(item.question)}</div>
           ${(item.options || []).map(o => `<div class="opt">${escapeHtml(o)}</div>`).join('')}
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function removeItem(idx) {
