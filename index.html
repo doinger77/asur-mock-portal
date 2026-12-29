@@ -748,7 +748,8 @@
 
     applyUserUI();
   </script>
-  // ===== PERMANENT AUTO-LOAD FROM GITHUB (NO MORE 404!) =====
+  <script>
+// ===== PERMANENT AUTO-LOAD FROM GITHUB (NO MORE 404!) =====
 const GH_USER = "doinger77";
 const GH_REPO = "asur-mock-portal";
 
@@ -760,7 +761,7 @@ async function autoLoadFolderMocks(subjectKey, folderPath) {
     const files = await res.json();
     if (!Array.isArray(files)) return;
 
-    // पुरानी लिस्ट को हटाकर सीधे GitHub फ़ोल्डर की असली फ़ाइलों से भर दो (Zero 404!)
+    // पुरानी लिस्ट को हटाकर सीधे GitHub फ़ोल्डर की असली फ़ाइलों से भर दो
     SUBJECTS[subjectKey].mocks = files
       .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"))
       .map((f, idx) => ({
@@ -783,5 +784,6 @@ window.addEventListener("DOMContentLoaded", () => {
   autoLoadFolderMocks("hindi", "mocks/hindi");
   autoLoadFolderMocks("maths", "mocks/maths");
 });
+</script>
 </body>
 </html>
