@@ -4,7 +4,8 @@
    - Block Default 60-Min tick() Timer
    - 15 / 30 / 45 + Custom (Min) Timer Input & Auto-Submit
    - Top Bar (Back, Title, Pause/Resume, Home, Close)
-   - Per-Question Save Button (Profile-Isolated localStorage)
+   - Viewport Height Fix (Prevents Next/Prev Cutting Off)
+   - Per-Question Save Button (Clean Text + No Duplicate Options)
    - Maximum 5 Attempts Limit per Mock
    - Complete Attempt-wise Review Snapshot (#1..#5)
    ===================================================================== */
@@ -61,10 +62,23 @@
     localStorage.setItem(getSavedKey(), JSON.stringify(arr));
   }
 
-  // --- Inject Styles for Top Bar, Custom Timer, Save Button & Review Screen ---
+  // --- Inject Styles for Top Bar, Layout Fix, Custom Timer, Save Button & Review Screen ---
   const style = document.createElement('style');
   style.textContent = `
+    html, body {
+      height: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
     body { padding-top: 48px !important; }
+    .quiz-layout, .quiz-main, #home-screen {
+      height: calc(100vh - 48px) !important;
+      height: calc(100dvh - 48px) !important;
+    }
+    .quiz-nav-buttons {
+      bottom: 0 !important;
+      padding: 12px 16px !important;
+    }
     #asur-top-bar {
       position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 9999;
       background: #1e293b; color: #f8fafc;
@@ -511,7 +525,7 @@
     }
   }
 
-  // --- 3. Save Question (☆) Button Injection ---
+  // --- 3. Save Question (☆) Button Injection (Clean Text + No Duplicate Options) ---
   function injectSaveButton() {
     const metaRow = document.querySelector('#questionArea .q-meta-container');
     if (!metaRow || document.getElementById('asur-save-q-btn')) return;
@@ -520,7 +534,6 @@
     const qTextEl = document.querySelector('#questionArea .q-text');
     if (!qTextEl) return;
 
-    const qTextPlain = (qTextEl.innerText || qTextEl.textContent || '').trim();
     const uniqueKey = `${mockId}__${qHeading}`;
 
     const btn = document.createElement('button');
@@ -540,16 +553,30 @@
       if (idx >= 0) {
         list.splice(idx, 1);
       } else {
-        const opts = Array.from(document.querySelectorAll('#questionArea .option-btn span:first-child'))
-          .map(el => (el.innerText || el.textContent || '').trim());
+        // Clean question text (strip <style> / <script> tags & raw HTML)
+        const cleanDiv = document.createElement('div');
+        cleanDiv.innerHTML = qTextEl.innerHTML;
+        cleanDiv.querySelectorAll('style, script').forEach(el => el.remove());
+        const cleanQuestionText = (cleanDiv.innerText || cleanDiv.textContent || '').replace(/\s+/g, ' ').trim();
+
+        // Extract clean & unique options (no duplicates)
+        const rawOpts = Array.from(document.querySelectorAll('#questionArea .option-btn'))
+          .map(optBtn => {
+            const c = optBtn.cloneNode(true);
+            c.querySelectorAll('style, script').forEach(el => el.remove());
+            return (c.innerText || c.textContent || '').replace(/\s+/g, ' ').trim();
+          })
+          .filter(Boolean);
+        const uniqueOpts = [...new Set(rawOpts)];
+
         list.unshift({
           uid: uniqueKey,
           mockId,
           mockTitle,
           qLabel: qHeading,
-          question: qTextEl.innerHTML,
-          questionText: qTextPlain,
-          options: opts,
+          question: cleanQuestionText,
+          questionText: cleanQuestionText,
+          options: uniqueOpts,
           savedAt: new Date().toLocaleDateString('en-GB')
         });
       }
