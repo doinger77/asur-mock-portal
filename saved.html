@@ -122,6 +122,11 @@
       themeBtn.textContent = isDark ? '☀️' : '🌙';
     });
 
+    function getSavedKey() {
+      const u = (localStorage.getItem('asur_active_user') || '').trim();
+      return u ? `asur_u_${encodeURIComponent(u.toLowerCase().replace(/\s+/g, '_'))}_saved` : 'saved_questions_library';
+    }
+
     function escapeHtml(text) {
       const div = document.createElement('div');
       div.textContent = text || '';
@@ -129,7 +134,7 @@
     }
 
     function renderLibrary() {
-      const list = JSON.parse(localStorage.getItem('saved_questions_library')) || [];
+      const list = JSON.parse(localStorage.getItem(getSavedKey())) || [];
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const container = document.getElementById('library-list');
       document.getElementById('savedCount').textContent = `Total Saved: ${list.length}`;
@@ -165,9 +170,10 @@
 
     function removeItem(idx) {
       if (!confirm('क्या आप इस सवाल को लाइब्रेरी से हटाना चाहते हैं?')) return;
-      let list = JSON.parse(localStorage.getItem('saved_questions_library')) || [];
+      const key = getSavedKey();
+      let list = JSON.parse(localStorage.getItem(key)) || [];
       list.splice(idx, 1);
-      localStorage.setItem('saved_questions_library', JSON.stringify(list));
+      localStorage.setItem(key, JSON.stringify(list));
       renderLibrary();
     }
 
