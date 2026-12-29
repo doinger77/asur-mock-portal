@@ -748,5 +748,40 @@
 
     applyUserUI();
   </script>
+  // ===== PERMANENT AUTO-LOAD FROM GITHUB (NO MORE 404!) =====
+const GH_USER = "doinger77";
+const GH_REPO = "asur-mock-portal";
+
+async function autoLoadFolderMocks(subjectKey, folderPath) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/contents/${folderPath}`);
+    if (!res.ok) return;
+
+    const files = await res.json();
+    if (!Array.isArray(files)) return;
+
+    // पुरानी लिस्ट को हटाकर सीधे GitHub फ़ोल्डर की असली फ़ाइलों से भर दो (Zero 404!)
+    SUBJECTS[subjectKey].mocks = files
+      .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"))
+      .map((f, idx) => ({
+        id: `${subjectKey}_${idx + 1}`,
+        title: f.name.replace(/\.html$/i, "").replace(/[_-]+/g, " "),
+        file: `${folderPath}/${f.name}`
+      }));
+
+    // पोर्टल UI को तुरंत अपडेट करो
+    if (typeof renderSubjects === "function") renderSubjects();
+    if (typeof currentSubjectKey !== "undefined" && currentSubjectKey === subjectKey && typeof renderMockList === "function") {
+      renderMockList(subjectKey);
+    }
+  } catch (err) {
+    console.warn("Auto-load error for", folderPath, err);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  autoLoadFolderMocks("hindi", "mocks/hindi");
+  autoLoadFolderMocks("maths", "mocks/maths");
+});
 </body>
 </html>
