@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>असुर मॉक टेस्ट</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-soft: #f2f0eb;
+      --text: #18181b;
+      --muted: #64748b;
+      --border: #e7e5e4;
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-dark: #115e59;
+      --primary-soft: rgba(15, 118, 110, 0.08);
+      --done-bg: #f0fdf4;
+      --done-border: #bbf7d0;
+      --done-text: #15803d;
+      --bar: #10b981;
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.08);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.07);
+      --danger-border: rgba(225, 29, 72, 0.2);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 6px 20px -6px rgba(24, 24, 27, 0.06), 0 2px 6px -2px rgba(24, 24, 27, 0.03);
+      --shadow-lg: 0 14px 32px -10px rgba(24, 24, 27, 0.09);
+      --nav-bg: rgba(248, 247, 244, 0.85);
+    }
+
+    body.dark {
+      --bg: #0c0e11;
+      --surface: #14171c;
+      --surface-soft: #1c2026;
+      --text: #f4f4f5;
+      --muted: #94a3b8;
+      --border: #262a33;
+      --primary: #2dd4bf;
+      --primary-light: #5eead4;
+      --primary-dark: #0f766e;
+      --primary-soft: rgba(45, 212, 191, 0.12);
+      --done-bg: #0d1f18;
+      --done-border: #194534;
+      --done-text: #34d399;
+      --bar: #10b981;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.1);
+      --danger-border: rgba(251, 113, 133, 0.25);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 36px -10px rgba(0, 0, 0, 0.6);
+      --nav-bg: rgba(12, 14, 17, 0.85);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0 0 56px 0;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Profile & Confirm Modals */
+    .profile-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(12, 14, 17, 0.55); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none; justify-content: center; align-items: center; padding: 20px;
+    }
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 28px; max-width: 400px; width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .profile-title {
+      font-family: 'Rozha One', serif; font-size: 2rem; margin: 0 0 6px 0;
+      color: var(--text);
+    }
+    .profile-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.98rem; margin: 18px 0 12px; outline: none; text-align: center;
+      font-weight: 600; transition: all 0.2s ease;
+    }
+    .profile-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .profile-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 0.96rem; font-weight: 600;
+      cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .profile-btn:hover { background: var(--primary-dark); }
+    .profile-btn:active { transform: scale(0.99); }
+
+    /* Custom Confirm Modal Buttons */
+    .confirm-icon-wrap {
+      width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 14px;
+      background: var(--danger-soft); color: var(--danger);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .confirm-title { font-size: 1.12rem; font-weight: 700; margin: 0 0 6px; color: var(--text); }
+    .confirm-msg { font-size: 0.87rem; color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
+    .confirm-actions { display: flex; gap: 10px; }
+    .confirm-cancel, .confirm-ok {
+      flex: 1; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+    }
+    .confirm-cancel {
+      background: var(--surface-soft); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .confirm-cancel:hover { background: var(--border); }
+    .confirm-ok {
+      background: var(--danger); color: #fff; border: none;
+    }
+    .confirm-ok:hover { opacity: 0.92; }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none;
+      z-index: 1200; box-shadow: var(--shadow-lg);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .nav-inner {
+      max-width: 960px; margin: auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Rozha One', serif; font-size: 1.45rem;
+      color: var(--text);
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-link-btn {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 9px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .nav-link-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .saved-nav {
+      background: var(--amber-soft); border-color: transparent; color: var(--amber);
+    }
+    .saved-nav:hover { border-color: var(--amber); color: var(--amber); }
+    .user-pill {
+      background: var(--primary-soft); border-color: transparent; color: var(--primary);
+    }
+    .clear-data-nav {
+      background: var(--danger-soft); border-color: transparent; color: var(--danger);
+    }
+    .clear-data-nav:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* Container & Clean Hero Banner */
+    .container { max-width: 960px; margin: auto; padding: 36px 20px 64px; }
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 8px;
+    }
+    .hero-eyebrow .live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--bar);
+    }
+    .hero-title {
+      font-family: 'Rozha One', serif; font-size: 2.5rem; font-weight: 400;
+      margin: 0 0 4px 0; line-height: 1.15; color: var(--text);
+    }
+    .hero-sub { color: var(--muted); font-size: 0.92rem; font-weight: 500; margin: 0; }
+    .hero-progress-box {
+      min-width: 220px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .hero-prog-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 8px;
+    }
+    .hero-prog-top b { color: var(--text); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+    .hero-prog-track {
+      height: 6px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .hero-prog-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Minimal Stats Row */
+    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .stat-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-icon {
+      width: 30px; height: 30px; border-radius: 8px; display: inline-flex;
+      align-items: center; justify-content: center;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .stat-card.green .stat-icon { background: rgba(16, 185, 129, 0.1); color: var(--done-text); }
+    .stat-card.amber .stat-icon { background: var(--amber-soft); color: var(--amber); }
+    .stat-value { font-size: 1.75rem; font-weight: 800; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+    .section-title {
+      font-size: 0.75rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+
+    /* Clean Subject Cards */
+    .folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .folder-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .folder-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; margin-bottom: 14px;
+    }
+    .folder-card h3 { margin: 0 0 6px 0; font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .folder-meta {
+      font-size: 0.8rem; color: var(--muted); font-weight: 500;
+    }
+
+    /* Recent Attempts Side Panel */
+    .home-grid { display: grid; grid-template-columns: 1fr 310px; gap: 24px; align-items: start; }
+    .recent-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: var(--shadow-sm);
+    }
+    .recent-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 14px; font-size: 0.74rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .recent-title-wrap { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+    .recent-header-right { display: inline-flex; align-items: center; gap: 6px; }
+    .recent-count {
+      background: var(--surface-soft); color: var(--text);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    }
+    .recent-clear-btn {
+      background: transparent; color: var(--danger);
+      border: 1px solid var(--danger-border);
+      padding: 2px 8px; border-radius: 6px; font-size: 0.67rem;
+      font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .recent-clear-btn:hover { background: var(--danger); color: #fff; }
+    .recent-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .recent-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 10px 10px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .recent-item:hover {
+      border-color: var(--primary); background: var(--surface);
+    }
+    .recent-link {
+      flex: 1; min-width: 0; text-decoration: none; color: var(--text); display: block;
+    }
+    .recent-del-btn {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
+      border: none; background: transparent; color: var(--muted);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 600; line-height: 1;
+      transition: all 0.15s ease;
+    }
+    .recent-del-btn:hover {
+      background: var(--danger-soft); color: var(--danger);
+    }
+    .recent-title {
+      font-size: 0.8rem; font-weight: 600; line-height: 1.35; margin-bottom: 4px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .recent-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--muted); font-weight: 500; gap: 6px; }
+    .recent-score {
+      color: var(--done-text); font-weight: 700;
+      background: var(--done-bg); border: 1px solid var(--done-border);
+      padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .recent-empty { font-size: 0.82rem; color: var(--muted); text-align: center; padding: 24px 10px; font-weight: 500; }
+
+    /* Mock List View */
+    .mock-view { display: none; }
+    .back-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; padding: 8px 14px;
+      border-radius: 10px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .mock-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .search-input {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 500;
+      outline: none; width: 280px; max-width: 100%;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .filter-pills { display: flex; gap: 6px; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    .mock-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .mock-item:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .mock-item.attempted {
+      background: var(--done-bg); border-color: var(--done-border);
+    }
+    .mock-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .mock-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mock-num {
+      color: var(--muted); font-size: 0.8rem; font-weight: 700;
+      min-width: 26px; height: 26px; border-radius: 7px;
+      background: var(--surface-soft); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mock-item.attempted .mock-num { color: var(--done-text); background: rgba(21, 128, 61, 0.12); }
+    .mock-name { font-weight: 600; font-size: 0.95rem; }
+    .badge-done {
+      font-size: 0.7rem; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+      background: rgba(21, 128, 61, 0.12); color: var(--done-text);
+    }
+    .action-btn {
+      text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 8px 16px;
+      border-radius: 9px; background: var(--primary); color: #fff;
+      transition: background-color 0.15s ease;
+    }
+    .action-btn:hover { background: var(--primary-dark); }
+    .action-btn.reattempt {
+      background: var(--surface); color: var(--done-text);
+      border: 1px solid var(--done-border);
+    }
+    .action-btn.reattempt:hover { background: var(--done-bg); }
+    .meta-info {
+      font-size: 0.79rem; color: var(--muted); margin-top: 8px; padding-left: 36px;
+      display: flex; gap: 14px; flex-wrap: wrap; font-weight: 500;
+    }
+    .mini-chart {
+      display: flex; align-items: flex-end; gap: 8px; height: 58px; margin-top: 10px;
+      margin-left: 36px; padding: 8px 10px; background: var(--surface);
+      border-radius: 10px; border: 1px solid var(--done-border); overflow-x: auto;
+    }
+    .bar-wrap { display: flex; flex-direction: column; align-items: center; min-width: 28px; }
+    .bar-label { font-size: 0.65rem; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+    .bar { width: 12px; background: var(--bar); border-radius: 3px 3px 0 0; }
+    .bar-date { font-size: 0.6rem; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .empty-msg { text-align: center; color: var(--muted); padding: 40px 20px; font-weight: 500; }
+
+    /* Bottom Running Ticker Strip */
+    .project-ticker {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+      height: 28px; overflow: hidden;
+      background: var(--text);
+      color: var(--bg);
+      display: flex; align-items: center;
+    }
+    .ticker-track {
+      display: flex; align-items: center; gap: 60px;
+      white-space: nowrap;
+      will-change: transform;
+      animation: tickerScroll 22s linear infinite;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 8px; opacity: 0.9; }
+    .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--primary-light); display: inline-block; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 780px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .hero-progress-box { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .stats-strip { gap: 10px; }
+      .stat-card { padding: 14px 12px; }
+      .stat-value { font-size: 1.4rem; }
+      .stat-icon { width: 24px; height: 24px; }
+      .hero-banner { padding: 20px 18px; }
+      .hero-title { font-size: 2rem; }
+      .meta-info, .mini-chart { padding-left: 0; margin-left: 0; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Login Modal -->
+  <div id="profileModal" class="profile-overlay">
+    <div class="profile-card">
+      <h2 class="profile-title">असुर मॉक टेस्ट</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin:0;">अपनी अलग प्रोफ़ाइल खोलने के लिए नाम दर्ज करें</p>
+      <input type="text" id="userNameInput" class="profile-input" placeholder="अपना नाम लिखें..." maxlength="30" />
+      <button id="saveProfileBtn" class="profile-btn">आगे बढ़ें →</button>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="profile-overlay">
+    <div class="profile-card">
+      <div class="confirm-icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+      <h3 class="confirm-title" id="confirmTitle">डेटा क्लियर करें?</h3>
+      <p class="confirm-msg" id="confirmMessage">क्या आप वाकई यह डेटा हटाना चाहते हैं?</p>
+      <div class="confirm-actions">
+        <button id="confirmCancelBtn" class="confirm-cancel">रद्द करें</button>
+        <button id="confirmOkBtn" class="confirm-ok">हाँ, हटाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="goHome()">
+        <span class="brand-badge">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </span>
+        असुर मॉक टेस्ट
+      </div>
+      <div class="nav-actions">
+        <button id="switchUserBtn" class="nav-link-btn user-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </button>
+        <a href="saved.html" class="nav-link-btn saved-nav">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Saved
+        </a>
+        <button id="clearAllDataBtn" class="nav-link-btn clear-data-nav" title="सारा मॉक डेटा हटाएं (नाम सुरक्षित रहेगा)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          Clear Data
+        </button>
+        <button id="themeBtn" class="nav-link-btn" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="folders-view">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-eyebrow"><i class="live-dot"></i> Live Mock Test Portal</span>
+          <h1 class="hero-title">असुर मॉक टेस्ट</h1>
+          <p class="hero-sub" id="welcomeSub">टेस्ट सीरीज़ डैशबोर्ड</p>
+        </div>
+        <div class="hero-progress-box">
+          <div class="hero-prog-top">
+            <span>कुल प्रगति</span>
+            <b id="heroProgressPct">0%</b>
+          </div>
+          <div class="hero-prog-track">
+            <div class="hero-prog-fill" id="heroProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-label">कुल मॉक्स</div>
+            <span class="stat-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="statTotalMocks">0</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-top">
+            <div class="stat-label">अटेम्प्ट किए गए</div>
+            <span class="stat-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="statAttemptedMocks">0</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-top">
+            <div class="stat-label">Saved सवाल</div>
+            <span class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="statSavedCount">0</div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div>
+          <div class="section-title">Subjects</div>
+          <div class="folders" id="folders-grid"></div>
+        </div>
+
+        <aside class="recent-card" id="recentPanel">
+          <div class="recent-header">
+            <span class="recent-title-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Recent Attempts
+            </span>
+            <span class="recent-header-right">
+              <span class="recent-count" id="recentTotalCount">0</span>
+              <button id="clearRecentBtn" class="recent-clear-btn" title="सभी रीसेंट क्विज़ हटाएं" style="display:none;">Clear All</button>
+            </span>
+          </div>
+          <div class="recent-list" id="recentList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="mocks-view" class="mock-view">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="hero-banner" style="padding:20px 24px; margin-bottom:20px;">
+        <h1 id="subject-title" class="hero-title" style="font-size:2.05rem; margin:0;"></h1>
+      </div>
+
+      <div class="mock-toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="मॉक खोजें..." />
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="attempted">Attempted</button>
+          <button class="pill" data-filter="pending">Pending</button>
+        </div>
+      </div>
+
+      <div id="mocks-container"></div>
+    </section>
+  </main>
+
+  <!-- Running Bottom Strip -->
+  <footer class="project-ticker" aria-label="Project credit">
+    <div class="ticker-track">
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+      <span><i class="ticker-dot"></i> A Project by Ashu Rawat</span>
+    </div>
+  </footer>
+
+  <script>
+    const data = {
+      hindi: {
+        name: "Hindi Mocks",
+        icon: "📖",
+        mocks: []
+      },
+      maths: {
+        name: "Maths Mocks",
+        icon: "📐",
+        mocks: []
+      }
+    };
+
+    let currentSubjectKey = null;
+    let currentFilter = 'all';
+    let confirmCallback = null;
+
+    // --- Helper: Toast Notification ---
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // --- Helper: Custom Confirm Dialog ---
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').style.display = 'flex';
+    }
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').style.display = 'none';
+      confirmCallback = null;
+    });
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').style.display = 'none';
+      if (typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    });
+
+    // --- Profile Isolation Logic ---
+    function getActiveUser() {
+      return (localStorage.getItem('asur_active_user') || '').trim();
+    }
+    function getUserKey(name) {
+      return encodeURIComponent(name.toLowerCase().replace(/\s+/g, '_'));
+    }
+    function historyKey(mockId) {
+      const u = getActiveUser();
+      return u ? `asur_u_${getUserKey(u)}_history_${mockId}` : `history_${mockId}`;
+    }
+    function savedKey() {
+      const u = getActiveUser();
+      return u ? `asur_u_${getUserKey(u)}_saved` : 'saved_questions_library';
+    }
+
+    function applyUserUI() {
+      const u = getActiveUser();
+      const modal = document.getElementById('profileModal');
+      if (!u) {
+        modal.style.display = 'flex';
+        document.getElementById('userNameInput').focus();
+      } else {
+        modal.style.display = 'none';
+        document.getElementById('switchUserBtn').innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${u}`;
+        document.getElementById('welcomeSub').textContent = `नमस्ते, ${u} — आपका पर्सनल डैशबोर्ड`;
+      }
+      renderFolders();
+    }
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      const val = document.getElementById('userNameInput').value.trim();
+      if (!val) {
+        showToast('कृपया अपना नाम दर्ज करें');
+        document.getElementById('userNameInput').focus();
+        return;
+      }
+      localStorage.setItem('asur_active_user', val);
+      applyUserUI();
+    });
+    document.getElementById('userNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('saveProfileBtn').click();
+    });
+    document.getElementById('switchUserBtn').addEventListener('click', () => {
+      document.getElementById('userNameInput').value = getActiveUser();
+      document.getElementById('profileModal').style.display = 'flex';
+      document.getElementById('userNameInput').focus();
+    });
+
+    // Theme Setup
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('asur_home_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('asur_home_theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    function getHistory(id) {
+      return JSON.parse(localStorage.getItem(historyKey(id))) || [];
+    }
+
+    // --- Remove a single attempt from Recent Attempts ---
+    function removeSingleRecent(mockId, attemptIndex, event) {
+      event.preventDefault();
+      event.stopPropagation();
+      try {
+        const key = historyKey(mockId);
+        const hist = JSON.parse(localStorage.getItem(key)) || [];
+        if (attemptIndex >= 0 && attemptIndex < hist.length) {
+          hist.splice(attemptIndex, 1);
+          if (hist.length === 0) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(hist));
+          }
+          renderFolders();
+          if (currentSubjectKey) renderMockList();
+          showToast('क्विज़ रीसेंट से हटाया गया');
+        }
+      } catch (e) {
+        showToast('हटाने में समस्या आई');
+      }
+    }
+
+    // --- Clear all Recent Attempts ---
+    function clearAllMockHistory(toastLabel) {
+      Object.values(data).forEach(sub => {
+        sub.mocks.forEach(m => {
+          localStorage.removeItem(historyKey(m.id));
+        });
+      });
+      renderFolders();
+      if (currentSubjectKey) renderMockList();
+      showToast(toastLabel);
+    }
+
+    document.getElementById('clearRecentBtn').addEventListener('click', () => {
+      openConfirm(
+        'सभी रीसेंट क्विज़ हटाएं?',
+        'इससे आपके सभी रीसेंट अटेम्प्ट्स हट जाएंगे। आपका नाम सुरक्षित रहेगा।',
+        () => clearAllMockHistory('सभी रीसेंट क्विज़ हटा दिए गए')
+      );
+    });
+
+    // --- Clear ALL Data for active user (keep name only) ---
+    document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+      const u = getActiveUser();
+      openConfirm(
+        'पूरा डेटा क्लियर करें?',
+        `क्या आप वाकई "${u || 'इस प्रोफ़ाइल'}" का पूरा मॉक डेटा और सेव्ड सवाल हटाना चाहते हैं? सिर्फ आपका नाम रहेगा, बाकी सारा डेटा हट जाएगा।`,
+        () => {
+          try {
+            const activeName = localStorage.getItem('asur_active_user');
+            const theme = localStorage.getItem('asur_home_theme');
+            const userPrefix = u ? `asur_u_${getUserKey(u)}_` : null;
+
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (!k) continue;
+              if (userPrefix && k.startsWith(userPrefix)) {
+                keysToRemove.push(k);
+              } else if (!userPrefix && (k.startsWith('history_') || k === 'saved_questions_library')) {
+                keysToRemove.push(k);
+              }
+            }
+            keysToRemove.forEach(k => localStorage.removeItem(k));
+
+            if (activeName) localStorage.setItem('asur_active_user', activeName);
+            if (theme) localStorage.setItem('asur_home_theme', theme);
+
+            renderFolders();
+            if (currentSubjectKey) renderMockList();
+            showToast('पूरा डेटा क्लियर हो गया (आपका नाम सुरक्षित है)');
+          } catch (e) {
+            showToast('डेटा क्लियर करने में समस्या आई');
+          }
+        }
+      );
+    });
+
+    function updateTopStats() {
+      let total = 0, done = 0;
+      Object.values(data).forEach(sub => {
+        total += sub.mocks.length;
+        sub.mocks.forEach(m => { if (getHistory(m.id).length > 0) done++; });
+      });
+      const saved = JSON.parse(localStorage.getItem(savedKey())) || [];
+      document.getElementById('statTotalMocks').textContent = total;
+      document.getElementById('statAttemptedMocks').textContent = done;
+      document.getElementById('statSavedCount').textContent = saved.length;
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const pctEl = document.getElementById('heroProgressPct');
+      const fillEl = document.getElementById('heroProgressFill');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function renderRecentAttempts() {
+      const listEl = document.getElementById('recentList');
+      const countEl = document.getElementById('recentTotalCount');
+      const clearBtn = document.getElementById('clearRecentBtn');
+      if (!listEl || !countEl) return;
+
+      const items = [];
+      Object.values(data).forEach(sub => {
+        sub.mocks.forEach(m => {
+          const hist = getHistory(m.id);
+          if (hist.length > 0) {
+            hist.forEach((h, attemptIdx) => {
+              items.push({
+                id: m.id,
+                attemptIdx,
+                title: m.title,
+                file: m.file,
+                score: h.score,
+                total: h.total,
+                date: h.date || '',
+                time: h.time || ''
+              });
+            });
+          }
+        });
+      });
+
+      items.sort((a, b) => {
+        const parseDate = (d, t) => {
+          const parts = (d || '').split('/');
+          if (parts.length !== 3) return 0;
+          return new Date(`${parts[2]}-${parts[1]}-${parts[0]} ${t || '00:00'}`).getTime() || 0;
+        };
+        return parseDate(b.date, b.time) - parseDate(a.date, a.time);
+      });
+
+      countEl.textContent = items.length;
+      if (clearBtn) clearBtn.style.display = items.length > 0 ? 'inline-flex' : 'none';
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="recent-empty">अभी कोई क्विज़ अटेम्प्ट नहीं किया गया है।</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const url = `${item.file}?id=${encodeURIComponent(item.id)}&title=${encodeURIComponent(item.title)}`;
+        return `
+          <div class="recent-item">
+            <a href="${url}" class="recent-link">
+              <div class="recent-title">${item.title}</div>
+              <div class="recent-meta">
+                <span>${item.date}${item.time ? ' • ' + item.time : ''}</span>
+                <span class="recent-score">${item.score}/${item.total}</span>
+              </div>
+            </a>
+            <button class="recent-del-btn" title="रीसेंट से हटाएं" onclick="removeSingleRecent('${item.id}', ${item.attemptIdx}, event)">×</button>
+          </div>`;
+      }).join('');
+    }
+
+    function renderFolders() {
+      const grid = document.getElementById('folders-grid');
+      grid.innerHTML = '';
+      Object.keys(data).forEach(key => {
+        const sub = data[key];
+        const doneCount = sub.mocks.filter(m => getHistory(m.id).length > 0).length;
+        grid.innerHTML += `
+          <div class="folder-card" onclick="openSubject('${key}')">
+            <div class="folder-icon-wrap">${sub.icon}</div>
+            <h3>${sub.name}</h3>
+            <div class="folder-meta">${sub.mocks.length} Mocks • ${doneCount} Completed</div>
+          </div>`;
+      });
+      updateTopStats();
+      renderRecentAttempts();
+    }
+
+    function openSubject(key) {
+      currentSubjectKey = key;
+      currentFilter = 'all';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.filter === 'all'));
+      document.getElementById('folders-view').style.display = 'none';
+      document.getElementById('mocks-view').style.display = 'block';
+      document.getElementById('subject-title').textContent = data[key].name;
+      renderMockList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMockList() {
+      const sub = data[currentSubjectKey];
+      const container = document.getElementById('mocks-container');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = sub.mocks.filter(m => {
+        const isDone = getHistory(m.id).length > 0;
+        if (!m.title.toLowerCase().includes(query)) return false;
+        if (currentFilter === 'attempted') return isDone;
+        if (currentFilter === 'pending') return !isDone;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-msg">कोई मॉक नहीं मिला।</div>';
+        return;
+      }
+
+      filtered.forEach((m, idx) => {
+        const history = getHistory(m.id);
+        const isAttempted = history.length > 0;
+        const url = `${m.file}?id=${encodeURIComponent(m.id)}&title=${encodeURIComponent(m.title)}`;
+        let metaHTML = '', chartHTML = '';
+
+        if (isAttempted) {
+          const latest = history[0];
+          metaHTML = `
+            <div class="meta-info">
+              <span>${latest.date} • ${latest.time}</span>
+              <span>Score: <b>${latest.score}/${latest.total}</b></span>
+              <span>Attempts: ${history.length}</span>
+            </div>`;
+          const bars = [...history].reverse().map((h, i) => {
+            const pct = Math.max(10, Math.round((h.score / h.total) * 100));
+            const heightPx = Math.round((pct / 100) * 32);
+            return `
+              <div class="bar-wrap" title="Attempt #${i+1}: ${h.score}/${h.total}">
+                <span class="bar-label">${h.score}</span>
+                <div class="bar" style="height:${heightPx}px;"></div>
+                <span class="bar-date">${h.date.slice(0, 5)}</span>
+              </div>`;
+          }).join('');
+          chartHTML = `<div class="mini-chart">${bars}</div>`;
+        }
+
+        container.innerHTML += `
+          <div class="mock-item ${isAttempted ? 'attempted' : ''}">
+            <div class="mock-top">
+              <div class="mock-title-row">
+                <span class="mock-num">${idx + 1}.</span>
+                <span class="mock-name">${m.title}</span>
+                ${isAttempted ? '<span class="badge-done">Completed</span>' : ''}
+              </div>
+              <a href="${url}" class="action-btn ${isAttempted ? 'reattempt' : ''}">
+                ${isAttempted ? '↻ Re-attempt' : 'Start Mock'}
+              </a>
+            </div>
+            ${metaHTML}
+            ${chartHTML}
+          </div>`;
+      });
+    }
+
+    function goHome() {
+      document.getElementById('mocks-view').style.display = 'none';
+      document.getElementById('folders-view').style.display = 'block';
+      renderFolders();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderMockList);
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderMockList();
+      });
+    });
+
+    // ===== PERMANENT AUTO-LOAD FROM GITHUB TREE API (NO 404!) =====
+    const GH_USER = "doinger77";
+    const GH_REPO = "asur-mock-portal";
+
+    async function autoLoadAllMocksFromTree() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/git/trees/main?recursive=1`);
+        if (!res.ok) return;
+
+        const treeData = await res.json();
+        if (!Array.isArray(treeData.tree)) return;
+
+        const loadFolder = (subjectKey, folderPrefix) => {
+          const files = treeData.tree
+            .filter(item =>
+              item.type === "blob" &&
+              item.path.startsWith(folderPrefix + "/") &&
+              item.path.toLowerCase().endsWith(".html")
+            )
+            .map(item => item.path.replace(folderPrefix + "/", ""))
+            .sort((a, b) => a.localeCompare(b, "hi", { numeric: true }));
+
+          if (files.length > 0) {
+            data[subjectKey].mocks = files.map((fileName, idx) => ({
+              id: `${subjectKey}_${idx + 1}`,
+              title: fileName.replace(/\.html$/i, "").replace(/[_-]+/g, " "),
+              file: `${folderPrefix}/${fileName.split('/').map(encodeURIComponent).join('/')}`
+            }));
+          }
+        };
+
+        loadFolder("hindi", "mocks/hindi");
+        loadFolder("maths", "mocks/maths");
+
+        renderFolders();
+        if (currentSubjectKey) renderMockList();
+      } catch (err) {
+        console.warn("Auto-load tree error:", err);
+      }
+    }
+
+    applyUserUI();
+    autoLoadAllMocksFromTree();
+  </script>
+</body>
+</html>
