@@ -606,7 +606,7 @@
       });
     });
 
-    // ===== PERMANENT AUTO-LOAD FROM GITHUB TREE API (UNLIMITED FILES - NO 404!) =====
+    // ===== PERMANENT AUTO-LOAD FROM GITHUB TREE API (URL-ENCODED - NO 404!) =====
     const GH_USER = "doinger77";
     const GH_REPO = "asur-mock-portal";
 
@@ -631,7 +631,7 @@
           data[subjectKey].mocks = files.map((fileName, idx) => ({
             id: `${subjectKey}_${idx + 1}`,
             title: fileName.replace(/\.html$/i, "").replace(/[_-]+/g, " "),
-            file: `${folderPrefix}/${fileName}`
+            file: `${folderPrefix}/${fileName.split('/').map(encodeURIComponent).join('/')}`
           }));
         };
 
