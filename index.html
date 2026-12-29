@@ -606,39 +606,47 @@
       });
     });
 
-    // ===== PERMANENT AUTO-LOAD FROM GITHUB (NO MORE 404!) =====
+    // ===== PERMANENT AUTO-LOAD FROM GITHUB TREE API (UNLIMITED FILES - NO 404!) =====
     const GH_USER = "doinger77";
     const GH_REPO = "asur-mock-portal";
 
-    async function autoLoadFolderMocks(subjectKey, folderPath) {
+    async function autoLoadAllMocksFromTree() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/contents/${folderPath}`);
+        const res = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/git/trees/main?recursive=1`);
         if (!res.ok) return;
 
-        const files = await res.json();
-        if (!Array.isArray(files)) return;
+        const treeData = await res.json();
+        if (!Array.isArray(treeData.tree)) return;
 
-        // सीधे GitHub फ़ोल्डर की असली .html फ़ाइलों से लिस्ट भरो (Zero 404!)
-        data[subjectKey].mocks = files
-          .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"))
-          .map((f, idx) => ({
+        const loadFolder = (subjectKey, folderPrefix) => {
+          const files = treeData.tree
+            .filter(item =>
+              item.type === "blob" &&
+              item.path.startsWith(folderPrefix + "/") &&
+              item.path.toLowerCase().endsWith(".html")
+            )
+            .map(item => item.path.replace(folderPrefix + "/", ""))
+            .sort((a, b) => a.localeCompare(b, "hi", { numeric: true }));
+
+          data[subjectKey].mocks = files.map((fileName, idx) => ({
             id: `${subjectKey}_${idx + 1}`,
-            title: f.name.replace(/\.html$/i, "").replace(/[_-]+/g, " "),
-            file: `${folderPath}/${f.name}`
+            title: fileName.replace(/\.html$/i, "").replace(/[_-]+/g, " "),
+            file: `${folderPrefix}/${fileName}`
           }));
+        };
+
+        loadFolder("hindi", "mocks/hindi");
+        loadFolder("maths", "mocks/maths");
 
         renderFolders();
-        if (currentSubjectKey === subjectKey) {
-          renderMockList();
-        }
+        if (currentSubjectKey) renderMockList();
       } catch (err) {
-        console.warn("Auto-load error for", folderPath, err);
+        console.warn("Auto-load tree error:", err);
       }
     }
 
     applyUserUI();
-    autoLoadFolderMocks("hindi", "mocks/hindi");
-    autoLoadFolderMocks("maths", "mocks/maths");
+    autoLoadAllMocksFromTree();
   </script>
 </body>
 </html>
