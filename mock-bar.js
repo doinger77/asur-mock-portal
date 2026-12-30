@@ -285,13 +285,17 @@
         else if (oIdx === item.userOpt && item.userOpt !== item.correctOpt) { cls += ' wrong'; tag = ' <small>(आपका जवाब)</small>'; }
         return `<div class="${cls}">${optText}${tag}</div>`;
       }).join('');
+      const expHtml = (item.explanation && item.explanation.trim() && item.explanation.trim() !== 'Not available.')
+        ? `<div style="margin-top:10px; padding:10px 12px; border-radius:8px; background:rgba(15,118,110,0.08); border-left:3px solid #0f766e; font-size:0.88rem; line-height:1.55; white-space:pre-line;"><strong>💡 Explanation:</strong>\n${item.explanation}</div>`
+        : '';
       return `
         <div class="rev-q-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <strong>Q${qNo + 1}.</strong> ${badge}
           </div>
-          <div style="margin-bottom:10px; line-height:1.5;">${item.question}</div>
+          <div style="margin-bottom:10px; line-height:1.5; white-space:pre-line;">${item.question}</div>
           ${optsHtml}
+          ${expHtml}
         </div>
       `;
     }).join('');
@@ -502,7 +506,8 @@
               question: q.text,
               options: q.options,
               correctOpt: q.correctIndex,
-              userOpt
+              userOpt,
+              explanation: q.explanation || q.solution_text || ''
             };
           })
         : [];
