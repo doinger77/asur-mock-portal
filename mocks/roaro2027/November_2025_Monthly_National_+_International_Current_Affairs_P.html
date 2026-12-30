@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "November 2025 Monthly (National + International) Current Affairs Practice Set";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "160785", "question": "नवंबर 2025 में चर्चाओं में रहा 28 सूत्रीय शांति प्रस्ताव निम्न में से किससे संबन्धित है?\nThe 28-Point Peace Proposal discussed in news in November 2025 is related to which of the following?", "option_1": "सूडान गृहयुद्ध\nSudan Civil War", "option_2": "रूस-यूक्रेन युद्ध\nRussia-Ukraine War", "option_3": "इज़राइल-हमास युद्ध\nIsrael-Hamas War", "option_4": "अमेरिका-ईरान युद्ध\nUS-Iran War", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "22 नवंबर 2025 को संयुक्त राज्य अमेरिका ने राष्ट्रपति वलोडिमिर ज़ेलेंस्की के साथ रूस–यूक्रेन युद्ध को समाप्त करने के लिए 28-बिंदुओं का एक प्रारूपित शांति प्रस्ताव निजी तौर पर साझा किया है, जिसे कथित तौर पर पूर्व अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प की टीम ने तैयार किया था।\nOn November 22, 2025, the United States has privately shared with President Volodymyr Zelensky a drafted 28-point peace proposal to end the Russia-Ukraine war, reportedly drafted by former US President Donald Trump's team.", "solution_video": ""}, {"id": "160786", "question": "23 अक्टूबर 2025 को निम्नलिखित में से किस राज्य ने “सतत् विकास लक्ष्य (एसडीजी) मूल्यांकन योजना”को वर्ष 2025 से 2030 तक की अवधि के लिए स्वीकृति प्रदान की?\nOn October 23, 2025, which of the following states had approved the \"Sustainable Development Goals (SDG) Assessment Plan\" for the period 2025 to 2030?", "option_1": "उत्तर प्रदेश\nUttar Pradesh", "option_2": "मध्य प्रदेश\nMadhya Pradesh", "option_3": "राजस्थान\nRajasthan", "option_4": "हरियाणा\nHaryana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "इस योजना के अंतर्गत सतत् विकास के लक्ष्यों का राज्य, जिला एवं विकासखंड स्तर पर स्थानीयकरण, क्रियान्वयन, अनुश्रवण एवं मूल्यांकन सुनिश्चित किया जाएगा। प्रदेश के सभी जिलों के सतत् विकास लक्ष्यों और उनके संकेतक के आधार पर डैशबोर्ड के माध्यम से रैंकिंग तय की जायेगी। डैशबोर्ड आधारित रैंकिंग अनुसार दो शीर्ष प्रदर्शन किये जाने वाले जिलों को पुरस्कार राशि का वितरण किया जाएगा।\nUnder this scheme, localization, implementation, monitoring, and evaluation of Sustainable Development Goals will be ensured at the state, district, and development block levels. All districts in the state will be ranked based on their Sustainable Development Goals and their indicators through a dashboard. Prize money will be distributed to the top two performing districts based on the dashboard-based rankings.", "solution_video": ""}, {"id": "160787", "question": "1 नवंबर 2025 को निम्नलिखित में से किसने छत्तीसगढ़ की रजत जयंती समारोह के अवसर पर नवा रायपुर अटल नगर में शहीद वीर नारायण सिंह आदिवासी स्वतंत्रता संग्राम सेनानी स्मारक सह संग्रहालय का लोकार्पण किया था?\nOn November 1, 2025, who among the following had inaugurated the Martyr Veer Narayan Singh Tribal Freedom Fighter Memorial cum Museum in Nava Raipur Atal Nagar on the occasion of Chhattisgarh's Silver Jubilee celebrations?", "option_1": "श्री विष्णु देव साय\nShri Vishnu Dev Sai", "option_2": "श्री नरेंद्र मोदी\nShri Narendra Modi", "option_3": "श्री रमेन डेका\nShri Ramen Deka", "option_4": "श्रीमती द्रौपदी मुर्मू\nSmt. Draupadi Murmu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "संग्रहालय के लोकार्पण के साथ ही प्रधानमंत्री श्री नरेंद्र मोदी ने शहीद वीर नारायण सिंह स्मारक के उद्घाटन और उनकी प्रतिमा का भी अनावरण किया था।\nAlong with the inauguration of the museum, Prime Minister Shri Narendra Modi also inaugurated the Martyr Veer Narayan Singh Memorial and unveiled his statue.", "solution_video": ""}, {"id": "160788", "question": "अक्टूबर 2025 में किस राज्य के पर्वतारोही भरत थम्मिनेनी विश्व की सबसे ऊंची 8,000 मीटर की नौ चोटियों पर फतह पाने वाले पहले भारतीय बन गए?\nIn October 2025, mountaineer Bharath Thammineni from which state had become the first Indian to conquer the world's nine highest 8,000-meter peaks?", "option_1": "ओड़िशा\nOdisha", "option_2": "छत्तीसगढ़\nChhattisgarh", "option_3": "तमिलनाडु\nTamil Nadu", "option_4": "आंध्र प्रदेश\nAndhra Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "14 अक्टूबर 2025 को आंध्र प्रदेश के कुरनूल के पर्वतारोही भरत थम्मिनेनी माउंट चो ओयू (8,188 मीटर) पर चढ़ाई पूरी करने के पश्चात विश्व की सबसे ऊंची 8,000 मीटर की नौ चोटियों पर फतह पाने वाले पहले भारतीय बन गए। माउंट चो ओयू से पूर्व उन्होंने माउंट एवरेस्ट (2017), कंचनजंघा (2022), ल्होत्से (2019), मकालू (2023), धौलागिरी (2025), मनास्लु (2018), अन्नपूर्णा I (2022), और शिषापांगमा (2024) पर चढ़ाई की थी।\nOn 14 October 2025, mountaineer Bharath Thammineni from Kurnool, Andhra Pradesh became the first Indian to conquer nine of the world's highest 8,000-metre peaks after he completed the ascent of Mount Cho Oyu (8,188 metres). Before Mount Cho Oyu, he had climbed Mount Everest (2017), Kangchenjunga (2022), Lhotse (2019), Makalu (2023), Dhaulagiri (2025), Manaslu (2018), Annapurna I (2022), and Shishapangma (2024).", "solution_video": ""}, {"id": "160789", "question": "भारत का पहला केबल ग्लास ब्रिज ‘बजरंग सेतु’ का निर्माण कहाँ किया जा रहा है?\nWhere is India's first cable-stayed glass bridge, 'Bajrang Setu', being constructed?", "option_1": "ऋषिकेश\nRishikesh", "option_2": "हरिद्वार\nHaridwar", "option_3": "वाराणसी\nVaranasi", "option_4": "प्रयागराज\nPrayagraj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "केबल ग्लास ब्रिज ‘बजरंग सेतु’ विश्व-प्रसिद्ध लक्ष्मण झूला का स्थान ग्रहण करेगा। ब्रिज की लंबाई 132 से 133 मीटर होगी और चौड़ाई 8 मीटर होगी। यह प्रोजेक्ट उत्तराखंड सरकार और पर्यटन विभाग ने मिलकर बनाया है।\nThe cable-stayed glass bridge, \"Bajrang Setu,\" will replace the world-famous Laxman Jhula. The bridge is 132 to 133 meters long and 8 meters wide. The Uttarakhand government and the tourism department jointly developed the project.", "solution_video": ""}, {"id": "160790", "question": "नवंबर 2025 में चर्चा में रहे फुजिवारा प्रभाव का संबंध निम्न में से किससे है?\nThe Fujiwhara effect, which was discussed in November 2025, is associated with which of the following?", "option_1": "उष्णकटिबंधीय चक्रवात\nTropical Cyclones", "option_2": "ज्वालामुखीय विष्फोट\nVolcanic Eruptions", "option_3": "भूकंपीय घटनाओं\nSeismic Events", "option_4": "COP 30", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "फुजिवारा प्रभाव एक मौसमीय घटना है, जिसमें दो निकटवर्ती चक्रवाती तूफान या भंवर एक-दूसरे के इर्द-गिर्द घूमते हैं। इसके कारण दोनों चक्रवात अपने आपसी निम्न दाब क्षेत्रों के परिसंचरण के बीच की दूरी कम करते हैं और कभी-कभी उनमें संलयन (merger) भी हो सकता है। इस प्रभाव का नाम जापानी मौसम विज्ञानी सकुही फुजिवारा के नाम पर रखा गया, जिन्होंने इसकी खोज की थी। फुजिवारा प्रभाव से तूफानों की गति, दिशा और तीव्रता में अनिश्चितता बढ़ जाती है।\nThe Fujiwhara effect is a weather phenomenon in which two nearby cyclonic storms or vortices revolve around each other. This causes the two cyclones to reduce the distance between their respective low-pressure circulations and can sometimes lead to a merger. This effect is named after the Japanese meteorologist Sakuhei Fujiwara, who discovered it. The Fujiwhara effect increases uncertainty about the speed, direction, and intensity of storms.", "solution_video": ""}, {"id": "160791", "question": "निम्नलिखित में से कौनसे कथन गलत हैं?\n1 नवंबर 2025 को केरल के मुख्यमंत्री पिनाराई विजयन ने आधिकारिक तौर पर राज्य को अत्यधिक गरीबी से मुक्त घोषित कर दिया।\n28 अक्टूबर 2025 को केन्द्रीय मंत्रिमंडल ने केन्द्रीय वेतन आयोग के विचारार्थ विषयों को स्वीकृति दे दी।\nअक्टूबर, 2025 में सुप्रीम कोर्ट द्वारा ट्रांसजेंडर व्यक्तियों के अधिकारों की सुरक्षा के लिए समान अवसर नीति तैयार करने हेतु न्यायमूर्ति आशा मेनन की अध्यक्षता में समिति गठित की गई थी।\nWhich of the following statements are incorrect?\nOn November 1, 2025, Kerala Chief Minister Pinarayi Vijayan had officially declared the state free from extreme poverty.\nOn October 28, 2025, the Union Cabinet approved the terms of reference of the Central Pay Commission.\nIn October 2025, the Supreme Court constituted a committee headed by Justice Asha Menon to formulate an equal opportunity policy to protect the rights of transgender persons.", "option_1": "केवल 1\nOnly 1", "option_2": "केवल 2\nOnly 2", "option_3": "केवल 3\nOnly 3", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "केरल को अत्यधिक गरीबी से मुक्त करने के लिए अतिदारिद्य निर्मार्जन परियोजना की शुरुआत वर्ष 2021 से की गई थी। केरल देश का पहला और चीन के बाद विश्व का दूसरा ऐसा क्षेत्र बना जिसने चरम गरीबी का शत-प्रतिशत उन्मूलन किया था।\nआठवां केंद्रीय वेतन आयोग अस्थायी निकाय होगा। आयोग में एक अध्यक्ष, एक सदस्य (अंशकालिक) और एक सदस्य-सचिव शामिल होंगे। यह अपने गठन की तिथि से 18 महीनों के भीतर अपनी अनुशंसाएं देगा। न्यायमूर्ति रंजना प्रकाश देसाई को 8वें केंद्रीय वेतन आयोग (सी.पी.सी) का अध्यक्ष, आईआईएम बैंगलोर के प्रोफेसर पुलक घोष (पार्ट टाइम मेंबर) व पेट्रोलियम सचिव पंकज जैन (मेंबर सेक्रेटरी) नियुक्त किया गया है।\n8वें केंद्रीय वेतन आयोग के विमर्श में इन बातों पर ध्यान दिया जाएगा\ni. देश के आर्थिक हालात और फिस्कल समझदारी की आवश्यकता;\nii. यह सुनिश्चित किया जाए कि विकास के खर्च और भलाई के कामों के लिए ज़रूरी रिसोर्स मौजूद हों;\nii. नॉन-कंट्रीब्यूटरी पेंशन स्कीम की बिना फंड वाली लागत;\niv. राज्य सरकारों के फाइनेंस पर इन सिफारिशों से होने वाला असर, जो आमतौर पर कुछ बदलावों के साथ इन सिफारिशों को अपनाती हैं; और\nv. सेंट्रल पब्लिक सेक्टर अंडरटेकिंग्स और प्राइवेट सेक्टर के कर्मचारियों को मिलने वाला मौजूदा सैलरी का स्ट्रक्चर, फायदे और काम करने के हालात।\nvi. ट्रांसजेंडर अधिकार कार्यकर्ता अक्कई पद्मशाली को ट्रांसजेंडर व्यक्तियों के अधिकारों की सुरक्षा के लिए समान अवसर नीति तैयार करने हेतु समिति का सदस्य नियुक्त किया गया।\nThe Atidaridhya Nirman Project was launched in 2021 to free Kerala from extreme poverty. The project aimed to reach families excluded from any government support system. Kerala became the first region in the country, and the second in the world after China, to achieve 100% eradication of extreme poverty.\nThe Eighth Central Pay Commission will be a temporary body. The Commission will consist of a Chairperson, a Member (part-time), and a Member-Secretary. It will submit its recommendations within 18 months from the date of its formation. Justice Ranjana Prakash Desai has been appointed as the Chairperson of the 8th Central Pay Commission (CPC), along with Professor Pulak Ghosh from IIM Bangalore (part-time member), and Petroleum Secretary Pankaj Jain (Member Secretary).\nThe 8th Central Pay Commission's deliberations will consider\ni. The economic conditions in the country and the need for fiscal prudence;\nii. The need to ensure that adequate resources are available for developmental expenditure and welfare measures;\nii. The unfunded cost of non-contributory pension schemes;\niv. The likely impact of the recommendations on the finances of the State Governments which usually adopt the recommendations with some modifications; and\nv. The prevailing emolument structure, benefits and working conditions available to employees of Central Public Sector Undertakings and private sector.\nvi. Transgender rights activist Akkai Padmashali has been appointed as a member of the committee to formulate an equal opportunity policy to protect the rights of transgender persons.", "solution_video": ""}, {"id": "160792", "question": "निम्नलिखित में से किस मंत्रालय ने राष्ट्रव्यापी “स्वस्थ नारी, सशक्त परिवार अभियान” (एसएनएसपीए) के तहत तीन गिनीज वर्ल्ड रिकॉर्ड्स खिताब हासिल किए?\nWhich of the following ministries had achieved three Guinness World Records titles under the nationwide \"Swasth Naari, Sashakt Parivar Abhiyaan\" (SNSPA)?", "option_1": "महिला एवं बाल विकास मंत्रालय\nMinistry of Women and Child Development", "option_2": "स्वास्थ्य एवं परिवार कल्याण मंत्रालय\nMinistry of Health and Family Welfare", "option_3": "आयुष मंत्रालय\nMinistry of AYUSH", "option_4": "ग्रामीण विकास मंत्रालय\nMinistry of Rural Development", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "प्राप्त रिकार्ड इस प्रकार हैं\n1. एक महीने में स्वास्थ्य देखभाल प्लेटफॉर्म पर पंजीकरण कराने वाले सबसे अधिक लोग – 3,21,49,711 (3.21 करोड़ से अधिक); 2. एक सप्ताह में स्तन कैंसर की ऑनलाइन स्क्रीनिंग के लिए साइन अप करने वाले सबसे अधिक लोग – 9,94,349 (9.94 लाख से अधिक); 3. एक सप्ताह में महत्वपूर्ण संकेतों की ऑनलाइन स्क्रीनिंग के लिए साइन अप करने वाले सबसे अधिक लोग (राज्य स्तर पर) – 1,25,406 (1.25 लाख से अधिक)\nThe records achieved are as follows\n1. Highest number of people registering on a healthcare platform in a month – 3,21,49,711 (over 3.21 crore); 2. Highest number of people signing up for online breast cancer screening in a week – 9,94,349 (over 9.94 lakh); 3. Highest number of people signing up for online vital signs screening in a week (at the state level) – 1,25,406 (over 1.25 lakh)", "solution_video": ""}, {"id": "160793", "question": "29 अक्टूबर 2025 को निम्नलिखित में से किस सरकार ने चार प्रमुख विरासत किलों पर ‘नमो पर्यटन सूचना एवं सुविधा केंद्र’ स्थापित करने को मंजूरी दी?\nOn October 29, 2025, which of the following governments had approved the establishment of 'NaMo Tourism Information and Facilitation Centres' at four major heritage forts?", "option_1": "बिहार सरकार\nBihar Government", "option_2": "महाराष्ट्र सरकार\nMaharashtra Government", "option_3": "हरियाणा सरकार\nHaryana Government", "option_4": "उत्तर प्रदेश सरकार\nUttar Pradesh Government", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "ये केंद्र 2025-26 की क्षेत्रीय पर्यटन विकास योजना के तहत रायगढ़, प्रतापगढ़, शिवनेरी और साल्हेर किलों में स्थापित किये जायेंगे।\nThese centers will be established at Raigarh, Pratapgarh, Shivneri, and Salher forts under the Regional Tourism Development Plan 2025-26.", "solution_video": ""}, {"id": "160794", "question": "1 नवंबर 2025 को प्रधानमंत्री श्री नरेंद्र मोदी ने किस राज्य की नई विधानसभा भवन का उद्घाटन किया था?\nOn November 1, 2025, Prime Minister Shri Narendra Modi had inaugurated the new Legislative Assembly building of which state?", "option_1": "झारखंड\nJharkhand", "option_2": "तेलंगाना\nTelangana", "option_3": "छत्तीसगढ़\nChhattisgarh", "option_4": "आंध्र प्रदेश\nAndhra Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160795", "question": "1 नवंबर 2025 से निम्नलिखित में से किस देश ने पीढ़ीगत तंबाकू प्रतिबंध लागू कर दिये?\nWhich of the following countries implemented a generational tobacco ban from November 1, 2025?", "option_1": "इंडोनेशिया\nIndonesia", "option_2": "मालदीव\nMaldives", "option_3": "मॉरीशस\nMauritius", "option_4": "तुवालू\nTuvalu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "मालदीव के इन नए कानून के अनुसार, 1 जनवरी 2007 या उसके बाद जन्मे किसी भी व्यक्ति को तंबाकू उत्पाद खरीदने, प्रयोग करने या बेचने की अनुमति नहीं होगी। यह प्रतिबंध सभी प्रकार के तंबाकू उत्पादों पर लागू हुआ है। यह प्रतिबंध केवल नागरिकों पर ही नहीं बल्कि पर्यटकों एवं विदेशी आगंतुको पर भी लागू किया गया। मालदीव पीढ़ीगत तंबाकू प्रतिबंध लगाने वाला विश्व का पहला देश बना।\nAccording to this new law in the Maldives, anyone born on or after January 1, 2007, will not be allowed to buy, use, or sell tobacco products. This ban applies to all types of tobacco products. This ban applies not only to citizens but also to tourists and foreign visitors. The Maldives became the first country in the world to implement a generational tobacco ban.", "solution_video": ""}, {"id": "160796", "question": "3 नवंबर 2025 को कृषि एवं प्रसंस्कृत खाद्य उत्पाद निर्यात विकास प्राधिकरण (एपीडा) ने छत्तीसगढ़ से.................... के लिए 12 मीट्रिक टन फोर्टिफाइड चावल कर्नेल की पहली निर्यात खेप भेजी थी?\nOn November 3, 2025, the Agricultural and Processed Food Products Export Development Authority (APEDA) had shipped the first export consignment of 12 metric tonnes of fortified rice kernels from Chhattisgarh to _______?", "option_1": "पनामा\nPanama", "option_2": "होंडुरास\nHonduras", "option_3": "निकारगुआ\nNicaragua", "option_4": "कोस्टा रिका\nCosta Rica", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "कृषि और प्रसंस्कृत खाद्य उत्पाद निर्यात विकास प्राधिकरण (एपीडा) ने 5 नवंबर 2025 को छत्तीसगढ़ से पापुआ न्यू गिनी (पीएनजी) को भी 20 मीट्रिक टन फोर्टिफाइड चावल का निर्यात किया था। FRK एक प्रकार का निर्मित चावल होता है जिसे सामान्य चावल के साथ मिलाकर उसकी न्यूट्रिशनल वैल्यू बढ़ाई जाती है, इसमें आयरन, फोलिक एसिड और विटामिन B12 जैसे ज़रूरी सूक्ष्म पोषक तत्त्व मिलाए जाते हैं।\nThe Agricultural and Processed Food Products Export Development Authority (APEDA) had also facilitated the export of 20 metric tonnes of fortified rice from Chhattisgarh to Papua New Guinea (PNG) on November 5, 2025. FRK is a manufactured rice grain that is blended with regular rice to enhance its nutritional value by adding essential micronutrients like iron, folic acid, and Vitamin B12.", "solution_video": ""}, {"id": "160797", "question": "5 नवंबर 2025 को निम्नलिखित में से कौन-सा राज्य सैटेलाइट-आधारित इंटरनेट सेवाओं के लिए स्टारलिंक के साथ साझेदारी करने वाला पहला भारतीय राज्य बन गया?\nOn November 5, 2025, which of the following states had become the first Indian state to partner with Starlink for satellite-based internet services?", "option_1": "महाराष्ट्र\nMaharashtra", "option_2": "गुजरात\nGujarat", "option_3": "तेलंगाना\nTelangana", "option_4": "हरियाणा\nHaryana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "महाराष्ट्र सरकार ने 5 नवंबर 2025 को स्टारलिंक सैटेलाइट कम्युनिकेशंस प्राइवेट लिमिटेड के साथ एक आशय पत्र पर हस्ताक्षर किया था। यह समझौता ग्रामीण और दूरदराज के क्षेत्रों में हाई-स्पीड सैटेलाइट इंटरनेट का विस्तार करने की योजना थी। यह पहल डिजिटल कनेक्टिविटी को मजबूत करने के डिजिटल महाराष्ट्र मिशन का हिस्सा है।\nThe Maharashtra government signed a letter of intent with Starlink Satellite Communications Private Limited on November 5, 2025. The agreement aims to expand high-speed satellite internet access to rural and remote areas. This initiative is part of the Digital Maharashtra Mission to strengthen digital connectivity.", "solution_video": ""}, {"id": "160798", "question": "7 नवंबर 2025 को राष्ट्रीय अल्पसंख्यक आयोग ने नई दिल्ली में राष्ट्रगीत \"वंदे मातरम\" के कितने वर्ष पूरे होने के उपलक्ष्य में स्मरणोत्सव उद्घाटन समारोह का आयोजन किया था?\nOn November 7, 2025, the National Commission for Minorities organized a commemorative inauguration ceremony in New Delhi to mark how many years of the national anthem \"Vande Mataram\"?", "option_1": "100 years", "option_2": "125 years", "option_3": "150 years", "option_4": "175 years", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "7 नवंबर 2025 को बंकिमचंद्र चटर्जी द्वारा रचित राष्ट्रगीत \"वंदे मातरम\" के 150 वर्ष पूर्ण हो गए। राष्ट्रगीत \"वंदे मातरम\" अक्षय नवमी के दिन (7 नवंबर 1875) लिखा गया था। प्रधानमंत्री नरेंद्र मोदी ने 7 नवंबर 2025 को राष्ट्रीय गीत “वंदे मातरम” के 150 वर्ष पूर्ण होने के उपलक्ष्य में एक वर्ष (7 नवंबर 2025 से 7 नवंबर 2026 तक) तक चलने वाले स्मरणोत्सव का उद्घाटन किया था।\nNovember 7, 2025 marks the 150th anniversary of the national song \"Vande Mataram\" composed by Bankim Chandra Chatterjee. The national song \"Vande Mataram\" was written on Akshaya Navami (November 7, 1875). Prime Minister Narendra Modi inaugurated the year-long (November 7, 2025 to November 7, 2026) commemoration to mark the 150th anniversary of the national song \"Vande Mataram\" on November 7, 2025.", "solution_video": ""}, {"id": "160799", "question": "निम्नलिखित में से कौन-सा/से कथन गलत है/हैं?\nसऊदी अरब की NEOM परियोजना के तहत \"स्काई स्टेडियम\" का प्रस्ताव है, जो ज़मीन से 350 मीटर (लगभग 1,150 फीट) ऊपर बनाया जाएगा।\nभारत ने जल जीवन मिशन (हर घर जल) के तहत एक बड़ी उपलब्धि हासिल की है, जिसके तहत अब 81 प्रतिशत से ज़्यादा ग्रामीण परिवारों को स्वच्छ नल का पानी उपलब्ध हो रहा है।\n5 नवंबर 2025 को प्रधानमंत्री श्री नरेंद्र मोदी ने 5 महत्वपूर्ण नवाचारों का अनावरण किया था।\nWhich of the following statements is/are incorrect?\nSaudi Arabia's NEOM project proposes a \"Sky Stadium,\" which will be built 350 meters (approximately 1,150 feet) above the ground.\nIndia has achieved a major milestone under the Jal Jeevan Mission (Har Ghar Jal), with more than 81 percent of rural households now having access to clean tap water.\nOn November 5, 2025, Prime Minister Narendra Modi unveiled five important innovations.", "option_1": "केवल 1\nOnly 1", "option_2": "केवल 2\nOnly 2", "option_3": "केवल 3\nOnly 3", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "स्काई बॉल स्टेडियम 2034 फीफा विश्व कप के लिए एक अत्याधुनिक और पूरी तरह से नवीकरणीय ऊर्जा-संचालित (सौर और हाइड्रोजन ऊर्जा) स्टेडियम होगा, जिसमें 46,000 दर्शकों के बैठने की क्षमता होगी। यह स्टेडियम 100% नवीकरणीय ऊर्जा से चलेगा, जिसमें सौर और हाइड्रोजन ऊर्जा का उपयोग किया जाएगा। इसे 2032 तक तैयार करने का लक्ष्य रखा गया है।\n22 अक्टूबर 2025 तक 15.72 करोड़ से ज़्यादा ग्रामीण घरों को घरेलू नलों के ज़रिए सुरक्षित पेयजल मिल रहा है। इस मिशन की शुरुआत प्रधानमंत्री नरेन्द्र मोदी ने 15 अगस्त 2019 को प्रत्येक ग्रामीण परिवार को नल का जल उपलब्ध कराने के उद्देश्य से की थी।\n5 नवंबर 2025 को प्रधानमंत्री श्री नरेंद्र मोदी ने 3 महत्वपूर्ण नवाचारों का अनावरण किया था। तीन अग्रणी नवाचार - 1. क्यूएसआईपी: भारत का अपना क्वांटम सुरक्षा चिप; 2. 25-क्यूबिट क्यू पी यू: भारत का पहला क्वांटम कंप्यूटिंग चिप (यह कंप्यूटिंग के भविष्य को सशक्त करेगा); 3. सीएआर-टी सेल थेरेपी: विज्ञान और प्रौद्योगिकी मंत्रालय के सहयोग से भारतीय नवप्रवर्तकों द्वारा विकसित भारत की पहली स्वदेशी कैंसर कोशिका थेरेपी नेक्सकार19 (इम्यूनोएक्ट द्वारा भारत में विकसित दुनिया की पहली मानवीकृत सीएआर-टी थेरेपी है। इस नवाचार को डीबीटी और बीआईआरएसी द्वारा समर्थित किया गया था।) का शुभारंभ प्रधानमंत्री नरेंद्र मोदी ने किया।\nThe Sky Ball Stadium will be a state-of-the-art, fully renewable energy-powered (solar and hydrogen energy) stadium for the 2034 FIFA World Cup, with a seating capacity of 46,000 spectators. The stadium will be\nBy October 22, 2025, more than 157.2 million rural households will have access to safe drinking water through household taps. This mission was launched by Prime Minister Narendra Modi on August 15, 2019, with the aim of providing tap water to every rural household.\nOn 5 November 2025, Prime Minister Shri Narendra Modi had unveiled 3 important innovations. The three pioneering innovations – 1. QSIP: India's own quantum security chip; 2. 25-Qubit QPU: India's first quantum computing chip (it will power the future of computing); 3. CAR-T Cell Therapy: India's first indigenous cancer cell therapy, NexCAR19 (the world's first humanized CAR-T therapy developed in India by ImmunoAct, developed by Indian innovators in collaboration with the Ministry of Science and Technology. This innovation was supported by DBT and BIRAC) were launched by Prime Minister Narendra Modi.", "solution_video": ""}, {"id": "160800", "question": "6 नवंबर 2025 को किस देश के राष्ट्रपति फर्डिनेंड मार्कोस जूनियर ने तूफान ‘कालमेगी’ के कारण आपातकाल की घोषणा की थी?\nOn November 6, 2025, President Ferdinand Marcos Jr. of which country had declared a state of emergency due to Typhoon Kalmaegi?", "option_1": "ताइवान\nTaiwan", "option_2": "मलेशिया\nMalaysia", "option_3": "वियतनाम\nVietnam", "option_4": "फिलीपींस\nPhilippines", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "फिलीपींस के राष्ट्रपति फर्डिनेंड मार्कोस जूनियर ने 6 नवंबर 2025 को तूफान ‘कालमेगी' के कारण देश के मध्य प्रांतों लोगों की मृत्यु एवं लापता होने के कारण आपातकाल घोषित कर दिया था। तूफान कालमेगी को नाम उत्तर कोरिया ने दिया।\nPhilippine President Ferdinand Marcos Jr. declared a state of emergency on November 6, 2025, due to the deaths and disappearances in the central provinces of the country caused by Typhoon Kalmaegi. Typhoon Kalmaegi was named by North Korea.", "solution_video": ""}, {"id": "160801", "question": "3 नवंबर 2025 को उत्तराखंड के नैनीताल स्थित राजभवन का कौन-सा स्थापना दिवस मनाया गया था?\nWhich foundation day of the Raj Bhavan in Nainital, Uttarakhand was celebrated on November 3, 2025?", "option_1": "100th", "option_2": "111th", "option_3": "120th", "option_4": "125th", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "राष्ट्रपति श्रीमती द्रौपदी मुर्मु 2-4 नवंबर 2025 तक उत्तराखंड के दौरे पर रहीं थी।\nPresident Smt. Draupadi Murmu was on a visit to Uttarakhand from 2-4 November 2025.", "solution_video": ""}, {"id": "160802", "question": "3 नवंबर 2025 को निम्नलिखित में से किस सरकार ने महिलाओं एवं ट्रांसजेंडर्स के लिए ‘पिंक सहेली स्मार्ट कार्ड’ की शुरुआत की थी?\nWhich of the following governments launched the 'Pink Saheli Smart Card' for women and transgender people on November 3, 2025?", "option_1": "दिल्ली सरकार\nDelhi Government", "option_2": "हरियाणा सरकार\nHaryana Government", "option_3": "उत्तर प्रदेश सरकार\nUttar Pradesh Government", "option_4": "हिमाचल प्रदेश सरकार\nHimachal Pradesh Government", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "‘पिंक सहेली स्मार्ट कार्ड’ दिल्ली परिवहन निगम (डीटीसी) और क्लस्टर बसों में महिलाओं और ट्रांसजेंडर व्यक्तियों के लिए मुफ्त और सुविधाजनक यात्रा प्रदान करने के उद्देश्य से एक विशेष पहल है। इस पहल के तहत 12 वर्ष से अधिक आयु की बेटियां, बहनें और माताएं अब राजधानी भर में मुफ्त यात्रा का आनंद ले सकेंगी। इसे नेशनल कॉमन मोबिलिटी कार्ड (NCMC) संरचना के तहत जारी किया जाएगा। पिंक सहेली स्मार्ट कार्ड पुरानी पिंक-पेपर टिकट प्रणाली की जगह लेगा।\nThe \"Pink Saheli Smart Card\" is a special initiative aimed at providing free and convenient travel for women and transgender persons on Delhi Transport Corporation (DTC) and cluster buses. Under this initiative, daughters, sisters, and mothers above the age of 12 will now be able to enjoy free travel across the capital. It will be issued under the National Common Mobility Card (NCMC) framework. The Pink Saheli Smart Card will replace the old pink-paper ticket system.", "solution_video": ""}, {"id": "160803", "question": "नवंबर 2025 में मलेशिया, यूपीआई को अपनाने वाला कौन-सा देश बन गया?\nIn November 2025, Malaysia became which country to adopt UPI?", "option_1": "6th", "option_2": "7th", "option_3": "8th", "option_4": "9th", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "भारत की राष्ट्रीय भुगतान निगम (NPCI) की अंतर्राष्ट्रीय शाखा NIPL ने मलेशियाई पेमेंट गेटवे रेजरपे कर्लेक के साथ साझेदारी करके यह सुविधा शुरू की थी।\nNIPL, the international arm of the National Payments Corporation of India (NPCI), launched the facility in partnership with Malaysian payment gateway Razorpay Curlec.", "solution_video": ""}, {"id": "160804", "question": "नवंबर 2025 में तूफान मेलिसा से तबाही के बाद भारत ने किन दो कैरेबियाई देशों को 20-20 टन मानवीय सहायता सामग्री भेजी थी?\nTo which two Caribbean countries did India send 20 tons of humanitarian aid each following the devastation caused by Hurricane Melissa in November 2025?", "option_1": "हैती एवं बाराबडोस\nHaiti and Barbados", "option_2": "बहामास एवं क्यूबा\nBahamas and Cuba", "option_3": "क्यूबा एवं जमैका\nCuba and Jamaica", "option_4": "जमैका एवं हैती\nJamaica and Haiti", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "4 नवंबर 2025 को भारत ने नई दिल्‍ली से भारतीय वायुसेना के विमान द्वारा बीस-बीस टन राहत सामग्री जमैका और क्‍यूबा भेजी थी। भेजी गई सहायता और राहत सामग्री में दवाइयां, चिकित्‍सा उपकरण, खाद्य और दैनिक उपयोग की वस्‍तुएं, बिजली जनरेटर, आश्रय सहायता और स्वच्छता किट शामिल हैं।\nOn November 4, 2025, India sent 20 tons of relief supplies each to Jamaica and Cuba by IAF aircraft from New Delhi. The aid and relief supplies included medicines, medical equipment, food and daily necessities, power generators, shelter assistance, and hygiene kits.", "solution_video": ""}, {"id": "160805", "question": "नवंबर 2025 में निम्नलिखित में से किस देश ने पहली बार एक थोरियम-आधारित मॉल्टन साल्ट रिएक्टर (TMSR-LF1) में दर थोरियम-232 को यूरेनियम-233 में रूपांतरित किया था?\nIn November 2025, which of the following countries achieved the first conversion of thorium-232 to uranium-233 in a thorium-based molten salt reactor (TMSR-LF1)?", "option_1": "रूस\nRussia", "option_2": "चीन\nChina", "option_3": "जापान\nJapan", "option_4": "अमेरिका\nUnited States", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "चीन का थोरियम मॉल्टन साल्ट रिएक्टर (TMSR) वर्तमान में विश्व का एकमात्र संचालित मॉल्टन साल्ट रिएक्टर है। मोल्टेन सॉल्ट रिएक्टर (MSR) एक चौथी पीढ़ी का न्यूक्लियर फिशन रिएक्टर है जो सॉलिड रॉड के बजाय पिघले हुए साल्ट को कूलेंट और फ्यूल कैरियर दोनों के तौर पर इस्तेमाल करता है।\nChina's Thorium Molten Salt Reactor (TMSR) is currently the world's only operating molten salt reactor. A Molten Salt Reactor (MSR) is a fourth-generation nuclear fission reactor which utilises molten salt as both coolant and fuel carrier instead of solid rods.", "solution_video": ""}, {"id": "160806", "question": "6 नवंबर 2025 को निम्नलिखित में से किसने नई दिल्ली में एनएचपीसी की 50वीं वर्षगांठ (स्वर्ण जयंती) के उपलक्ष्य में 50 रुपये का एक स्मारक सिक्का जारी किया था?\nOn November 6, 2025, who among the following released a commemorative coin of Rs. 50 to mark the 50th anniversary (Golden Jubilee) of NHPC in New Delhi?", "option_1": "श्री नरेंद्र मोदी\nShri Narendra Modi", "option_2": "श्री मनोहर लाल\nShri Manohar Lal", "option_3": "श्रीमती द्रौपदी मुर्मू\nSmt. Draupadi Murmu", "option_4": "श्री शिवराज चौहान\nShri Shivraj Chauhan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "विद्युत मंत्रालय के अंतर्गत भारत की प्रमुख जलविद्युत नवरत्न कंपनी एनएचपीसी लिमिटेड ने 7 नवंबर 2025 को अपनी स्थापना के 50 वर्ष पूरे किये।\nNHPC Limited, India's premier Navratna hydropower company under the Ministry of Power, completed 50 years of its establishment on 7 November 2025.", "solution_video": ""}, {"id": "160807", "question": "8 नवंबर 2025 को केंद्रीय वित्त मंत्री निर्मला सीतारमण असम के किस ज़िले के भोलागुरी में तकनीकी और व्यावसायिक शिक्षा और प्रशिक्षण पर केंद्रित असम के पहले विश्वविद्यालय की आधारशिला रखी थी?\nOn November 8, 2025, Union Finance Minister Nirmala Sitharaman laid the foundation stone for Assam's first university focused on technical and vocational education and training at Bholaguri in which district of Assam?", "option_1": "धेमाजी\nDhemaji", "option_2": "बिश्वनाथ\nBiswanath", "option_3": "तामुलपुर\nTamulpur", "option_4": "सोनितपुर\nSonitpur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "इस विश्वविद्यालय का नाम स्वाहिद कनकलता बरुआ स्टेट विश्वविद्यालय रखा गया।\nThe university was named Swahid Kanaklata Barua State University.", "solution_video": ""}, {"id": "160808", "question": "निम्नलिखित में से कौन-सी महिला पैरा तींरदाज अंतरराष्ट्रीय प्रतियोगिता के लिए क्वालीफाई करने वाली पहली भारतीय पैरा एथलीट बन गई?\nWhich of the following female para archers has become the first Indian para athlete to be selected for an able-bodied international competition?", "option_1": "शीतल देवी\nSheetal Devi", "option_2": "तेजल साल्वे\nTejal Salve", "option_3": "वैदेही जाधव\nVaidehi Jadhav", "option_4": "सरिता कुमारी\nSarita Kumari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "पैरालंपिक पदक विजेता, जम्मू-कश्मीर की 18 वर्षीय शीतल देवी, किसी सक्षम अंतरराष्ट्रीय प्रतियोगिता के लिए क्वालीफाई करने वाली पहली भारतीय महिला पैरा तीरंदाज बन गईं। यह चयन भारतीय तीरंदाजी संघ द्वारा 3-6 नवंबर 2025 तक SAI NCOE सोनीपत में आयोजित जूनियर चयन ट्रायल्स के बाद हुआ।\nParalympic medallist Sheetal Devi, 18, from Jammu and Kashmir, became the first Indian woman para archer to qualify for an able-bodied international competition. The selection came after the junior selection trials held by the Archery Association of India at the SAI NCOE, Sonepat, from November 3-6, 2025.", "solution_video": ""}, {"id": "160809", "question": "9 नवंबर 2025 को उपराष्ट्रपति सी.पी. राधाकृष्णन ने कर्नाटक के किस जिले के श्रवणबेलगोला में आचार्य श्री शांतिसागर महाराज जी की प्रतिमा का अनावरण किया था?\nOn November 9, 2025, Vice President CP Radhakrishnan had unveiled the statue of Acharya Shri Shantisagar Maharaj Ji in Shravanabelagola, in which district of Karnataka?", "option_1": "मैसूर\nMysore", "option_2": "हसन\nHassan", "option_3": "कोडगू\nKodagu", "option_4": "उडुप्पी\nUdupi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "9 नवंबर 2025 को उपराष्ट्रपति श्री सीपी राधाकृष्णन ने कर्नाटक के श्रवणबेलगोला में परमपूज्य आचार्य श्री 108 शांतिसागर महाराज जी की यात्रा के शताब्दी समारोह में हिस्सा लिया था। आचार्य जी ने 100 साल पहले 1925 में महामस्तकाभिषेक समारोह के लिए इस पवित्र स्थल की यात्रा की थी।\nOn November 9, 2025, Vice President Shri C.P. Radhakrishnan participated in the centenary celebrations of the visit of His Holiness Acharya Shri 108 Shantisagar Maharaj Ji to Shravanabelagola, Karnataka. Acharya Ji had visited this sacred site 100 years ago in 1925 for the Mahamastakabhisheka ceremony.", "solution_video": ""}, {"id": "160810", "question": "10 नवंबर 2025 को प्रधानमंत्री श्री नरेंद्र मोदी ने किस शहर में राष्ट्रीय जनजातीय चित्रकला प्रदर्शनी - \"आदि चित्र\" का शुभारंभ किया था?\nIn which city did Prime Minister Shri Narendra Modi inaugurate the National Tribal Painting Exhibition - \"Aadi Chitra\" on November 10, 2025?", "option_1": "मुंबई\nMumbai", "option_2": "इंदौर\nIndore", "option_3": "बेंगलुरु\nBengaluru", "option_4": "नई दिल्ली\nNew Delhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "धरती आबा भगवान बिरसा मुंडा की 150वीं जयंती के उपलक्ष्य में जनजातीय गौरव वर्ष पखवाड़ा 1-15 नवंबर 2025 तक किया गया।\nTribal Pride Year Fortnight was organised from 1-15 November 2025 to commemorate the 150th birth anniversary of Dharti Aba Bhagwan Birsa Munda.", "solution_video": ""}, {"id": "160811", "question": "6-9 दिसंबर 2025 तक आयोजित होने वाले 4 दिवसीय भारत अंतर्राष्ट्रीय विज्ञान महोत्सव (आईआईएसएफ 2025) का आयोजन कहाँ किया जाएगा?\nWhere will the 4-day India International Science Festival (IISF 2025) be held from December 6-9, 2025?", "option_1": "चंडीगढ़\nChandigarh", "option_2": "नई दिल्ली\nNew Delhi", "option_3": "श्रीनगर\nSrinagar", "option_4": "जयपुर\nJaipur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "10 नवंबर 2025 को भारतीय प्रौद्योगिकी संस्थान कानपुर में भारतीय अंतर्राष्ट्रीय विज्ञान महोत्सव 2025 को कर्टेन रेजर लॉन्च किया गया था। भारत अंतर्राष्ट्रीय विज्ञान महोत्सव (आईआईएसएफ 2025) का आयोजन 6-9 दिसंबर 2025 तक पंजाब विश्वविद्यालय, चंडीगढ़ में होगा। इसमें छात्र, शिक्षक, शोधार्थी और युवा वैज्ञानिक शामिल होंगे।\nThe curtain raiser for the India International Science Festival 2025 was launched at the Indian Institute of Technology Kanpur on November 10, 2025. The India International Science Festival (IISF 2025) will be held at Panjab University, Chandigarh from December 6-9, 2025. It will be attended by students, teachers, researchers and young scientists.", "solution_video": ""}, {"id": "160812", "question": "नवंबर 2025 में भारत सरकार ने सिक्किम के किन दो लेप्चा वाद्ययंत्रो को जी-आई टैग प्रदान किया था?\nIn November 2025, the Government of India had granted GI tags to which of the following two Lepcha musical instruments from Sikkim?", "option_1": "सांगा एवं तुंगबुक\nSanga and Tungbuk", "option_2": "फंगल एवं यांगजेय\nPhangal and Yangzey", "option_3": "तुंगबुक एवं पुमटोंग पुलित\nTungbuk and Pumtong Pulit", "option_4": "पुमटोंग पुलित एवं यांगजेय\nPumtong Pulit and Yangzey", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "5 नवंबर 2025 को भारत सरकार की जीआई टैग की संगीत वाद्ययंत्र श्रेणी के अंतर्गत आधिकारिक रूप से पंजीकृत किया गया। तुंगबुक एक तीन-तार वाला वाद्ययंत्र है, जबकि पुमटोंग पुलित एक बाँस की बांसुरी है। दोनों लेप्चा लोक संगीत का अभिन्न अंग हैं।\nIt was officially registered under the musical instruments category of the Government of India's GI tag on November 5, 2025. The tungbuk is a three-stringed instrument, while the pumtong pulit is a bamboo flute. Both are integral to Lepcha folk music.", "solution_video": ""}, {"id": "160813", "question": "13 नवंबर 2025 को निम्नलिखित में से किसने सीएसआईआर-आईएमएमटी भुवनेश्वर में \"लॉन्गिट्यूडिनल कोहोर्ट स्टडीज पर फीनोम नेशनल कॉन्क्लेव: कोहोर्ट कनेक्ट 2025\" का शुभारंभ किया था?\nWho among the following inaugurated the \"Phenome National Conclave on Longitudinal Cohort Studies: Cohort Connect 2025\" at CSIR-IMMT Bhubaneswar on November 13, 2025?", "option_1": "श्री जे.पी. नड्डा\nShri J.P. Nadda", "option_2": "डॉ. जितेंद्र सिंह\nDr. Jitendra Singh", "option_3": "श्री अश्विनी वैष्णव\nShri Ashwini Vaishnav", "option_4": "डॉ. मनसुख मांडविया\nDr. Mansukh Mandaviya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "कोहोर्ट कनेक्ट को बीमारी के आनुवंशिक, जीवनशैली और पर्यावरणीय कारकों पर भारत का सबसे बड़ा साक्ष्य-आधारित अध्ययन बताया जा रहा है।\nCohort Connect is being described as India's largest evidence-based study on genetic, lifestyle and environmental factors of the disease.", "solution_video": ""}, {"id": "160814", "question": "7 नवंबर 2025 को केंद्रीय वित्त मंत्री श्रीमती निर्मला सीतारमण ने असम में किस नदी पर बने भारत के पहले नदी टर्मिनल का उद्घाटन किया था?\nOn November 7, 2025, Union Finance Minister Smt. Nirmala Sitharaman had inaugurated India's first river terminal on which river in Assam?", "option_1": "ब्रह्मपुत्र\nBrahmaputra", "option_2": "बराक\nBarak", "option_3": "लोहित\nLohit", "option_4": "कोपिली\nKopili", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "केंद्रीय वित्त मंत्री निर्मला सीतारमण ने 7 नवंबर 2025 को गुवाहाटी में ब्रह्मपुत्र नदी पर भारत के पहले नदी टर्मिनल ‘गुवाहाटी गेटवे टर्मिनल और जेट्टी’ का उद्घाटन किया था, जिसे गुवाहाटी टर्मिनल और जेट्टी के प्रवेश द्वार के रूप में जाना जाता है। इस टर्मिनल का निर्माण असम अंतर्देशीय जल परिवहन विकास सोसाइटी द्वारा किया गया था।\nUnion Finance Minister Nirmala Sitharaman inaugurated India's first river terminal on the Brahmaputra River in Guwahati, known as the Guwahati Gateway Terminal and Jetty, on November 7, 2025. The terminal was constructed by the Assam Inland Water Transport Development Society.", "solution_video": ""}, {"id": "160815", "question": "नवंबर 2025 में किस राज्य के 17 वर्षीय कुंचला कैवल्य रेड्डी को अमेरिका के 2029 अंतरिक्ष मिशन के लिए अंतरिक्ष यात्री उम्मीदवार के रूप में चुना गया?\nIn November 2025, 17-year-old Kunchala Kaivalya Reddy from which state was selected as an astronaut candidate for the US 2029 space mission?", "option_1": "आंध्र प्रदेश\nAndhra Pradesh", "option_2": "तमिलनाडु\nTamil Nadu", "option_3": "छत्तीसगढ़\nChhattisgarh", "option_4": "तेलंगाना\nTelangana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "ईस्ट गोदावरी जिले के निदादवोले की 17 साल की कुंचला कैवल्य रेड्डी को यूनाइटेड स्टेट्स में एक प्रतिष्ठित एस्ट्रोनॉट ट्रेनिंग प्रोग्राम के लिए चुना गया है। टाइटन्स स्पेस इंडस्ट्रीज द्वारा ऑर्गनाइज़ की गई चार साल की ट्रेनिंग 2026 से 2029 तक फ्लोरिडा में होगी।\n17-year-old Kunchala Kaivalya Reddy from Nidadavole in East Godavari district has been selected for an elite astronaut training programme in the United States. The four-year training, organised by Titans Space Industries, will take place in Florida from 2026 to 2029.", "solution_video": ""}, {"id": "160816", "question": "नवंबर 2025 से निम्नलिखित में से कौन-सा देश वर्ष 2026 से देश से प्रस्थान करने वाले हवाई यात्रियों पर ग्रीन फ्यूल लेवी लागू करेगा?\nWhich of the following countries will implement a green fuel levy on air passengers departing from the country from November 2025 until 2026?", "option_1": "मलेशिया\nMalaysia", "option_2": "सिंगापुर\nSingapore", "option_3": "सऊदी अरब\nSaudi Arabia", "option_4": "संयुक्त अरब अमीरात\nUnited Arab Emirates", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "सिंगापुर वर्ष 2026 से हर यात्री पर 41.60 सिंगापुर डॉलर (करीब 2832 रुपये) तक का सस्टेनेबल एविएशन फ्यूल (SAF) लेवी यानी टैक्स लगाएगा। ऐसा करने वाला सिंगापुर दुनिया का पहला देश होगा। सिंगापुर के नागरिक उड्डयन प्राधिकरण (CAAS) के अनुसार, यह टैक्स 1 अप्रैल 2026 से बेचे जाने वाले टिकटों पर लागू होगा।\nSingapore will impose a Sustainable Aviation Fuel (SAF) levy of up to 41.60 Singapore dollars (about 2,832 rupees) on each passenger from 2026. Singapore will be the first country in the world to do so. According to the Civil Aviation Authority of Singapore (CAAS), this tax will apply to tickets sold from April 1, 2026.", "solution_video": ""}, {"id": "160817", "question": "नवंबर 2025 में भारत ने किस देश के साथ अपने पहले संरचित एलपीजी आयात सौदे को अंतिम रूप दिया है?\nWith which country had India finalized its first structured LPG import deal in November 2025?", "option_1": "अमेरिका\nUnited States of America", "option_2": "सऊदी अरब\nSaudi Arabia", "option_3": "रूस\nRussia", "option_4": "ईरान\nIran", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "नवंबर 2025 में भारत ने अमेरिका के साथ अपने पहले संरचित एलपीजी आयात समझौते को अंतिम रूप दे दिया है, जिसके तहत 2026 तक 2.2 एमटीपीए - वार्षिक एलपीजी आयात का लगभग 10% - आयात किया जाएगा। इससे पश्चिम एशियाई आपूर्तिकर्ताओं पर भारत की अत्यधिक निर्भरता कम हो जाएगी।\nIn November 2025, India had finalized its first structured LPG import agreement with the US, under which 2.2 MTPA – about 10% of annual LPG imports – will be imported by 2026. This will reduce India's excessive dependence on West Asian suppliers.", "solution_video": ""}, {"id": "160818", "question": "नवंबर 2025 में इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) द्वारा शुरू किए गए 'युवा एआई फॉर ऑल' पाठ्यक्रम का मुख्य उद्देश्य क्या है?\nWhat is the main objective of the 'Youth AI for All' curriculum launched by the Ministry of Electronics and Information Technology (MeitY) in November 2025?", "option_1": "उन्नत डेटा विज्ञान तकनीकें\nAdvanced data science techniques", "option_2": "अधिकतर लोगों तक बुनियादी एआई साक्षरता का प्रसार\nBasic AI literacy for a broad audience", "option_3": "एआई-आधारित हार्डवेयर विकास\nAI-based hardware development", "option_4": "एआई स्टार्टअप विकसित करना\nDeveloping AI startups", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (एमईआईटीवाई) ने भारत एआई मिशन के अंतर्गत, 'युवा एआई फॉर ऑल' का शुभारंभ किया है। यह अपनी तरह का पहला निःशुल्क पाठ्यक्रम है जो सभी भारतीयों, विशेषरूप से युवाओं को आर्टिफिशियल इंटेलिजेंस (एआई) की दुनिया से परिचित कराता है। यह छोटा, 4.5 घंटे का स्व-गतिशील पाठ्यक्रम विद्यार्थियों, पेशेवरों और अन्य जिज्ञासु शिक्षार्थियों को एआई की मूल बातें समझाने और यह दिखाने के लिए डिज़ाइन किया गया है कि यह दुनिया को कैसे बदल रहा है।\nThe Ministry of Electronics and Information Technology (MeitY), under the India AI Mission, has launched \"Yuva AI for All.\" This is a first-of-its-kind, free course that introduces all Indians, especially youth, to the world of Artificial Intelligence (AI). This short, 4.5-hour, self-paced course is designed to help students, professionals, and other curious learners understand the basics of AI and show how it is changing the world.", "solution_video": ""}, {"id": "160819", "question": "नवंबर 2025 में निम्न में से किस राज्य में स्थित कित्तूर रानी चेन्नम्मा चिड़ियाघर में जीवाणु संक्रमण से 31 काले हिरणों की मौत हो गई?\nIn November 2025, 31 blackbucks died of a bacterial infection at the Kittur Rani Chennamma Zoo in which of the following states?", "option_1": "आंध्र प्रदेश\nAndhra Pradesh", "option_2": "तेलंगाना\nTelangana", "option_3": "कर्नाटक\nKarnataka", "option_4": "तमिलनाडु\nTamil Nadu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "नवंबर 2025 में कर्नाटक के बेलगावी स्थित कित्तूर रानी चेन्नम्मा चिड़ियाघर में जीवाणु संक्रमण से 31 काले हिरणों की मौत हो गई, जिसके बाद राज्य के वन मंत्री ने उच्च स्तरीय जांच के आदेश दिए थे।\nIn November 2025, 31 blackbucks died from a bacterial infection at the Kittur Rani Chennamma Zoo in Belagavi, Karnataka, prompting a high-level inquiry from the state's forest minister.", "solution_video": ""}, {"id": "160820", "question": "7 नवम्बर 2025 को भारतीय हॉकी के 100 वर्ष पूरे होने पर शताब्दी समारोह कहाँ आयोजित किया जाएगा? Where will the centenary celebrations be held on 7 November 2025 to mark the completion of 100 years of Indian hockey?", "option_1": "हैदराबाद Hyderabad", "option_2": "पुणे Pune", "option_3": "भोपाल Bhopal", "option_4": "नई दिल्ली New Delhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160821", "question": "नवम्बर 2025 में, हिंदुजा समूह के अध्यक्ष गोपीनाथ पी. हिंदुजा का 85 वर्ष की आयु में निधन हो गया, इन्होंने हिंदुजा समूह के अध्यक्ष का पदभार कब ग्रहण किया था? In November 2025, Hinduja Group Chairman Gopinath P. Hinduja passed away at the age of 85. When did he take over as the Chairman of the Hinduja Group?", "option_1": "2021", "option_2": "2022", "option_3": "2023", "option_4": "2024", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160822", "question": "हाल ही में एपीडा ने किस राज्य से कोस्टा रिका के लिए विटामिन तथा खनिजों से युक्‍त फोर्टिफाइड चावल कर्नेल की पहली खेप भेजा है? Recently, from which state APEDA has sent the first consignment of fortified rice kernels containing vitamins and minerals to Costa Rica?", "option_1": "बिहार Bihar", "option_2": "तेलंगाना Telangana", "option_3": "छत्तीसगढ़ Chhattisgarh", "option_4": "मध्य प्रदेश Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160823", "question": "अंतरिक्ष में AI डेटा सेंटर के परीक्षण के लिए 'प्रोजेक्ट सनकैचर' किसके द्वारा लॉन्च किया गया? Who launched 'Project Suncatcher' to test an AI data centre in space?", "option_1": "Microsoft", "option_2": "Nvidia", "option_3": "Google", "option_4": "Intel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160824", "question": "हाल ही में किस देश के पूर्व उपराष्ट्रपति डिक चेनी का निधन हो गया है? Recently, former Vice President of which country, Dick Cheney, has passed away?", "option_1": "अमेरिका America", "option_2": "जापान Japan", "option_3": "चीन China", "option_4": "फ्रांस France", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160825", "question": "अंतर्राष्ट्रीय प्रकृति संरक्षण संघ (IUCN) ने किस राष्ट्रीय उद्यान को “गुड” रैंक दिया है? Which national park has been ranked “Good” by the International Union for Conservation of Nature (IUCN)?", "option_1": "जिम कॉर्बेट नेशनल पार्क Jim Corbett National Park", "option_2": "साइलेंट वैली नेशनल पार्क Silent Valley National Park", "option_3": "संजय गांधी नेशनल पार्क Sanjay Gandhi National Park", "option_4": "कंचनजंगा राष्ट्रीय उद्यान Kangchenjunga National Park", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160826", "question": "नवम्बर 2025 में, तीनों सेनाओं द्वारा ' पूर्वी प्रचंड प्रहार ' अभ्यास कहाँ आयोजित किया गया? In November 2025, where was the 'Poorvi Prachand Prahar' exercise conducted by the three armies?", "option_1": "हिमाचल प्रदेश Himachal Pradesh", "option_2": "अरूणाचल प्रदेश Arunachal Pradesh", "option_3": "मध्य प्रदेश Madhya Pradesh", "option_4": "राजस्थान Rajasthan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160827", "question": "किस देश में दुनिया के सबसे बड़े पुरातात्विक संग्रहालय ग्रैंड इजिप्शियन म्यूज़ियम का उद्घाटन किया गया? In which country was the world's largest archaeological museum, the Grand Egyptian Museum, inaugurated?", "option_1": "इटली Italy", "option_2": "यूके UK", "option_3": "जर्मनी Germany", "option_4": "मिस्र Egypt", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160828", "question": "हाल ही में प्रधानमंत्री नरेंद्र मोदी ने किस शहर में भारत के पहले डिजिटल जनजातीय स्वतंत्रता सेनानी संग्रहालय का उद्घाटन किया? Recently in which city did Prime Minister Narendra Modi inaugurate India's first digital tribal freedom fighter museum?", "option_1": "भोपाल, मध्य प्रदेश Bhopal, Madhya Pradesh", "option_2": "जयपुर, राजस्थान Jaipur, Rajasthan", "option_3": "नवा रायपुर, छत्तीसगढ़ Nava Raipur, Chhattisgarh", "option_4": "देहरादून, उत्तराखण्ड Dehradun, Uttarakhand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160829", "question": "राहुल वी.एस. भारत के 91वें ग्रैंडमास्टर बन गए हैं, राहुल किस राज्य से हैं- Rahul VS has become the 91st Grandmaster of India, Rahul is from which state?", "option_1": "गुजरात Gujarat", "option_2": "पंजाब Punjab", "option_3": "कर्नाटक Karnataka", "option_4": "तमिलनाडु Tamil Nadu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "हाल ही में चेन्नई के इल्लमपर्थी एआर भारत के 90वें ग्रैंडमास्टर बने हैं।", "solution_video": ""}, {"id": "160830", "question": "20 से 28 नवंबर 2025 तक 56वां भारतीय अंतरराष्ट्रीय फिल्म महोत्सव (आईएफएफआई) कहाँ आयोजित किया गया? Where was the 56th International Film Festival of India (IFFI) held from 20 to 28 November 2025?", "option_1": "गुजरात Gujarat", "option_2": "गोवा Goa", "option_3": "पंजाब Punjab", "option_4": "कर्नाटक Karnataka", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160831", "question": "नवम्बर 2025 में, भारतीय वायु सेना के 93वें स्थापना दिवस पर पहला एयर शो कहाँ आयोजित किया गया? In November 2025, where was the first air show held on the 93rd Raising Day of the Indian Air Force?", "option_1": "गुवाहाटी Guwahati", "option_2": "नई दिल्ली New Delhi", "option_3": "पुणे Pune", "option_4": "इंदौर Indore", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160832", "question": "हाल ही में ओपन जूनियर इंटरनेशनल ट्रॉट टेंट पेगिंग चैंपियनशिप 2025 उत्तर प्रदेश के किस शहर में आयोजित की गई? Recently, the Open Junior International Trot Tent Pegging Championship 2025 was held in which city of Uttar Pradesh?", "option_1": "गाजियाबाद Ghaziabad", "option_2": "लखनऊ Lucknow", "option_3": "बरेली Bareilly", "option_4": "मेरठMeerut", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "जमशेदपुर घुड़सवारी स्कूल की टीम ने जीता गोल्ड मेडल जीता।", "solution_video": ""}, {"id": "160833", "question": "कौन-सा देश 2027 में होने वाले संयुक्त राष्ट्र जलवायु परिवर्तन सम्मेलन (COP32) की मेज़बानी करेगा? Which country will host the United Nations Climate Change Conference (COP32) in 2027?", "option_1": "इथियोपिया Ethiopia", "option_2": "तुर्की Türkiye", "option_3": "नाइजीरिया Nigeria", "option_4": "युगांडा Uganda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "160834", "question": "नवम्बर 2025 में, भारत ने किस देश के साथ पनडुब्बी खोज और बचाव सहयोग के समझौते पर हस्ताक्षर किए? In November 2025, with which country did India sign an agreement on submarine search and rescue cooperation?", "option_1": "जापान Japan", "option_2": "वियतनाम Vietnam", "option_3": "आस्ट्रेलिया Australia", "option_4": "फिजी Fiji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

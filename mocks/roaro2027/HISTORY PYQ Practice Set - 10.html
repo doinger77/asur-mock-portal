@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "HISTORY PYQ Practice Set - 10";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "176056", "question": "नमक सत्याग्रह के समय गांधी जी के गिरफ्तार हो जाने के बाद आंदोलन के नेता के रूप में उनका स्थान किसने लिया?\nAfter the arrest of Gandhiji during salt Satyagraha, who took his place as the leader of the movement?", "option_1": "अब्बास तैयबजी\nAbbas Taiyabji", "option_2": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_3": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_4": "वल्लभ भाई पटेल\nSardar Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176057", "question": "महात्मा गांधी धरसना नमक गोदाम पर कांग्रेस कार्यकर्ताओं के धावे के समय कहां थे\nWhere was Mahatma Gandhi when a raid was made by Congress volunteers on Dharsana Salt Depot?", "option_1": "यरवदा जेल में\nIn Yervada Jail", "option_2": "साबरमती जेल में\nIn Sabarmati jail", "option_3": "आगा खान पैलेस पुणे में\nAgha Khan Palace Poona", "option_4": "अहमदनगर फोर्ट जेल में\nIn Ahmadnagar Fort Jail", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176058", "question": "आचार्य विनोबा भावे किस आंदोलन में भाग लेने के लिए प्रथम बार गिरफ्तार हुऐ थे\nAcharya Vinoba Bhave was arrested for the first time for taking part in", "option_1": "बारदोली आंदोलन\nBardoli movement", "option_2": "चंपारण सत्याग्रह\nChamparan Satyagraha", "option_3": "सविनय अवज्ञा आंदोलन\nCivil Disobedience Movement", "option_4": "असहयोग आंदोलन\nNon-Cooperation Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176059", "question": "गांधीजी ने जिस विदेशी पत्रकार को दांडी मार्च के समय अपने साबरमती आश्रम में ठहराया था वह था\nGandhiji stayed the foreign journalist in his Sabarmati Ashram during Dandi March. He was", "option_1": "रिचर्ड ग्रेग\nRichard Greg", "option_2": "वेब मिलर\nWeb Miller", "option_3": "किरबाई पेज\nKirby Page", "option_4": "लूई फिशर\nLouie Fischer", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176060", "question": "निम्नलिखित में से कौन दांडी मार्च में महात्मा गांधी के साथ था?\nWho amongst the following American was with Mahatma Gandhi during his ‘Dandi March’?", "option_1": "एच एन ब्रेल्सफोर्ड\nH.N. Brailsford", "option_2": "वेब मिलर\nWeb Miller", "option_3": "जी. स्लोकोम्ब\nG. Slocomba", "option_4": "जैम्स पेटर्सन\nJames Patterson", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176061", "question": "लाल कुर्ती दल संगठित किया गया था\nRed Shirt organization was founded to", "option_1": "स्वतंत्र पख्तूनीस्तान बनाने के लिए\nMake independent Pakhtunistan", "option_2": "पाकिस्तान का सृजन निश्चित करने के लिए\nFix the construction of Pakistan", "option_3": "अंग्रेजों को निकालने के लिए\nThrow out the Britishers.", "option_4": "स्वतंत्रता के पश्चात भारत को एक साम्यवादी देश बनाने के लिए\nMake India a communist country after the independence.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176062", "question": "किस आन्दोलन में गढ़वाल रेजीमेंट के सैनिकों ने प्रदर्शनकारियों पर गोली चलाने से इंकार कर दिया था?\nThe Soldiers of Garhwal Regiment refused to fire on the revolutionaries in", "option_1": "खिलाफत आंदोलन में\nKhilafat Movement.", "option_2": "असहयोग आंदोलन में\nNon –Cooperation Movement", "option_3": "सविनय अवज्ञा आंदोलन में\nCivil Disobedience Movement", "option_4": "भारत छोड़ो आंदोलन में\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176063", "question": "लाल कुर्ती आंदोलन के नेता थे\nThe leader of “Lal Kurti or Red Shirts” Movement was", "option_1": "मौलाना आजाद\nMaulana Azad", "option_2": "खान अब्दुल गफ्फार खान\nKhan Abdul Gaffar Khan", "option_3": "मोहम्मद अली जिन्ना\nMohmmad Ali Jinnah", "option_4": "इकबाल\nIqbal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176064", "question": "जियातरंग आंदोलन कहां प्रारंभ हुआ?\nJiyatarang Movement started in", "option_1": "नागालैंड में\nNagaland", "option_2": "त्रिपुरा में\nTripura", "option_3": "मणिपुर में\nManipur", "option_4": "मिजोरम में\nMizoram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176065", "question": "गांधी इरविन समझौता हुआ मुख्य रूप से\nThe Main purpose of Gandhi Irwin pact was to", "option_1": "गोलमेज सम्मेलन में कांग्रेस की भागीदारी सहज करने के लिए\nTo make the participation of congress easier in round table conference.", "option_2": "सविनय अवज्ञा आंदोलन समाप्त करने के लिए\nTo end the civil disobedience Movement.", "option_3": "गांधी जी द्वारा दिया गया आमरण अनशन तोड़ने के लिए\nTo break the death strike of Gandhiji.", "option_4": "नमक पर कर समाप्त करने के लिए\nTo end the tax on Salt.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176066", "question": "निम्नलिखित में से किस का स्थगन गांधी इरविन समझौता में किया जाना प्रस्तावित था?\nTo make the participation of congress easier in round table conference.", "option_1": "असहयोग आंदोलन\nNon-Cooperation Movement.", "option_2": "खिलाफत आंदोलन\nKhilafat Movement", "option_3": "गोलमेज सम्मेलन\nRound Table Conference.", "option_4": "सविनय अवज्ञा आंदोलन\nCivil Disobedience Movement.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176067", "question": "निम्नलिखित व्यक्तियों में से किसने गांधी तथा इरविन को ‘दो महात्मा‘ कहा था\nWho of the following person called Irwin and Gandhi “The Two Mahatmas”?", "option_1": "मीरा बहन\nMira Bahan", "option_2": "सरोजिनी नायडू\nSarojini Naidu", "option_3": "मदन मोहन मालवीय\nMadan Mohan Malviya", "option_4": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176068", "question": "निम्नलिखित में से किसने भारतीय राष्ट्रीय कांग्रेस के कराची अधिवेशन का सभापतित्व किया था?\nWho among the following presided over the Karachi Session of the Indian National Congress?", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_2": "जे एम सेनगुप्ता\nJ.M. Sengupta", "option_3": "एस सी बोस\nSC Bose", "option_4": "वल्लभ भाई पटेल\nVallabh Bhai Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176069", "question": "निम्नलिखित में से किसने भारतीय राष्ट्रीय कांग्रेस के कराची अधिवेशन को महात्मा गांधी की लोकप्रियता और सम्मान की पराकाष्ठा माना है\nWho of the following had regarded the Karachi Session of Indian National Congress as the ‘pinnacle of Mahatma Gandhi ‘s popularity and prestige’?", "option_1": "एस सी बोस\nSC Bose.", "option_2": "पट्टाभि सीतारमैया\nSitaramaiya", "option_3": "सरदार वल्लभभाई पटेल\nSardar Vallabh Bhai Patel", "option_4": "सरदार किशन सिंह\nSardar Kishan Singh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176070", "question": "भारतीय स्वाधीनता संघर्ष से संबंधित निम्नलिखित घटनाओं को उनके सही क्रम में रखकर सही कूट चुनिए\n1. द्वितीय गोलमेज सम्मेलन\n2. भारतीय राष्ट्रीय कांग्रेस का कराची अधिवेशन\n3. भगत सिंह को फांसी\n4. गांधी इरविन समझौता\nकूट\nSelect the correct chronological order of the following events connected with India’s struggle for independence from the code given below\nSecond Round Table Conference\nKarachi Session of Indian National Congress\nExecution of Bhagat Singh\nGandhi Irwin Pact\nCode", "option_1": "1, 2, 3, 4", "option_2": "2, 3, 1, 4", "option_3": "4, 3, 2, 1", "option_4": "3, 4, 2, 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176071", "question": "भारतीय राष्ट्रीय आंदोलन से संबंधित निम्नलिखित घटनाओं को पढ़ें\n1. भारतीय राष्ट्रीय कांग्रेस का कराची अधिवेशन\n2. राजगुरु को फांसी\n3. गांधी इरविन समझौता\nघटनाओं का सही कालानुक्रम नीचे दिए गए कूट से पता करें\nRead the following events connected with the Indian National Movement.\nKarachi Session of Indian National Congress.\nExecution of Rajguru.\nGandhi–Irwin Pact.\nFind the correct chronological order of the events from the codes given below\nCode", "option_1": "3, 2, 1", "option_2": "1, 2, 3", "option_3": "2, 3, 1", "option_4": "1, 3, 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176072", "question": "भारतीय स्वाधीनता संग्राम से संबंधित निम्नलिखित घटनाओं पर विचार कीजिए\n1. गांधी इरविन समझौता\n2. भारतीय राष्ट्रीय कांग्रेस का कराची अधिवेशन\n3. भगत सिंह की फांसी\n4. पूना समझौता\nनीचे दिए गए कूट से घटनाओं का सही कालानुक्रम पता करें\nConsider the following events connected with India’s struggle for independence\nGandhi Irwin Pact\nKarachi Session of Indian National Congress\nExecution of Bhagat Singh\nPoona Pact\nSelect the correct answer from the code given below", "option_1": "1, 3, 4, 2", "option_2": "1, 2, 3, 4", "option_3": "4, 2, 3, 1", "option_4": "1, 3, 2, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176073", "question": "प्रथम गोलमेज सम्मेलन के बारे में निम्नलिखित में से कौन एक सही नहीं है\nWhich one of the following is not true about the First Round Table Conference?", "option_1": "यह 1930 में आयोजित हुई थी\nIn was held in 1930.", "option_2": "इसे साइमन आयोग की रिपोर्ट पर चर्चा करनी थी\nIt was to discuss the Report of the Simon Commission.", "option_3": "इसका आयोजन लंदन में हुआ था\nIt was held in London.", "option_4": "इसमें कांग्रेस प्रतिनिधिमंडल ने प्रतिभाग किया था\nIt was attended by the Congress delegation.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176074", "question": "लंदन में संपन्न हुए गोलमेज सम्मेलन में भारतीय ईसाइयों का प्रतिनिधित्व किसने किया था?\nWho represented Indian Christians in First Round table conference held in London?", "option_1": "राव बहादुर श्रीनिवास\nRao Bahadur Srinivas", "option_2": "सर अकबर हैदरी\nSir Akbar Haidari", "option_3": "सर ऐ पी पेट्रो\nSir A.P. Patro", "option_4": "के टी पॉल\nK.T. Paul", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176075", "question": "ब्रिटिश सरकार द्वारा लंदन में भारतीय नेताओं का प्रथम गोलमेज सम्मेलन कब बुलाया गया?\nWhen was the first Round Table Conference of Indian leaders summoned in London by British Government?", "option_1": "1931", "option_2": "1929", "option_3": "1930", "option_4": "1932", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176076", "question": "निम्नलिखित मे से किन व्यक्तियों ने द्वितीय गोलमेज़ सम्मेलन में भाग लिया?\n1. महात्मा गांधी\n2. सरोजिनी नायडू\n3. मदन मोहन मालवीय\n4. मौलाना आजाद\n5. जवाहरलाल नेहरू\nनीचे दिये गए कूट मे से सही उत्तर चुनिये\nWhich of the following leaders participated in 2nd Round Table Conference\nMahatma Gandhi\nSarojini Naidu\nMadan Mohan Malviya\nMaulana Azad\nJawaharlal Nehru\nSelect the correct answer from the code given below", "option_1": "1 और 2\n1 and 2", "option_2": "1 और 3\n1 and 3", "option_3": "1,2 और 3\n1, 2 and 3", "option_4": "1,3,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176077", "question": "लंदन में आयोजित निम्नलिखित गोलमेज सम्मेलनों में से किसमें महात्मा गांधी उपस्थित थे\nAt which one of the following Round Table Conferences held in London was Mahatma Gandhi present?", "option_1": "प्रथम\nFirst", "option_2": "द्वितीय\nSecond", "option_3": "तृतीय\nThird", "option_4": "उपरोक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176078", "question": "निम्नलिखित कथनों पर विचार कीजिये\nकथन (A) – जवाहरलाल नेहरू ने दूसरे गोलमेज सम्मेलन में भारतीय राष्ट्रीय कांग्रेस का प्रतिनिधित्व किया था\nकारण (R) – गांधी इरविन समझौता में भारतीय राष्ट्रीय कांग्रेस का दूसरे गोलमेज सम्मेलन में भाग लेना अन्तर्निहित था\nनीचे दिया गए कूट से सही उत्तर चुनिए\nAssertion (A): Jawaharlal Nehru represented the Indian National Congress in the second-round table conference.\nReason (R): It was implicit in the Gandhi-Irwin Pact that the Indian National Congress will participate in the Second Round Table Conference.\nChoose the correct answer from the code given below", "option_1": "A तथा R दोनों सही है तथा R, A का सही स्पष्टीकरण है\nBoth A and R are true and R is the correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R, A का सही स्पष्टीकरण नहीं है।\nBoth A and R are true and R is not the correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is True but R is False", "option_4": "A गलत है परन्तु R सही है\nA is false but R is True", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176079", "question": "निम्नलिखित में से कौन से गोलमेज सम्मेलन में गांधी जी ने शिरकत की थी\nWhich of the following Round Table Conference was attended by Gandhiji?", "option_1": "केवल प्रथम\nOnly First", "option_2": "केवल द्वितीय\nOnly Second", "option_3": "केवल तृतीय\nOnly Third", "option_4": "प्रथम व तृतीय दोनों\nFirst and Third Both", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176080", "question": "महात्मा गांधी जब द्वितीय गोलमेज सभा में भाग लेने लंदन गए थे, ठहरे थे\nMahatma Gandhi, when visited London to participate in the Second Round Table Conference, stayed at", "option_1": "सेंट जेम्स पैलेस में\nSt. James Palace", "option_2": "किंग्स हाल में\nKingsley Hall", "option_3": "इंडिया हाउस में\nIndia House", "option_4": "उपर्युक्त में से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176081", "question": "द्वितीय गोलमेज सम्मेलन में कांग्रेस के एक प्रतिनिधि के रुप में भाग लेने के लिए महात्मा गांधी मुंबई से लंदन जिस पानी के जहाज में गए थे उसका नाम था\nMahatma Gandhi left Bombay for London to participate in the Second Round Table Conference as a Congress representative in the Ship known as", "option_1": "एस एस राजपूताना\nS.S. Rajputana", "option_2": "एस एस वायसराय ऑफ़ इंडिया\nS.S. Viceroy of India", "option_3": "एस एस मुल्तान\nS.S. Mooltan", "option_4": "एस एस कांते रोसो\nS.S. Conte Rosso", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176082", "question": "निम्नलिखित में से किस गोलमेज सम्मेलन में भारतीय राष्ट्रीय कांग्रेस के प्रतिनिधि ने प्रथम बार भाग लिया था\nIn which of the following Round Table Conference, the representative of the Indian National Congress Participated for the first time?", "option_1": "प्रथम गोलमेज सम्मेलन\nFirst Round Table Conference.", "option_2": "द्वितीय गोलमेज सम्मेलन\nSecond Round Table Conference.", "option_3": "तृतीय गोलमेज सम्मेलन\nThird Round Table Conference", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176083", "question": "उस भारतीय का क्या नाम था जिसने तीनो गोलमेज सम्मेलन में भाग लिया था\nWhat was the name of Indian who participated in all three Round Table Conferences?", "option_1": "बी.आर अंबेडकर\nB.R. Ambedkar", "option_2": "महात्मा गांधी\nMahatma Gandhi", "option_3": "मोहम्मद अली जिन्ना\nMuhammad Ali Jinnah", "option_4": "तेज बहादुर सप्रू\nTej Bahadur Sapru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176084", "question": "नेताजी सुभाष चन्द्र बोस द्वारा आज़ाद हिन्द फौज के हिस्से के रूप में गठित महिला रेजिमेंट का क्या नाम था?\nWhat was the name of the female Regiment constituted as a part of the Azad Hind Fauj by Netaji Subhash Chandra Bose?", "option_1": "वीरांगना रेजिमेंट\nVeerangana Regiment", "option_2": "रानी झांसी रेजिमेंट\nRani Jhansi Regiment", "option_3": "रानी भवानी रेजिमेंट\nRani Bhabani Regiment", "option_4": "भारत माता रेजिमेंट\nBharat Mata Regiment", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176085", "question": "निम्नलिखित में से किसने सांप्रदायिक अधिनिर्णय घोषित किया?\nWho among the following issued the “Communal Award“?", "option_1": "रैम्जे मैक्डोनाल्ड\nRamsay Macdonald", "option_2": "स्टेनले बोल्डविन\nStanley Badlwin", "option_3": "नेविल चैम्बरलेन\nNeville Chamberlain", "option_4": "विस्टन चर्चिल\nWinston Churchill", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176086", "question": "कथनों पर विचार कीजिये\nकथन (A) – ब्रिटिश सरकार ने अगस्त 1932 में सांप्रदायिक पुरस्कार की घोषणा की\nकारण (R) – इसके तहत प्रत्येक अल्पसंख्यक समुदाय के लिए विधान मंडलों में कुछ सीटें सुरक्षित की गई थी जिसके लिए सदस्यों को चुनाव पृथक निर्वाचन मंडलों से होता था\nकूट\nConsider the statement\nAssertion (A): The British Government announced the Communal Award in August 1932.\nReason (R): It allowed to each minority a number of seats in the legislature to be elected on the basis of a separate electorate.", "option_1": "A तथा R दोनों सही है तथा R, A की सही व्याख्या करता है\nBoth A and R are true but R is the correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R, A की सही व्याख्या नहीं करता है!\nBoth A and R are true but R is not correct explanation of A.", "option_3": "A सही है किन्तु R गलत है\nA is true but is false.", "option_4": "A गलत है किन्तु R सही है\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176087", "question": "मैकडोनाल्ड के सांप्रदायिक पंचाट ने किसे प्रसिद्ध चुनाव क्षेत्र एवं आरक्षित सीटें आवंटित नहीं की थी?\nWhich were not allocated separate electorate and reserved seats by Communal award of MacDonald?", "option_1": "मुसलमानो को\nMuslims", "option_2": "सिक्खों को\nSikhs", "option_3": "अनुसूचित जातियों को\nDepressed Caste", "option_4": "बौद्धों को\nBuddhists", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176088", "question": "पूना पैक्ट संबंधित था\nThe Poona Pact concerned with", "option_1": "दलित वर्ग से\nDepressed classes.", "option_2": "हिंदू मुस्लिम एकता से.\nHindu –Muslim unity", "option_3": "संवैधानिक प्रगति से\nConstitutional progress", "option_4": "शैक्षिक सुधार से\nEducational reforms", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176089", "question": "पूना समझौता का उद्देश्य था\nThe purpose of Poona Pact was", "option_1": "हिंदू मुस्लिम एकता\nHindu-Muslim unity", "option_2": "दलित वर्ग को प्रतिनिधित्व देना\nTo provide representation of untouchables", "option_3": "राजाओं को विशेषाधिकार देना\nTo privileged the Kings", "option_4": "द्वैध शासन पर पुनर्विचार करना\nReconsideration of Dyarchy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176090", "question": "कथन (A) – पूना पैक्ट ने कम्युनल अवार्ड के उद्देश्य को धराशाई कर दिया\nकारण (R) – उसके माध्यम से संसद एवं विधान सभाओं में अनुसूचित जातियों एवं अनुसूचित जनजातियों के सीट आरक्षण का मार्ग प्रशस्त हो गया\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A): The Poona pact defeated the purpose of Communal Award.\nReason (R): It paved the way for reservation of seats in the parliament and State Assemblies for the SC and ST people.\nSelect the correct answer form the code given below", "option_1": "A तथा R दोनों सही है तथा R, A की सही व्याख्या करता है।\nBoth A and R are True and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R, A की सही व्याख्या नहीं करता है।\nBoth A and R are True but R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है।\nA is true but R is false", "option_4": "A गलत है परन्तु R सही है।\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176091", "question": "सांप्रदायिक अधिनिर्णय की घोषणा के पश्चात निम्नलिखित में से किसे सम्पादित किया गया\nWhich among the following implemented after announcement of “Communal Award “.", "option_1": "लखनऊ समझौता\nLucknow Pact", "option_2": "कराची समझौता\nKarachi Agreement", "option_3": "लाहौर समझौता\nLahore Agreement", "option_4": "पूना समझौता\nPoona Pact", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176092", "question": "निम्नलिखित में से किसने ऐतिहासिक 1932 के पूना समझौता पर हस्ताक्षर नहीं किए थे\nWhich of the following did not sign on historical Poona Pact 1932.", "option_1": "बी.आर अंबेडकर\nB.R. Ambedkar", "option_2": "मदन मोहन मालवीय\nMadan Mohan Malviya", "option_3": "सी राजगोपालाचारी\nC. Rajagopalachari", "option_4": "एम के गांधी\nM.K. Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176093", "question": "1932 में पूना पैक्ट के बाद हरिजन सेवक संघ की स्थापना हुई। इसके अध्यक्ष थे\nAfter Poona Pact of 1932, Harijan Sewak Sangh was established. Its President was", "option_1": "जगजीवन राम\nJagjivan Ram", "option_2": "घनश्याम दास बिड़ला\nGhanshyam Das Birla", "option_3": "बीआर अंबेडकर\nB.R. Ambedkar", "option_4": "अमृतलाल ठक्कर\nAmrit Lal Thakkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176094", "question": "अखिल भारतीय अछूत विरोधी लीग के प्रथम प्रेसिडेंट थे\nWho among the following was first President of all India Anti - Untouchability League?", "option_1": "बीआर अंबेडकर\nBR. Ambedkar", "option_2": "जीडी बिड़ला\nG.D Birla", "option_3": "ज्योतिबा फुले\nJyotiba Phule", "option_4": "एम के गांधी\nMK Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176095", "question": "1932 में स्थापित अखिल भारतीय अछूत विरोधी लीग के प्रथम प्रेसिडेंट थे\nThe first President of All India Anti-Untouchability League formed in 1932,was", "option_1": "बी. आर. अम्बेडकर\nBR Ambedkar", "option_2": "अमृत लाल ठक्कर\nAmrit Lal Thakkar", "option_3": "जी डी बिड़ला\nGD Birla", "option_4": "एम के गाँधी\nMK Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176096", "question": "हरिजन सेवक संघ का पूर्व नाम था\nThe former name of Harijan Sevak Sangh was", "option_1": "ऑल इंडिया एंटी अनटचेबिलिटी लीग\nAll India anti-Untouchability League", "option_2": "ऑल इंडिया डिसप्रेस्ड क्लासेज एसोसिएशन\nAll India Depressed Classes Association.", "option_3": "डिसप्रेस्ड क्लासेज एसोसिएशन फॉर सोशल रिफॉर्म्स\nDepressed Class Association for Social Reforms.", "option_4": "एसोसिएशन ऑफ अनटचेबल्स\nAssociation of Untouchable.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176097", "question": "दलित वर्गों का संघ स्थापित किया गया था\nDepressed Classes League was established by", "option_1": "बी आर अंबेडकर द्वारा\nDr BR Ambedkar", "option_2": "बाबू जगजीवन राम द्वारा\nBabu Jagjivan Ram", "option_3": "एन एस काजरोलकर द्वारा\nNS Kajrolkar", "option_4": "ज्योतिबा फुले द्वारा\nMahatma Jyotiba Phule", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176098", "question": "निम्नलिखित में से किसने कहा था महात्मा गांधी क्षणिक भूत की भांति धूल उठाते हैं लेकिन स्तर नहीं\nWho of the following said “Mahatma Gandhi like Fleeting phantom raise dust but not the level”?", "option_1": "बीआर अंबेडकर\nDR BR Ambedkar", "option_2": "एम ए जिन्ना\nMA Jinnah", "option_3": "वी डी सावरकर\nVD Savarkar", "option_4": "उपरोक्त में से कोई नहीं\nNone of the Above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176099", "question": "निम्नलिखित में से कौन कांग्रेस समाजवादी दल का प्रमुख नेता था?\nWho among the following was a prominent leader of the Congress Socialist Party?", "option_1": "एम एन रॉय\nMN Roy", "option_2": "गणेश शंकर विधार्थी\nGanesh Shankar Vidyarthi", "option_3": "पट्टमताणु पिल्लै\nPattam Thanu Pillai", "option_4": "आचार्य नरेन्द्र देव\nAcharya Narendra Dev", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176100", "question": "वर्ष 1934 में पटना में अखिल भारतीय कांग्रेस समाजवादी पार्टी का संयोजक कौन था\nWho was the Convenor of All India Congress Socialist Party at Patna in 1934?", "option_1": "आचार्य नरेंद्र देव\nAcharya Narendra Dev", "option_2": "अच्युत पटवर्धन\nAchyuta Patvardhan", "option_3": "जयप्रकाश नारायण\nJaya Prakash Narayan", "option_4": "डॉ राम मनोहर लोहिया\nDr Ram Manohar Lohia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176101", "question": "वर्ष 1934 में कांग्रेस समाजवादी पार्टी का गठन किसके द्वारा किया गया था\nCongress Socialist Party was organized in 1934 by", "option_1": "जयप्रकाश नारायण एवं जवाहरलाल नेहरू\nJai Prakash Narayan and Jawaharlal Nehru.", "option_2": "जयप्रकाश नारायण एवं आचार्य नरेंद्रदेव\nJai Prakash Narayan and Acharya Narendra Dev", "option_3": "जयप्रकाश नारायण एवं सुभाष चंद्र बोस\nJai Prakash Narayan and Subash Chandra Bose", "option_4": "सुभाष चंद्र बोस एवं जवाहरलाल नेहरू\nSubash Chandra Bose and Jawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176102", "question": "1935 के अधिनियम के तहत कराए गए विधानसभा चुनावों में किस राज्य में कांग्रेस ने पूर्ण बहुमत नहीं प्राप्त किया\nIn which of the following States Congress did not won an absolute majority in the elections for the Legislative Assemblies which were held under the 1935 Act?", "option_1": "मद्रास\nMadras", "option_2": "बिहार\nBihar", "option_3": "ओड़िसा\nOrissa", "option_4": "बंगाल\nBengal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176103", "question": "ब्रिटिश भारत के निम्नलिखित प्रांतों पर विचार कीजिए और उन प्रांतों को पहचानिए जहां 1937 में भारतीय राष्ट्रीय कांग्रेस का मंत्रिमंडल नहीं बना\n1. मध्य प्रांत\n2. उड़ीसा\n3. बंगाल\n4. पंजाब\nनिम्नलिखित कूट से सही उत्तर चुनिए\nConsider the following province of British India and identify those where the Indian National Congress did not form a ministry in 1937?\nCentral\nOrissa\nBengal\nPunjab\nSelect the correct answer from the code given below", "option_1": "1, 2", "option_2": "3, 4", "option_3": "2, 3", "option_4": "1, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176104", "question": "वह प्रांत जहां 1937 के आम चुनाव के बाद भारतीय राष्ट्रीय कांग्रेस ने अपनी सरकार नहीं बनाई?\nThe province where Indian National Congress did not form its ministry after general election of 1937 was", "option_1": "बंगाल\nBengal", "option_2": "बिहार\nBihar", "option_3": "मद्रास\nMadras", "option_4": "उड़ीसा\nOrissa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176105", "question": "कैप्टन हॉकिन्स के संदर्भ में, निम्नलिखित कथनों में से कौन सा सही है?\n1. वह 1611 में जेम्स- । के दूत के रूप में भारत आया ।\n2. वह तुर्की भाषा का बहुत अच्छा ज्ञाता था।\nWith reference to the Captain Hawking's, which of the following statements is correct?\n1. He came to India in 1611 as an envoy of James-I.\n2. He was very well versed in Turkish language.", "option_1": "दोनों 1 तथा 2\nBoth 1 and 2", "option_2": "केवल 1\nOnly 1", "option_3": "न तो 1 ना ही 2\nNeither 1 nor 2", "option_4": "केवल 2\nOnly 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176106", "question": "1935 के अधिनियम के उपरांत 1937 में हुए चुनावों में गठित कांग्रेस मंत्री मंडलों का कार्यकाल था\nThe tenure of the Congress ministries formed in the election of 1937 after the Act of 1935 was", "option_1": "20 माह\n20 Month", "option_2": "22 माह\n22 Month", "option_3": "24 माह\n24 Month", "option_4": "28 माह\n28 Month", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176107", "question": "1937 में प्रांतों में मंत्रिमंडल के निर्माण के उपरांत कांग्रेस का शासन कितने महीने चला था?\nAfter the formation of ministries in the province in 1937, Congress rule lasted for", "option_1": "28 महीने\n28 Month", "option_2": "29 महीने\n29 Month", "option_3": "30 महीने\n30 Month", "option_4": "31 महीने\n31 Month", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176108", "question": "1937 के चुनाव के पश्चात यूपी में गठित मंत्रिमंडल में किसको वित्त विभाग सौंपा गया था?\nWho of the following was entrusted with finance portfolio in the ministry formed in UP after the election of 1937?", "option_1": "गोविंद बल्लभ पंत को\nGovind Ballabh Pant", "option_2": "रफी अहमद किदवई को\nRafi Ahmad Kidwai", "option_3": "कैलाश नाथ काटजू को\nKailash Nath Katju", "option_4": "मोहम्मद इब्राहिम को\nMohammad Ibrahim", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176109", "question": "कांग्रेस शासित प्रदेशों में मुस्लिमों की शिकायतों से संबंधित रिपोर्टो पर विचार कीजिए\nA. पीरपुर रिपोर्ट\nB. शरीफ रिपोर्ट\nC. मुस्लिम सफरिंग्स अंडर कांग्रेस रूल\nनीचे दिए गए कूट से रिपोर्टों के सही कालानुक्रम का चयन कीजिए\nConsider the following reports connected with Muslims grievances in the Congress administrated provinces\nPirpur Report\nShareef Report\nMuslim Suffering under Congress rule.\nSelect the correct Chronological order of the reports from the code given below\nCode", "option_1": "1, 2, 3", "option_2": "2, 1, 3", "option_3": "3, 1, 2", "option_4": "1, 3, 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176110", "question": "भारतीय राष्ट्रीय कांग्रेस के हरिपुरा अधिवेशन की अध्यक्षता निम्नलिखित में से किसने की थी\nWho of the following presided over the Haripura session of the Indian National Congress?", "option_1": "सी आर दास\nCR Das", "option_2": "जे बी कृपलानी\nJB Kriplani", "option_3": "एससी बोस\nSC Bose", "option_4": "जेएल नेहरू\nJL Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176111", "question": "हरिपुरा जहां भारतीय राष्ट्रीय कांग्रेस का वार्षिक अधिवेशन 1938 में सुभाष चंद्र बोस की अध्यक्षता में हुआ था वह निम्नांकित राज्य में स्थित है\nHaripura where annual session of Indian National Congress was held under the Presidentship of Subhash Chandra Bose in 1938 is situated in the State of", "option_1": "गुजरात\nGujrat", "option_2": "मध्य प्रदेश\nMadhya Pradesh", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "राजस्थान\nRajasthan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176112", "question": "निम्नलिखित भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन में सुभाष चंद्र बोस दूसरी बार अध्यक्ष चुने गए थे?\nIn which of the following session of Indian National Congress, subhash Chandra Bose was elected as President for the second time?", "option_1": "हरिपुरा अधिवेशन\nHaripura Session", "option_2": "मद्रास अधिवेशन\nMadras Session", "option_3": "त्रिपुरी अधिवेशन\nTripura Session", "option_4": "कोलकाता अधिवेशन\nCalcutta Session", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176113", "question": "निम्नलिखित में से भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन में कांग्रेस अध्यक्ष के चुनाव में सुभाष चंद्र बोस ने पट्टाभि सितारमैय्या को पराजित किया था\nSubash Chandra Bose defeated Pattabhi Sitaramaiya and became President of Indian National Congress at", "option_1": "हरिपुरा अधिवेशन 1938\nHaripura Session 1938", "option_2": "त्रिपुरी अधिवेशन 1939\nTripuri Session 1939", "option_3": "लाहौर अधिवेशन 1929\nLahore Session 1929", "option_4": "मद्रास अधिवेशन 1927\nMadras Session 1927.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176114", "question": "सुभाष चंद्र बोस के त्यागपत्र के बाद भारतीय राष्ट्रीय कांग्रेस का अध्यक्ष कौन हुआ?\nWho became the President of Indian National Congress after the resignation of Subhash Chandra Bose", "option_1": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_2": "पट्टाभि सितारमैय्या\nPattabhai Sitaramaiya", "option_3": "राजेंद्र प्रसाद\nRajendra Prasad", "option_4": "सरदार पटेल\nSardar Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176115", "question": "भारतीय संघ में रजवाड़ों के विलय अधिकाधिक किस सन में हुये?\nMost of the integration of princely states in the union of India had taken place in which year?", "option_1": "1948", "option_2": "1947", "option_3": "1950", "option_4": "1961", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176116", "question": "अन्य रजवाड़ों के भारत में विलय के बाद भी किन तीन राज्यों ने भारत में शामिल होना विलंबित किया\nWhich three Indian States delayed accession to India even after other princely states had joined India?", "option_1": "जूनागढ़, मैसूर, जम्मू कश्मीर\nJunagarh, Mysore, Jammu and Kashmir", "option_2": "जूनागढ़, हैदराबाद, जम्मू कश्मीर\nJunagarh, Hyderabad, Jammu and Kashmir", "option_3": "उदयपुर, कपूरथला, जम्मू कश्मीर\nUdaipur, Kapurthala, Jammu and Kashmir", "option_4": "हैदराबाद, उदयपुर, ट्रावनकोर\nHyderabad, Udaipur, Travancore", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176117", "question": "निम्नलिखित देसी रियासतों में से कौन यथावत समझौते का पक्षधर था\nWhich one of the following native States was a party to the ‘Stand Still’ Agreement", "option_1": "हैदराबाद\nHyderabad", "option_2": "जम्मू कश्मीर\nJ&K", "option_3": "जूनागढ़\nJunagarh", "option_4": "मैसूर\nMysore", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176118", "question": "द्वितीय विश्वयुद्ध के संबंध में भारतीय राष्ट्रीय कांग्रेस की क्या नीति थी?\nWhat was the policy of Indian National Congress during 2nd World War?", "option_1": "पूर्ण स्वतंत्रता का आश्वासन मिलने पर ब्रिटेन को सहयोग\nCooperation of Britain in the case of assurance of Complete Independence.", "option_2": "ब्रिटेन को सक्रिय सहयोग\ncollaboration of British", "option_3": "तटस्थता\nNeutrality", "option_4": "उपरोक्त में से कोई नहीं\nNone of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176119", "question": "कथन (S) – द्वितीय विश्व युद्ध में भारतीय राष्ट्रीय कांग्रेस ने अंग्रेजों को सहयोग प्रदान किया था\nकारण (R) – क्योंकि उन्हें पूर्ण स्वराज्य प्राप्त होने की आशा थी।\nStatement (S): Indian National Congress had collaboration rated /assisted British in 2nd World War.\nReason (R): Because they were expecting to attain complete independence.\nCode", "option_1": "S तथा R दोनों सत्य है और R, S की सही व्याख्या करता है।\nBoth S and R are individually true and R is correct explanation of S.", "option_2": "S तथा R दोनों असत्य है\nBoth S and R are false.", "option_3": "S सत्य है परन्तु R असत्य है\nS is true but R is false", "option_4": "R सत्य है परन्तु S असत्य है\nD.R is true but S is false", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176120", "question": "मुसलमानों के लिए पृथक राष्ट्र का विचार दिया था\nThe idea of separate Nation for Muslims was given first given by", "option_1": "मोहम्मद अली जिन्ना ने\nMohammad Ali Jinnah", "option_2": "सैयद अहमद खान ने\nSir Syed Ahmad Khan", "option_3": "सर मुहम्मद इक़बाल ने\nSir Mohammad Iqbal", "option_4": "लियाक़त अली खान ने\nLiaqat Ali Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176121", "question": "निम्नलिखित में से किसने सर्वप्रथम भारत में एक पृथक मुस्लिम राज्य का प्रस्ताव रखा था\nWho among the following first put forward the proposal for a separate Muslim state in India?", "option_1": "आगा खां\nAgha Khan", "option_2": "एम ए जिन्ना\nMA Jinnah", "option_3": "लियाक़त अली खां\nLiaqat Ali Khan", "option_4": "मुहम्मद इक़बाल\nMohammad Iqbal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176122", "question": "निम्नलिखित में से किसने मुहम्मद अली जिन्ना को हिन्दू मुस्लिम एकता का दूत कहा था?\nWho of the following called Mohammad Ali Jinnah as \"Ambassador of Hindu- Muslim Unity\"?", "option_1": "सरोजिनी नायडू\nSarojini Naidu", "option_2": "एनी बेसेंट\nAnnie Besant", "option_3": "राजकुमारी अमृता कौर\nRajkumari Amrit Kaur", "option_4": "अरुणा आसफ अली\nAruna Asaf Ali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176123", "question": "कथन, “ नेहरू एक राष्ट्रभक्त है, जबकि जिन्ना एक राजनीतिज्ञ है, व्यक्त किया गया था\nThe remark ‘Nehru is Patriot, while Jinnah is a politician’ was made by", "option_1": "एम के गाँधी द्वारा\nMK Gandhi", "option_2": "मौलाना आजाद द्वारा\nMaulana Azad", "option_3": "सर मोहम्मद इकबाल द्वारा\nSir Mohammad Iqbal", "option_4": "खान अब्दुल गफ्फार खान द्वारा\nKhan Abdul Gaffar Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176124", "question": "निम्नलिखित में से कौन एक कथन मोहम्मद अली जिन्ना के विषय में सही नहीं है\nWhich of the following statements is not true about Muhammad Ali Jinnah?", "option_1": "वे 2 राष्ट्र सिद्धांत के समर्थक थे\nHe was the supporter of two Nation theory.", "option_2": "उन्होंने 1940 के मुस्लिम लीग के लाहौर के वार्षिक अधिवेशन की अध्यक्षता की थी\nHe presided the Lahore session of Hindu –Muslim League in 1940.", "option_3": "असहयोग आंदोलन में उन्होंने भाग नहीं लिया था\nHe had not participated in the Non-Cooperation Movement.", "option_4": "वे सदैव डायरी रखते थे\nHe always carried a diary.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176125", "question": "मुस्लिमों के लिए एक प्रथक देश के प्रथम बार एक निश्चित अभिव्यक्ति कहां हुई थी?\nA separate homeland for Muslims found for the first time a definite expression", "option_1": "1930 के मुस्लिम लीग के इलाहाबाद अधिवेशन के इकबाल के अध्यक्षीय भाषण में\nIn the Presidential Speech of Iqbal at the Allahabad Session of Muslim League.", "option_2": "कैम्ब्रिज पैम्फलेट में\nIn the Cambridge Pamphlet.", "option_3": "1940 के मुस्लिम लीग के लाहौर अधिवेशन में\nIn the Lahore Session of Muslim League in 1940.", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176126", "question": "मुस्लिम लीग द्वारा पाकिस्तान का प्रस्ताव पारित किया गया था\nThe Pakistan Resolution was adopted by the Muslim League in", "option_1": "फरवरी 1922\nFebruary 1922", "option_2": "दिसंबर 1928\nDecember 1928", "option_3": "मार्च 1940\nMarch 1940", "option_4": "सितम्बर 1944\nSeptember 1944", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176127", "question": "मुस्लिम लीग का वार्षिक अधिवेशन जिसमें जिन्ना के दो राष्ट्र के सिद्धांत को मान्यता दी गई थी हुआ था\nThe Muslim League Annual Session which gave effect to Jinnah ‘s Two Nation Theory was held in", "option_1": "लाहौर में\nLahore", "option_2": "कराची में\nKarachi", "option_3": "मुंबई में\nBombay", "option_4": "लखनऊ में\nLucknow", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176128", "question": "वह कौन सी तिथि थी जब मुस्लिम लीग ने पाकिस्तान दिवस मनाया था?\nWhen did the Muslim League celebrate the “Pakistan Day”?", "option_1": "25 अप्रैल 1920\n25th April 1920", "option_2": "5 फरवरी 1922\n5th January 1922", "option_3": "14 जुलाई 1942\n14th July 1942", "option_4": "23 मार्च 1943\n23rd March 1943.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176129", "question": "मुस्लिम लीग के लाहौर अधिवेशन की अध्यक्षता किसने की थी\nWho assumed the Chairmanship of Lahore Session of Muslim League?", "option_1": "लियाकत अली खान\nLiyaquat Ali Khan", "option_2": "चौधरी खलीकुंजम्मा\nChaudhary Khaliq–uz-Zaman", "option_3": "मोहम्मद अली जिन्ना\nMohd Ali Jinnah", "option_4": "फ़ातिमा जिन्नाह\nFatimah Jinnah", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176130", "question": "महात्मा गांधी द्वारा व्यक्तिगत सत्याग्रह आंदोलन के लिए प्रथम सत्याग्रही कौन चुना गया?\nWho was selected as first Satyagrahi in Individual Satyagraha Movement by Mahatma Gandhi", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru.", "option_2": "सरदार पटेल\nSardar Patel", "option_3": "सरोजिनी नायडू\nSarojini Naidu", "option_4": "विनोबा भावे\nVinoba Bhave", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176131", "question": "वैयक्तिक सत्याग्रह किसने आरंभ किया?\nWho started the Individual Civil Disobedience.", "option_1": "विनोबा भावे\nVinoba Bhave", "option_2": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_3": "सरदार पटेल\nSardar Patel", "option_4": "शौकत अली\nShaukat Ali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176132", "question": "ब्रिटानिया सरकार के प्रस्तावों के प्रारूप घोषणा जो सर स्टैनफोर्ड क्रिप्स लाए थे, में सम्मिलित थे\n1. कि भारत को एक डोमिनियन स्थिति दी जानी चाहिए।\n2. कि सब प्रांतों और राज्यों को मिलाकर एक भारतीय संघ होना चाहिए।\n3. कि कोई भी प्रांत या भारतीय राज्य में भारतीय संघ के बाहर रहने का निर्णय ले सकता है।\n4. कि भारत का संविधान भारत की जनता द्वारा निर्मित किया जाए।\nनीचे दी गई कूट स्कीम में से सही उत्तर का चयन कीजिए\nSir Stafford Crips Came to India with a draft declaration of proposal of British Government included that\nIndia should be given a dominion status.\nAll Provinces and state must be merged to make the Indian Union\nAny province or the state can take the decision to live outside of the Indian Union.\nIndian Constitution must constituted by the People of India\nChoose the correct answer from the code given below", "option_1": "1, 2, 3", "option_2": "1, 2, 4", "option_3": "2, 3, 4", "option_4": "सभी चारों\nAll of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176133", "question": "निम्नलिखित में से कौन सा क्रिप्स मिशन के संबंध में सही नहीं है\nWhich of the following is not true about the Cripps Mission?", "option_1": "युद्ध समाप्त होने पर डोमिनियन दर्जा\nDominion status at the and of war", "option_2": "संविधान सदन द्वारा निर्मित संविधान मान्य\nAcceptance of the Constitution framed by Constituent Assembly", "option_3": "नई कार्य परिषद के नियुक्त जिसमें हिंदुओं एवं मुसलमानों का समान प्रतिनिधित्व\nThe Formation of new executive Council with equal representation for both Hindus and Muslims.", "option_4": "कोई भी सूबा भारतीय संघ से बाहर रह सकता था\nAny Province could remain outside the Indian Union.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176134", "question": "निम्नलिखित में से किसने गांधीजी के आंदोलनों को राजनैतिक फिरौती कहा?\nWho among the following called the Movements of Gandhiji as ‘Political Blackmail’?", "option_1": "लॉर्ड चेम्सफोर्ड\nLord Chelmsford", "option_2": "लॉर्ड वेवल\nLord Wavell", "option_3": "लॉर्ड लिनलिथगो\nLord Linlithgow", "option_4": "लॉर्ड मोंटेग्यू\nLord Montague", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176135", "question": "भारत छोड़ो आंदोलन के समय भारत का प्रधान सेनापति कौन था?\nThe Commander –in-chief of the Indian Army during Quit India Movement was", "option_1": "लॉर्ड वेवेल\nLord Wavell", "option_2": "लार्ड लिनलिथगो\nLord Linlithgow", "option_3": "लॉर्ड माउंटबेटन\nLord Mountbatten", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176136", "question": "भारत छोड़ो आंदोलन कहां से शुरू हुआ था\nQuit India Movement was primarily launched at", "option_1": "साबरमती\nSabarmati", "option_2": "कोलकाता\nCalcutta", "option_3": "मुंबई\nBombay", "option_4": "मद्रास\nMadras", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176137", "question": "8 अगस्त 1942 में कांग्रेस ने भारत छोड़ो आंदोलन कहां प्रारंभ किया था?\nWhere did the congress launch the Quit India Movement on August 8,1942?", "option_1": "बॉम्बे\nBombay", "option_2": "मद्रास\nMadras", "option_3": "कोलकाता\nCalcutta", "option_4": "पुणे\nPoona", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176138", "question": "अंग्रेजों के विरुद्ध भारत छोड़ो आंदोलन की घोषणा किस वर्ष की गई?\nThe Quit India Movement against British was launched in", "option_1": "1940", "option_2": "1942", "option_3": "1946", "option_4": "1936", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176139", "question": "यह कथन “हम भारत को या तो आजाद करेंगे यह आजादी के प्रयास में दिवंगत होंगे” किससे जुड़ा है?\nThe statement,”We Shall either free India or die in the attempt“ is associated with", "option_1": "असहयोग आंदोलन\nNon-Cooperation Movement", "option_2": "सविनय अवज्ञा आंदोलन\nCivil Disobedience Movement", "option_3": "वैयक्तिक सत्याग्रह\nIndividual Satyagraha", "option_4": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176140", "question": "करो या मरो का नारा किसने दिया?\nThe Slogan Do-or Die was given by", "option_1": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_2": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_3": "भगत सिंह\nBhagat Singh", "option_4": "महात्मा गांधी\nMahatma Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176141", "question": "गांधी जी का “करो या मरो” का आवाहन था\nDo or Die call was given by Gandhiji during", "option_1": "भारत छोड़ो आंदोलन के दौरान\nQuit India Movement", "option_2": "सविनय अवज्ञा आंदोलन के दौरान\nCivil Disobedience Movement", "option_3": "असहयोग आंदोलन के दौरान\nNon-Cooperation Movement", "option_4": "खिलाफत आंदोलन के दौरान\nKhilafat Movement.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176142", "question": "निम्नलिखित में से किन पार्टियों ने भारत छोड़ो आंदोलन का समर्थन नहीं किया था?\nWhich of the following parties did not support Quit India Movement?", "option_1": "हिंदू महासभा ने\nThe Hindu Mahasabha", "option_2": "कम्युनिस्ट पार्टी ऑफ़ इंडिया ने\nThe Communist Party of India.", "option_3": "यूनियनिस्ट पार्टी ऑफ पंजाब ने\nThe Unionist Party of Punjab", "option_4": "उपर्युक्त सभी ने\nAll of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176143", "question": "निम्नलिखित में किसने 1942 में भारत छोड़ो प्रस्ताव का समर्थन किया था?\nWhich one of the following had supported the Quit India Resolution of 1942.", "option_1": "ए के आजाद\nA.K. Azad", "option_2": "राजेंद्र प्रसाद\nRajendra Prasad", "option_3": "सरदार वल्लभभाई पटेल\nSardar Vallabh Bhai Patel", "option_4": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176144", "question": "1935 में कांग्रेस के मुंबई अधिवेशन में किसके द्वारा भारत छोड़ो प्रस्ताव प्रस्तावित किया गया था?\nBy Whom the ‘Quit India’ Resolution was moved in the Bombay Session of the Congress in the year 1942?", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_2": "नरेंद्र देव\nNarendra Deo", "option_3": "राजेंद्र प्रसाद\nRajendra Prasad", "option_4": "जेबी कृपलानी\nJ.B. Kriplani", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176145", "question": "जब भारतीय राष्ट्रीय कांग्रेस ने भारत छोड़ो आंदोलन प्रस्ताव पारित किया, कांग्रेस अध्यक्ष कौन था?\nWho was the President of Indian National Congress when it passed the Quit India Resolution?", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_3": "सरदार पटेल\nSardar Patel", "option_4": "पंडित जवाहरलाल नेहरू\nPt. Jawahar Lal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176146", "question": "निम्नलिखित में से कौन भारतीय राष्ट्रीय कांग्रेस का लगातार 6 वर्षों तक अध्यक्ष था?\nWho of the following was the President of Indian National Congress for Consecutive Six years?", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_2": "दादा भाई नौरोजी\nDada Bhai Naoroji", "option_3": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_4": "गोपाल कृष्ण गोखले\nGopal Krishna Gokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176147", "question": "भारत छोड़ो आंदोलन के समय निम्नलिखित में से किसने कांग्रेसी रेडियो का प्रसारण किया?\nWho among the following is associated with “Congress radio” during the “Quit India“ Movement", "option_1": "अरूणा आसफ अली\nAruna Asaf Ali", "option_2": "जयप्रकाश नारायण\nJai Prakash Narayan", "option_3": "उषा मेहता\nUsha Mehta", "option_4": "उपरोक्त में से कोई नहीं\nNone of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176148", "question": "निम्न में से कौन एक कांग्रेस रेडियो पर भारत छोड़ो आंदोलन की अवधि में नियमित रूप से कार्यक्रम प्रसारित करता था?\nWho among the following made regular broadcasted on Congress Radio operated during Quit India Movement?", "option_1": "जयप्रकाश नारायण\nJaya Prakash Narayan", "option_2": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_3": "राम मनोहर लोहिया\nRam Manohar Lohia", "option_4": "सुचेता कृपलानी\nSucheta Kriplani", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176149", "question": "अमेरिकी पत्रकार जो महात्मा गांधी के भारत छोड़ो आंदोलन के दौरान उनके साथ था, का नाम था\nThe American publicist who was with Mahatma during his “Quit India” Movement was", "option_1": "लूई फिशर\nLouis Fischer", "option_2": "विलियम एल शिवेर\nWilliam L. Shiver", "option_3": "वेब मिलर\nWeb Miller", "option_4": "नेगली फ़र्सन\nNegley Farson", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176150", "question": "महात्मा गांधी का जीवनीकार लूई फिशर था\nLouis Fischer was the biographer of Mahatma Gandhi, he was", "option_1": "एक अमेरिकी पत्रकार\nAn American journalist", "option_2": "एक ब्रिटिश पत्रकार\nA British Journalist", "option_3": "एक फ्रांसीसी पत्रकार\nA France Journalist", "option_4": "एक जर्मन पत्रकार\nA German Journalist", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176151", "question": "महात्मा गांधी के जीवनीकार लूई फिशर सम्बंधित थे\nLouis Fischer was the biographer of Mahatma Gandhi, was associated with the movement of", "option_1": "सविनय अवज्ञा आंदोलन से\nCivil Disobedience", "option_2": "वैयक्तिक सत्याग्रह से\nIndividual Satyagraha", "option_3": "असहयोग आंदोलन से\nNon-Cooperation", "option_4": "भारत छोड़ो आंदोलन से\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176152", "question": "निम्नलिखित पत्रकारों में से कौन महात्मा गांधी का जीवनीकार है?\nWho among the following journalist is the biographer of Mahatma Gandhi?", "option_1": "लूई फिशर\nLouis Fischer", "option_2": "रिचर्ड ग्रेग\nRichard Gregg", "option_3": "वेब मिलर\nWeb Miller", "option_4": "उपरोक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176153", "question": "भारत छोड़ो आंदोलन के संदर्भ में महात्मा गांधी को कहां बंदी बनाया गया?\nWhere was Mahatma Gandhi arrested in connection with Quit India Movement?", "option_1": "बॉम्बे में\nBombay", "option_2": "मद्रास में\nMadras", "option_3": "कोलकाता में\nCalcutta", "option_4": "नई दिल्ली में\nNew Delhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176154", "question": "निम्नलिखित नेताओं में से किसने भारत छोड़ो आंदोलन के दौरान जेल से फरार होकर भूमिगत गतिविधियों को संगठित किया था?\nWho among the following leaders had secretly escaped from the jail and organized underground activities during Quit India Movement?", "option_1": "जे बी कृपलानी ने\nJB Kriplani", "option_2": "राम मनोहर लोहिया ने\nRam Prakash Lohia", "option_3": "अच्युत पटवर्धन ने\nAchyut Patwardhan", "option_4": "जयप्रकाश नारायण ने\nJai Prakash Narayan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176155", "question": "नीचे दिए गए कथनों पर विचार करें एवं सही उत्तर नीचे के कूट से चयन करें\nकथन (A) – भारत छोड़ो आंदोलन के परिणाम स्वरूप अंग्रेज और मुसलमान कांग्रेस के प्रति समान घृणा के कारण एक-दूसरे के नजदीक आ गए\nकारण (R) – जिन्ना ने ब्रिटिश सरकार के पक्के सहयोगी की तरह कार्य किया और मुसलमानों को 1942 के कांग्रेस आंदोलन से दूर रहने के लिए कहा\nConsider the statements given below and select the correct answer from the code given below\nAssertion (A): As a result of Quit India Movement British and Muslims came closer to each other due to similar hatred against congress.\nReason (R): Jinnah had worked as staunch ally of the British Government and asked the Muslims to stay away from Congress’s Movement of 1942.\nCode", "option_1": "A तथा R दोनों सही है तथा R, A की सही व्याख्या करता है\nA and R are Individually true and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R, A की सही व्याख्या नहीं करता है।\nA and R are Individually true and R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is true but R is false.", "option_4": "A गलत है परन्तु R सही है\nA is false but R is true", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176156", "question": "स्वतंत्रता संग्राम के दौरान अरूणा आसफ अली किस भूमिगत क्रियाकलाप की प्रमुख महिला संगठक थी\n1451. During the freedom struggle, Aruna Asaf Ali was a major organizer of underground activities in", "option_1": "सविनय अवज्ञा आंदोलन\nCivil Disobedience Movement", "option_2": "असहयोग आंदोलन\nNon-Cooperation Movement", "option_3": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_4": "स्वदेशी आंदोलन\nSwadeshi Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176157", "question": "निम्नलिखित में से किस आंदोलन के साथ अरूणा आसफ अली जुडी हैं\nWith which one of the following Movements is Aruna Asaf Ali associated?", "option_1": "असहयोग आंदोलन\nNon- Cooperation Movement", "option_2": "सविनय अवज्ञा आंदोलन\nCivil Disobedience Movement", "option_3": "वैयक्तिक सत्याग्रह\nIndividual Satyagraha", "option_4": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176158", "question": "नीचे कुछ स्थानों की सूची दी गई है उनका नामोल्लेख कीजिए, जहां भारत छोड़ो आंदोलन में समांतर सरकारों की स्थापना की गई थी\nसूची के नीचे दिए गए कूट से अपना उत्तर चुनिए\n1. बलिया\n2. सतारा\n3. हजारीबाग\n4. मेरठ\n5. आगरा\nकूट\nGiven below is a list of places. Name those where parallel Governments were established during ‘Quit India Movement‘.\nSelect your answer from the code given below the list\nBalia\nSatara\nHazaribagh\nMeerut\nAgra\nCode", "option_1": "1, 2", "option_2": "1, 2, 3", "option_3": "2, 3, 5", "option_4": "1, 3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176159", "question": "निम्नलिखित में से किस वर्ष बंगाल के मिदनापुर जिले में जातिया सरकार की स्थापना हुई थी?\nIn which of the following years the Jatiya Sarkar was formed in the Midnapur district of Bengal?", "option_1": "1939", "option_2": "1940", "option_3": "1941", "option_4": "1942", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176160", "question": "भारत छोड़ो आंदोलन के दौरान उत्तर प्रदेश के निम्नलिखित जिलों में से किसमें समानांतर सरकार की स्थापना की गई थी\nIn which of the following district of Uttar Pradesh, parallel Government was established during Quit India Movement?", "option_1": "इलाहाबाद\nAllahabad", "option_2": "लखनऊ\nLucknow", "option_3": "बलिया\nBallia", "option_4": "फैजाबाद\nFaizabad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176161", "question": "कथन (A) – भारत छोड़ो आंदोलन भारतीय राष्ट्रीय आंदोलन की पराकाष्ठा थी\nकारण (R) – भारत छोड़ो आंदोलन के पश्चात शक्ति हस्तांतरण की प्रक्रिया की खोज समय का तकाजा थी\nनीचे दिए गए कूट से सही उत्तर का चयन करें\nकूट\nAssertion (A): The Quit India Movement marked the culmination of Indian National Movement.\nReason (R): After the Quit India Movement it was a need of time to find a suitable mechanism for transfer of power.\nSelect the correct answer from the code given below\nCode", "option_1": "A तथा R दोनों सही हैं तथा R, A की सही व्याख्या करता है\nBoth A and R are True and R is the correct explanation of A.", "option_2": "A तथा R दोनों सही हैं तथा R, A की सही व्याख्या नहीं करता है।\nBoth A and R are True and R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is true but R is false", "option_4": "A गलत है परन्तु R सही है\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176162", "question": "नेताजी सुभाष चंद्र बोस का जन्म जिस नगर में हुआ था वह है\nNetaji Subhash Chandra Bose was born in the city of", "option_1": "कटक\nCuttack", "option_2": "कोलकाता\nCalcutta", "option_3": "मिदनापुर\nMidnapore", "option_4": "मुर्शिदाबाद\nMurshidabad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176163", "question": "सुभाष चंद्र बोस ने फॉरवर्ड ब्लॉक की स्थापना किस वर्ष की थी\nSubhash Chandra Bose had founded \"Forward Block\" in the year", "option_1": "1936 में\n1936 AD", "option_2": "1937 में\n1937 AD", "option_3": "1938 में\n1938 AD", "option_4": "1939 में\n1939 AD", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176164", "question": "आजाद हिंद फौज का विचार किसने सुझाया\nWho first mooted the idea of the Indian National Army", "option_1": "मोहन सिंह\nMohan Singh", "option_2": "निरंजन सिंह गिल\nNiranjan Singh Gill", "option_3": "शाहनवाज\nShahnawaj", "option_4": "सुभाष चंद्र बोस\nSubhash Chandra Bose.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176165", "question": "भारतीय राष्ट्रीय सेना की स्थापना किस वर्ष में हुई\nIn Which year was the Indian National Army founded", "option_1": "1940", "option_2": "1941", "option_3": "1942", "option_4": "1943", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176166", "question": "आजाद हिंद फौज का प्रथम सेनापति था\nThe First Commander of “Azad Hind Fauj” was", "option_1": "मोहन सिंह\nMohan Singh", "option_2": "प्रीतम सिंह\nPritam Singh", "option_3": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_4": "शाहनवाज खा\nShahnawaj Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176167", "question": "सुभाष चंद्र बोस ने स्वतंत्र भारत की अंतरिम सरकार की स्थापना की घोषणा की थी\nSubhash Chandra Bose announced the establishment of Provisional Government of Free India on", "option_1": "21 अक्टूबर 1943 को\n21st October 1943", "option_2": "22 अक्टूबर 1943 को\n22nd October 1943", "option_3": "23 अक्टूबर 1943 को\n23rd October 1943", "option_4": "24 अक्टूबर 1943 को\n24th October 1943", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176168", "question": "किस भारतीय क्रांतिकारी ने सुभाष चंद्र बोस को इंडियन\nनेशनल आर्मी के गठन में सक्रिय सहयोग दिया था\nWhich Indian revolutionary helped Subhash Chandra Bose in the establishment of Azad Hind Fauj?", "option_1": "बटुकेश्वर दत्त\nBatukeshwar Dutt", "option_2": "रासबिहारी बोस\nRas Bihari Bose", "option_3": "राम प्रसाद बिस्मिल\nRam Prasad Bismil", "option_4": "सूर्य सेन\nSuryasen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176169", "question": "इनमें से किसने रानी लक्ष्मीबाई रेजिमेंट की स्थापना की?\nWho among the following established Rani Laxmibai Regiment?", "option_1": "रासबिहारी बोस\nRash Bihari Bose", "option_2": "वल्लभभाई पटेल\nVallabh Bhai Patel", "option_3": "लक्ष्मी स्वामीनाथन\nLakshmi Swaminathan", "option_4": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176170", "question": "निम्नलिखित में से किस एक ने सुभाष चंद्र बोस को देश नायक कहा था?\nWho among the following called Subhash Chandra Bose as ‘Desh Nayak’?", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "राम मनोहर लोहिया\nMahatma Gandhi", "option_3": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_4": "सरदार वल्लभभाई पटेल\nSardar Vallabh Bhai Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176171", "question": "जय हिंद किसका नारा था\nWho gave the slogan Jai Hind?", "option_1": "जवाहरलाल नेहरू\nJL Nehru", "option_2": "सुभाष चंद्र बोस\nSC Bose", "option_3": "भगत सिंह\nBhagat Singh", "option_4": "बी जी तिलक\nBG Tilak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176172", "question": "आजाद हिंद फौज दिवस किस तिथि को मनाया गया था?\nThe ‘Azad Hind Fauj Day’ was observed on", "option_1": "12 नवंबर 1945 को\n12 November 1945", "option_2": "11 नवंबर 1945 को\n11 November 1945", "option_3": "5 नवंबर 1945 को\n5 November 1945", "option_4": "10 नवंबर 1945 को\n10 November 1945", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176173", "question": "आजाद हिंद फौज के किस सैनिक को 7 वर्ष के कारावास का दंड दिया गया था?\nWhich soldier of Azad Hind Fauj was sentenced to seven year imprisonment?", "option_1": "अरूणा आसफ अली\nAruna Asaf Ali", "option_2": "शाहनवाज\nShahnawaj", "option_3": "राशिद अली\nRashid Ali", "option_4": "रासबिहारी बोस\nRas Bihari Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176174", "question": "निम्नलिखित में से किसने 1945 में आजाद हिंद फौज की ओर से लाल किले के मुकदमे में पैरवी कर रहे वकीलों के समूह की अध्यक्षता की?\nWho among the following had presided the group of advocates to argue the case on behalf of The Indian National Army in 1945 in the Red Fort trials?", "option_1": "भूलाभाई देसाई\nBhulabhai Desai", "option_2": "कैलाश नाथ काटजू\nKailash Nath Katju", "option_3": "सर तेज बहादुर सप्रू\nSir Tej Bahadur Sapru", "option_4": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176175", "question": "दिल्ली के लाल किले में प्रसिद्ध आजाद हिंद फौज पर अभियोग चलाया गया\nThe famous INA trials took place in the Red Fort, Delhi in", "option_1": "1945", "option_2": "1946", "option_3": "1944", "option_4": "1947", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176176", "question": "आजाद हिंद फौज के अधिकारियों के उनके लाल किले में चल रहे मुकदमे में उनके पक्ष से निम्नलिखित में से किसने वकालत की थी?\nWho among the following has pleaded on the side of the Indian National Army officers in their Red Fort trial?", "option_1": "सी आर दास\nCR Das", "option_2": "मोतीलाल नेहरू\nMotilal Nehru", "option_3": "एम ए जिन्ना\nMA Jinnah", "option_4": "भूलाभाई देसाई, तेज बहादुर सप्रू, के.एन. काटजू और जवाहरलाल नेहरू\nBhulabhai Desai, Tej Bahadur Sapru, K.N Katju and Jawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176177", "question": "वर्ष 1945 में आजाद हिंद फौज के लाल किले में दिल्ली के मुकदमे की पैरवी निम्नलिखित में से किसने नहीं की थी?\nWho among the following had not advocated in INA Red Fort Trial in 1945?", "option_1": "भूलाभाई देसाई\nBhulabhai Desai", "option_2": "पंडित जवाहरलाल नेहरू\nPandit Jawaharlal Nehru", "option_3": "सरदार बल्लभ भाई पटेल\nSardar Vallabh Bhai Patel", "option_4": "डॉ कैलाश नाथ काटजू\nDr Kailash Nath katju", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176178", "question": "1946 के कैबिनेट मिशन का नेतृत्व किया गया था\nThe Cabinet Mission of 1946 was led by", "option_1": "सर पैथिक लोरेंस द्वारा\nSir Pethick Lawrence", "option_2": "लार्ड लिनलिथगो द्वारा\nLord Linlithgow", "option_3": "लॉर्ड वेवल द्वारा\nLord Wavell", "option_4": "सर जॉन साइमन द्वारा\nSir John Simon", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176179", "question": "निम्न में से किस एक ने भारत के लिए त्रिस्तरीय शासन व्यवस्था का प्रस्ताव किया था?\nWho arrived India, in 1946 after Second World War?", "option_1": "क्रिप्स मिशन\nCripps Mission", "option_2": "कैबिनेट मिशन\nCabinet Mission", "option_3": "वेवेल योजना\nWavell Mission", "option_4": "साइमन कमीशन\nSimon Commission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176180", "question": "निम्न में से किस एक ने भारत के लिए त्रिस्तरीय शासन व्यवस्था का प्रस्ताव किया था?\nWhich one of the following had proposed a three-tire polity for India", "option_1": "नेहरू समिति ने\nNehru Committee", "option_2": "साइमन कमीशन ने\nSimon Commission", "option_3": "क्रिप्स मिशन ने\nCrips Mission", "option_4": "कैबिनेट मिशन ने\nCabinet Mission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176181", "question": "निम्न में से किस एक ने भारत के लिए त्रिस्तरीय शासन व्यवस्था का प्रस्ताव किया था?\nWho arrived India, in 1946 after Second World War?", "option_1": "क्रिप्स मिशन\nCripps Mission", "option_2": "कैबिनेट मिशन\nCabinet Mission", "option_3": "वेवेल योजना\nWavell Mission", "option_4": "साइमन कमीशन\nSimon Commission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176182", "question": "निम्न में से किस एक ने भारत के लिए त्रिस्तरीय शासन व्यवस्था का प्रस्ताव किया था?\nWhich one of the following had proposed a three-tire polity for India", "option_1": "नेहरू समिति ने\nNehru Committee", "option_2": "साइमन कमीशन ने\nSimon Commission", "option_3": "क्रिप्स मिशन ने\nCrips Mission", "option_4": "कैबिनेट मिशन ने\nCabinet Mission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176183", "question": "1946 का कैबिनेट मिशन 3 कैबिनेट मंत्रियों से गठित था! निम्नलिखित में से कौन इसका सदस्य नहीं था.?\nCabinet Mission,1946 comprised of three cabinet ministers. Who among the following was not its member?", "option_1": "सर पैथिक लोरेंस\nLord Pethick Lawrence", "option_2": "ए वी अलेक्जेंडर\nAV Alexander", "option_3": "सर स्टैफ़ोर्ड क्रिप्स\nSir Stafford Crips", "option_4": "लार्ड एमरी\nLord Emery", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176184", "question": "निम्नलिखित में से कौन एक कैबिनेट मिशन का सदस्य नहीं था?\nWho among the following was not a member of the Cabinet Mission?", "option_1": "पैथिक लोरेंस\nPethick Lawrence", "option_2": "जॉन साइमन\nJohn Simon", "option_3": "स्टैनफोर्ड क्रिप्स\nStafford Cripps", "option_4": "ए वी अलेक्सेंडर\nAV Alexander.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176185", "question": "इन व्यक्तियों में से कैबिनेट मिशन का सदस्य नहीं था?\nWhich of the following was not a member of Cabinet Mission?", "option_1": "विलियम वुड\nWilliam Wood", "option_2": "पैथिक लोरेंस\nPethick Lawrence", "option_3": "स्टैफ़ोर्ड क्रिप्स\nSir Stafford Crips", "option_4": "ए वी अलेक्सेंडर\nAV Alexander", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176186", "question": "नीचे दो कथन दिए गए हैं जिनमें एक को कथन (A) तथा दूसरे का कारण (R) कहा गया है\nकथन (A) – 1946 में मुस्लिम लीग ने केबिनेट मिशन प्लान के लिए दी गई अपनी स्वीकृति वापस ले ली थी।\nकारण (R) – 1946 में गठित अंतरिम सरकार में मुस्लिम लीग शामिल हुई थी।\nनीचे दिए कुटों में से सही उत्तर चुनिए\nGiven below are two statements, one is labelled as\nAssertion (A) – in 1946, the Muslims League withdrew its acceptance of the cabinet Mission Plan.\nReason (R) – The Muslims League joined the interim government formed in 1946.\nSelect the correct answer from the code given below", "option_1": "A तथा R दोनों सही है तथा R, A की सही व्याख्या है।\nBoth A and R are true and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R, A की सही व्याख्या नहीं है।\nBoth A and R are true and R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है।\nA is true but R is False", "option_4": "A गलत है परन्तु A सही है।\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176187", "question": "कांग्रेस के निम्नलिखित नेताओं में से कौन कैबिनेट मिशन योजना के पक्ष में पूरी तरह से था?\nWhich one of the following leaders of the Congress was totally in favour of Cabinet Mission Plan?", "option_1": "महात्मा गाँधी\nMahatma Gandhi", "option_2": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_3": "सरदार पटेल\nSardar Patel", "option_4": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176188", "question": "वैदिक कालीन प्रशासन में भागदुह' कौन अधिकारी था?\nWho was 'Bhagaduh' officer in the Vedic period administration?", "option_1": "जुआ विभाग का प्रधान अधिकारी\nPrincipal Officer of Gambling Department", "option_2": "राजस्व कर जमा करने वाला\nRevenue tax collector", "option_3": "समाचार पहुंचाने वाला दूत\nMessenger delivering news", "option_4": "जंगलों का प्रधान अधिकारी\nPrincipal Officer of Forests", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176189", "question": "निम्नलिखित पेशवाओं के शासन काल पर विचार कीजिए तथा उन्हें कालक्रमानुसार व्यवस्थित कीजिए\nI. बालाजी विश्वनाथ\nII. बाजीराव ।\nIII. नारायण राव\nIV. माधव राव\nनीचे दिए गए कूट से सही उत्तर चुनिए\nकूट\nConsider the reign of following Peshwas and arrange them in chronological order\nI. Balaji Viswanath\nII. Bajirao I\nIII. Narayan Rao\nIV. Madhav Rao I\nSelect the correct answer using the code given, below\nCode", "option_1": "I, II, IV, III", "option_2": "II, I, IV, III", "option_3": "I, II, III, IV", "option_4": "I, III, II, IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176190", "question": "संविधान सभा जिसने भारतीय संविधान का निर्माण किया, का गठन किया गया था\nThe Constituent Assembly that Framed India’s constitution was set up", "option_1": "इंडियन इंडिपेंडेंस एक्ट के अंतर्गत\nUnder the Indian Independence Act", "option_2": "गवर्नमेंट ऑफ इंडिया एक्ट 1935 के अंतर्गत\nUnder the Government Of India Act,1935", "option_3": "महारानी की घोषणा के अंतर्गत\nBy the Queen’s Proclamation.", "option_4": "कैबिनेट मिशन प्लान के अंतर्गत\nUnder the Cabinet Mission Plan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176191", "question": "निम्नलिखित में से किसे एक ने भारत के लिए संविधान सभा का विचार दिया?\nWhich one of the following gave the Idea of Constituent Assembly for India?", "option_1": "साइमन कमीशन\nSimon Commission", "option_2": "राजाजी फॉर्मूला\nRajaji Formula", "option_3": "कैबिनेट मिशन योजना\nCabinet Mission Plan", "option_4": "वेवेल योजना\nWavell Plan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176192", "question": "कैबिनेट मिशन योजना के अंतर्गत संविधान निर्मात्री परिषद में प्रत्येक प्रांत को आवंटित संख्या निर्धारित करने के लिए एक प्रतिनिधि कितनी जनसंख्या के अनुपात में था?\nUnder the Cabinet Mission Plan, the Total number of seats allotted to each province in the constituent Assembly was roughly in the ratio of one representative to the population of", "option_1": "8 लाख व्यक्ति\n8 lakh persons", "option_2": "10 लाख व्यक्ति\n10 lakh persons", "option_3": "11 लाख व्यक्ति\n11 lakh persons", "option_4": "12 लाख व्यक्ति\n12 lakh persons", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176193", "question": "संविधान सभा का पहला सत्र हुआ था?\nThe first session of the Constituent Assembly was held on", "option_1": "16 अगस्त 1947\n16th August 1947", "option_2": "26 जनवरी 1948\n26th January 1948", "option_3": "9 दिसंबर 1946\n9th December 1946", "option_4": "26 नवंबर 1946\n26th November 1946.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176194", "question": "इनमें से कौन भारतीय संविधान सभा का अध्यक्ष था?\nWho among the following was the president of the Indian Constituent Assembly?", "option_1": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_2": "पंडित जवाहरलाल नेहरू\nPt Jawahar Lal Nehru", "option_3": "सरदार पटेल\nSardar Patel", "option_4": "डॉ बी. आर अंबेडकर\nDr. B.R. Ambedkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176195", "question": "भारतीय उपनिवेश के लिए प्रभुसत्ता संपन्न संविधान सभा के प्रथम अध्यक्ष थे\nThe First President of the Sovereign Constituent assembly for the Dominion of India was", "option_1": "सी राजगोपालाचारी\nC. Rajagopalachari", "option_2": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_3": "राजेंद्र प्रसाद\nRajendra Prasad", "option_4": "डॉ बी. आर अंबेडकर\nDr. B.R. Ambedkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176196", "question": "पंडित जवाहरलाल नेहरू के नेतृत्व में अंतरिम सरकार का गठन हुआ था?\nIn the leadership pf Pt. Jawaharlal Nehru interim Government formed in", "option_1": "जुलाई 1946 में\nJuly 1946", "option_2": "अगस्त 1946 में\nAugust 1946", "option_3": "सितंबर 1946 में\nSeptember 1946", "option_4": "अक्टूबर 1946 में\nOctober 1946", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176197", "question": "अंतरिम सरकार 1946 में रेल मंत्रालय का कार्य कौन देखता था\nIn the Interim Government who held the Railways Portfolio?", "option_1": "बलदेव सिंह\nBaldev Singh", "option_2": "टी टी चुंद्रीगर\nTT Chundrigar", "option_3": "आसफ अली\nAsaf Ali", "option_4": "अब्दुल रब निस्तार\nAbdul Rab Nishtar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176198", "question": "निम्नलिखित में से कौन नेहरू के अंतरिम सरकार 1946 में वित्त मंत्री था\nWho among the following was the Finance minister in Nehru’s interim Government in 1946?", "option_1": "फजलुल हक़\nFazlul Haq", "option_2": "खिज्र हयात खां\nKhizr Hayat Khan", "option_3": "लियाक़त अली खां\nLiaqat Ali Khan", "option_4": "गजनफर अली खां\nGhaznafar Ali Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176199", "question": "निम्नलिखित में से कौन अंतरिम सरकार का सदस्य नहीं था\nWho among the following was not member of interim cabinet?", "option_1": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_2": "बलदेव सिंह\nBaldev Singh", "option_3": "अली जहीर\nAli Zaher", "option_4": "बी. आर अंबेडकर\nBR Ambedkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176200", "question": "निम्नलिखित में से कौन सितंबर 2, 1946 को गठित अंतरिम सरकार में मंत्री नहीं थे?\nWho among the following was not minister in interim Government formed on 2nd September 1946?", "option_1": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_2": "लियाकत अली खान\nLiyaqat Ali Khan", "option_3": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_4": "डॉ राजेंद्र प्रसाद\nDr Rajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176201", "question": "निम्नलिखित में से कौन सी तिथि मुस्लिम लीग ने ‘सीधी कार्यवाही दिवस’ हेतु सुनिश्चित की थी\nMuslim League observed the ‘Direct Action Day ‘ on", "option_1": "13 अगस्त 1946\n13 August 1946", "option_2": "14 अगस्त 1946\n14 August 1946", "option_3": "15 अगस्त 1946\n15 August 1946", "option_4": "16 अगस्त 1946\n16 August 1946", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176202", "question": "जब भारत को स्वतंत्रता प्राप्त हुई थी “यूके” में निम्न में से किस एक पार्टी की सत्ता थी?\nWhich one of the following parties was in power in UK when India got independence?", "option_1": "कंजरवेटिव पार्टी\nConservative Party", "option_2": "लेबर पार्टी\nLabour Party", "option_3": "लिबरल पार्टी\nLiberal Party", "option_4": "सोशलिस्ट पार्टी\nSocialist Party", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176203", "question": "कौन सी योजना भारतीय स्वतंत्रता का आधार बनी\nWhich plan became the platform of Indian Independence?", "option_1": "क्रिप्स मिशन\nCripps Plan", "option_2": "वेवेल योजना\nWavell Plan", "option_3": "माउंटबेटन योजना\nMountbatten Plan", "option_4": "इनमें से कोई नहीं\nNone of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176204", "question": "माउंटबेटन योजना आधार बनी\nThe Mountbatten Plan became the basis for", "option_1": "ब्रिटिश शासन की निरंतरता की\nContinuity of British Rule.", "option_2": "सत्ता के हस्तांतरण की\nTransfer of power", "option_3": "देश के विभाजन की\nPartition of the country", "option_4": "सांप्रदायिक समस्याओं के समाधान की\nSolution of communal problems", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176205", "question": "भारतीय स्वतंत्रता अधिनियम ब्रिटिश संसद द्वारा पारित किया गया\nThe British Parliament passed the Indian Independence Act in", "option_1": "जनवरी 1947\nJanuary 1947", "option_2": "जुलाई 1947\nJuly 1947", "option_3": "अगस्त 1947\nAugust 1947", "option_4": "अगस्त 1946\nAugust 1946", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

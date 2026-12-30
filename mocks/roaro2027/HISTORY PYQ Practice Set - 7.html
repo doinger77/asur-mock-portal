@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "HISTORY PYQ Practice Set - 7";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "175606", "question": "निम्नलिखित में से किन ब्रिटिश अधिकारियों ने लखनऊ में अपना जीवन खोया था?\n1. जनरल जॉन निकलसन\n2. जनरल नील\n3. मेजर जनरल हैवलॉक\n4. सर हेनरी लॉरेंस\nनिम्नलिखित कूट की सहायता से सही उत्तर चुनिए\nWhich of the following British officers lost their lives at Lucknow?\nGeneral John Nicholson\nGeneral Neil\nMajor Havlock\nSir hennery Lawrence\nSelect the correct answer from the code given below", "option_1": "1, 2, 3", "option_2": "1, 3, 4", "option_3": "2, 3, 4", "option_4": "उपरोक्त सभी", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175607", "question": "विचार कीजिए\nकथन (क): 1857 में प्रथम स्वतंत्रता संग्राम ब्रिटिश सरकार से स्वतंत्रता प्राप्त करने में असफल रहा\nकारण (का): बहादुर शाह जफर के नेतृत्व को जन सहयोग नहीं मिला था और अधिकांश महत्वपूर्ण रियासतों के शासक उनका साथ देने में कतरा गए\nनीचे दिए गए कोड में सही उत्तर चुनिए\nConsider\nAssertion (A): The first war of independence in 1857 failed to secure freedom from the British Government\nReason (R): The leadership of Bahadur Shah Zafar did not have popular support and most of the Indian rulers of important State shield away from the struggle.\nSelect the correct answer from the code given below", "option_1": "क और का दोनों सत्य हैं और (का), (क) का सही स्पष्टीकरण है!\nBoth A and R are true and R is correct explanation of A.", "option_2": "क और का दोनों सत्य हैं और (का), (क) का सही स्पष्टीकरण नहीं है।\nBoth A and R are true and R is not correct explanation of A.", "option_3": "क सत्य है और का असत्य है\nA is true and R is false", "option_4": "क असत्य है और का सत्य है\nA is false and R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175608", "question": "1857 के संग्राम को प्रथम स्वतंत्रता संग्राम का नाम किसने दिया?\nWho termed the uprising of 1857 as the first war of independence?", "option_1": "वी ए स्मिथ\nV.A. Smith", "option_2": "पी. ई. रॉबर्ट्स\nP.E. Roberts", "option_3": "वी. डी सावरकर\nV.D. Savarkar", "option_4": "उपर्युक्त सभी\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175609", "question": "भारतीय स्वधीनता आंदोलन का सरकारी इतिहासकार था\nOfficials historian of Freedom struggle was", "option_1": "आर. सी. मजूमदार\nR.C. Mazumdar", "option_2": "ताराचंद्र\nTarachandra", "option_3": "वी. डी सावरकर\nV.D. Savarkar", "option_4": "एस एन सेन\nS.N. Sen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175610", "question": "भारतीय भाषा में 1857 के विप्लव के कारणो पर लिखने वाला प्रथम भारतीय था", "option_1": "सैय्यद अहमद खान\nSyed Ahmed Khan", "option_2": "वी. डी. सावरकर\nV.D. Savarkar", "option_3": "बंकिम चंद्र चटर्जी\nBankim Chandra Chatterjee", "option_4": "उपरोक्त में से कोई नहीं\nNone of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175611", "question": "1924 में संयुक्त प्रांत (वर्तमान उत्तर प्रदेश) के किस शहर में सम्पूर्ण भारत से क्रांतिकारियों की बैठक बुलाई गई थी?\nIn which city of United Provinces (presently Uttar Pradesh) a meeting of the revolutionaries from all parts of India was called in 1924?", "option_1": "कानपुर\nKanpur", "option_2": "मेरठ\nMeerut", "option_3": "बरेली\nBareilly", "option_4": "लखनऊ\nLucknow", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175612", "question": "किसने लिखा था, “इस निर्णय से इनकार करना कठिन है कि तथाकथित 1857 का प्रथम राष्ट्रीय स्वतंत्रता संग्राम ना तो प्रथम था न राष्ट्रीय था और ना ही स्वतंत्रता संग्राम था\"?\nWho wrote,\"It is difficult to avoid the conclusion that the so called first National War of Independence of 1857 is neither first nor National, nor a war of independence”?", "option_1": "आर. सी. मजूमदार\nR. C. Majumdar", "option_2": "सैय्यद अहमद\nSyed Ahmad", "option_3": "रॉबर्ट्स\nRoberts", "option_4": "कूपलैण्ड\nCoupland", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175613", "question": "1857 की क्रांति के बारे में निम्नलिखित में से कौन सी एक अवधारणा सही है\nWhich of the following conceptions is true about the Revolt of 1857?", "option_1": "भारतीय इतिहासकारों ने इसे भारतीय विद्रोह के रूप में वर्णित किया है।\nIndian Historians have described it as an Indian mutiny.", "option_2": "ब्रिटिश इतिहासकारों ने इसे स्वाधीनता का संग्राम कहा है।\nBritish Historians have described it as a war of independence.", "option_3": "इसने भारत में ईस्ट इंडिया कंपनी की शासन प्रणाली को मृत प्राय बना दिया।\nIt gave a death blow to the system of East Indian Company", "option_4": "यह क्रांति भारत में प्रशासनिक तंत्र को सुधारने हेतु की गई।\nIt was for the improvement of the administrative machinery in India.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175614", "question": "साम्राज्ञी विक्टोरिया ने 1858 की घोषणा में भारतीयों को बहुत सी चीजें दिए जाने का आश्वासन दिया था निम्न आश्वासनों में से कौन सा ब्रिटिश शासन ने पूरा किया था\nIndians were assured of many things in the declaration by Queen Victoria in 1858. Which among the following assurance was fulfilled by the British Government", "option_1": "रियासतों को हड़पने की नीति समाप्त कर दी जाएगी।\nPolicy of annexation will be abandoned.", "option_2": "देशी रजवाड़ों की यथा स्थिति बनाए रखी जाएगी।\nStatus quo of the native rulers would be maintained.", "option_3": "भारतीय एवं यूरोपियन सभी प्रजा को समान व्यवहार मिलेगा।\nEqual treatment would be given to all subjects, Indians and Europeans.", "option_4": "भारतीयों के सामाजिक एवं धार्मिक विश्वासों में कोई हस्तक्षेप नहीं होगा।\nThere would be no interference in the social and religious beliefs of the Indians.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175615", "question": "नील कृषकों की दुर्दशा पर लिखी गई पुस्तक नील दर्पण के लेखक कौन थे?\nWho is the author of \"Neel Darpan\" a book written on the miserable condition of indigo farmers?", "option_1": "बंकिम चंद्र चटर्जी\nBankim Chandra Chatterji", "option_2": "दीनबंधु मित्र\nDinbandhu Mitra", "option_3": "शरत चंद्र चटर्जी\nSharat Chandra Chatterji", "option_4": "रवींद्रनाथ ठाकुर\nRabindranath Tagore", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175616", "question": "नील दर्पण नाटक का लेखक कौन था?\nWho was the author of the play \"Nil Darpan\"?", "option_1": "तारानाथ बंदोपाध्याय\nTara Nath Bandyopadhyay", "option_2": "तारानाथ घोष\nTara Nath Ghosh", "option_3": "दीनबंधु मित्र\nDinabandhu Mitra", "option_4": "बंकिम चंद्र चटर्जी\nBankim Chandra Chatterjee", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175617", "question": "आनंदमठ उपन्यास की कथावस्तु आधारित है\nThe theme of the Novel Anandmath is based on", "option_1": "चुआर विद्रोह पर\nChur Revolt", "option_2": "सन्यासी विद्रोह पर\nSanyasi Revolt", "option_3": "पालीगर विद्रोह पर\nPoligar Revolt", "option_4": "तालुकदारो के विद्रोह पर\nTalukdar’s Revolt", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175618", "question": "निम्नलिखित में से किसने अपनी कृतियों द्वारा सन्यासी विद्रोह को ख्याति प्रदान की?\nWho among the following made \"Sanyasi rebellion\" famous through his writings?", "option_1": "दीनबंधु मित्र\nDin Bandhu Mitra", "option_2": "बंकिम चंद्र चटर्जी\nBankim Chandra Chatterjee", "option_3": "शिशिर कुमार घोष\nSisir Kumar Ghosh", "option_4": "हरीश चंद्र\nHarish Chandra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175619", "question": "बंकिम चंद्र चटर्जी के प्रसिद्ध उपन्यास आनंदमठ का कथानक आधारित है\nThe theme of Bankim Chandra Chatterjee’s famous novel “Anand Math“ is based on", "option_1": "चुआर विद्रोह पर\nChur revolt", "option_2": "रंगपुर तथा दिनाजपुर के विद्रोह पर\nRangpur and Dinajpur Revolt", "option_3": "विष्णुपुर तथा वीरभूमि में हुए विद्रोह पर\nVishnupur and Veerbhumi Revolt", "option_4": "सन्यासी विद्रोह पर\nSannyasi Revolt", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175620", "question": "19वी शताब्दी के दौरान होने वाले वहाबी आंदोलन का मुख्य केंद्र था?\nChief centre of Wahabi Movements during 19th century was", "option_1": "लाहौर\nLahore", "option_2": "पटना\nPatna", "option_3": "अमृतसर\nAmritsar", "option_4": "पुणे\nPune", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175621", "question": "कूका आंदोलन की नीव पड़ी थी?\nKuka Movement was organized in", "option_1": "बंगाल में\nBengal", "option_2": "बिहार में\nBihar", "option_3": "पंजाब में\nPunjab", "option_4": "महाराष्ट्र में\nMaharashtra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175622", "question": "पागलपंथी विद्रोह वस्तुतः एक विद्रोह था\nThe Pagalpanthi rebellion was indeed a rebellion of", "option_1": "भीलो का\nBhils", "option_2": "गारों का\nGaros", "option_3": "गोंडो का\nGonds", "option_4": "कोलियो का\nKoliyas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175623", "question": "निम्नलिखित में से कौन है फराजी विद्रोह का नेता था?\nWho among the following was the leader of the Farazi rebellion?", "option_1": "आगा मोहम्मद रजा\nAga Muhammad Raza", "option_2": "दादू मियां\nDudu Miyan", "option_3": "शमशेर गाजी\nShamsher Gazi", "option_4": "वजीर अली\nWazir Ali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175624", "question": "वेलू थंपी ने अंग्रेजों के विरुद्ध आंदोलन का नेतृत्व किया था\nVelu Thampi led a rebellion against the British in", "option_1": "केरल में\nKerala", "option_2": "महाराष्ट्र में\nMaharashtra", "option_3": "मैसूर में\nMysore", "option_4": "तेलंगाना में\nTelangana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175625", "question": "निम्नलिखित में से कौन-सा स्थान गढ़करी विद्रोह का केंद्र था?\nWhich of the following places was the centre of the Garhakaris rebellion", "option_1": "बिहारशरीफ\nBihar Sharif", "option_2": "कोल्हापुर\nKolhapur", "option_3": "सूरत\nSurat", "option_4": "सिलहट\nSylhet", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175626", "question": "बघेरा विद्रोह कहां हुआ था\nThe Waghera Uprising happened in", "option_1": "सूरत\nSurat", "option_2": "पुणे\nPoona", "option_3": "कालीकट\nCalicut", "option_4": "बड़ौदा\nBaroda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175627", "question": "छोटानागपुर जनजाति विद्रोह कब हुआ था?\nWhen did Chhota nagpur Tribal Revolt occur?", "option_1": "1807-08", "option_2": "1820", "option_3": "1858-59", "option_4": "1889", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175628", "question": "निम्नलिखित में से कौन सी घटना महाराष्ट्र में घटित हुई?\nWhich one of the following uprising occurred in Maharashtra?", "option_1": "भील विद्रोह\nBhil uprising", "option_2": "कोल विद्रोह\nKol Uprising", "option_3": "रंपा विद्रोह\nRampa uprising", "option_4": "संथाल विद्रोह\nSanthal Uprising", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175629", "question": "मुंडा विद्रोह का नेता कौन था?\nWho was the leader of Munda rebellion?", "option_1": "बिरसा\nBirsa", "option_2": "कान्हू\nKanhu", "option_3": "तिलक मांझी\nTilaka Manjhi", "option_4": "सिद्धू\nSiddhu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175630", "question": "हौज विद्रोह हुआ?\nThe Hoz revolt took place during in Santhal in", "option_1": "1620-21", "option_2": "1720-21", "option_3": "1820-21", "option_4": "1920-21", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175631", "question": "1921 का मोपला विद्रोह कहां हुआ था?\nMoplah revolt of 1921 took place in", "option_1": "कश्मीर\nKashmir", "option_2": "बी. एन डब्ल्यू. एफ पी.\nB.N.W.F.P.", "option_3": "केरल\nKerala", "option_4": "असम\nAssam", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175632", "question": "मोपला आंदोलन 1921 कहाँ हुआ था?\nThe Moplah Rebellion of 1921 took place in", "option_1": "तेलंगाना\nTelengana", "option_2": "मालाबार\nMalabar", "option_3": "मराठवाडा\nMarathwada", "option_4": "विदर्भ\nVidarbha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175633", "question": "सूची एक को सूचित दो से सुमेलित कीजिए तथा नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची 1 सूची 2\nA. बैरकपुर विद्रोह 1. जुलाई 1806\nB. बरहामपुर विद्रोह 2. नवंबर 1824\nC. संथाल विद्रोह 3. 1855-56\nD. बेल्लोर विद्रोह 4. फरवरी 1857\nकूट\nMatch List 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nA. Barrackpur Mutiny 1. July 1806\nB. Berhampur Revolt 2. November 1824\nC. Santhal Revolt 3. 1855-56\nD. Vellore Mutiny 4. February 1857\nCode\na b c d", "option_1": "2 4 3 1", "option_2": "2 1 4 3", "option_3": "3 4 2 1", "option_4": "1 2 3 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175634", "question": "निम्नलिखित में से कौन सा सही सुमेलित नहीं है?\nWhich one of the following pairs is not correctly matched?", "option_1": "मुंडा – बिरसा\nMunda - Birsa", "option_2": "संथाल – कान्हू\nSanthal - Kanhu", "option_3": "अहोम – गोमधर कुंवर\nAhom - Gomdhar Kunwar", "option_4": "नायक – ताना भगत\nNayak - Tanha Bhagat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175635", "question": "19 वी सदी के कृषक विद्रोहों को उनसे संबंधित क्षेत्रों के साथ सुमेलित कीजिए\nA. कुकी विद्रोह 1. पंजाब\nB. कूका विद्रोह 2. बंगाल\nC. पावना कृषक विद्रोह 3. बिहार\nD. बिरसा मुंडा विद्रोह 4. त्रिपुरा\nअपना उत्तर दिए गए कूट की सहायता से चुनिए\na b c d\nMatch these former revolts in 19th century with these related areas\nKuki revolts 1. Punjab\nKuka Revolts 2. Bengal\nPabna revolt 3. Bihar\nBirsa Munda revolt 4. Tripura\nChoose right answer from the code\nCode\na b c d", "option_1": "4 2 1 3", "option_2": "2 3 1 4", "option_3": "4 1 3 2", "option_4": "4 1 2 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175636", "question": "भारत में वारेन हैस्टिंग ने 1781 में प्रथम मदरसा कहां स्थापित किया था?\nWhere was the first Madarsa set up by Warren Hastings in India by in 1781?", "option_1": "मद्रास में\nMadras", "option_2": "बम्बई में\nBombay", "option_3": "अलीगढ़ में\nAligarh", "option_4": "कोलकाता में\nCalcutta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175637", "question": "एशियाटिक सोसाइटी ऑफ़ बंगाल के संस्थापक थे?\nThe Asiatic Society of Bengal was founded by", "option_1": "सर विलियम जॉन्स\nSir William Jones", "option_2": "विलकिंस\nWilkins", "option_3": "मैक्स मूलर\nMax Muller", "option_4": "जेम्स प्रिंसेस\nJames Prinsep", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175638", "question": "निम्नलिखित में से किसे पेरिस की रॉयल एशियाटिक सोसाइटी की सदस्यता प्रदान की गई थी?\nWho among the following was offered membership of the Royal Asiatic Society of Paris?", "option_1": "दादाभाई नौरोजी\nDadabhai Naoroji", "option_2": "माइकल मधुसूदन दत्ता\nMichael Madhusudan Dutta", "option_3": "राजा राममोहन राय\nRaja Rammohan Roy", "option_4": "विवेकानंद\nVivekanand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175639", "question": "निम्नलिखित में से किसने कालिदास की प्रसिद्ध रचना शकुंतला का पहली बार अंग्रेजी में अनुवाद किया था?\nWho among the following was the first to translate Kalidas’s famous work ‘Shakuntala‘ into English?", "option_1": "चार्ल्स विलकिंस ने\nCharles Wilkins", "option_2": "हेनरी कोलब्रुक ने\nHenry Colebrooke", "option_3": "योहान वोल्फगांग फॉन गेटे ने\nJohana Wolfgang von Goethe", "option_4": "सर विलियम जोन्स ने\nSir William Jones.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175640", "question": "ब्रिटिश सरकार के किस अधिनियम ने सबसे पहली बार भारत में शिक्षा के लिए 1 लाख रुपये दिए थे?\nWhich Act of British Government granted Rs One lakh for education in India for the first time?", "option_1": "वुड्स डिस्पैच 1854\nWood’s Dispatch 1854", "option_2": "चार्टर अधिनियम 1813\nCharter Act 1813", "option_3": "चार्टर अधिनियम 1853\nCharter Act 1853", "option_4": "भारतीय परिषद अधिनियम 1892\nIndian Council Act 1892", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175641", "question": "हंटर कमीशन की रिपोर्ट में विकास पर विशेष जोर दिया गया\nIn the Hunter Commission reports, special emphasis was laid on the development of", "option_1": "बालिकाओं की शिक्षा को\nGirls education", "option_2": "उच्च शिक्षा को\nHigher education", "option_3": "प्राथमिक शिक्षा को\nPrimary education", "option_4": "तकनीकी शिक्षा को\nTechnical education", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175642", "question": "सैडलर आयोग संबंधित था\nSaddler Commission was related to", "option_1": "न्यायपालिका से\nJudiciary", "option_2": "राजस्व प्रशासन से\nRevenue Administration", "option_3": "शिक्षा से\nEducation", "option_4": "पुलिस प्रशासन से\nPolice Administration", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175643", "question": "लॉर्ड मैकाले संबंधित है\nLord Macaulay was related to", "option_1": "सेना के सुधार से\nMilitary reforms", "option_2": "सती प्रथा की समाप्ति से\nAbolishment of Sati", "option_3": "अंग्रेजी शिक्षा से\nEnglish education", "option_4": "स्थाई बंदोबस्त से\nPermanent settlement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175644", "question": "भारत के शैक्षणिक नेतृत्व में फिल्ट्रेशन थ्योरी के प्रतिपादक थे?\nThe propounder of Filtration Theory in India’s education policy was", "option_1": "चार्ल्स वुड\nCharles Wood", "option_2": "मैकाले\nMacaulay", "option_3": "जे एस मिल\nJ.S. Mill", "option_4": "कार्नवालिस\nCornwallis", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175645", "question": "किसके शासनकाल में भारत में अंग्रेजी शिक्षा आरंभ की गई?\nIn whose reign as English Education introduction in India?", "option_1": "लॉर्ड विलियम केवेंडिश बेंटिक\nLord William Cavendish Bentinck", "option_2": "लार्ड हार्डिंग\nLord Hardinge", "option_3": "लार्ड मिंटो\nLord Minto", "option_4": "लार्ड डलहौज़ी\nLord Dalhousie", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175646", "question": "डेक्कन एजुकेशन सोसाइटी की स्थापना से कौन सम्बंधित था?\nWho was associated with the formation of the Deccan Educational Society?", "option_1": "जस्टिस रानाडे\nJustice Ranade", "option_2": "फिरोज शाह मेहता\nFiroz Shah Mehta", "option_3": "बी. जी. तिलक\nB. G. Tilak", "option_4": "दयानन्द सरस्वती\nDayananda Saraswati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175647", "question": "निम्नलिखित मे सर्वप्रथम किसकी स्थापना हुई थी?\nWhich of the following was established first?", "option_1": "हिंदू कॉलेज कोलकाता\nHindu College, Calcutta", "option_2": "दिल्ली कॉलेज\nDelhi College", "option_3": "मेयो कॉलेज\nMayo College", "option_4": "मुस्लिम एंग्लो ओरिएंटल कॉलेज\nMuslim –Anglo Oriental College", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175648", "question": "निम्नलिखित में से किसने भारतीय विश्विद्यालयों में धार्मिक शिक्षा के लिए प्रबल रूप से वकालत की थी?\nWho one of the following had vigorously advocated for religious education in the Indian Universities?", "option_1": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_2": "स्वामी विवेकानंद\nSwami Vivekanand", "option_3": "महात्मा गाँधी\nMahatma Gandhi", "option_4": "मदन मोहन मालवीय\nMadan Mohan Malviya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175649", "question": "बनारस हिंदू विश्वविद्यालय का शिलान्यास निम्न में से किसने किया था?\nWho was the following laid the foundation stone of Banaras Hindu University", "option_1": "महात्मा गाँधी\nMahatma Gandhi", "option_2": "महाराजा विभूति नारायण सिंह\nMaharaja Vibhuti Narain Singh", "option_3": "लॉर्ड हार्डिंग\nLord Hardinge", "option_4": "एनी बेसेंट\nAnnie Besant", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175650", "question": "निम्नलिखित में से किसे सर्वप्रथम केंद्रीय विश्वविद्यालय घोषित किया गया?\nWhich one of the following was the first to be declared as Central University?", "option_1": "अलीगढ़ मुस्लिम विश्वविद्यालय अलीगढ़\nAligarh Muslims University, Aligarh", "option_2": "डॉ भीमराव अंबेडकर विश्वविद्यालय लखनऊ\nDr. Bhimrao Ambedkar University, Lucknow", "option_3": "बनारस हिंदू विश्वविद्यालय वाराणसी\nBanaras Hindu University of Varanasi", "option_4": "इलाहाबाद विश्वविद्यालय\nUniversity of Allahabad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175651", "question": "भारत का पहला समाचार पत्र था?\nThe first newspaper in India was", "option_1": "बंगाल गजट\nBengal Gazette", "option_2": "हिंदुस्तान टाइम्स\nBengal Gazette", "option_3": "पायनियर\nPioneer", "option_4": "संवाद कौमुदी\nSamvad Kaumudi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175652", "question": "भारत में प्रकाशित पहला समाचार पत्र निम्नलिखित में से कौन सा था?\nWhich among the following was the first newspaper published in India?", "option_1": "द बंगाल गजट\nThe Bengal Gazette", "option_2": "द कोलकाता गजट\nThe Calcutta Times", "option_3": "मद्रास कोरियर\nMadras Courier", "option_4": "बॉम्बे हेराल्ड\nBombay Herald", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175653", "question": "निम्न में से किसने सर्वप्रथम प्रेस सेंसरशिप लागू की थी?\nWho among the following had primarily implemented the Press Censorship?", "option_1": "वेलेजली\nWellesley", "option_2": "हेस्टिंग्स\nHastings", "option_3": "जॉन ऐडम्स\nJohn Adams", "option_4": "डलहौजी\nDalhousie", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175654", "question": "निम्नलिखित में से किसने वर्नाकुलर प्रेस एक्ट का प्रवर्तन किया?\nWho among the following introduced the Vernacular Press Act", "option_1": "लॉर्ड लिटन\nLord Lytton", "option_2": "लॉर्ड रिपन\nLord Ripon", "option_3": "लॉर्ड कर्जन\nLord Curzon", "option_4": "लॉर्ड हेस्टिंग्स\nLord Hastings", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175655", "question": "किस गवर्नर जनरल के समय भारतीय भाषा परिषद अधिनियम समाप्त किया गया?\nUnder whose Governor –General ship was the Vernacular Act repealed?", "option_1": "लॉर्ड रिपन\nLord Ripon", "option_2": "लॉर्ड लिटन\nLord Lytton", "option_3": "लॉर्ड कर्जन\nLord Curzon", "option_4": "लॉर्ड डफरिन\nLord Dufferin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175656", "question": "\"गिजाली\" नामक एक महत्त्वपूर्ण लेखक किसके शासनकाल में था?\n. \"Gizali\" was the eminent writer during the reign of", "option_1": "अकबर\nAkbar", "option_2": "बलबन\nBalban", "option_3": "शाहजहाँ\nShah Jahan", "option_4": "औरंगजेब\nAurangzeb", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175657", "question": "फारसी साप्ताहिक मीरातुल अखबार को प्रकाशित करते थे?\nPersian Weekly ‘Miratul Akbar’ was Published by", "option_1": "लाला लाजपत राय\nLala Lajpat Rai", "option_2": "राजा राममोहन राय\nRaj Ram Mohan Roy", "option_3": "सर सैयद अहमद खान\nSir Syed Ahmad Khan", "option_4": "मौलाना शिबली नोमानी\nMaulana Shibli Nomani", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175658", "question": "हिंदी का पहला समाचार पत्र उदंत मार्तंड (30 मई, 1826) प्रकाशित हुआ था?\nThe First Hindi Newspaper \"Udant Martand\" (30th May 1826) was published from", "option_1": "कोलकाता से\nKolkata", "option_2": "पटना से\nPatna", "option_3": "इलाहाबाद से\nAllahabad", "option_4": "लखनऊ से\nLucknow", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175659", "question": "1880 के दशक में इंडियन मिरर अखबार का प्रकाशन कहां से होता था?\nFrom where the ‘India Mirror’ newspaper was published in 1880?", "option_1": "बम्बई\nBombay", "option_2": "कोलकाता\nCalcutta", "option_3": "मद्रास\nMadras", "option_4": "पांडिचेरी\nPondicherry", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175660", "question": "ग़दर पत्र का प्रथम अंक निम्नलिखित में से किस भाषा में प्रकाशित हुआ?\nIn which of the following languages was the first issue of the journal Ghadar published?", "option_1": "उर्दू\nUrdu", "option_2": "हिंदी\nHindi", "option_3": "अंग्रेजी\nEnglish", "option_4": "मराठी\nMarathi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175661", "question": "गदर पार्टी का पत्र \"गदर\" था\nThe Journal Ghadar of Ghadar party was a", "option_1": "एक मासिक पत्र\nMonthly Journal", "option_2": "एक पाक्षिक पत्र\nFortnightly journal", "option_3": "एक साप्ताहिक पत्र\nWeekly Journal", "option_4": "एक दैनिक पत्र\nDaily Journal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175662", "question": "लोकमान्य बाल गंगाधर तिलक ने भारतीय स्वतंत्रता संग्राम के सेवा के उद्देश्य से कौन सा समाचार पत्र प्रारंभ किया था?\nWhich newspaper was started by Lokmanya Balgangadhar Tilak to serve the cause of India’s freedom struggle?", "option_1": "ग़दर\nGadar", "option_2": "केसरी\nKesari", "option_3": "फ्री हिंदुस्तान\nFree Hindustan", "option_4": "स्वदेश मित्र\nSwadesh Mitra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175663", "question": "क्रांतिकारी काल की निम्नलिखित लोकप्रिय पत्रिकाओ में से कौन अनेक कारणों से कांग्रेस की आलोचना करती थी?\nWhich one of the popular magazines of the revolutionary period criticized the Congress for various reasons?", "option_1": "बंगवासी\nBangawasi", "option_2": "काल\nKaal", "option_3": "केसरी\nKesari", "option_4": "उपर्युक्त सभी\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175664", "question": "निम्नलिखित में से किन समाचार पत्रों ने भारतीय स्वतंत्रता संग्राम के काल में क्रांतिकारी आतंकवाद की वकालत की थी?\n1. संध्या\n2. युगांतर\n3. काल\nनीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर चुनिए\nWhich of the following newspaper advocated revolutionary terrorism during the period of Indian Freedom struggle?\nSandhya\nYugantar\nKaal\nChoose the correct answer from the code given below", "option_1": "1, 2", "option_2": "1, 3", "option_3": "2, 3", "option_4": "1, 2, 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175665", "question": "निम्न अखबारों में से कौन-सा मुख्यतया उदारवादियों के नीति का प्रचारक था?\nWhich of the following papers was essentially the mouthpiece of the policies of liberals?", "option_1": "न्यू इंडिया\nNew India", "option_2": "लीडर\nLeader", "option_3": "यंग इंडिया\nYoung India", "option_4": "फ्री प्रेस जनरल\nFree Press Journal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175666", "question": "निम्नलिखित में से किस भाषा में “दी इंडियन ओपिनियन” पत्र नहीं छापा जाता था?\nWhich one of the following was not language in which ‘Indian opinion’ paper was published?", "option_1": "अंग्रेजी\nEnglish", "option_2": "गुजराती\nGujrati", "option_3": "तमिल\nTamil", "option_4": "उर्दू\nUrdu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175667", "question": "इंडियन ओपिनियन पत्रिका के प्रथम संपादक थे?\nThe first editor of the general ‘Indian Opinion‘ was", "option_1": "एम के गांधी\nM.K. Gandhi", "option_2": "अल्बर्ट वेस्ट\nAlbert West", "option_3": "महादेव देसाई\nMahadev Desai", "option_4": "मनसुखलाल नजर\nMansukhal Nazar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175668", "question": "एक साप्ताहिक के रूप में यंग इंडिया का शुभारंभ किया था?\nThe young India was started as a weekly by", "option_1": "होमरूल पार्टी ने\nThe Home Rule Party", "option_2": "उग्रवादी पार्टी ने\nThe Extremist Party", "option_3": "गदर पार्टी ने\nGhadar Prty", "option_4": "स्वराज पार्टी ने\nSwaraj Party", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175669", "question": "भारतीयों द्वारा अंग्रेजी भाषा में प्रकाशित प्रथम समाचार पत्र था?\nThe first newspaper published by the Indians in the English language was", "option_1": "हिंदू पेट्रियाट\nHindu Patriot", "option_2": "द हिंदू\nThe Hindu", "option_3": "यंग इंडिया\nYoung India", "option_4": "नेटिव ओपिनियन\nNative Opinion", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175670", "question": "नील आंदोलन का जमकर समर्थन करने वाले हिंदू पेट्रियाट के संपादक थे?\nThe editor of the ‘Hindu Patriot’ who strongly supported the Indigo Movement was", "option_1": "हेम चंद्राकर\nHem Chandrakar", "option_2": "हरिश्चंद्र मुखर्जी\nHarish Chandra Mukherjee", "option_3": "दीनबंधु मित्र\nDinbandhu Mitra", "option_4": "दिगंबर विश्वास\nDigambar Biswas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175671", "question": "अंग्रेजी साप्ताहिक \"वंदे मातरम\" के साथ निम्नांकित में से किसने अपने को संबद्ध किया?\nWho affiliated himself with the English Journal ‘Vande Matram‘?", "option_1": "अरविंद घोष\nArbind Ghosh", "option_2": "एम.जी रानाडे\nM.G. Ranade", "option_3": "सुभाष चंद्र बोस\nS.C. Bos", "option_4": "लोकमान्य तिलक\nLokmanya Tilak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175672", "question": "स्वदेशवाहिनी के संपादक थे?\nThe Swadesh Vahini was edited by", "option_1": "सी. वी रमन पिल्लै\nC.V. Raman Pillai", "option_2": "सी. एन. मुदालियार\nC.N. Mudaliar", "option_3": "के रामकृष्ण पिल्लै\nK. Ram Krishna Pillai", "option_4": "सी. आर. रेड्डी\nC.R. Reddy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175673", "question": "अंग्रेजी पत्र इंडिपेंडेंट जुड़ा था?\nThe English Newspaper ‘Independent‘ was associated to", "option_1": "महात्मा गांधी से\nMahatma Gandhi", "option_2": "सी आर दास से\nC.R. Das", "option_3": "जवाहरलाल नेहरू से\nJawahar Lal Nehru", "option_4": "मोतीलाल नेहरू से\nMotilal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175674", "question": "सूची एक सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए\nसूची-1 सूची-2\nA. भारत मित्र 1. बंगाली\nB. राष्ट्र मत 2. गुजरात\nC. प्रजामित्र 3. हिंदी\nD. नायक 4. मराठी\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer from the code given below\nList 1 List2\nBharat Mitra 1. Bengali\nRashtra Mata 2. Gujrati\nPrajamitra 3. Hindi\nNayak 4. Marathi\nCode\na b c d", "option_1": "1 2 4 3", "option_2": "2 3 1 4", "option_3": "3 4 2 1", "option_4": "4 1 3 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175675", "question": "सूची एक को सूची दो से सुमेलित कीजिए और नीचे दिए गए कूट से सही उत्तर चुनिए?\nसूची 1 सूची 2\nA. दैनिक आज 1. जॉर्ज एलेन\nB. द लीडर 2. जवाहर लाल नेहरू\nC. द नेशनल हेराल्ड 3. मदन मोहन मालवीय\nD. द पायनियर 4. शिवप्रसाद गुप्त\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer by using the code given below the lists\nList1 List2\nDainik Aaj 1. George Allen\nThe Leader 2. Jawahar Lal Nehru\nThe National 3. Madan Mohan Malviya\nThe National 4. Shiv Prasad Gupta\nCode\na b c d", "option_1": "4 3 2 1", "option_2": "4 1 3 2", "option_3": "2 3 4 1", "option_4": "1 4 2 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175676", "question": "प्रथम अंक 11 फरवरी 1933 को निम्न शहरों में से कहां से प्रकाशित किया गया?\nThe first issue of a weekly paper “Harijan “ started by Gandhiji was published on February 11,1993 from which of the following cities?", "option_1": "बम्बई (मुंबई)\nBombay (Mumbai)", "option_2": "अहमदाबाद से\nAhmedabad", "option_3": "पूना (आज पुणे से)\nPoona (Pune)", "option_4": "नासिक से\nNasik", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175677", "question": "मराठी पाक्षिक \"बहिष्कृत भारत\" किसने आरंभ किया था?\nThe Marathi fortnightly ‘Bahishkrit’ was started by", "option_1": "बाल गंगाधर तिलक ने\nBal Gangadhar Tilak", "option_2": "बी.आर अंबेडकर ने\nB.R. Ambedkar", "option_3": "वी डी सावरकर ने\nV.D. Savarkar", "option_4": "गोपाल कृष्ण गोखले ने\nGopal Krishna Gokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175678", "question": "बहिष्कृत भारत पत्रिका से संबंधित थे?\n……. Was related to Bahishkrit Bharat", "option_1": "आत्माराम पांडुरंग\nAtmaram Pandurang", "option_2": "ज्योतिबा फुले\nJyotibafule", "option_3": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_4": "बी.आर अंबेडकर\nB.R. Ambedkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175679", "question": "वर्ष 1920 में लाहौर से लाजपत राय द्वारा उर्दू का कौन सा समाचार पत्र प्रारंभ किया गया था?\nWhich Urdu newspaper was started by Lajpat Rai from Lahore in 1920.", "option_1": "वंदे मातरम\nVande Mataram", "option_2": "पीपुल\nPeople", "option_3": "ट्रिब्यून\nTribune", "option_4": "वीर अर्जुन\nVir Arjun", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175680", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची-1 सूची-2\nA. हिन्दू 1. दादाभाई नौरोजी\nB. सुधारक 2. जी. के. गोखले\nC. वायस ऑफ़ इंडिया 3. जी सुब्रमण्यम अय्यर\nD. बंगाली 4. एस.एन बनर्जी\nकूट\nA B C D\nMatch List 1 with List 2 and select the correct answer from the code given below\nList1 List 2\nHindu 1. Dadabhai Nauroji\nSudharak 2. Gopal Krishna Gokhale\nVoice of India 3. G. Subramaniya Iyer\nBengali 4. Surendra Nath Banerjee\nCode\na b c d", "option_1": "1 2 3 4", "option_2": "1 3 2 4", "option_3": "2 3 1 4", "option_4": "3 2 1 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175681", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा नीचे दिए गए\nकूट से सही उत्तर चुनिए\nसूची-1 सूची-2\nA. काल 1. सुरेन्द्रनाथ बनर्जी\nB. बंगाली 2. गोपाल कृष्ण गोखले\nC. सुधारक 3. द्वारकानाथ विद्याभूषण\nD. सोम प्रकाश 4. शिवराम महादेव परांजपे\nकूट\na b c d\nMatch List 1with List2 and select the correct answer from the code given below\nList 1 List 2\nKal 1. Surendra Nath Banerjee\nBengalee 2. Gopal Krishna Gokhale\nSudharak 3. Dwarkanath\nSomaprakash 4. Shivrama Madhav Paranjape\nCode\na b c d", "option_1": "4 1 2 3", "option_2": "4 1 3 2", "option_3": "3 1 4 2", "option_4": "3 1 2 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175682", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर का चयन कीजिए\nसूची-1 सूची-2\nA. बॉम्बे क्रॉनिकल 1. एनी बेसेंट\nB. कॉमनवील 2. मदन मोहन मालवीय\nC. लीडर 3. फिरोजशाह मेहता\nD. सर्चलाइट 4. सच्चिदानंद सिन्हा\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer using the code given below\nList1 List 2\nBombay Chronicle 1. Annie Besant\nCommon Weal 2. Madan Mohan Malviya\nLeader 3. Pheroz Shah Mehta\nSearch Light 4. Sachindanand Singh\nCode\na b c d", "option_1": "1 4 3 2", "option_2": "2 3 4 1", "option_3": "3 1 2 4", "option_4": "4 2 1 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175683", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर का चयन कीजिए\nसूची 1 सूची 2\nA. अबुल कलाम आजाद 1. बॉम्बे क्रॉनिकल\nB. फिरोजशाह मेहता 2. अल-हिलाल\nC. एनी बेसेंट 3. यंग इंडिया\nD. महात्मा गांधी 4. न्यू इंडिया\nकूट\na b c d\nMatch List 1 with list 2 and choose the correct answer from the code given below\nList 1 List 2\nAbul Kalam Azad 1. Bombay Chronicle\nFeroz Shah Mehta 2. Al-Hilal\nAnnie Besant 3. Young India\nMahatma Gandhi 4. New Delhi\nCode\na b c d", "option_1": "2 1 4 3", "option_2": "1 2 3 4", "option_3": "2 1 3 4", "option_4": "3 2 1 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175684", "question": "निम्नलिखित में से किसने \"कौमी आवाज\" पत्र का आरंभ किया था?\nWho among the following had launched the paper ‘Qaumi Awaz’?", "option_1": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_2": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_3": "शौकत अली\nShaukat Ali", "option_4": "खलीक्कुज्जमान\nKhaliquzzaman", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175685", "question": "निम्नलिखित युग्मों में से कौन सा सही सुमेलित नहीं है\nWhich of the following pairs is not correctly matched?", "option_1": "नवजीवन - एमके गांधी\nNavjiwan - M.K. Gandhi", "option_2": "स्वराज्य - टी. प्रकाशम्\nSwarajya – T. Prakasham", "option_3": "प्रभात - एन सी केलकर\nPrabhat - N.C. Kelkar", "option_4": "कौमी आवाज - अबुल कलाम आजाद\nQuami Awaz - Abul Kalam Azad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175686", "question": "निम्नलिखित में से कौन सही सुमेलित है?\nWhich of the following pairs is correctly matched?", "option_1": "महात्मा गांधी – मूकनायक\nMahatma Gandhi – Mook Nayak", "option_2": "बाल गंगाधर तिलक – यंग इंडिया\nBal Gangadhar Tilak – Young India", "option_3": "एनी बेसेंट – कॉमनवील\nAnnie Besant - Commonweal", "option_4": "बी आर. अम्बेडकर – केसरी\nB.R. Ambedkar - Kesari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175687", "question": "निम्नलिखित में से कौन एकसही सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "बी. आर. अम्बेडकर – इंडिपेंडेंट\nB.R. Ambedkar - Independent", "option_2": "बाल गंगाधर तिलक – केसरी\nBal Gangadhar Tilak – Kesari", "option_3": "एनी बेसेंट – न्यू इंडिया\nAnnie Besant -New India", "option_4": "दादा भाई नौरोजी – रस्त गोफ्तार\nDadabhai Nauroji - Rast Goftar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175688", "question": "निम्न में से कौन सुमेलित क्रम में है?\nWhich of the following is not correctly matched?", "option_1": "एनी बेसेंट - यंग इंडिया\nAnnie Besant - Young India", "option_2": "महात्मा गांधी - न्यू इंडिया\nMahatma Gandhi - New Delhi", "option_3": "बी. जी तिलक – केसरी\nBal Gangadhar Tilak - Kesari", "option_4": "सुरेंद्रनाथ बनर्जी – मराठा\nSurendranath Banerjee - Maratha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175689", "question": "निम्नलिखित में से एनी बेसेंट द्वारा निकाले जाने वाले दो अखबार कौन से थे?\n1. कॉमनवील\n2. न्यू इंडिया\n3. न्यू हिंद\n4. द आर्यन्स\nनीचे दिए गए कूट से सही उत्तर चुनिए\nWhich of the following were the two Newspaper published by Annie Besant?\nSelect the correct answer from the code given below\nCommonweal\nNew India\nNew Hindi\nThe Aryans\nCode", "option_1": "1, 2", "option_2": "1, 3", "option_3": "2, 4", "option_4": "3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175690", "question": "कॉमनवील पत्र किससे जुड़ा है?\nTo whom Commonweal is related?", "option_1": "बी. जी. तिलक से\nB.G. Tilak", "option_2": "एनी बेसेंट से\nAnnie Besant", "option_3": "जी.के गोखले से\nGK Gokhale", "option_4": "उपरोक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175691", "question": "निम्न महापुरुषों में से कौन भारतीय जागृति का जनक कहलाता है?\nWho among the following greatmen is called the ‘ Father of Indian Renaissance’?", "option_1": "विवेकानंद\nVivekananda", "option_2": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_3": "रवींद्र नाथ टैगोर\nRabindra Nath Tagore", "option_4": "दयानंद सरस्वती\nDayanand Saraswati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175692", "question": "भारत का पुनर्जागरण आंदोलन का अग्रणी दूत था?\nWho was the leading envoy of renaissance movement in India?", "option_1": "देवेंद्र नाथ टैगोर\nDevendranath Tagore", "option_2": "केशव चंद्र सेन\nKeshav Chandra Sen", "option_3": "ईश्वर चंद्र विद्यासागर\nIshwarchandra Vidyasagar", "option_4": "राममोहन राय\nRam Mohan Roy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175693", "question": "भारतीय राष्ट्रवाद का पैगंबर किसे माना जाता है?\nWho is considered as the Prophet of Nationalism?", "option_1": "एम. के. गाँधी\nM.K. Gandhi", "option_2": "राजा राममोहन राय\nRam Mohan Roy", "option_3": "रवींद्रनाथ टैगोर\nRabindranath Tagore", "option_4": "दयानंद सरस्वती\nDayanand Saraswati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175694", "question": "राजा राम मोहन राय द्वारा स्थापित प्रथम संस्था थी?\nThe First Society founded by Raja Ram Mohan Roy was", "option_1": "ब्रह्म समाज\nBrahma Samaj", "option_2": "आत्मीय सभा\nAtmiya Sabha", "option_3": "ब्रह्म सभा\nBrahma Sabha", "option_4": "तत्वबोधिनी सभा\nTatvabodhini Sabha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175695", "question": "राम मोहन राय को \"राजा\" की उपाधि किसने दी थी?\nWho gave Ram Mohan Roy the Title of ‘ Raja ‘?", "option_1": "लॉर्ड विलियम बेंटिक ने\nLord William Bentinck", "option_2": "अकबर-II ने\nAkbar II", "option_3": "ब्रह्म समाज के अनुयायियों ने\nThe Followers of Brahmo Samaj", "option_4": "सती प्रथा का विरोध करने वाले बुद्धिजीवियों ने\nIntellectuals who opposed Sati Practice", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175696", "question": "भारतीय ब्रह्म समाज के संस्थापक थे?\nThe founder of ‘ Brahmo Samaj of India ‘ was", "option_1": "देवेंद्र नाथ टैगोर\nDevendra Tagore", "option_2": "ईश्वर चंद्र विद्यासागर\nIshwarchandra Vidyasagar", "option_3": "केशव चंद्र सेन\nKeshav Chandra Sen", "option_4": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175697", "question": "ब्रह्म समाज का सिद्धांत आधारित है?\nThe Brahma Samaj is based on the principle of", "option_1": "नास्तिकता पर\nMonotheism", "option_2": "अद्वैतवाद पर\nPolytheism", "option_3": "एकदेववाद पर\nAtheism", "option_4": "बहुदेववाद पर\nMonism", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175698", "question": "राजा राममोहन राय ने निम्न में से किसका विरोध नहीं किया था?\nWhich of the following were not protested by Raja Ram Mohan Roy?", "option_1": "बाल विवाह\nChild marriage", "option_2": "सती प्रथा\nSati system", "option_3": "पाश्चात्य शिक्षा\nWestern education", "option_4": "मूर्ति पूजा\nIdolatry", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175699", "question": "विवेकानंद ने शिकागो में आयोजित पार्लियामेंट ऑफ़ वर्ल्ड रिलिजन्स में भाग लिया था\nVivekanand attended the ‘Parliament of World’s Religious ‘held at Chicago in", "option_1": "1872", "option_2": "1890", "option_3": "1893", "option_4": "1901", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175700", "question": "वर्ष 1893 में शिकागो में आयोजित अंतरराष्ट्रीय धर्मों के संसद से किसका नाम जुड़ा है?\nWho among the following represented India at the world Parliament of Religious at Chicago in 1893?", "option_1": "स्वामी दयानंद सरस्वती\nSwami Dayanand Saraswati", "option_2": "रामकृष्ण परमहंस\nRam Krishna Paramhans", "option_3": "स्वामी विवेकानंद\nSwami Vivekanand", "option_4": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175701", "question": "किस वर्ष स्वामी विवेकानंद ने विश्व धर्म संसद में भाग लिया?\nIn which year Swami Vivekanand took part in Parliament of World Religion?", "option_1": "1893", "option_2": "1895", "option_3": "1897", "option_4": "1899", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175702", "question": "इनमें से किस प्रख्यात समाज सुधारक ने \"ज्ञानयोग, कर्मयोग तथा राजयोग\" नामक पुस्तकें लिखी?\nWho among the following famous reformers wrote the books Jyana Yoga, Karama Yoga and Raja Yoga?", "option_1": "स्वामी विवेकानंद\nSwami Vivekanand", "option_2": "रानाडे\nRanade", "option_3": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_4": "रामकृष्ण परमहंस\nRamkrishna Paramhansa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175703", "question": "रामकृष्ण मिशन की स्थापना किसने की थी?\nWho was the founder of Ram Krishna Mission?", "option_1": "रामकृष्ण परमहंस\nRamkrishna Paramhansa", "option_2": "एम एन दासगुप्ता\nM.N. Das Gupta", "option_3": "स्वामी विवेकानंद\nSwami Vivekanand", "option_4": "स्वामी रंगनाथनंद\nSwami Rangnath Nanda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175704", "question": "दयानंद सरस्वती द्वारा स्थापित है\nDayanand Saraswati founded", "option_1": "ब्रह्म समाज\nBrahmo Samaj", "option_2": "आर्य समाज\nArya Samaj", "option_3": "प्रार्थना समाज\nPrarthana Samaj", "option_4": "बहुजन समाज\nBahujan Samaj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175705", "question": "आर्य समाज की स्थापना का वर्ष है\nThe year Arya Samaj founded", "option_1": "1865", "option_2": "1870", "option_3": "1875", "option_4": "1880", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175706", "question": "वेदों के पुनरुत्थान का श्रेय किसे है?\nWho of the following is responsible for the revival of Vedas", "option_1": "रामकृष्ण परमहंस\nRama Krishna Paramhans", "option_2": "रामानुज\nRamanuja", "option_3": "स्वामी दयानंद सरस्वती\nSwami Dayanand Saraswati", "option_4": "स्वामी विवेकानंद\nSwami Vivekanand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175707", "question": "निम्न में से कौन भारत का मार्टिन लूथर कहलाता है?\nWho among the following is known as ‘ Martin Luther of India ‘?", "option_1": "स्वामी दयानंद सरस्वती\nSwami Dayanand Saraswati", "option_2": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_3": "स्वामी विवेकानंद\nSwami Vivekanand", "option_4": "स्वामी श्रद्धानंद\nSwami Shraddhanand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175708", "question": "सत्यार्थ प्रकाश की रचना की गई थी\nSatyarth Prakash was written by", "option_1": "राजा राम मोहन राय द्वारा\nRaja Ram Mohan Roy", "option_2": "महात्मा गांधी द्वारा\nMahatma Gandhi", "option_3": "स्वामी विवेकानंद द्वारा\nSwami Vivekanand", "option_4": "स्वामी दयानंद सरस्वती द्वारा\nSwami Dayanand Saraswati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175709", "question": "निम्नलिखित संगठनों में से किसने शुद्धि आंदोलन का समर्थन किया?\nWhich among the following organization supported Shuddhi movement?", "option_1": "आर्य समाज\nArya Samaj", "option_2": "ब्रह्म समाज\nBrahmo Samaj", "option_3": "देव समाज\nDev Samaj", "option_4": "प्रार्थना समाज\nPrarthana Samaj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175710", "question": "प्रार्थना समाज के संस्थापक कौन थे\nWho was the founder of ‘Prarthana Samaj ‘?", "option_1": "आत्माराम पांडुरंग\nAtmaram Pandurang", "option_2": "तिलक\nTilak", "option_3": "एनी बेसेंट\nAni Bessant", "option_4": "रासबिहारी बोस\nRasbihari Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175711", "question": "महाराष्ट्र में प्रार्थना समाज का मुख्य संचालक कौन था?\nWho was the chief director of Prarthana Samaj in Maharashtra?", "option_1": "आर.जी भंडारकर\nR.G. Bhandarkar", "option_2": "एम.जी रानाडे\nM.G. Ranade", "option_3": "पंडित रमाबाई\nPandit Ramabai", "option_4": "गोपाल गणेश आगरकर\nGopal Ganesh Agarkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175712", "question": "देव समाज का संस्थापक निम्न में से कौन था?\nWho among the following was the founder of Dev Samaj?", "option_1": "वल्लभभाई पटेल\nVallabhbhai Patel", "option_2": "दादा भाई नौरोजी\nDadabhai Naoroji", "option_3": "शिव नारायण अग्निहोत्री\nShiv Narayan Agnihotri", "option_4": "रामकृष्ण परमहंस\nRamkrishna Paramhansa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175713", "question": "किसने 1873 में सत्यशोधक समाज की स्थापना की?\nIn 1873 who founded Satya Shodhak Samaj?", "option_1": "गोपाल कृष्ण गोखले\nGopal Krishna Gokhale", "option_2": "ज्योतिबा फुले\nJyotiba Phule", "option_3": "शिवनाथ शास्त्री\nShivnath Shashtri", "option_4": "उपरोक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175714", "question": "\"गुलामगीरी\" का लेखक कौन था?\nWhich one of the following was the author of ‘Gulamgiri’?", "option_1": "बी.आर अंबेडकर\nB.R. Ambedkar", "option_2": "ज्योतिबा फुले\nJyotiba Phulle", "option_3": "महात्मा गांधी\nMahatma Gandhi", "option_4": "पेरियार\nPeriyar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175715", "question": "सत्यशोधक आंदोलन चलाया था\nSatya Shodhak Movement was launched by", "option_1": "छत्रपति शाहूजी महाराज ने\nChhatrapati Shahuji Maharaj", "option_2": "बीआर अंबेडकर ने\nB.R. Ambedkar", "option_3": "ज्योतिबा राव फुले ने\nJyotiba Phule", "option_4": "टी एन नायर ने\nT.N. Nair", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175716", "question": "वह बंगाली नेता कौन था जिसने सामाजिक धार्मिक सुधारों का विरोध किया और रूढ़िवादिता का समर्थन किया?\nThe Bengali Leader who opposed socio –religious reforms and supported orthodoxy was", "option_1": "राधाकांत देव\nRadhakant Dev", "option_2": "नेमीसाधन बोस\nNemisadhan Bose", "option_3": "हेम चंद्र विश्वास\nHemchandra Biswas", "option_4": "हेम चंद्र डे\nHemchandra De", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175717", "question": "राधा स्वामी सत्संग के संस्थापक कौन थे?\nWho was the founder of Radha Swami Satsang?", "option_1": "हरिदास स्वामी\nHaridas Swami", "option_2": "शिवदयाल साहब\nShivdayal Sahab", "option_3": "शिवनारायण अग्निहोत्री\nShiv Narayan Agnihotri", "option_4": "स्वामी श्रद्धानंद\nSwami Shraddhananda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175718", "question": "लोकहितवादी उपनाम से किसे जाना जाता था?\nWho was known by the nickname ‘Lokhitvadi‘?", "option_1": "गोपाल हरी देशमुख को\nGopal Hari Deshmukh", "option_2": "महादेव गोविंद रानाडे को\nMahadev Govind Ranade", "option_3": "ज्योतिबा फुले को\nJyotiba Phule", "option_4": "बाल गंगाधर तिलक को\nBal Gangadhar Tilak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175719", "question": "महाराष्ट्र में विधवा पुनर्विवाह हेतु अभियान का नेतृत्व किया?\nThe Campaign for widow remarriage in Maharashtra was led by", "option_1": "विष्णु परशुराम पंडित ने\nVishnu Parashuram Pandit", "option_2": "बी. एम. मालाबारी ने\nB.M. Malabari", "option_3": "गोपाल हरी देशमुख ने\nGopal Hari Deshmukh", "option_4": "दादा भाई नौरोजी ने\nDadabhai Naoroji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175720", "question": "पश्चिमी भारत के डी के कर्वे का नाम निम्नलिखित में से किस संदर्भ में आता है?\nThe name of D.K. Karve of western India figures in the context of which of the following?", "option_1": "सती प्रथा\nSati Pratha", "option_2": "बाल हत्या\nInfanticide", "option_3": "स्त्री शिक्षा\nWomen Education", "option_4": "विधवा पुनर्विवाह\nWidow Remarriage", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175721", "question": "निम्नलिखित में से किसने प्रमुख रूप से विधवा पुनर्विवाह के लिए संघर्ष किया और उसे कानूनी रूप से वैध बनाने में सफलता प्राप्त की?\nWho among the following prominently fought for and got widow remarriage legalized?", "option_1": "एनी बेसेंट\nAnnie Besant", "option_2": "ईश्वर चंद्र विद्यासागर\nIshwar Chandra Vidyasagar", "option_3": "एमजी रानाडे\nM.G. Ranade", "option_4": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175722", "question": "1843 के एक्ट 5 ने किस बात को गैरकानूनी बना दिया?\nWhat did the act V of 1843 make illegal?", "option_1": "बाल विवाह\nChild marriage", "option_2": "शिशु हत्या\nInfanticide", "option_3": "सती\nSati", "option_4": "गुलामी\nSlavery", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175723", "question": "निम्नलिखित में से किसने 1872 में नेटिव मैरिज एक्ट को पारित कराने में महत्वपूर्ण भूमिका निभाई थी?\nWho among the following had played an important role in passing the native Marriage Act of 1872?", "option_1": "देवेन्द्रनाथ टैगोर\nDevendra Nath Tagore.", "option_2": "ईश्वरचंद्र विद्यासागर\nIshwar Chandra Vidyasagar", "option_3": "केशव चंद्र सेन\nKeshav Chandra Sen", "option_4": "श्यामचंद्र दास\nShyam Chandra Das", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175724", "question": "बाल विवाह प्रथा को नियंत्रित करने हेतु 1872 के सिविल मैरिज एक्ट ने लड़कियों के विवाह की न्यूनतम उम्र निर्धारित किया\nThe Civil Marriage Act of 1872 had sought to curb the practice of child marriage by placing the minimum age of girls at", "option_1": "14 वर्ष\n14 years", "option_2": "18 वर्ष\n18 years", "option_3": "16 वर्ष\n16 years", "option_4": "इनमें से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175725", "question": "निम्नलिखित विवरण पर विचार कीजिए\n“1853 में जन्मे यह पश्चिमी भारत के पारसी थे। ये इंडियन स्पैक्टेटर तथा वॉइस ऑफ इंडिया के संपादक थे। यह एक समाज सुधारक थे और सम्मति आयु अधिनियम 1891 के पक्ष में संघर्षकर्ता थे।”\nउपरोक्त पैराग्राफ किसके विषय में है\nConsider the following passage\n“Born in 1853 he was a Parsi from Western India.He was the editor of ‘ Indian Spectator ‘ and Voice of India. He was a social reformer and was the chief crusader for the Age of Consent act 1891.\nWho is being described in the above paragraph?", "option_1": "दादा भाई नौरोजी\nDadabhai Naoroji", "option_2": "बी एम मालाबारी\nB.M. Malabari", "option_3": "बी.पी वाडिया\nB.P. Wadia", "option_4": "नौरोजी फरदान जी\nNaoroji Furdon ji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175726", "question": "शारदा अधिनियम 1929 के अंतर्गत लड़कियों एवं लड़को के विवाह की न्यूनतम आयु क्रमशः कितनी निर्धारित की गयी थी?\nWhat was the minimum marriageable age fixed under Sharda Act for boys and Girls?", "option_1": "12, 16", "option_2": "14, 18", "option_3": "15, 21", "option_4": "16, 22", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175727", "question": "भारत में थिओसोफिकल सोसाइटी की सफलता मुख्यत थी\nThe success of the Theosophical society in India was mainly due to", "option_1": "एनी बेसेंट के कारण\nAnnie Besant", "option_2": "कर्नल एच एस अल्कॉट के कारण\nColonel H.S. Alcott", "option_3": "सर विलियम क्रुक द्वारा\nSir William Crook", "option_4": "एम.एम मालवीय के कारण\nM.M. Malviya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175728", "question": "निम्नलिखित युग्मों में से कौन सुमेलित नहीं है\nWhich one of the following pairs is not correctly matched?", "option_1": "राजा राम मोहन राय – ब्रम्ह समाज\nRaja Ram Mohan Roy- Brahma Samaj", "option_2": "स्वामी दयानन्द सरस्वती – आर्य समाज\nSwami Dayanand Saraswati – Arya Samaj", "option_3": "स्वामी विवेकानंद – रामकृष्ण मिशन\nSwami Vivekanand – Ramkrishna Mission", "option_4": "महादेव गोविंद रानाडे – थियोसोफिकल सोसाइटी\nMahadev Govind Ranade- Theosophical Society", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175729", "question": "सूची एक को सूचित दो से सुमेल कीजिए तथा सूचियों के नीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर का चयन कीजिए\nसूची-1 सूची-2\n1. प्रार्थना समाज a. राजा राममोहन राय\n2. ब्रह्म समाज b. विवेकानंद\n3. आर्य समाज c. दयानंद सरस्वती\n4. रामकृष्ण मिशन d. रानाडे\ne. रामकृष्ण परमहंस\nकूट\n1 2 3 4\nFind the correct matches in List 1 and List 2 in the alternatives given there under\nList 1 List 2\n1.Prathana Samaj A. Raja Ram Mohan Roy\n2. Brahmo Samaj B. Vivekanand\n3. Arya Samaj C. Dayanand Saraswati\n4. Ram Krishna Mission D. Ranade\nE. Ram Krishna Paramhansa\nCode\n1 2 3 4", "option_1": "a b c d", "option_2": "b e a c", "option_3": "d a c e", "option_4": "d a c b", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175730", "question": "निम्न में से कौन सुमेल नहीं है\nWhich of the following pairs is not correctly matched?", "option_1": "थियोसोफिकल सोसायटी -एनी बेसेंट\nThesophical Society : Anni Besant", "option_2": "रामकृष्ण मिशन- रामकृष्ण परमहंस\nRamkrishna Mission : Ramkrishna Paramhansa", "option_3": "ब्रह्म समाज - राजा राममोहन राय\nBrahmo Samaj : Raja Ram Mohan Roy", "option_4": "आर्य समाज - दयानंद सरस्वती\nArya Samaj : Dayanand Saraswati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175731", "question": "सूची एक को सूची दो से सुमेल कीजिए तथा सूचियों के नीचे दिए गए कूट का प्रयोग करते हुए सही का चयन कीजिए\nसूची-1 सूची-2\nA. ब्रह्म समाज 1. बम्बई\nB. मानव धर्म सभा 2. सूरत\nC. आर्य समाज 3. कोलकाता\nD. नदवा उल उलमा 4. लखनऊ\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nBrahmo Samaj 1. Mumbai\nManav Dharam Sabha 2. Surat\nArya Samaj 3. Kolkata\nNadwah –ul-ulama 4. Lucknow\nCode\na b c d", "option_1": "4 1 3 2", "option_2": "1 4 3 2", "option_3": "3 1 4 2", "option_4": "3 2 1 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175732", "question": "निम्नलिखित में से कौन एक सही सुमेलित है\nWhich of the following is correctly matched?", "option_1": "भारतीय ब्रह्म समाज - राजा राममोहन राय\nBrahmo Samaj of India – Raja ram Mohan Roy", "option_2": "तत्वबोधिनी सभा - केशव चंद्र सेन\nTatvabodhini Sabha – Keshav Chandra sen", "option_3": "सत्यशोधक समाज - देवेंद्र नाथ टैगोर\nThe Satyashodhak Samaj – Devendranath Tagore", "option_4": "द सर्वेंट ऑफ़ इंडिया सोसाइटी - गोपाल कृष्ण गोखले\nThe servants of Indian – Society Gopal Krishna Gokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175733", "question": "सर्वेंट ऑफ़ इंडिया सोसाइटी की स्थापना किसने की थी?\nWho was the founder of ‘Servants of Indian Society’?", "option_1": "मदन मोहन मालवीय\nMadan Mohan Malviya", "option_2": "सरोजिनी नायडू\nSarojini Naidu", "option_3": "जस्टिस रानाडे\nJustice Ranade", "option_4": "गोपाल कृष्ण गोखले\nGopal Krishna Gokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175734", "question": "बहुजन समाज का संस्थापक कौन था?\nWho was the founder of Bahujan Samaj?", "option_1": "श्री नारायण गुरु\nSri Narayan Guru", "option_2": "मुकुंदराव पाटिल\nMukund Rao Patil", "option_3": "डॉ बी आर अंबेडकर\nDr.B.R. Ambedkar", "option_4": "बी आर शिंदे\nB.R. Shinde", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175735", "question": "किसने कहा कि यदि भगवान अस्पृश्यता को सहन करते हैं तो मैं उन्हें कभी भगवान नहीं मानूंगा?\nWho said that “if God were to tolerate untouchability, I would not recognize him as God at all”.", "option_1": "बी आर अंबेडकर\nB.R. Ambedkar", "option_2": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_3": "लाला लाजपत राय\nLala Lajpat Rai", "option_4": "महात्मा गांधी\nMahatma Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175736", "question": "सूची एक का सूची दो से सुमेल कीजिए तथा सूचियों के नीचे दिए गए कूट में से सही उत्तर का चयन कीजिए?\nसूची 1 सूची 2\nA.राजा राममोहन राय 1. यह कहा कि ब्रह्मवाद को विश्वधर्म बनाना चाहिए\nB.केशव चंद्र सेन 2. हिंदू धर्म की पहचान वेदों में संस्थापित धर्म से की\nC.दयानंद सरस्वती 3. इस पर जोर दिया कि ईश्वर तक पहुंचने के कई मार्ग हो सकते हैं\nD.रामकृष्ण परमहंस 4. यह कहा कि हिंदू धर्म का शुद्धतम रूप उपनिषदों में निहित है\nकूट\nA B C D\nMatch list 1 with list 2 and select the correct answer from the code given below\nRaja Ram Mohan Roy- 1. Said that Brahmovad should be made the religion of the world.\nKeshav Chandra Sen 2. Identified Hinduism with religion instituted in Vedas\nDayanand Saraswati 3. Emphasized that there are several ways to reach the God.\nRamkrishna Paramhansa 4. Purest form of Hinduism is contained in Upanishads\nCode\na b c d", "option_1": "1 4 2 3", "option_2": "1 4 3 2", "option_3": "4 1 3 2", "option_4": "4 1 2 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175737", "question": "निम्नलिखित में से कौन सा सुमेलित नहीं है\nWhich of the following is not correctly matched?", "option_1": "पांडुरंग - प्रार्थना समाज\nPandurang -Prarthana Samaj", "option_2": "दयानंद - आर्य समाज\nDayanad Saraswati - Arya Samaj", "option_3": "राजा राममोहन राय - आदि ब्रह्म समाज\nRaja Ram Mohan Roy – Adi Brahma Samaj", "option_4": "विवेकानंद - रामकृष्ण मिशन\nVivekanand - Ram Krishna Mission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175738", "question": "निम्नलिखित समाज सुधारको में से कौन संस्कृत भाषा में प्रवीणता के लिए जाना जाता है?\nWho among the following social reformers was known for proficiency in the Sanskrit Language.", "option_1": "दयानंद सरस्वती\nDayanand Saraswati", "option_2": "ईश्वर चंद्र विद्यासागर\nIshwar Chandra Vidyasagar", "option_3": "राजा राममोहन राय\nRaja Ram Mohan Roy", "option_4": "उपर्युक्त सभी\nAll the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175739", "question": "देवबंद आंदोलन उत्तर प्रदेश में किस वर्ष में प्रारंभ हुआ था\nThe Deoband Movement in UP started in the year", "option_1": "1900", "option_2": "1888", "option_3": "1885", "option_4": "1866", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175740", "question": "1924 का बंगाल का तारकेश्वर आंदोलन निम्न में से किसके विरुद्ध था?\nThe Tarkeshwar Movement of 1924 in Bengal was against", "option_1": "मंदिरों में भ्रष्टाचार\nCorruption in Temples", "option_2": "हिंसा\nViolence", "option_3": "राजनैतिक नेताओं की गिरफ्तारी\nArrest of political leader", "option_4": "सांप्रदायिकता\nCommunalism", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175741", "question": "दुबला हाली पद्धति संबंधित थी\nHali system concerned", "option_1": "बंधुआ मजदूर से\nBonded labour", "option_2": "किसानों के शोषण से\nExploitation of peasants", "option_3": "छुआछूत से\nUntouchability", "option_4": "अशिक्षा से\nIlliteracy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175742", "question": "निम्नलिखित में से कौन इंडियन एसोसिएशन का संस्थापक था?\nWho amongst the following was the founder of the Indian Association.", "option_1": "बिपिन चंद्र पाल\nBipin Chandra Pal", "option_2": "दादा भाई नौरोजी\nDadabhai Naoroji", "option_3": "गोपाल कृष्ण गोखले\nGopal Krishna Ghokhale", "option_4": "एस एन बनर्जी\nS.N. Banerjee", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175743", "question": "सुरेंद्रनाथ बनर्जी द्वारा स्थापित उस संगठन का नाम बतलाइए जिसका 1886 में इंडियन नेशनल कांग्रेस में विलय हो गया\nName the organization formed by Surendra Nath Banerjee which merged with the Indian National Congress in 1886.", "option_1": "ईस्ट इंडिया एसोसिएशन\nEast India Association", "option_2": "लंदन इंडिया सोसाइटी\nLondon India Society", "option_3": "इंडियन एसोसिएशन\nIndian Association", "option_4": "इंडियन नेशनल कॉन्फ्रेंस\nIndian National Conference", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175744", "question": "निम्नलिखित में से कौन 1885 में स्थापित बंबई प्रेसीडेंसी एसोसिएशन के संस्थापकों में से एक था?\nWho amongst the following was one of the founder of the Bombay Presidency Association in 1885?", "option_1": "फिरोजशाह मेहता\nFiroz Shah Mehta", "option_2": "पी आनंद चार्लु\nP. Anand Charlu", "option_3": "एम वी राघव चेरियार\nM.V. Raghav Cheriyar", "option_4": "एस एन बनर्जी\nS.N. Banerjee", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175745", "question": "निम्न में से कौन सुमेलित नहीं है अपना उत्तर दिए गए कूट से पाइये\n1. ब्रिटिश इंडिया सोसाइटी – लंदन\n2. ईस्ट इंडिया एसोसिएशन – कोलकाता\n3. नेशनल इंडिया एसोसिएशन – लंदन\n4. इंडियन एसोसिएशन – बम्बई\nकूट\nWhich of the following pairs do not match? Find your answer with the help of given code\nBritish India Society – London\nEast India Association – Calcutta\nNational India Association – London\nIndian Association – Bombay\nCode", "option_1": "1, 2", "option_2": "3, 4", "option_3": "1, 3", "option_4": "2, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175746", "question": "निम्नांकित संस्थाओं पर विचार कीजिए\n1. बंग भाषा प्रकाशिका सभा\n2. लैंडहोल्डर्स सोसायटी\n3. बंगाल ब्रिटिश इंडिया सोसाइटी\n4. इंडियन लीग\nइन संस्थाओं की स्थापना वर्ष के सही कालानुक्रम को निम्नलिखित कूट से चुनिए\nConsider the following organization\nBanga bhasha Prakashika Sabha\nLandholders Society\nBengal British India Society\nIndian League\nSelect the correct chronological order of founding of these organization from the code given below", "option_1": "1, 2, 3, 4", "option_2": "1, 3, 2, 4", "option_3": "2, 1, 3, 4", "option_4": "2, 3, 4, 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175747", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा नीचे दिए गए कूट से सही उत्तर का चयन कीजिए\nसूची 1 सूची 2\nA लैंडहोल्डर्स सोसायटी 1. एस एन बनर्जी\nB. ब्रिटिश इंडिया सोसाइटी 2. आनंद मोहन बोस\nC. इंडियन सोसायटी 3. विलियम ऐडम्स\nD. इंडियन एसोसिएशन 4. द्वारकानाथ टैगोर\nकूट\nA B C D\nMatch List 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nLand Holders Society 1. S.N. Banerji\nBritish India Society 2. Anand Mohan Bose\nIndian Society 3. William Adams\nIndian association 4. Dwarkanath Tagore\nCode\na b c d", "option_1": "4 3 2 1", "option_2": "4 2 3 1", "option_3": "3 2 4 1", "option_4": "4 1 2 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175748", "question": "सूची एक को सूची दो से सुमेलित कीजिए\nसूची-1 सूची-2\nA. इंडियन लीग 1. शिशिर कुमार घोष\nB. इंडियन एसोसिएशन 2. आनंद मोहन बोस\nC. भारतीय राष्ट्रीय उदार संघ 3. सैयद अहमद खान\nD. यूनाइटेड इंडिया पैट्रियोटिक एसोसिएशन 4. सुरेंद्रनाथ बनर्जी\nकूट\nA B C D\nMatch List1 with List 2\nIndian League 1. Shishir Kumar Ghosh.\nIndian Association 2. Anand Mohan Bose\nIndian National Liberal Federation 3. Syyad Ahmad Khan\nUnited Indian Patriotic association 4. Surendranath Banerjee\nCode\na b c d", "option_1": "1 3 4 2", "option_2": "2 1 4 3", "option_3": "3 2 4 1", "option_4": "1 2 4 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175749", "question": "भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई?\nWhen was Indian National Congress set up?", "option_1": "1885 में\nIn 1885", "option_2": "1886 में\nIn 1886", "option_3": "1887 में\nIn 1887", "option_4": "1888 में\nIn 1888", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175750", "question": "भारतीय राष्ट्रीय कांग्रेस का प्रथम अधिवेशन कहां हुआ था?\nThe first conference of Indian National Congress held at", "option_1": "कोलकाता\nKolkata", "option_2": "लाहौर\nLahore", "option_3": "मुंबई\nMumbai", "option_4": "पुणे\nPune", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175751", "question": "इनमें से किसने भारतीय राष्ट्रीय कांग्रेस के प्रथम वार्षिक अधिवेशन की अध्यक्षता की थी?\nWho among the following presided over the first annual meeting of the Indian National Congress?", "option_1": "ए ओ ह्यूम\nA.O. Hume", "option_2": "दादाभाई नौरोजी\nDadabhai Naoroji", "option_3": "एस एन बनर्जी\nS.N. Banerjee", "option_4": "डब्ल्यू सी बनर्जी\nW.C. Banerjee", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175752", "question": "1885 में इंडियन नेशनल कांग्रेस का अध्यक्ष था?\nThe President of the Indian National Congress in 1885 was", "option_1": "जॉर्ज यूले\nGeorge Yule", "option_2": "दादा भाई नौरोजी\nDadabhai Naroji", "option_3": "डब्ल्यू सी बनर्जी\nW.C. Banerjee", "option_4": "डब्लू वेडरबर्न\nW. Wedderburn", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175753", "question": "भारतीय राष्ट्रीय कांग्रेस का 1885 में महासचिव कौन था?\nThe General Secretary of the Indian National Congress in the year 1885 was", "option_1": "ए ओ ह्यूम\nA.O. Hume", "option_2": "दादा भाई नौरोजी\nDadbhai Naoroji", "option_3": "डब्ल्यू सी बनर्जी\nW.C. Banerjee", "option_4": "फिरोजशाह मेहता\nFiroz Shah Mehta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175754", "question": "1885 में भारतीय राष्ट्रीय कांग्रेस की स्थापना के समय गवर्नर जनरल कौन था?\nWho was the Governor General when Indian National Congress was founded in 1885", "option_1": "लार्ड लिनलिथगो\nLord Linlithgow", "option_2": "लार्ड वेलेजली\nLord Wellesley", "option_3": "लार्ड डफरिन\nLord Dufferin", "option_4": "लार्ड सैलिसबरी\nLord Salisbury", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175755", "question": "किसने कांग्रेस को सूक्ष्म दर्शीय अल्पसंख्यक जनता का प्रतिनिधि बताते हुऐ उसका मजाक उड़ाया था?\nWho had ridiculed Congress as representing only a short-sighted minority of the people?", "option_1": "लार्ड रिपन ने\nLord Ripon", "option_2": "लार्ड डफरिन ने\nLord Dufferin", "option_3": "लार्ड कर्जन ने\nLord Curzon", "option_4": "लार्ड वेलेजली ने\nLord Wellesley", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

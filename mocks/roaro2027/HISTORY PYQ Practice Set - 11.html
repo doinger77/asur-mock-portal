@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "HISTORY PYQ Practice Set - 11";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "176506", "question": "कथन (A) – अंग्रेजों ने भारत को 1947 में स्वतंत्रता प्रदान कर दी\nकारण (R) – अंग्रेज द्वितीय विश्वयुद्ध में निर्बल हो चुके थे\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A): Britain made India free in 1947.\nReason (R): Britain Had become weak during the second world war.\nIn the context of the above two statements, which of the following is/are correct?", "option_1": "A तथा R दोनों सही है और R, A की सही व्याख्या है।\nBoth A and R are true and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है और R, A की सही व्याख्या नहीं है।\nBoth A and R are true but R is not correct explanation of A.", "option_3": "A सही है पर R गलत है।\nA is True but R is False", "option_4": "A गलत है पर R सही है।\nA is False but R is True.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176507", "question": "भारतीय स्वाधीनता विधेयक को राजकीय स्वीकृति प्राप्त हुई थी?\nThe Indian Independence Bill received the Royal Assent on", "option_1": "18 जुलाई 1947\nJuly 18th,1947", "option_2": "19 जुलाई 1947\nJuly 19th 1947", "option_3": "20 जुलाई 1947\nJuly 20th 1947", "option_4": "21 जुलाई 1947\nJuly 21st 1947", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176508", "question": "कथन (A) – भारतीय राष्ट्रीय कांग्रेस ने माउंटबेटन योजना को स्वीकार किया।\nकारण (R) – वह द्वि राष्ट्र सिद्धांत को मानती थी।\nनीचे दिए का कूट से सही उत्तर चुनिए\nAssertion (A): The Indian National Congress accepted the Mountbatten Plan.\nReason (R): It believed in two nation theory.\nSelect the correct answer from the code given below", "option_1": "A तथा R दोनों सही है तथा R, A की सही व्याख्या है\nBoth A and R are True and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R, A की सही व्याख्या नहीं है\nBoth A and R are True but R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is True but R is False.", "option_4": "A गलत है परन्तु R सही है\nA is False but R is True.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176509", "question": "भारत विभाजन के संदर्भ में 1947 में नियुक्त सीमा आयोग की अध्यक्षता किसने की थी?\nWho headed the Boundary Commission appointed in 1947 in the context of India’s Partition?", "option_1": "माउंटबेटन\nMountbatten", "option_2": "रेडक्लिफ\nRadcliffe", "option_3": "जेम्स बोल्ट\nJames Bolt", "option_4": "रिचर्ड्सन\nRichardson", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176510", "question": "14 जून 1947 को कांग्रेस के दिल्ली अधिवेशन में भारत के विभाजन का प्रस्ताव स्वीकृत हुआ इस अधिवेशन के अध्यक्ष थे\nWho among the following was the chairman of the Congress Session of Delhi wherein resolution of divided India was passed on June 14,1947?", "option_1": "राजेंद्र प्रसाद\nRajendra Prasad", "option_2": "सरदार वल्लभभाई पटेल\nVallabhbhai Patel", "option_3": "आचार्य जेबी कृपलानी\nAcharya JB Kriplani", "option_4": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176511", "question": "नई दिल्ली में 1947 में आयोजित अखिल भारतीय कांग्रेस समिति की बैठक में निम्नलिखित में से किसने विभाजन के प्रस्ताव का समर्थन किया था?\nWho among the following had supported the resolution on the partition in the meeting of All India Congress Committee held in New Delhi in 1947?", "option_1": "गोविंद बल्लभ पंत\nGovind Ballabh Pant", "option_2": "सरदार वल्लभभाई पटेल\nSardar Vallabh Bhai Patel", "option_3": "जे बी कृपलानी\nJB Kriplani", "option_4": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176512", "question": "निम्नलिखित में से किसने 1947 के कांग्रेस कमेटी की बैठक द्वारा विभाजन के प्रस्ताव के पारित होने को राष्ट्रवाद का संप्रदायवाद के पक्ष में समर्पण के रूप में लिया\nWho of the following took the passing of a resolution on the partition in the meeting of the Congress Committee as a “Surrender of Nationalism in favour of Communalism”.", "option_1": "डॉक्टर किचलू\nDr Kitchlew", "option_2": "पुरुषोत्तम दास टंडन\nPurushottam Das Tandom", "option_3": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_4": "जी बी पंत\nGB Pant", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176513", "question": "अखिल भारतीय कांग्रेस कमेटी के 14 जून 1947 को संपन्न हुई बैठक में भारत विभाजन के विपक्ष में किसने मतदान किया था?\nIn the meeting of All India Committee on June 14, 1947; who among voted against the partition of India?", "option_1": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_2": "खान अब्दुल गफ्फार खान\nKhan Abdul Gaffar Khan", "option_3": "सरदार पटेल\nSardar Patel", "option_4": "गोविंद बल्लभ पंत\nGovind Vallabh Pant", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176514", "question": "14/15 अगस्त 1947 की मध्यरात्रि केंद्रीय असेंबली में इकबाल का गीत हिंदुस्ता हमारा तथा जन गण मन किसने गाया?\nWho sang ‘Hindustan Hamara‘ of Iqbal and ‘ Jan-Gan-Man ‘ in the Central Assembly at midnight of 14/15 August, 1947?", "option_1": "रामेश्वरी नेहरू\nRameshwari Nehru", "option_2": "मीरा बेन\nMeera Ben", "option_3": "सुचेता कृपलानी\nSucheta Kriplani", "option_4": "एम एस सुब्बूलक्ष्मी\nM.S. Subbulakshmi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176515", "question": "निम्नलिखित में से कौन स्वतंत्र भारत का प्रथम गवर्नर जनरल था?\nWho among the following was the first Governor –General of Free India?", "option_1": "लॉर्ड माउंटबेटन\nLord Mountbatten", "option_2": "सर स्टेफोर्ड क्रिप्स\nSir Stafford Cripps", "option_3": "सी राजगोपालाचारी\nC. Rajagopalachari", "option_4": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176516", "question": "स्वतंत्र भारत के प्रथम विधि मंत्री थे\nWho among the following was the first Law Minister of India?", "option_1": "एम सी सीतलवाड़\nM.C. Sitalwad", "option_2": "बी आर अंबेडकर\nDr. B.R. Ambedkar", "option_3": "कैलाश नाथ काटजू\nKailash Nath Katju", "option_4": "रफी अहमद किदवई\nRafi Ahmad Kidwai", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176517", "question": "बिल्कुल प्रारंभ से भारत के राष्ट्रपति के पद पर आसीन व्यक्तियों का निम्नलिखित में से कौन सा सही क्रम है\nWhich of the following is the correct sequence of persons who occupied the office of the President of India right from beginning?", "option_1": "सी राजगोपालाचारी, राजेंद्र प्रसाद, जाकिर हुसैन, वीवी गिरी\nC. Rajagopalachari, Rajendra Prasad, Zakir Hussain, VV Giri", "option_2": "राजेंद्र प्रसाद, एस राधाकृष्णन, वीवी गिरी, जाकिर हुसैन\nRajendra Prasad, S. Radhakrishnan, VV Giri, Zakir Hussain", "option_3": "सी राजगोपालाचारी, राजेंद्र प्रसाद, एस राधाकृष्णन, फखरुद्दीन अली अहमद\nC. Raja gopalachari, Rajendra Prasad, S. Radhakrishnan, Fakhruddin Ali Ahmad", "option_4": "राजेंद्र प्रसाद, एस राधाकृष्णन, जाकिर हुसैन, वीवी गिरी\nRajendra Prasad, S. Radhakrishnan, Zakir Hussain, v.v. Giri", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176518", "question": "लॉर्ड माउंटबेटन की अध्यक्षता में बनी विभाजन परिषद में भारतीय राष्ट्रीय कांग्रेस का प्रतिनिधित्व किया था\nअबुल कलाम आजाद ने\nजवाहरलाल नेहरू ने\nसरदार पटेल ने\nराजेंद्र प्रसाद ने\nनीचे दिए का कूट से सही उत्तर चुनिए\nWho represented the Indian National Congress in the Partition Council headed by Lord Mountbatten?\nAbul Kalam Azad\nJawaharlal Nehru\nSardar Patel\nRajendra Prasad\nSelect the correct answer from the code given below", "option_1": "1, 2", "option_2": "2, 3", "option_3": "3, 4", "option_4": "1, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176519", "question": "15 अगस्त 1947 को निम्नलिखित में से कौन भारतीय राष्ट्रीय कांग्रेस का अध्यक्ष था?\nWho among the following was the President of India National Congress on 15Th August 1947?", "option_1": "राजेंद्र प्रसाद\nRajendra Prasad", "option_2": "जवाहरलाल नेहरु\nJawahar lal Nehru\nJawaharlal Nehru\nJawaharlal Nehru", "option_3": "जेबी कृपलानी\nJB Kriplani", "option_4": "सरदार पटेल\nSardar Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176520", "question": "भारतीय राष्ट्रीय कांग्रेस के 1946 में मेरठ में आयोजित अधिवेशन की अध्यक्षता किसने की थी\nWho presided over the 1946 Session of the Indian National Congress held at Meerut?", "option_1": "जे बी कृपलानी\nJB Kriplani", "option_2": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_3": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_4": "बी पट्टाभि सीतारमैया\nB. Pattabhi Sitaramayya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176521", "question": "अगस्त 1947 में स्वतंत्रता दिवस के समारोह में निम्नलिखित में से कौन नेता कहीं भी सम्मिलित नहीं हुआ?\nIn august 1947, who of the following leaders did not participate anywhere in Independence Day celebrations?", "option_1": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_2": "महात्मा गांधी\nMahatma Gandhi", "option_3": "वल्लभभाई पटेल\nVallabh Bhai Patel", "option_4": "राजेंद्र प्रसाद\nRajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176522", "question": "भारतीय राष्ट्रवाद ब्रिटिश राज का शिशु था। यह कथन किसका है\n“Indian nationalism was the child of the British Rule”. Who made this statement?", "option_1": "बिपिन चंद्र\nBipin Chandra", "option_2": "आर कोपलैंड\nR. Coupland", "option_3": "आर सी मजूमदार\nRC Majumdar", "option_4": "पी ई रॉबर्ट्स\nP.E. Roberts.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176523", "question": "निम्नलिखित में किसने कहा कि ब्रिटिश शासन की सबसे अधिक महत्वपूर्ण उपलब्धि भारत का एकीकरण था?\nWho among the following said that “The most notable achievement of the British Rule was the unification of India”?", "option_1": "के एम पणिक्कर\nK.M. Panikkar", "option_2": "एम एन श्रीनिवास\nM.N. Srinivas", "option_3": "रजनी कोठारी\nRajni Kothari", "option_4": "योगेंद्र सिंह\nYogendra Singh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176524", "question": "निम्नलिखित अधिनियम में से प्रथम बार किसमे गवर्नर जनरल ऑफ बंगाल के पद हेतु प्राविधान किया गया था?\nIn which of the following Acts for the first time provision was made for the post of Governor General of Bengal?", "option_1": "रेगुलेटिंग एक्ट 1773\nRegulating Act 1773", "option_2": "पिट्स का भारत अधिनियम 1784\nPitts Indian Act 1784", "option_3": "1813 का चार्टर अधिनियम\nCharter Act of 1813", "option_4": "1833 का अधिनियम\nAct of 1833", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176525", "question": "निम्न में से किसके अंतर्गत भारत में सर्वप्रथम सर्वोच्च न्यायालय की स्थापना हुई?", "option_1": "रेगुलेटिंग एक्ट अधिनियम 1773\nRegulating Act of 1773.", "option_2": "चार्टर अधिनियम 1853\nCharter Act 1853", "option_3": "भारत सरकार अधिनियम 1935\nGovernor of India act 1935.", "option_4": "भारतीय संविधान अधिनियम 1950\nIndian Constitution Act 1950", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176526", "question": "भारत के गवर्नर जनरल को किस एक्ट के द्वारा अपनी समिति के निर्णय को अस्वीकार करने का अधिकार मिला?\nWhich Act gave the right to reject the decision of the committee to Governor –General?", "option_1": "1773 का रेगुलेटिंग एक्ट\nRegulating Act of 1773", "option_2": "1784 का पिट्स इंडिया एक्ट\nPits India Act if 1784", "option_3": "1786 का एक्ट\nAct of 1786", "option_4": "1813 का एक्ट\nAct of 1813", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176527", "question": "भारतीय व्यापार में ईस्ट इंडिया कंपनी का एकाधिकार समाप्त किया गया?\nThe monopoly of the East India Company in India’s trade was abolished in", "option_1": "1793 में", "option_2": "1803 में", "option_3": "1813 में", "option_4": "1833 में", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176528", "question": "चार्टर अधिनियम 1813 भारत के लिए महत्वपूर्ण समझे जाने का निम्नलिखित में से कौन सा एक कारण है?\nWhich of the following is one of the reason for considering Charter Act of 1813 important for India?", "option_1": "इसने इसाई मिशनरियों द्वारा भारत में प्रचार पर रोक लगा दी।\nIt banned Propaganda by Christian Missionaries in India.", "option_2": "इसने भारत के औद्योगिकीकरण पर जोर दिया।\nIt emphasized industrialization in India.", "option_3": "इसके द्वारा भारतीयों के शिक्षा के लिए वित्तीय प्रावधान किया गया।\nIt made a financial allocation for the education of Indian people.", "option_4": "इसके द्वारा भारत में रेल तंत्र विकसित करने के लिए स्वीकृति दी गई।\nIt approved the development of a railway system in India.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176529", "question": "निम्नलिखित में से किस वर्ष में ब्रिटिश सरकार अंततः भारत और इंग्लैंड में एक साथ भारतीय सिविल सेवा परीक्षा आयोजित करने पर सहमत हुई?\nIn which of the following years British government finally agreed to hold the Indian Civil Services examination simultaneously in India and England?", "option_1": "1922", "option_2": "1923", "option_3": "1924", "option_4": "1925", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176530", "question": "बोर्ड आफ कंट्रोल की स्थापना किस अधिनियम के अंतर्गत की गई?\nUnder which Act, Board of control was established", "option_1": "रेगुलेटिंग एक्ट 1773\nRegulating act 1773", "option_2": "सेटेलमेंट अधिनियम 1781\nSettlement Act 1781", "option_3": "चार्टर अधिनियम 1813\nCharter Act 1813", "option_4": "पिट्स इंडिया अधिनियम 1784\nPitt’s India Act 1784", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176531", "question": "ब्रिटिश ईस्ट इंडिया कंपनी ने चाय के व्यापारिक एकाधिकार को खो दिया\nBritish East India Company lost the monopoly of Tea trade by", "option_1": "1793 का चार्टर एक्ट द्वारा\nThe Charter Act of 1793", "option_2": "1813 का चार्टर एक्ट द्वारा\nThe Charter Act of 1813", "option_3": "1833 का चार्टर एक्ट द्वारा\nThe Charter Act of 1833", "option_4": "1853 का चार्टर एक्ट द्वारा\nThe Charter Act of 1853", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176532", "question": "भारत का शासन ईस्ट इंडिया कंपनी से क्राउन को स्थानांतरित किया गया\nWhich of the following Acts transferred the Government of India from East India Company to the Crown?", "option_1": "1833 का चार्टर अधिनियम के अंतर्गत\nCharter Act 1833", "option_2": "1853 के चार्टर अधिनियम के अंतर्गत\nCharter Act 1853", "option_3": "1858 के भारत सरकार अधिनियम के अंतर्गत\nThe Government of India Act 1858", "option_4": "1861 के भारतीय परिषद अधिनियम के अंतर्गत\nIndian Council Act 1861", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176533", "question": "निम्नलिखित में से किस एक्टर के द्वारा भारत के गवर्नर जनरल को अध्यादेश जारी करने की शक्ति प्रदान की गई?\nWhich of the following Acts empowered the Governor General of India to issue Ordinances.", "option_1": "चार्टर एक्ट 1833\nCharter Act of 1833", "option_2": "इंडियन काउंसिल एक्ट 1861\nIndian Council Act of 1861", "option_3": "इंडियन काउंसिल एक्ट 1892\nIndian Council Act of 1892", "option_4": "इंडियन काउंसिल एक्ट 1909\nIndian Council Act of 1909", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176534", "question": "निम्नलिखित में से किस अधिनियम के अंतर्गत भारतीय विधान परिषद को बजट पर बहस करने की शक्ति प्राप्त हुई?\nWhich of the following act empowered Indian legislative assembly to make discussion on a budget?", "option_1": "भारतीय परिषद अधिनियम 1861\nIndian Council Act 1861", "option_2": "भारतीय परिषद अधिनियम 1892\nIndian Council Act 1892", "option_3": "भारतीय परिषद अधिनियम 1909\nIndian Council Act 1909", "option_4": "भारत शासन अधिनियम 1919\nIndian Administrative Act 1919", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176535", "question": "निम्नलिखित में से किस अधिनियम के द्वारा अंग्रेजों ने भारत में सर्वप्रथम परोक्ष निर्वाचन प्रणाली की शुरुआत की?\nBy which of the following Acts, the British for the first time introduced the system of Indirect elections in India?", "option_1": "1919", "option_2": "1861", "option_3": "1867", "option_4": "1892", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176536", "question": "बॉम्बे, मद्रास और कोलकाता में उच्च न्यायालयों की स्थापना कब हुई?\nWhen were High Courts established in Bombay in Bombay, madras and Calcutta?", "option_1": "1861", "option_2": "1851", "option_3": "1871", "option_4": "1881", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176537", "question": "प्रांतों में द्वैध शासन प्रणाली किस अधिनियम के अंतर्गत लागू की गई थी?\nIn which Constitutional document Dyarchy System was introduced in Indian provinces?", "option_1": "1892", "option_2": "1909", "option_3": "1919", "option_4": "1935", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176538", "question": "निम्न कथन पर विचार कीजिए\nकथन (A) – द्विशासन का अर्थ प्रशासन के विषयों का दो वर्गों में विभाजन था।\nकारण (R) – प्रांतों में उत्तरदाई शासन के बोध का प्रवर्तन कराने का प्रयत्न किया गया था।\nउपर्युक्त के संदर्भ में निम्न में से कौन सा एक सही उत्तर है\nConsider the following statements\nAssertion (A): Dyarchy means division of administrative affairs in two sections.\nReason (R): It was introduced for enforcement of responsible governance in Provinces.\nWhich of the following is correct in the reference of the above?", "option_1": "A तथा R दोनों सही है और R, A की सही व्याख्या करता है।\nBoth A and R are correct and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है और R, A की सही व्याख्या नहीं करता है।\nBoth A and R are correct but R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है।\nA is true but R is False", "option_4": "A गलत है परन्तु R सही है।\nA is False but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176539", "question": "भारत सरकार अधिनियम 1935 के मुख्य तत्वों में सम्मिलित थे\n1. एक संघ का प्रावधान\n2. प्रांतों को स्वायत्तता देना\n3. प्रांतों में द्विशासन की प्रस्तावना\n4. केंद्रीय विधायिका को संप्रभुता प्रदान करना\nनीचे दी गई कूट संरचना में से ही सही उत्तर का चयन कीजिए\nकूट\nThese were included in prime elements of the Government of India act,1935\nProvision of Federation\nProvincial Autonomy\nIntroduction of Dyarchy in Provinces\nTo Authorization of Federation Legislature\nSelect the correct answer from the code given below", "option_1": "1, 2", "option_2": "1, 3", "option_3": "2, 3", "option_4": "3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176540", "question": "भारत सरकार अधिनियम 1935 निम्नलिखित में से किसकी रिपोर्ट पर आधारित था?\nWhich of the following report was baseline of the Government of India Act, 1935?", "option_1": "कैबिनेट मिशन\nThe Cabinet Mission", "option_2": "क्रिप्स मिशन\nThe Cripps Mission", "option_3": "रौलट कमीशन\nThe Rowlette Commission", "option_4": "साइमन कमीशन\nThe Simon Commission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176541", "question": "1935 का गवर्नमेंट ऑफ इंडिया एक्ट क्यों महत्वपूर्ण है?\nWhy Government of India Act, 1935 is important?", "option_1": "यह भारतीय संविधान का प्रमुख स्त्रोत है\nIt is a main source of the Indian Constitution.", "option_2": "इसके द्वारा भारत को स्वतंत्रता मिली\nBy this India got freedom", "option_3": "इसमें भारत विभाजन उल्लिखित है\nDivision of India is described in it", "option_4": "इसके द्वारा रियासतें समाप्त हुई\nEnd of the princely states by this", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176542", "question": "निम्नलिखित में से किसने 1935 के अधिनियम के बारे में कहा था ‘एक कार जिसमें ब्रेक तो है पर इंजन नहीं‘?\nWho among the following said about the Act of 1935‘ a car which has a break but no engine ‘?", "option_1": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_2": "सी राजगोपालाचारी\nC. Rajagopalachari", "option_3": "महात्मा गांधी\nMahatma Gandhi", "option_4": "एस सी बोस\nSC Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176543", "question": "भारतीय राष्ट्रीय कांग्रेस ने अपने किस अधिवेशन में भारत सरकार अधिनियम 1935 को अस्वीकार किया था?\nIn Which session, Indian National Congress had rejected Government of India Act 1935", "option_1": "रामगढ़ अधिवेशन 1940\nRamgarh Session 1940", "option_2": "लखनऊ अधिवेशन 1936\nLucknow Session 1936", "option_3": "फैजपुर अधिवेशन\nFaizpur Session", "option_4": "उपर्युक्त में से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176544", "question": "निम्नलिखित में से किसने भारत सरकार अधिनियम 1935 को \"गुलामी का अधिकार पत्र\" कहा था?\nWho amongst the following had called the Government of India Act 1935 as the “Charter of slavery”?", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_2": "एम ए जिन्ना\nM.A. Jinnah", "option_3": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_4": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176545", "question": "यह किसने कहा मुझे इस आरोप के संबंध में कोई क्षमा नहीं मांगनी है कि संविधान के प्रारूप में गवर्नमेंट ऑफ इंडिया एक्ट 1935 के एक बड़े भाग को पुनः उत्पादित कर दिया गया है?\nWho said it: “I have not to beg pardon in connection with the allegation that in the draft of the Constitution, a major part of the Government of Indian Act,1935,has again been reproduced“?", "option_1": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_2": "सरदार पटेल\nSardar Patel", "option_3": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_4": "डॉ बी आर अंबेडकर\nDr. B.R. Ambedkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176546", "question": "19 वी शताब्दी में किस देश का भारत की ओर विस्तार का डर एंग्लो- अफगान संबंधों का आधार था?\nThe Anglo Afghan relations in the 19th century were influenced by the fear of whose expansion towards India?", "option_1": "अफगानिस्तान\nAfghanistan", "option_2": "फ्रांस\nFrance", "option_3": "ईरान\nIran", "option_4": "रूस\nRussia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176547", "question": "निम्नलिखित में से कौन सा युग्म सही सुमेलित नहीं है\nWhich of the following pairs is not correctly matched?", "option_1": "पुनः जजिया लगाना – फर्रूखसियर\nReimplementation of Jaziya - Farrukhsiyar", "option_2": "मसूलीपट्टनम पर अधिकार – फोर्ड\nRule over Masulipatnam - Ford", "option_3": "सती प्रथा निषेध अधिनियम लॉर्ड विलियम बेंटिक\nSati Prevention Act- Lord William Bentinck", "option_4": "दासता का अंत - मैल्कम\nEnd of Slavery - Malcolm", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176548", "question": "निम्न में से भारत में 19वीं शताब्दी में पड़े किस अकाल को “प्रकोप का समुद्र“ कहा गया है\nWhich of the following famines of the 19th century in India has been described as “Sea of Calamity”?", "option_1": "बिहार अकाल 1873\nBihar Famine of 1873", "option_2": "राजपूताना अकाल 1868-69\nRajputana Famine of 1868-69", "option_3": "मद्रास प्रेसीडेंसी अकाल 1866-67\nMadras Presidency Famine of 1866-67", "option_4": "उड़ीसा अकाल 1866-67\nOrissa Famine of 1866-67", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176549", "question": "भारतीय दुर्भिक्ष संहिता 1883 का निर्माण निम्नलिखित में से किस आयोग द्वारा किया गया था?\nThe India Famine Code, 1883 was prepared by", "option_1": "हंटर आयोग\nHunter Commission", "option_2": "हार्टोग आयोग\nHartog Commission", "option_3": "स्ट्रेची आयोग\nStrachey Commission", "option_4": "इंडिगो आयोग\nIndigo Commission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176550", "question": "निम्नलिखित को सही कालानुक्रम में व्यवस्थित कीजिए और नीचे दिए गए कूट की सहायता से सही उत्तर चुनिए\nA. ड्रैमेटिक परफॉर्मेंस\nB. वर्नाक्यूलर प्रेस एक्ट\nC. नॉर्थ वेस्टर्न प्रोविंसेस एंड अवध एक्ट\nD. बंगाल टेनेंसी एक्ट\nकूट\nArrange the following in their chronological order and select the correct answer with the help of code given below\nDramatic Performances\nVernacular Press act\nNorth- Western Provinces and Oudh Act\nBengal Tenancy Act\nCode", "option_1": "ABDC", "option_2": "DBAC", "option_3": "ABCD", "option_4": "BCDA", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176551", "question": "सुमेल कीजिये\nA. बाल विवाह 1. ईश्वर चंद्र विद्यासागर\nB. ठगी प्रथा का अंत 2. कैप्टेन स्लीमैन\nC. विधवा पुनर्विवाह 3. एम जी रानाडे\nD. पिंडारियो का दमन 4. लॉर्ड हेस्टिंग्स\nकूट\na b c d\nMatch the correctly\nChild Marriage 1.Ishwarchand Vidyasagar\nSuppression of Thugs 2. Captain Sleimen\nWidows’ Remarriage 3. MG Ranade\nSuppression of Pindaris 4. Lord Hasings.\nCode\na b c d", "option_1": "3 2 1 4", "option_2": "4 2 1 3", "option_3": "1 4 3 2", "option_4": "2 3 1 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176552", "question": "निम्न आंकड़ों का परीक्षण करें\nकुंवर सिंह ने अंग्रेजों के विरुद्ध बिहार में संघर्ष का नेतृत्व किया जबकि 1857 के प्रथम स्वतंत्रता संग्राम में खान बहादुर खान ने रुहेलखंड में नेतृत्व किया।\nमुस्लिम लीग ने 22 दिसंबर 1939 को मुक्ति दिवस मनाया था।\nतात्या टोपे ने नाना साहब की सहायता हेतु कानपुर में फौजियों को नेतृत्व संभाला था एवं जीनत महल ने फैजाबाद में इसकी कमान संभाली।\nगदर पार्टी सरदार भगत सिंह द्वारा स्थापित की गई थी।\nनीचे दिए का कोर्ट से सही उत्तर चुनिए\nExamine the following statements\nKunwar Singh led the struggle in Bihar against British while Khan Bahadur Khan led in Ruhelkhand in First Independence Struggle,1857\nMuslim League was observed Deliverance day on 22 December,1939.\nTatya Topey took the lead of armies in Kanpur for the patronage of Nana Saheb and Zeenat Mahal assumed leadership in Faizabad.\nGhadar Party was founded Sardar Bhagat Singh.\nSelect the correct answer by using given code below", "option_1": "1, 3", "option_2": "2, 4", "option_3": "1, 2, 3", "option_4": "2, 3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176553", "question": "\"ब्रिटिश सरकार भारत के विभाजन के लिए उत्तरदाई नहीं है\"। उपर्युक्त कथन का श्रेय दिया जाता है\nThe British Government is not responsible for the partition of India”. The above statement is attributed to", "option_1": "अबुल कलाम आजाद को\nAbul Kalam Azad", "option_2": "लार्ड एटली को\nLord Attlee", "option_3": "लार्ड माउंटबेटन को\nLord Mountbatten", "option_4": "महात्मा गाँधी को\nMahatma Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176554", "question": "\"राजनीतिक स्वतंत्रता राष्ट्र का जीवन श्वास है\", कहा था\nWho said, “Political Freedom is the life breath of a nation”?", "option_1": "बाल गंगाधर तिलक ने\nBal Gangadhar Tilak", "option_2": "अरविंद घोष ने\nAurobindo Ghosh", "option_3": "विपिनचंद्र पाल ने\nBipin Chandra Pal", "option_4": "महात्मा गांधी ने\nMahatma Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176555", "question": "किन दो नेताओं ने भारत में दौरा कर सामाजिक उत्थान का कार्य किया?\nWhich two leader visited India and served for social regeneration", "option_1": "गांधी, तिलक\nGandhi, Tilak", "option_2": "जवाहरलाल नेहरू सुभाष चंद्र बोस\nJawahar Lal Nehru, Subhash Chandra Bose", "option_3": "विपिन चंद्र पाल, अरविंद घोष\nBipin Chandra Pal, Arvind Gosh", "option_4": "गोपाल कृष्ण गोखले, मोतीलाल नेहरू\nGopal Krishna Gokhale, Motilal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176556", "question": "निम्न में से किस तिथि को भारतीय संविधान निर्माता डॉक्टर भीमराव अंबेडकर की मृत्यु हुई थी\nOn which of the following date the maker of the constitution of India Dr. Bhimrao Ambedkar had died?", "option_1": "15 दिसंबर 1956\nDecember 15, 1956", "option_2": "6 दिसंबर 1956\nDecember 6, 1956", "option_3": "6 नवंबर 1956\nNovember 6, 1956", "option_4": "6 अक्टूबर 1959\nOctober 6, 1959", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176557", "question": "निम्नलिखित में से किसने रविंद्र नाथ टैगोर को महान प्रहरी कहा था?\nWho amongst the following had called Rabindra Nath Tagore as” the Great Sentinel “?", "option_1": "मौलाना अबुल कलाम आजाद ने\nMaulana Abul Kalam Azad", "option_2": "महात्मा गांधी ने\nMahatma Gandhi", "option_3": "डॉ राजेंद्र प्रसाद ने\nDR. Rajendra Prasad", "option_4": "सुभाष चंद्र बोस ने\nSubhash Chandra Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176558", "question": "रवींद्रनाथ टैगोर के विषय में निम्नलिखित में से कौन एक कथन असत्य है\nWhich one of the following statements is not correct about Rabindra Nath Tagore?", "option_1": "उन्होंने प्राचीन भारत और उसकी संस्कृति का गौरवगान किया।\nHe sang the glories of ancient India and its culture.", "option_2": "उन्होंने शिवाजी और गुरु गोविंद सिंह को राष्ट्र निर्माता के रूप में देखा।\nHe considered Shivaji and Guru Govind Singh as a Nation builder.", "option_3": "उनके अनेक गीतों में मराठों की बहादुरी का खंडन देखने को मिलता है।\nMany of his songs refute the heroism of Marathas.", "option_4": "उन्होंने स्वदेशी आंदोलन के आर्थिक पक्ष का समर्थन किया।\nHe favoured the economic aspects of Swadeshi Movement.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176559", "question": "किसने कहा था \"आजादी हमारी पहुंच के बहुत करीब है हमें इसे कसकर पकड़ना चाहिए”\nWho said, ”Freedom is almost within reach, we have to seize it?”", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "सुभाष चंद्र बोस\nSubash Chandra Bose", "option_3": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_4": "शौकत अली\nShaukat Ali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176560", "question": "निम्न में से किसने यह लिखा था \"भारत की मुक्ति महात्मा गांधी के नेतृत्व में नहीं हो पाएगी\"?\nWho of the following had written,” India’s salvation will not be achieved under the leadership of Mahatma Gandhi”?", "option_1": "एम ए जिन्ना\nM.A. Jinnah", "option_2": "क्लीमेंट रिचर्ड एटली\nClement Richard Attlee", "option_3": "विस्टन चर्चिल\nWinston Churchill", "option_4": "सुभाष चंद्र बोस\nSubhash Chandra Bose.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176561", "question": "प्रत्येक वस्तु प्रतीक्षा कर सकती है परंतु कृषि नहीं उपर्युक्त कथन का श्रेय दिया जाता है\nEverything else can wait, but not agriculture”. The above statement is attributed to", "option_1": "जगजीवन राम को\nJagjivan Ram", "option_2": "जवाहरलाल नेहरू को\nJawahar Lal Nehru", "option_3": "महात्मा गांधी को\nMahatma Gandhi", "option_4": "सरदार पटेल को\nSardar Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176562", "question": "“राजा जनता के लिए बने हैं जनता राजा के लिए नहीं बनी है” राष्ट्रीय आंदोलन के दौरान निम्नलिखित में से किसने यह वक्तव्य दिया था?\nKings are made for Public; public is not made for the King.” Who among the following made this statement during the National Movement?", "option_1": "सुरेंद्रनाथ बनर्जी ने\nSurendra Nath Banerjee", "option_2": "आर सी दत्त ने\nR.C. Dutt", "option_3": "दादा भाई नौरोजी ने\nDadabhai Naoroji", "option_4": "गोखले ने\nGokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176563", "question": "“ मैं एक समाजवादी और गणतंत्रवादी हूं और मुझे राजाओं और राजकुमारों में विश्वास नहीं है” । यह वक्तव्य संबंधित है\nThe statement “I am a socialist and a republican and am no believer Kings and Princes” is associated with", "option_1": "नरेंद्र देव से\nNarendra Dev", "option_2": "अच्युत पटवर्धन से\nAchyut Patwardhan", "option_3": "जयप्रकाश नारायण\nJai Prakash Narayan", "option_4": "जवाहरलाल नेहरू से\nJawahar Lal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176564", "question": "निम्नलिखित में से किसे भारत में साम्यवाद का उच्चतम पुजारी कहा गया है?\nWho among the following had been described as the high priest of Communism in India?", "option_1": "जवाहरलाल नेहरू को\nJawahar Lal Nehru", "option_2": "आचार्य नरेंद्र देव को\nAcharya Narendra Dev", "option_3": "एम आर मसानी को\nM.R. Masani", "option_4": "अशोक मेहता को\nAshok Mehta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176565", "question": "निम्नलिखित में से कौन एक जवाहरलाल नेहरू का जीवनीकार है?\nWho one of the following is the biographer of Jawahar Lal Nehru?", "option_1": "फ्रैंक मोरेस\nFrank Moraes", "option_2": "डोम मोरेस\nDom Moraes.", "option_3": "लूई फिशर\nLouis Fischer", "option_4": "वेब मिलर\nWebb Miller", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176566", "question": "निम्नलिखित कथनों पर विचार कीजिए\n1. आर्य समाज की स्थापना 1875 में हुई थी\n2. “अल हिलाल“ को मौलाना अबुल कलाम आजाद ने प्रकाशित किया था\n3. लाला लाजपत राय द पीपुल समाचार पत्र से सम्बद्ध नहीं थे\n4. कोलकाता के प्रसिद्ध प्रेसीडेंसी कॉलेज की स्थापना राजा राममोहन राय के सहयोग से हुई थी।\nइन कथनों में से\nConsider the following statements\nThe Arya Samaj was founded in 1875\n‘Al Hilal’ was published by Maulana Abul Kalam Azad.\nLala Lajpat Rai was not associated with the paper “The People”.\nThe famous Presidency College of Kolkata was established with the support of Raja Rammohan Roy.\nOf these statements", "option_1": "केवल 1, 2 सही हैं\nOnly 1 and 2 are correct", "option_2": "केवल 2, 3 सही हैं\nOnly 2 and 3 are correct", "option_3": "केवल 1, 2, 4 सही हैं\nOnly 1,2 and 4 are correct", "option_4": "केवल 1, 2, 3 सही हैं\nOnly 1,2,3 correct.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176567", "question": "निम्नांकित घटना में से कौन सी घटना कालक्रम के अनुसार तीसरे स्थान पर आती है\nOf the following events, which stands third in chronological order?", "option_1": "चंपारण आंदोलन\nChamparan Movement.", "option_2": "असहयोग आंदोलन\nNon-Cooperation Movement", "option_3": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_4": "दांडी मार्च\nDandi March", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176568", "question": "निम्नलिखित में से किसने 31 दिसंबर 1928 को दिल्ली में हुए सर्वदलीय मुस्लिम सम्मेलन की अध्यक्षता की थी?\nWho amongst the following presided over the All-Parties Muslim Conference held at Delhi on 31st December, 1928?", "option_1": "आगा खां\nAga Khan", "option_2": "एम ए जिन्ना\nM.A. Jinnah", "option_3": "फैज हुसैन\nFaiz Hussain", "option_4": "करीम जलाल\nKarim Jalal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176569", "question": "अंग्रेजों के विरुद्ध खान अब्दुल गफ्फार खान द्वारा प्रारंभ किए गए आंदोलन का क्या नाम था?\nWhat was the name of the movement started by Khan Abdul Gaffar Khan against British?", "option_1": "लाल कुर्ती\nRed Shirt", "option_2": "क्विट इंडिया\nQuit India", "option_3": "खिलाफत\nKhilafat", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176570", "question": "निम्नांकित में से किसने डॉक्टर बी आर अंबेडकर पर यह कहकर आक्रमण किया “अंबेडकर को उदार ब्रिटिश सरकार द्वारा थोपा गया नेतृत्व प्राप्त हुआ था क्योंकि उनकी सेवाएं राष्ट्रवादी नेताओं को बाधा पहुंचाने के लिए आवश्यक थी“?\nWho of the following attacked on DR. B.R. Ambedkar by saying\nAmbedkar has had his leadership thrust upon him by a benign British Government because his services were necessary to embarrass the Nationalist leaders?", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_3": "डॉ बी एस मुंजे\nDr. B.S. Moonje", "option_4": "सर मिर्जा इस्माइल\nSir Mirza Ismail", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176571", "question": "महान कवि रवींद्रनाथ टैगोर एक महान चित्रकार के रूप में उभरे जब उनकी आयु थी लगभग\nThe great poet Rabindra Nath Tagore emerged as a great painter, when he was", "option_1": "सात वर्ष\n7 year", "option_2": "बीस वर्ष\n20 year", "option_3": "पचास वर्ष\n50 year", "option_4": "सत्तर वर्ष\n70 year", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176572", "question": "कस्तूरबा एवं महादेव देसाई की समाधि किस परिसर में स्थित है?\nThe Samadhis of Kasturba and Mahadev Desai are situated in the premises of", "option_1": "आगा खां पैलेस, पूना\nAgha Khan Palace, Poona", "option_2": "यरवदा जेल\nYervada Jail", "option_3": "अहमदनगर फ़ोर्ट जेल\nAhmednagar Fort Jail", "option_4": "अलीपुर सेंट्रल जेल\nAlipur Central Jail", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176573", "question": "कस्तूरबा गांधी की समाधि स्थित है\nThe tomb of Kasturba Gandhi is situated in the premises of", "option_1": "अलीगढ़ सेंट्रल जेल परिसर में\nAligarh Central Jail", "option_2": "अहमदनगर फोर्ट जेल परिसर में\nAhmadnagar Fort Jail", "option_3": "आगा खान महल पुणे परिसर में\nAgha Khan Palace Pune", "option_4": "यरवदा जेल परिसर में\nYervada Jail", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176574", "question": "बंगाल दुर्भिक्ष का वर्ष जिसमे लाखों लोग दिवंगत हुए थे क्या है?\nThe Year of Bengal Famine in which millions of people died is", "option_1": "1942", "option_2": "1943", "option_3": "1944", "option_4": "1945", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176575", "question": "\"ब्रिटिश हाउस ऑफ कॉमंस\" का चुनाव जिस प्रथम भारतीय ने लड़ा था, वह थे\nThe first Indian to contest election to the British House of Common was", "option_1": "दादा भाई नौरोजी\nDada Bhai Naoroji", "option_2": "गोपाल कृष्ण गोखले\nGopal Krishna Gokhale", "option_3": "फिरोजशाह मेहता\nPheroz Shah Mehta", "option_4": "डब्ल्यू सी बनर्जी\nWC Banerjee", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176576", "question": "भारत में अप्रत्यक्ष निर्वाचन की प्रथा किस वर्ष में प्रारंभ की गई\nThe Practice of indirect election was launched in which of the following year?", "option_1": "1861", "option_2": "1892", "option_3": "1909", "option_4": "1919", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176577", "question": "डॉक्टर बी आर अंबेडकर के संबंध में निम्नलिखित कथनों में से कौन सा सही है? कथनों के नीचे दिए गए कूट से सही उत्तर चुनिए\n1. उन्होंने सिद्धार्थ कॉलेज की स्थापना की।\n2. 1920 में उन्होंने अपनी पत्रिका मूक नायक शुरू की।\n3. 1925 में उन्होंने \"डिप्रेस्ड क्लास इंस्टिट्यूट\" की स्थापना की।\n4. वह भारत के प्रथम सुरक्षा मंत्री थे।\nकूट\nWhich of the following statements regarding Dr.B.R. Ambedkar is correct? Select the correct answer from the code given below\nHe founded Siddharth College\nHe started his journal Mook Nayak in 1920.\nHe founded Depressed Class Institute in 1922.\nHe was the first Defence Minister of India.\nCode", "option_1": "1, 2, 3", "option_2": "2, 3, 4", "option_3": "1, 3, 4", "option_4": "1, 2, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176578", "question": "निम्नलिखित घटनाओं पर विचार कीजिए तथा नीचे दिए गए कूट से घटनाओं का सही कालानुक्रम पता कीजिए\n1. कोलकाता का भारतीय राष्ट्रीय कांग्रेस का विशेष अधिवेशन\n2. बाल गंगाधर तिलक का निधन\n3. तुर्की को अर्पित शांति शर्तों की घोषणा\n4. जलियांवाला बाग हत्याकांड पर कांग्रेस समिति द्वारा सर्वसम्मति रिपोर्ट की प्रस्तुति\nकूट\nConsider the following events and find the correct chronological order of the events from the codes given below\nSpecial Session of Indian National Congress, Calcutta.\nDemise of BG Tilak\nAnnouncement of Peace terms to Turkey.\nSubmission of unanimous report on Jallianwala Bagh Massacre by Congress Committee.\nCode", "option_1": "4, 3, 2, 1", "option_2": "1, 2, 3, 4", "option_3": "3, 2, 1, 4", "option_4": "1, 2, 4, 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176579", "question": "स्वाधीन भारत की प्रथम औद्योगिक नीति जिस वर्ष घोषित की गई, वह था\nThe first Industrial Policy of Independent India was announced in the year of", "option_1": "1947", "option_2": "1948", "option_3": "1951", "option_4": "1956", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176580", "question": "भारत के किस प्रांत में सर्वप्रथम साम्यवादी सरकार की स्थापना हुई थी\nThe first communist Government of India was established in the province of", "option_1": "तमिलनाडु\nTamil Nadu", "option_2": "आंध्र प्रदेश\nAndhra Pradesh", "option_3": "केरल\nKerala", "option_4": "पश्चिम बंगाल\nWest Bengal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176581", "question": "केरल में प्रथम साम्यवादी राज्य सरकार का गठन किया गया था?\nThe first Communist State Government in Kerala was formed in", "option_1": "1953", "option_2": "1955", "option_3": "1957", "option_4": "1959", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176582", "question": "निम्नलिखित में से किसके पक्षधर नेहरू थे किंतु गांधी जी नहीं थे\nWhich one of the following was favoured by Nehru but not favoured by Gandhi?", "option_1": "सत्य\nTruth", "option_2": "अहिंसा\nNon- Violence", "option_3": "अस्पृश्यता\nUntouchability", "option_4": "भारी औद्योगिकीकरण\nHeavy-industrialization", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176583", "question": "निम्नलिखित में से भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन में महात्मा गांधी ने कहा था” गांधी मर सकते हैं परंतु गांधीवाद सदैव बना रहेगा“?\nWhich of the following session of the Indian National Congress, Gandhi said, Gandhi may die, but Gandhism will remain forever”?", "option_1": "रामगढ़ अधिवेशन 1940\nRamgarh Session 1940", "option_2": "लाहौर अधिवेशन 1929\nLahore Session 1929", "option_3": "कोलकाता अधिवेशन 1928\nCalcutta Session 1928", "option_4": "कराची अधिवेशन 1931\nKarachi Session 1931", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176584", "question": "निम्न को सही कालानुक्रमा में लिखिए\nWrite down the following in correct chronological order", "option_1": "असहयोग आंदोलन, नेहरू रिपोर्ट, साइमन कमीशन, भारत छोड़ो आंदोलन\nNon-cooperation Movement, Nehru Report, Simon Commission, Quit India Movement.", "option_2": "असहयोग आंदोलन, साइमन कमीशन, नेहरू रिपोर्ट, भारत छोड़ो आंदोलन\nNon-cooperation Movement, Simon Commission, Nehru Report, Quit India Movement.", "option_3": "असहयोग आंदोलन, नेहरू रिपोर्ट, भारत छोड़ो आंदोलन, साइमन कमीशन\nNon-cooperation Movement, Nehru Report, Quit India Movement.Simon Commission", "option_4": "नेहरू रिपोर्ट, भारत छोड़ो आंदोलन, साइमन कमीशन, असहयोग आंदोलन\nNehru Report, Quit India Movement. Simon Commission, Non-cooperation Movement,", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176585", "question": "निम्नलिखित को कालाक्रमानुसार व्यवस्थित करिए तथा नीचे दिए गए कूट से सही उत्तर चुनिए\n1. दांडी यात्रा\n2. साइमन कमीशन\n3. पूना समझौता\n4. गांधी इरविन समझौता\nकूट\nArrange the following in Chronological order and select the correct answer from the code given below\nDandi March\nSimon Commission\nPoona Pact\nGandhi –Irwin Pact\nCode", "option_1": "2,1,3,4", "option_2": "4,3,1,2", "option_3": "2,1,4,3", "option_4": "4,3,2,1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176586", "question": "निम्न घटनाओ पर विचार कीजिये\n1. अगस्त प्रस्ताव\n2. पूना समझौता\n3. तीसरा गोलमेज़ सम्मेलन\n4. सांप्रदायिक अधिनिर्णय\nउपरोक्त घटनाओ को कालक्रमानुसार व्यवस्थित कीजिये और नीचे दिये गए कूट से सही उत्तर चुनिये\nकूट\nConsider the following events\nAugust Offer\nPoona Pact\nThird Round Table Conference.\nCommunal Award.\nArrange the above events in chronological order and select the correct answer from the code given below\nCode", "option_1": "4,3,2,1", "option_2": "4,2,3,1", "option_3": "2,1,3,4", "option_4": "3,2,1,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176587", "question": "निम्न घटनाओं को उनके कालक्रमानुसार व्यवस्थित करिए और अपना उत्तर दिए गए कूट की सहायता से चुनिए\nA. अंतरिम सरकार का गठन\nB. कैबिनेट मिशन का पहुंचना\nC. मुस्लिम लीग द्वारा सीधी कार्यवाही प्रारंभ करना\nD. जिन्ना द्वारा शिमला कॉन्फ्रेंस को विध्वंस करना\nकूट\nPut the following events in chronological order and choose your answer with the help of given code\nFormation of an interim Government.\nThe arrival of the Cabinet Mission.\nMuslim League launches direct Action.\nJinnah wrecking of the Shimla Conference.\nCode", "option_1": "BDCA", "option_2": "DBCA", "option_3": "ABDC", "option_4": "DBAC", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176588", "question": "सुमेलित कीजिए\nA. बारदोली सत्याग्रह 1. गाँधी\nB. चंपारण सत्याग्रह 2. राम सिंह\nC. कूका आंदोलन 3. गफ्फार खां\nD. लाल कुर्ती 4. सरदार पटेल\nकूट\na b c d\nMatch the following\nBardoli Satyagraha 1. Gandhi\nChamparan Satyagraha 2. Ram Singh\nKuka Movement 3. Gaffar Khan\nLal Kurti 4. Sardar Patel\nCode\nA B C D", "option_1": "4 1 2 3", "option_2": "2 1 3 4", "option_3": "4 3 2 1", "option_4": "1 2 3 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176589", "question": "निम्नलिखित में से कौन (कवयित्री- पुस्तक) सही सुमेलित नहीं है?\nWhich of the following (Poetess Compositions) is not correctly matched?", "option_1": "दयाबाई - विनय मलिका\nDaya Bai – Vinay Malika", "option_2": "सहजोबाई-सहज प्रकाश\nSahajobai-Sahaj Prakash", "option_3": "सोन कुमारी - स्वर्ण बेली की कविता\nSon Kumari - Poem of Swarn Beli", "option_4": "गंगाबाई – गणेश देव लीला\nGangabai – Ganesh Dev Leela", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176590", "question": "निम्नलिखित में से कौन है सही सुमेलित नहीं है\nWhich one of the following is not correctly matched?", "option_1": "मोतीलाल नेहरू - नेहरू रिपोर्ट\nMotilal Nehru - Nehru Report", "option_2": "एमके गांधी - चंपारण आंदोलन\nMk Gandhi - Champaran Movement", "option_3": "एससी बोस - फॉरवर्ड ब्लॉक\nSC Bose - Forward Block", "option_4": "एम. ए. जिन्ना - खिलाफत आंदोलन\nMA Jinnah - Khilafat Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176591", "question": "सूची एक तथा सूची 2 को सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट का प्रयोग कर अपना उत्तर दीजिए\nसूची-1 सूची-2\nA. विनोबा भावे 1. होमरूल आंदोलन\nB. बी जी तिलक 2. वैयक्तिक सत्याग्रह\nC. अरुणा आसफ अली 3. धरसाना रैड\nD. सरोजिनी नायडू 4. भारत छोड़ो आंदोलन\nकूट\na b c d\nMatch List1 with List 2 and find the correct answer from the code given below\nList 1 List 2\nVinoba Bhave 1. Home Rule Movement\nBG Tilak 2. Individual Satyagraha\nAruna Asaf Ali 3. Dharsana Raid\nSarojini Naidu 4. Quit India Movement\nCode", "option_1": "2 1 4 3", "option_2": "1 2 3 4", "option_3": "4 3 2 1", "option_4": "1 2 4 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176592", "question": "सूची एक तथा सूची 2 को सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट का प्रयोग कर अपना उत्तर दीजिए\nसूची-1 सूची-2\nA. होमरूल आंदोलन 1. एम के गाँधी\nB. बारदोली सत्याग्रह 2. सी आर दास\nC. असहयोग आंदोलन 3. वल्लभ भाई पटेल\nD. स्वराज पार्टी का निर्माण 4. एनी बेसेंट\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nHome Rule Movement 1. MK Gandhi\nBardoli Satyagraha 2. CR Das\nNon-Cooperation Movement 3. Vallabh Bhai Patel\nEstablishment of Swaraj Party 4. Annie Besant\nCode", "option_1": "1 2 3 4", "option_2": "4 3 1 2", "option_3": "4 3 2 1", "option_4": "2 1 4 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176593", "question": "निम्नलिखित का सही क्रम बनाइये\nA. रेगुलेटिंग एक्ट\nB. सूरत की फूट\nC. बंगाल का विभाजन\nD. मुस्लिम लीग की स्थापना\nThe correct order of following\nRegulating Act\nSurat Split\nPartition of Bengal\nEstablishment of Muslim League\nCode", "option_1": "ABCD", "option_2": "ACDB", "option_3": "ACBD", "option_4": "ADCB", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176594", "question": "राष्ट्रीय आंदोलन के निम्नलिखित घटनाएं हैं\n1. चंपारण सत्याग्रह\n2. असहयोग आंदोलन\n3. भारत छोड़ो आंदोलन\n4. दांडी मार्च\nइनका कालानुसार क्रम है\nThe following are the events of National Movements\nChamparan Satyagraha\nNon- Cooperation Movement\nQuit India Movement\nDandi March\nThe correct chronological order is", "option_1": "1,2,4,3", "option_2": "2,1,3,4", "option_3": "3,2,1,4", "option_4": "2,3,1,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176595", "question": "निम्नलिखित को सही तिथिवार क्रम में नीचे दिए का कोड से चुनिए\nA. रौलट एक्ट\nB. साइमन कमीशन\nC. होमरूल आंदोलन\nD. गांधी इरविन समझौता\nकूट\nSelect the correct chronological order of the following from the code given below\nRowlatt Act\nSimon Commission\nHome Rule Movement\nGandhi –Irwin Pact\nCode", "option_1": "CDBA", "option_2": "DBAC", "option_3": "ACBD", "option_4": "CABD", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176596", "question": "निम्नलिखित कथनों पर विचार कीजिये\n1. अंतरिम सरकार में रेल मंत्रालय का कार्य आसफ अली देखते थे।\n2. प्राचीन स्मारक संरक्षण कानून जब लॉर्ड कर्जन गवर्नर जनरल थे, पारित हुआ था।\n3. भारतीय राष्ट्रीय कांग्रेस के हरिपुरा अधिवेशन की अध्यक्षता सी आर दास ने की थी।\n4. रौलट एक्ट के विरोध में स्वामी श्रद्धानंद ने लगान ना देने का आंदोलन चलाने क सुझाव दिया था।\nइन कथनों में से\nConsider the following statement\nAsaf Ali looked after the work of Railway Ministry in the interim Government.\n‘Ancient Monuments Preservation Act’ was passed when Lord Curzon was Governor General.\nThe Haripura Session of the Indian National Congress over by the CR Das.\nSwami Shraddhanand suggested no-tax compaign as a protest against the Rowlatt Act.\nOf these statements", "option_1": "केवल 1, 2 सही है।\nOnly 1 and 2 are correct.", "option_2": "केवल 2, 3 सही है।\nOnly 2 and 3 are correct", "option_3": "केवल 1, 2, 4 सही है।\nOnly 1,2 and 4 are correct", "option_4": "केवल 1, 2, 3 सही है।\nOnly 1,2, and 3 are correct.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176597", "question": "निम्नलिखित घटनाओं का सही कालक्रम क्या है?\nलखनऊ समझौता\nद्वैध शासन का प्रवर्तन\nरौलेट अधिनियम\nबंगाल विभाजन\nनीचे दिए हुए कूटों में से सही उत्तर का चयन कीजिए\nकूट\nWhat is the correct sequence of the following events?\nThe Lucknow Pact\nThe Introduction of Dyarchy\nThe Rowlatt Act\nThe Partition of Bengal\nCode", "option_1": "1,3,2,4", "option_2": "4,1,3,2", "option_3": "1,2,3,4", "option_4": "4,3,2,1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176598", "question": "निम्नलिखित घटनाओं को पढ़ें\n1. लखनऊ समझौता\n2. चंपारण सत्याग्रह\n3. खिलाफत आंदोलन\n4. जलियांवाला बाग हत्याकांड\nनीचे दिये गए कूट से घटनाओं को सही कालानुक्रम पता करें\nकूट\nRead the following events\nLucknow Pact\nChamparan Satyagraha\nKhilafat Movement\nJallianwala Bagh Massacre\nFind out the exact chronological order of the above events from the code given below", "option_1": "1,2,4,3", "option_2": "1,2,3,4", "option_3": "4,3,2,1", "option_4": "1,3,2,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176599", "question": "निम्नलिखित घटनाओं पर विचार कीजिए तथा नीचे दिए का कूट से उनके सही कालानुक्रम का चयन कीजिए\n1. खिलाफत आंदोलन\n2. जलियांवाला बाग हत्याकांड\n3. भारतीय राष्ट्रीय कांग्रेस का अमृतसर अधिवेशन\n4. रौलेट सत्याग्रह\nकूट\nConsider the following events and select the correct chronological order of the events from the code given below\nKhilafat Movement\nJallianwala Bagh Massacre\nAmritsar Session of Indian National Congress (1919).\nRowlatt Satyagraha\nCode", "option_1": "4,2,3,1", "option_2": "1,2,3,4", "option_3": "4,3,2,1", "option_4": "4,3,1,2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176600", "question": "भारतीय राष्ट्रीय आंदोलन से संबंधित निम्नलिखित घटनाओं पर विचार कीजिए और नीचे दिए गए कूट से घटनाओं का सही कालानुक्रम पता कीजिए\n1. बी.जी तिलक का निधन\n2. एक अधिनियम के रूप में रौलट विधेयक का पास होना\n3. जलियांवाला बाग नरसंहार\n4. भारतीय राष्ट्रीय कांग्रेस का अमृतसर अधिवेशन 1919\nकूट\nConsider the following events connected with Indian National Movement and find the correct chronological order of the events from the code given below\nDemise of BG Tilak\nPassing of Rowlatt Bill as an Act\nJallianwala Bagh Massacre\nAmritsar Session of Indian National Congress,1919.\nCode", "option_1": "2,3,4,1", "option_2": "4,3,2,1", "option_3": "3,4,2,1", "option_4": "1,2,3,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176601", "question": "भारतीय राष्ट्रीय आंदोलन से संबंधित निम्नलिखित घटनाओं को कालानुक्रम में व्यवस्थित कीजिए तथा नीचे दिये गये कूट से सही उत्तर चुनिए\n1. महात्मा गांधी की दांडी यात्रा\n2. पूना समझौता\n3. सांप्रदायिक निर्णय\n4. गांधी इरविन समझौता\nकूट\nArrange the following events related with Indian National Movement in Chronological order and select the correct answer from the code given below\nMahatma Gandhi’s Dandi March\nPoona Pact\nCommunal Award\nGandhi Irwin Pact\nCode", "option_1": "1,4,3,2", "option_2": "1,3,4,2", "option_3": "3,4,2,1", "option_4": "4,2,3,1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176602", "question": "भारतीय राष्ट्रीय आंदोलन से जुड़े निम्नलिखित घटनाओं को उनके कालक्रमानुसार क्रमबद्ध कीजिए\n1. होम रूल आंदोलन\n2. चंपारण सत्याग्रह\n3. जलियांवाला बाग हत्याकांड\n4. भारतीय राष्ट्रीय कांग्रेस का अमृतसर अधिवेशन\nनीचे दिए गए कूट में से सही उत्तर का चयन कीजिए\nArrange the following events connected with Indian National Movement in their chronological order\nHome Rule Movement\nChamparan Satyagraha\nJallianwala Bagh Massacre\nAmritsar Session of Indian National Congress.\nSelect the correct answer from the code given below", "option_1": "1,2,3,4", "option_2": "2,3,4,1", "option_3": "4,3,2,1", "option_4": "3,2,1,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176603", "question": "निम्नलिखित घटनाये किस कालक्रम में घटित हुई\n1. चौरी चौरा की घटना\n2. जलियांवाला बाग हत्याकांड\n3. रौलेट सत्याग्रह\n4. चंपारण सत्याग्रह\nकूट\nIn which chronological order the following events took place?\nChauri Chaura Incident\nJallianwala Bagh Massacre\nRowlatt Satyagraha\nChamparan Satyagraha\nCode", "option_1": "A. 1 2 3 4", "option_2": "B. 2 3 4 1", "option_3": "C. 4 3 2 1", "option_4": "D. 3 2 4 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176604", "question": "भारतीय राष्ट्रीय आंदोलन से संबंधित निम्नलिखित घटनाओं को कालानुक्रम में व्यवस्थित करें और नीचे दिए गए कूट से सही उत्तर का चयन करें\n1. रौलेट अधिनियम 1919\n2. रौलेट सत्याग्रह 1919\n3. भारतीय राष्ट्रीय कांग्रेस का अमृतसर अधिवेशन 1919\n4. जलियांवाला बाग हत्याकांड 1919\nकूट\nArrange the following events connected with Indian National Movement in chronological order and select the correct answer from the code given below\nRowlatt Act 1919\nRowlatt Satyagraha 1919\nAmritsar Session of Indian National Congress 1919\nJallianwala Bagh Massacre,1919\nCode", "option_1": "1,4,3,2", "option_2": "1,2,4,3", "option_3": "4,2,1,3", "option_4": "3,1,4,2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176605", "question": "भारतीय स्वाधीनता संघर्ष समिति से संबंधित निम्नलिखित घटनाओं पर विचार करें और उनका सही कालानुक्रम नीचे दिए गए कूट से पता करें\n1. चंपारण सत्याग्रह\n2. रौलेट सत्याग्रह\n3. गृह शासन आंदोलन\n4. जलियांवाला बाग हत्याकांड\nकूट\nConsider the following events connected with India’s struggle for independence and find the correct sequence of the events from the code given below\nChamparan Satyagraha\nRowlatt Satyagraha\nHome Rule Movement\nJallianwala Bagh Massacre\nCode", "option_1": "3,1,2,4", "option_2": "1,2,3,4", "option_3": "4,3,2,1", "option_4": "3,4,2,1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176606", "question": "निम्नलिखित में से कौन सही सुमेलित नहीं है\nWhich one of the following is not correctly matched?", "option_1": "भारत से प्रकाशित प्रथम समाचार पत्र - द बंगाल गजट\nThe first Newspaper published from India - The Bengal Gazatte", "option_2": "ऑल इंडिया हरिजन संघ के संस्थापक - महात्मा गांधी\nFounder of All India Harijan Sangh - Mahatma Gandhi", "option_3": "गदर आंदोलन में सक्रिय भाग लेने वाले - हरदयाल और बाबा हरनाम सिंह टुंडीलात\nActive participants of Gadar Movement - Hardayal, Baba Harnarn Singh and Tundilat", "option_4": "पिट्स इंडिया अधिनियम पारित होने के समय बंगाल का गवर्नर जनरल - लार्ड मिंटो\nGovernor General of Bengal at the time of the passing of Pitts India Act - Lord Minto", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176607", "question": "सूची एक तथा सूची दो को सुमेलित कीजिए तथा नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची-1 सूची-2\nA. अगस्त घोषणा 1. लार्ड लिनलिथगो\nB. अगस्त प्रस्ताव 2. मोंटेग्यू\nC. अगस्त संकल्प 3. मोहम्मद अली जिन्ना\nD. प्रत्यक्ष कार्यवाही दिवस 4. महात्मा गांधी\nकूट\na b c d\nMatch List 1 and List 2 and select the correct answer from the given code\nList 1 List 2\nAugust Declaration 1. Lord Linlithgow\nAugust Offer 2. Montagu\nAugust Resolution 3. Mohammad Ali Jinnah\nDirect Action Day 4. Mahatma Gandhi\nCode\na b c d", "option_1": "2 1 4 3", "option_2": "3 4 1 2", "option_3": "1 3 2 4", "option_4": "4 2 3 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176608", "question": "वर्ष 1929 में जारी किया गया दीपावली घोषणा पत्र का संबंध था\nThe Deepavali Declaration issued in the year 1929 was related to the", "option_1": "सांप्रदायिक समस्या से\nCommunal problem", "option_2": "डोमिनियन स्टेट्स से\nDominion status", "option_3": "श्रमिक नेताओं से\nLabour leaders", "option_4": "अस्पृश्यता से\nUntouchability", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176609", "question": "निम्नलिखित कथनों में से कौन सा सही नहीं है\nWhich one of the following statements is not correct?", "option_1": "महात्मा गांधी की आत्मकथा मूल रूप से गुजराती भाषा में लिखी गई थी\nMahatma Gandhi’s autobiography was originally written in the Gujrati Language.", "option_2": "सैडलर आयोग शिक्षा से संबंधित है।\nSaddler Commission is associated with Education", "option_3": "भारत में अंग्रेजी शिक्षा के प्रसार में सहायता करने के लिए हिंदू कॉलेज कोलकाता प्रथम संस्था थी\nHindu College Calcutta is the first institution to help in spreading English Education in India.", "option_4": "लाला लाजपत राय भारतीय राष्ट्रीय कांग्रेस के अध्यक्ष कभी भी नहीं चुने गए थे\nLala Lajpat Rai was never elected as president of Indian national Congress.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176610", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए\nसूची 1 सूची 2\nA. साइमन कमीशन 1. 1885\nB. भारत छोड़ो आंदोलन 2.1942\nC. भारतीय राष्ट्रीय कांग्रेस का गठन 3. 1927\nD. मिंटो मार्ले सुधार 4.1909\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nSimon Commission 1. 1885\nQuit India Movement 2. 1942\nFormation of Indian National Congress 3. 1927\nMinto Morley Reforms 4. 1909\nCode\na b c d", "option_1": "1 2 3 4", "option_2": "4 3 2 1", "option_3": "3 2 1 4", "option_4": "1 3 2 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176611", "question": "निम्नलिखित का सही कालानुक्रम कौन सा है\n1. क्रिप्स मिशन\n2. गांधी इरविन समझौता\n3. साइमन कमीशन\n4. देश का विभाजन\nकूट\nWhich is the correct chronological order of the following\nCripps Mission\nGandhi–Irwin Pact\nSimon Commission\nPartition of the country\nCode", "option_1": "1,2,3,4", "option_2": "2,1,4,3", "option_3": "2,1,3,4", "option_4": "3,2,1,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176612", "question": "भारत के स्वतंत्रता आंदोलन के इतिहास में निम्नलिखित घटनाओं पर विचार कीजिए तथा अंत में दिए गए कूट में से उनका सही कालानुक्रम चुनिए\n1. स्वदेशी आंदोलन\n2. होमरूल आंदोलन\n3. असहयोग आंदोलन\n4. सविनय अवज्ञा आंदोलन\nकूट\nConsider the following events in the history of the independence movement of India and select correct chronological order using the code given below\nSwadeshi Movement\nHome Rule Movement\nNon-Cooperation Movement\nCivil Disobedience Movement\nCode", "option_1": "1, 2, 3, 4", "option_2": "2, 1, 3, 4", "option_3": "2, 1, 4, 3", "option_4": "3, 1, 4, 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176613", "question": "निम्नलिखित में से किन आंदोलनों ने महिलाओं को घर की चारदीवारी से बाहर निकाला\n1. स्वदेशी आंदोलन\n2. होमरूल आंदोलन\n3. असहयोग आंदोलन\n4. सविनय अवज्ञा आंदोलन\nनीचे दिए गए कूट से सही उत्तर चुनिए\nकूट\nWhich of the following Movements led few women out from the seclusion of Home?\nSwadeshi Movement\nHome Rule Movement\nNon-Cooperation Movement\nCivil Disobedience Movement\nSelect the correct answer from the code given below\nCode", "option_1": "केवल 1, 3\nOnly 1 and 3", "option_2": "केवल 2, 4\nOnly 2 and 4", "option_3": "केवल 3, 4\nOnly 3 and 4", "option_4": "1, 2, 3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176614", "question": "निम्नलिखित घटनाओं को कालानुक्रम में व्यवस्थित कीजिए तथा नीचे दिए कूट से सही उत्तर चुनिए\n1. असहयोग आंदोलन\n2. जलियांवाला बाग हत्याकांड\n3. गांधी का चंपारण सत्याग्रह\n4. सविनय अवज्ञा आंदोलन\nकूट\nArrange the following events in the chronological order and select the correct answer from the code given below\nNon –Cooperation Movement\nJallianwala Bagh Massacre\nGandhi’s Champaran Movement\nCivil Disobedience Movement.\nCode", "option_1": "1 2 3 4", "option_2": "3 4 1 2", "option_3": "3 2 1 4", "option_4": "1 2 4 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176615", "question": "निम्नलिखित में से कश्मीर के किस शासक ने जजिया और गौ हत्या को समाप्त किया?\nWhich among the following ruler of Kashmir abolished Zaziya and Cow Slaughter?", "option_1": "सिकंदर शाह\nSikandar Shah", "option_2": "शम्सुद्दीन शाह\nShamsuddin Shah", "option_3": "हैदर शाह\nHaider Shah", "option_4": "जैनुल अबीदीन\nZain-ul-Abidin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176616", "question": "सूची एक को सूची दो से सुमेलित कीजिए और सूचियों के नीचे दिए कूट का उपयोग करते हुए सही उत्तर का चयन कीजिए\nसूची-1 सूची-2\nA. पृथक निर्वाचनो का प्रारंभ 1. 1909\nB. कांग्रेस लीग समझौता 2. 1916\nC. सांप्रदायिक अवार्ड 3. 1932\nD. मुक्ति दिवस 4. 1935\n5. 1939\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer by using the code given below\nList 1\nCommencement of Separate\nCongress League agreement\nCommunal Award\nDeliverance Day\nList 2\n1909\n1916\n1932\n1935\n1939\nCode\na b c d", "option_1": "4 2 3 5", "option_2": "1 2 3 5", "option_3": "2 5 1 4", "option_4": "3 4 5 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176617", "question": "निम्न योजनाओं की तिथि क्रमानुसार कीजिए\n1. क्रिप्स मिशन\n2. कैबिनेट मिशन योजना\n3. माउंटबेटन योजना\n4. वेवेल योजना\nकूट\nArrange the following plans in chronological order\nCripps Plan\nCabinet Mission Plan\nMountbatten Plan\nWavell Plan\nCode", "option_1": "1,2,3,4", "option_2": "2,3,1,4", "option_3": "3,4,1,2", "option_4": "1,4,2,3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176618", "question": "निम्नलिखित को कालक्रमानुसार व्यवस्थित कीजिए एवं नीचे दिए गए कूट से सही उत्तर चुनिए\n1. अगस्त प्रस्ताव\n2. मंत्रिमंडल मिशन की योजना\n3. क्रिप्स मिशन की योजना\n4. वेवेल की योजना\nकूट\nArrange the following in the chronological order and select the correct answer from the code given below\nThe August Offer\nThe Cabinet Mission Plan\nThe Cripps Mission Plan\nThe Wavell Plan\nCode", "option_1": "1,2,4,3", "option_2": "4,3,2,1", "option_3": "1,3,4,2", "option_4": "3,4,1,2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176619", "question": "निम्नलिखित कूट का उपयोग करते हुए निम्न आंदोलनों को तिथि क्रमानुसार सही स्थान पर रखिए\n1. सविनय अवज्ञा आंदोलन\n2. खिलाफत\n3. असहयोग\n4. भारत छोड़ो\nकूट\nWhat is the correct sequence of the following movements?\nCivil Disobedience Movement\nKhilafat Movement\nNon-Cooperation Movement\nQuit India Movement\nSelect the correct answer from the code given below", "option_1": "1,4,3,2", "option_2": "4,1,2,3", "option_3": "2,3,1,4", "option_4": "2,4,1,3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176620", "question": "निम्नलिखित घटनाओं को कालक्रमानुसार व्यवस्थित कीजिए और नीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर लिखिए\nजलियांवाला बाग हत्याकांड\nचौरी चौरा की घटना\nचंपारण आंदोलन\nमोपला विद्रोह\nकूट\nArrange the following events in chronological orders and choose the correct answer using the code given below\nJallianwala Bagh Massacre\nChauri Chaura Incident\nChamparan Movement\nMoplah Rebellion\nCode", "option_1": "1 2 3 4", "option_2": "2 1 3 4", "option_3": "3 1 4 2", "option_4": "3 2 1 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176621", "question": "निम्नलिखित घटनाओं को उनके काल क्रमानुसार व्यवस्थित कीजिए तथा नीचे दिए गए कूट से सही उत्तर का चयन कीजिए\n1. नेहरू रिपोर्ट\n2. गांधी इरविन पैक्ट\n3. पूना पैक्ट\n4. सविनय अवज्ञा आंदोलन\nकूट\nArrange the following according to their chronological Order and select the answer by using the code given below\nNehru Report\nGandhi-Irwin Pact\nPoona Pact\nCivil Disobedience Movement\nCode", "option_1": "4, 1, 3, 2", "option_2": "2, 3, 4, 1", "option_3": "1, 4, 2, 3", "option_4": "3, 2, 1, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176622", "question": "निम्नलिखित का सही क्रम नीचे दिए गए कूट से पता करे\nA. सी. राजगोपालाचारी फॉर्मूला\nB. वेवेल प्लान\nC. माउंटबेटन योजना\nD. कैबिनेट मिशन योजना\nकूट\nFind the correct sequence of following by code given below\nC. Rajagopalachari Formula\nWavell Plan\nMountbatten Plan\nCabinet Mission Plan\nCode", "option_1": "ABCD", "option_2": "BCDA", "option_3": "ABDC", "option_4": "BACD", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176623", "question": "सूची 1 को सूची 2 से सुमेलित कीजिये तथा सूचियों के नीचे दिए गए कूट से सही उत्तर का चयन कीजिये\nसूची-1 सूची-2\nA. एनी बेसेंट 1. गृह शासन आंदोलन\nB. डॉ राजेंद्र प्रसाद 2. चंपारण सत्याग्रह\nC. जवाहरलाल नेहरू 3. भारतीय राष्ट्रीय कांग्रेस का\nलखनऊ अधिवेशन 1916\nD. अंबिका चरण मजूमदार 4. भारतीय राष्ट्रीय कांग्रेस का\nलाहौर अधिवेशन 1929\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer from the code given below\nList-1\nAnnie Besant\nDr. Rajendra Prasad\nJawahar Lal Nehru\nAmbika Charan Majumdar\nList-2\nHome Rule Movement\nChamparan Movement\nLucknow Session of Indian National Congress, 1916\nLahore Session of Indian national Congress,1929\nCode\na b c d", "option_1": "1 2 4 3", "option_2": "1 2 3 4", "option_3": "4 3 2 1", "option_4": "3 2 1 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176624", "question": "सूची 1 को सूची 2 से सुमेलित कीजिए तथा सूचियों के नीचे दिये कूट का प्रयोग करते हुए सही उत्तर का चयन कीजिए\nसूची-1 सूची-2\nA. असहयोग आंदोलन 1. 1942\nB. सविनय अवज्ञा आंदोलन 2. 1937\nC. कांग्रेस मंत्री मंडलों का गठन 3. 1930\nD. भारत छोड़ो आंदोलन 4. 1920\nकूट\na b c d\nMatch list 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nNon Cooperation Movement 1. 1942\nCivil Disobedience Movement 2.1937\nFormation of Congress Ministries 3. 1930\nQuit India Movement 4. 1920\nCode\na b c d", "option_1": "1 2 3 4", "option_2": "4 3 2 1", "option_3": "2 1 4 3", "option_4": "3 4 1 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176625", "question": "सूची 1 को सूची 2 से सुमेलित कीजिए तथा सूचियों के नीचे दिये कूट का प्रयोग करते हुए सही उत्तर का चयन कीजिए\nसूची-1 सूची-2\nA. भारतीय परिषद अधिनियम 1909 1. द्वैध शासन पद्धति\nका आरम्भ\nB. भारत शासन अधिनियम 1935 2. 1916\nC. लखनऊ समझौता 3. लॉर्ड मिंटो\nD. भारत शासन अधिनियम 1919 4. प्रांतीय स्वायत्तता\nकूट\na b c d\nMatch the List1 with List 2 and select the correct answer from the code given below\nIndian Council Act,1909 1. Beginning of Dyarchy System\nGovernment of India Act 1935 2. 1916\nLucknow Pact 3. Lord Minto\nThe Government of India Act,1909 4. Provincial Autonomy\nCode\na b c d", "option_1": "1 2 3 4", "option_2": "4 3 2 1", "option_3": "2 4 1 3", "option_4": "3 4 2 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176626", "question": "निम्नांकित के कालानुक्रम पर विचार कीजिए\n1. कैबिनेट मिशन\n2. साइमन कमीशन\n3. क्रिप्स मिशन\n4. पूना पैक्ट\nनिम्नांकित कूट के सहायता से सही उत्तर ज्ञात कीजिए\nConsider the following in the following sequence\nCabinet Mission\nSimon Commission\nCripps Commission\nPoona Pact\nSelect the correct answer from the code given below\nCode", "option_1": "1, 2, 3, 4 सही हैं\n1,2,3,4 are correct", "option_2": "2, 4, 3, 1 सही हैं\n2,4,3,1 are correct", "option_3": "4, 3, 2, 1 सही हैं\n4,3,2,1 are correct", "option_4": "3, 1, 4, 2 सही हैं\n3,1,4,2 are correct", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176627", "question": "नीचे दिए गए कूट से निम्नलिखित घटनाओं का सही कालानुक्रम चुनिए\n1. पूना पैक्ट\n2. भारत छोड़ो आंदोलन\n3. कैबिनेट मिशन\n4. शिमला कॉन्फ्रेंस\nकूट\nSelect the correct chronological order of the following events from the code given below\nPoona Pact\nQuit India Movement\nCabinet Mission\nShimla Conference\nCode", "option_1": "1,2,4,3", "option_2": "4,3,2,1", "option_3": "3,4,1,2", "option_4": "2,3,4,1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176628", "question": "विचार कीजिए\nकथन (A) – उपनिषदों के प्रति नेहरू की श्रद्धा नहीं थी।\nकारण (R) – उनकी दृष्टि वैज्ञानिक थी।\nनीचे दिए गए कूट से अपना उत्तर चुनिए\nConsider\nAssertion (A): Nehru had no reverence towards Upanishads.\nReason (R): He has a scientific point of view.\nSelect the correct answer from the code given below", "option_1": "A तथा R दोनों सही हैं और R, A की सही व्याख्या है।\nA and R both are true and R is correct explanation of A.", "option_2": "A तथा R दोनों सही हैं और R, A की सही व्याख्या नहीं है।\nA and R both are true but R is not correct explanation of A", "option_3": "A सही हैं परन्तु R गलत है।\nA is true but R is false.", "option_4": "A गलत है परन्तु R सही है।\nA is false but R is True.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176629", "question": "किसने कहा था कि डोडो की भांति ‘साम्राज्यवाद’ दिवंगत हो चुका है?\nWho said “Imperialism is dead as Dodo”?", "option_1": "रैम्जे मैकडोनाल्ड\nRamse Macdonald", "option_2": "विस्टन चर्चिल\nWinston Churchill", "option_3": "क्लीमेंट एटली\nClement Attlee", "option_4": "लार्ड वेवेल\nLord Wavell", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176630", "question": "यहाँ एक क्रांति होने जा रही है और हमें जल्दी से चले जाना चाहिए यह किसने कहा?\nWho said” Here is a revolution taking place and we should move quickly “?", "option_1": "सर स्टैफोर्ड क्रिप्स\nSir Stafford Cripps", "option_2": "लॉर्ड पैथिक लोरेंस\nLord Pattrick Lawrence", "option_3": "लॉर्ड वेवल\nLord Wavell", "option_4": "ए बी एलेग्जेंडर\nA.B. Alexander", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176631", "question": "निम्नलिखित घटनाओं को कालक्रमानुसार व्यवस्थित कीजिए और नीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर चुनिए?\nA. अमृतसर घटना\nB. चौरी चौरा घटना\nC. चंपारण आंदोलन\nD. मोपला विद्रोह\nकूट\nArrange the following chronological ordered select the correct answer by using the code given below\nAmritsar Case\nChauri Chaura Case\nChamparan Movement\nMoplah Revolt\nCode", "option_1": "ABCD", "option_2": "BACD", "option_3": "CADB", "option_4": "CABD", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176632", "question": "निम्नलिखित घटनाओं को उनके सही कालक्रम में प्रस्तुत कीजिए\n1. लखनऊ समझौता\n2. गांधी इरविन समझौता\n3. पूना समझौता\n4. सविनय अवज्ञा आंदोलन की अंतिम रूप से वापसी\nनीचे दिए गए कूट की सहायता से सही उत्तर चुनिए\nकूट\nArrange the following events in correct chronological order\nLucknow Pact\nGandhi –Irwin Pact\nPoona Pact\nFinal Withdrawal of Civil Disobedience Movement.\nSelect the correct answer from the code given below", "option_1": "1 3 2 4", "option_2": "1 2 3 4", "option_3": "1 3 4 2", "option_4": "1 4 3 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176633", "question": "स्वातंत्र्योत्तर काल में गठित निम्नलिखित घटनाओं को कालक्रमानुसार व्यवस्थित कीजिए\n1. गोवा मुक्ति\n2. दलाई लामा का भाग कर भारत आना\n3. चाऊ एन लाई का भारत में आगमन\n4. खुर्श्चेव एवं बुलगानिन की भारत यात्रा\nनीचे दिये गए कूट से सही उत्तर का चयन कीजिए\nArrange the following post-independence events in chronological order\nLiberation of Goa.\nDalai Lama Fled to India\nChou –en- Lai visited India\nIndia visit of Khrushchev and Bulganin\nSelect the correct answer from the code given below", "option_1": "1,3,2,4", "option_2": "2,1,4,3", "option_3": "3,4,1,2", "option_4": "4,2,3,1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176634", "question": "कृषक दिवस मनाया जाता है\nKisan Diwas is celebrated on", "option_1": "23 मार्च को\n23rd March", "option_2": "23 जून को\n23rd June", "option_3": "23 सितंबर को\n23rd September", "option_4": "23 दिसंबर को\n23rd December", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176635", "question": "सुभाष चंद्र बोस के राजनीतिक गुरु कौन थे\nWho was the Political Guru of Subhash Chandra Bose", "option_1": "गोपाल कृष्ण गोखले\nGK Gokhale", "option_2": "सी.आर. दास\nCR Das", "option_3": "बी.सी. पाल\nBC Pal", "option_4": "बी.जी. तिलक\nBG Tilak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176636", "question": "भारतीय राष्ट्रीय कांग्रेस से संबंधित निम्नलिखित घटनाओं पर विचार कीजिए\n1. गांधी इरविन समझौता\n2. भगत सिंह को फांसी\n3. भारतीय राष्ट्रीय कांग्रेस का 1931 का कराची अधिवेशन\n4. चंद्रशेखर आजाद की शहादत\nनीचे दिए गए कूट से घटनाओं का सही कालानुक्रम प्राप्त कीजिए\nकूट\nConsider the following events connected with Indian National Movement\nGandhi Irwin Pact\nExecution of Bhagat Singh\nKarachi Session of Indian National Congress\nMartyrdom of Chandra Shekhar Azad.\nFind the correct chronological order of the events from the code given below\nCode", "option_1": "4,1,2,3", "option_2": "1,2,3,4", "option_3": "2,3,4,1", "option_4": "4,1,3,2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176637", "question": "भारतीय राष्ट्रीय कांग्रेस से संबंधित निम्नलिखित घटनाओं पर विचार कीजिए\n1. 1929 का भारतीय राष्ट्रीय कांग्रेस का लाहौर अधिवेशन\n2. गांधी इरविन समझौता\n3. भारतीय राष्ट्रीय कांग्रेस का कराची अधिवेशन\n4. राजगुरु की फांसी\nनीचे दिए गए कूट से इन घटनाओं के सही कालानुक्रम का चयन कीजिए\nकूट\nConsider the following events connected with Indian National Congress\nLahore Session of Indian National Congress (1929)\nGandhi–Irwin Pact\nKarachi Session of Indian National Congress.\nExecution of Rajguru.\nSelect the correct chronological order of the following order of the events from the code given below\nCode", "option_1": "1,2,4,3", "option_2": "2,1,3,4", "option_3": "4,3,2,1", "option_4": "1,2,3,4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176638", "question": "सूची एक को सूची दो से सुमेलित कीजिए और नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची-1\nA. सुभाष चंद्र बोस\nB. वल्लभ भाई पटेल\nC. इकबाल\nD. बटुकेश्वर दत्त\nसूची-2\n1. सेंट्रल असेंबली में बम फेंका जाना\n2. भारतीय राष्ट्रीय कांग्रेस का हरिपुरा अधिवेशन\n3. ऑपरेशन पोलो\n4. 1930 का मुस्लिम लीग का अधिवेशन\nकूट\na b c d\nMatch List 1 with List 2 and select the correct answer from the code given below\nList1\nSubhash Chandra Bose\nVallabh Bhai Patel\nIqbal\nBatukeshwar Dutt\nList 2\nThrowing of the bomb in Central Assembly\nHaripura Session of Indian National Congress.\nOperation Polo\nAllahabad session of Muslim League,1930.", "option_1": "2 3 4 1", "option_2": "1 2 3 4", "option_3": "4 3 2 1", "option_4": "3 4 2 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176639", "question": "प्रथम अखिल भारतीय समाजवादी युवा कांग्रेस का सभापति कौन था?\nWho was the chairperson of first All India Socialist Youth Congress?", "option_1": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_2": "आचार्य नरेंद्र देव\nAcharya Narendra Dev", "option_3": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_4": "जेबी कृपलानी\nJB Kriplani", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176640", "question": "ऑपरेशन पोलो जुड़ा है\nOperation Polo’ is associated /connected with", "option_1": "भारत छोड़ो आंदोलन से\nQuit India Movement", "option_2": "सविनय अवज्ञा आंदोलन से\nCivil Disobedience Movement", "option_3": "जूनागढ़ राज्य में सैनिक कार्यवाही से\nMilitary action in Junagarh State.", "option_4": "हैदराबाद राज्य में सैनिक कार्यवाही से\nMilitary action in Hyderabad State.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176641", "question": "किस राज्य का सचिवालय भवन राइटर्स बिल्डिंग के नाम से जाना जाता है\nThe Secretariat Building of which state is known as “Writers Building”?", "option_1": "असम\nAssam", "option_2": "पश्चिम बंगाल\nWest Bengal", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "कर्नाटक\nKarnataka", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176642", "question": "राष्ट्रीय प्रेस दिवस मनाया जाता है\nWhen is National Press Day celebrated?", "option_1": "16 नवंबर\n16 November", "option_2": "17 नवंबर\n17 November", "option_3": "26 नवंबर\n26 November", "option_4": "24 नवंबर\n24 November", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176643", "question": "भारतीय किसान संघ स्थापित हुआ था\nThe Bhartiya Kisan Union was established in", "option_1": "1979", "option_2": "1980", "option_3": "1986", "option_4": "1990", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176644", "question": "निम्नलिखित युग्मों में से कौन सही सुमेलित हैं\nWhich one of the following pairs is correctly Matched?", "option_1": "अबुल कलाम आजाद - हिंद स्वराज\nAbul Kalam Azad – Hind Swaraj", "option_2": "एनी बेसेंट - न्यू इंडिया\nAnnie Besant – New India", "option_3": "बाल गंगाधर तिलक - कॉमन वील\nBal Gangadhar Tilak - Common Weal", "option_4": "महात्मा गांधी - इंडिया विंस फ्रीडम\nMahatma Gandhi- Indian Wins Freedom", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176645", "question": "“ बापू: माय मदर” शीर्षक संस्मरण किसने लिखा था\nThe memories entitled ‘Bapu: My Mother’ was written by", "option_1": "बी आर नंदा\nB.R. Nanda", "option_2": "राजकुमारी अमृत कौर\nRajkumari Amrita Kaur", "option_3": "महादेव देसाई\nMahadev Desai", "option_4": "मनु बहन\nManubehn", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176646", "question": "‘इंडिया विंस फ्रीडम’ पुस्तक आत्मकथा है\nThe book “India Wins Freedom” is the autobiography of", "option_1": "डॉ राजेंद्र प्रसाद की\nDr. Rajendra Prasad", "option_2": "जवाहरलाल नेहरू की\nJawaharlal Nehru", "option_3": "मौलाना अबुल कलाम आजाद की\nMaulana Abul Kalam Azad", "option_4": "हुमायूं कबीर की\nHumayun Kabir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176647", "question": "अरविंद घोष ने लिखा था\nAurobindo Ghosh wrote", "option_1": "एक्सट्रीमिस्ट मूवमेंट\nExtremist Movement", "option_2": "मॉडरेट मूवमेंट\nModerate Movement", "option_3": "केसरी\nKesari", "option_4": "द लाइफ डिवाइन\nThe Life Divine", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176648", "question": "निम्नलिखित में से कौन सही सुमेलित नहीं है\nWhich of the following is not correctly matched?", "option_1": "अनहैप्पी इंडिया - बाल गंगाधर तिलक\nUnhappy India-Bal Gangadhar Tilak", "option_2": "दुर्गेश नंदिनी - बंकिम चंद्र चटर्जी\nDurgesh Nandini - Bankim Chandra Chatterjee", "option_3": "इंडिया विंस फ्रीडम - अबुल कलाम आजाद\nIndia Wins Freedom - Abul Kalam Azad", "option_4": "पॉवर्टी एंड अनब्रिटिश रूल इन इंडिया - दादा भाई नौरोजी\nPoverty and Un-British Rule in India - Dadabhai Naoroji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176649", "question": "निम्नलिखित में से कौन पॉवर्टी एंड अनब्रिटिश रूल इन इंडिया का लेखक है\nWho among the following is the author of “Poverty and Un-British Rule in India”?", "option_1": "आर सी दत्त\nRC Dutt", "option_2": "हेनरी कॉटन\nHenry Cotton", "option_3": "महात्मा गांधी\nMahatma Gandhi", "option_4": "दादा भाई नौरोजी\nDadabhai Naoroji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176650", "question": "निम्नलिखित में से कौन सा सही सुमेलित नहीं है\nWhich of the following is not correctly matched?", "option_1": "लहरी कोलिन्स एंड डोमिनिक लेपियर - फ्रीडम एट मिडनाइट\nLarry Collins and Dominique Lapierre – Freedom at Midnight", "option_2": "दुर्गादास - इंडिया फ्रॉम कर्जन टू नेहरू एंड आफ्टर\nDurga Das - India from Curzon to Nehru and After", "option_3": "के के अजीज - द मैन हू डिवाइडेड इंडिया\nKK Aziz - The Man who Divided India", "option_4": "मौलाना अबुल कलाम आजाद - इंडिया विंस फ्रीडम\nMaulana Abul Kalam Azad - India Wins Freedom", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176651", "question": "द मैन हू डिवाइडेड इंडिया पुस्तक के लेखक थे\nThe book “The Man who divided India’ was written by", "option_1": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_2": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_3": "रफीक जकारिया\nRafiq Zakaria", "option_4": "लैरी कॉलिंस और डोमीनिक लेपियरे\nLarry Collins and Dominque Lapierre", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176652", "question": "निम्नलिखित को सुमेलित कीजिए\nA. इंडिया विंस फ्रीडम 1. सुनील गावस्कर\nB. रंस एन्ड रूइंस 2. अबुल कलाम आजाद\nC. यंग इंडिया 3. महात्मा गांधी\nD. न्यू इंडिया 4. एनी बेसेंट\nकूट\nMatch the following correctly\nIndia Wins Freedom 1. Sunil Gavaskar\nRuns and Ruins 2. Abul Kalam Azad\nYoung India 3. Mahatma Gandhi\nNew Delhi 4. Annie Besant.\nCode", "option_1": "A2, B1, C3, D4", "option_2": "A2, B1, C4, D1", "option_3": "A3, B2, C1, D4", "option_4": "A4, B2, C3, D1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176653", "question": "निम्नलिखित में से कौन एक सुमेलित है\nWhich of the following is correctly matched?\nWriter Books", "option_1": "वैलेंटाइन शिरोल - द इंडियन स्ट्रगल\nValentine Chirol - Indian Struggle", "option_2": "रफीक जकारिया - द मैन हू डिवाइडेड इंडिया\nRafiq Zakariya - The Man who divided India", "option_3": "सुभाष चंद्र बोस - इंडियन अनरेस्ट\nSubhash Chandra Bose - Indian unrest", "option_4": "वी डी सावरकर - अनहैप्पी इंडिया\nVD Savarkar -Unhappy India", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176654", "question": "' ए नेशन इन द मेकिंग’ नामक पुस्तक के लेखक कौन है?\nWho wrote the book “A Nation In the making”?", "option_1": "राममोहन राय\nRaja Ram Mohan Roy", "option_2": "सुरेंद्रनाथ बनर्जी\nSurendra Nath Banerjee", "option_3": "बी.जी तिलक\nBG Tilak", "option_4": "एस सी बोस\nSC Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176655", "question": "निम्नलिखित युग्मों में से कौन सा सुमेलित नहीं है\nWhich of the following pairs is not correctly Matched?", "option_1": "जवाहरलाल नेहरु - हिंद स्वराज\nJawahar Lal Nehru- Hind Swaraj", "option_2": "मौलाना अबुल कलाम आजाद - इंडिया विंस फ्रीडम\nMaulana Abul Kalam Azad- India Wins Freedom", "option_3": "सुभाष चंद्र बोस - इंडियन स्ट्रगल\nSubhash Chandra Bose - Indian Struggle", "option_4": "लाला लाजपत राय - अनहैप्पी इंडिया\nLala Lajpat Rai- Unhappy India", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

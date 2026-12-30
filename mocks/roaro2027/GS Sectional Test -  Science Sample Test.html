@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "GS Sectional Test - Science Sample Test";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "99157", "question": "निम्नलिखित कथनों पर विचार करें\n1. पारे का विशिष्ट गुरुत्व लोहे से अधिक होता है जबकि पानी का विशिष्ट गुरुत्व लोहे से कम होता है, यही कारण है कि लोहे की गेंद पारे पर तैरती है लेकिन पानी में डूब जाती है.\n2. अधिकांश पदार्थों में कम विरूपण के लिए, तनाव विरूपण के सीधे आनुपातिक होता है, इसे हुक का नियम कहते हैं.\n3. थर्मस फ्लास्क में तरल लंबे समय तक गर्म या ठंडा रहता है क्योंकि चालन, संवहन और विकिरण के माध्यम से गर्मी का कोई नुकसान नहीं होता है.\n4. हवादार रात में ओस नहीं बनती क्योंकि तेज हवा के कारण वाष्पीकरण की दर बढ़ जाती है, इसलिए ओस के कण वाष्पित हो जाते हैं.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. The specific gravity of mercury is more than that of iron whereas the specific gravity of water is less than that of iron. This is the reason why the iron ball floats on mercury but sinks in water.\n2. For less deformation, in most substances, the stress is directly proportional to the deformation, This is called Hooke's law.\n3. The liquid in a thermos flask remains hot or cold for a long time because there is no loss of heat through conduction, convection and radiation.\n4. Dew does not form on a windy night because the rate of evaporation increases due to strong wind, so the dew particles evaporate.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "पारे का विशिष्ट गुरुत्व लोहे से अधिक होता है जबकि पानी का विशिष्ट गुरुत्व लोहे से कम होता है, यही कारण है कि लोहे की गेंद पारे पर तैरती है लेकिन पानी में डूब जाती है.\nअधिकांश पदार्थों में कम विरूपण के लिए, तनाव विरूपण के सीधे आनुपातिक होता है, इसे हुक का नियम कहते हैं.\nथर्मस फ्लास्क में तरल लंबे समय तक गर्म या ठंडा रहता है क्योंकि चालन, संवहन और विकिरण के माध्यम से गर्मी का कोई नुकसान नहीं होता है.\nहवादार रात में ओस नहीं बनती क्योंकि तेज हवा के कारण वाष्पीकरण की दर बढ़ जाती है, इसलिए ओस के कण वाष्पित हो जाते हैं.\nThe specific gravity of mercury is more than that of iron whereas the specific gravity of water is less than that of iron. This is the reason why the iron ball floats on mercury but sinks in water.\nFor less deformation, in most substances, the stress is directly proportional to the deformation, This is called Hooke's law.\nThe liquid in a thermos flask remains hot or cold for a long time because there is no loss of heat through conduction, convection and radiation.\nDew does not form on a windy night because the rate of evaporation increases due to strong wind, so the dew particles evaporate.", "solution_video": ""}, {"id": "99158", "question": "निम्नलिखित कथनों पर विचार करें\n1. द्रव और गैस प्रतिचुंबकीय, अनुचुंबकीय और विद्युतचुम्बकीय गुण प्रदर्शित करते हैं, लेकिन यह कभी भी लौह-चुंबकीय गुण प्रदर्शित नहीं करते हैं.\n2. बल्ब के भीतर अक्रिय गैस फिलामेंट को वाष्पित होने से रोकती है, इस प्रकार यह फिलामेंट के जीवन को बढ़ाता है.\n3. प्रकाश उत्सर्जक डायोड सेमीकंडक्टर डिवाइस एक फॉरवर्ड बायस पीएन जंक्शन डायोड है जो विद्युत ऊर्जा को प्रकाश ऊर्जा में परिवर्तित करता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. Liquids and gases exhibit diamagnetic, paramagnetic and electromagnetic properties, but they never exhibit ferromagnetic properties.\n2. The inert gas inside the bulb prevents the filament from evaporating, thus increasing the life of the filament.\n3. Light Emitting Diode is a forward bias pn junction diode that converts electrical energy into light energy.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "द्रव और गैस प्रतिचुंबकीय, अनुचुंबकीय और विद्युतचुम्बकीय गुण प्रदर्शित करते हैं, लेकिन यह कभी भी लौह-चुंबकीय गुण प्रदर्शित नहीं करते हैं.\nबल्ब के भीतर अक्रिय गैस फिलामेंट को वाष्पित होने से रोकती है, इस प्रकार यह फिलामेंट के जीवन को बढ़ाता है.\nप्रकाश उत्सर्जक डायोड सेमीकंडक्टर डिवाइस एक फॉरवर्ड बायस पीएन जंक्शन डायोड है जो विद्युत ऊर्जा को प्रकाश ऊर्जा में परिवर्तित करता है.\nLiquids and gases exhibit diamagnetic, paramagnetic and electromagnetic properties, but they never exhibit ferromagnetic properties.\nThe inert gas inside the bulb prevents the filament from evaporating, thus increasing the life of the filament.\nLight Emitting Diode is a forward bias pn junction diode that converts electrical energy into light energy.", "solution_video": ""}, {"id": "99159", "question": "निम्नलिखित कथनों पर विचार करें\n1. अवतल लेंस की फोकस दूरी लाल प्रकाश की अपेक्षा नीली रोशनी के लिए कम होती है.\n2. वे तरंगें जिनमें माध्यम के कण तरंग प्रसार की दिशा के लंबवत दोलन करते हैं, अनुप्रस्थ तरंगें कहलाती हैं.\n3. वे तरंगें जिनमें माध्यम के कण प्रसार की दिशा के साथ दोलन करते हैं, अनुदैर्ध्य तरंगें कहलाती हैं.\n4. जर्मेनियम तत्व जले हुए कोयले से निकाले जाते हैं जिनका उपयोग ट्रांजिस्टर के निर्माण में किया जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. The focal length of a concave lens is less for blue light than for red light.\n2. Waves in which the particles of the medium oscillate perpendicular to the direction of wave propagation are called transverse waves.\n3. Waves in which the particles of the medium oscillate along the direction of propagation are called longitudinal waves.\n4. Germanium elements are extracted from burnt coal which are used in the manufacture of transistors.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "उत्तल लेंस की फोकस दूरी लाल प्रकाश की अपेक्षा नीली रोशनी के लिए कम होती है.\nवे तरंगें जिनमें माध्यम के कण तरंग प्रसार की दिशा के लंबवत दोलन करते हैं, अनुप्रस्थ तरंगें कहलाती हैं.\nवे तरंगें जिनमें माध्यम के कण प्रसार की दिशा के साथ दोलन करते हैं, अनुदैर्ध्य तरंगें कहलाती हैं.\nजर्मेनियम तत्व जले हुए कोयले से निकाले जाते हैं जिनका उपयोग ट्रांजिस्टर के निर्माण में किया जाता है.\nThe focal length of a convex lens is less for blue light than for red light.\nWaves in which the particles of the medium oscillate perpendicular to the direction of wave propagation are called transverse waves.\nWaves in which the particles of the medium oscillate along the direction of propagation are called longitudinal waves.\nGermanium elements are extracted from burnt coal which are used in the manufacture of transistors.", "solution_video": ""}, {"id": "99160", "question": "निम्नलिखित कथनों पर विचार करें\n1. सोनार का उपयोग समुद्र, पनडुब्बियों या हिमखंडों के नीचे छिपी वस्तुओं का पता लगाने के लिए किया जाता है.\n2. क्रोनोमीटर एक ऐसा उपकरण है जो तापमान, आर्द्रता, वायु दाब आदि में परिवर्तन के बावजूद पूरी सटीकता के साथ समय को मापता है.\n3. टैकोमीटर एक प्रकार का सर्वेक्षण उपकरण है जिसे क्षैतिज दूरी, ऊर्ध्वाधर ऊँचाई और दिशाओं के त्वरित माप के लिए डिज़ाइन किया गया है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. Sonar is used to detect objects hidden under the sea, submarines or icebergs.\n2. Chronometer is an instrument that measures time with complete accuracy despite changes in temperature, humidity, air pressure etc.\n3. Tacheometer is a type of surveying instrument designed for quick measurement of horizontal distances, vertical elevations and directions.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "सोनार का उपयोग समुद्र, पनडुब्बियों या हिमखंडों के नीचे छिपी वस्तुओं का पता लगाने के लिए किया जाता है.\nक्रोनोमीटर एक ऐसा उपकरण है जो तापमान, आर्द्रता, वायु दाब आदि में परिवर्तन के बावजूद पूरी सटीकता के साथ समय को मापता है.\nटैकोमीटर एक प्रकार का सर्वेक्षण उपकरण है जिसे क्षैतिज दूरी, ऊर्ध्वाधर ऊँचाई और दिशाओं के त्वरित माप के लिए डिज़ाइन किया गया है.\nSonar is used to detect objects hidden under the sea, submarines or icebergs.\nChronometer is an instrument that measures time with complete accuracy despite changes in temperature, humidity, air pressure etc.\nTacheometer is a type of surveying instrument designed for quick measurement of horizontal distances, vertical elevations and directions.", "solution_video": ""}, {"id": "99161", "question": "निम्नलिखित कथनों पर विचार करें\n1. गर्मियों में पेंडुलम की लंबाई बढ़ जाती है और इसलिए इसकी आवर्त अवधि भी बढ़ जाती है परिणामतः गर्मियों में पेंडुलम घड़ियाँ धीमी हो जाती हैं.\n2. पलायन वेग वह न्यूनतम वेग है जिसके साथ एक पिंड, जब ऊपर की ओर फेंका जाता है, पृथ्वी के गुरुत्वाकर्षण क्षेत्र को पार करता है और पृथ्वी पर वापस नहीं आता है.\n3. केरोसिन का घनत्व पानी से कम होता है, इसलिए यह पानी पर तैरता है.\n4. साबुन के घोल के बुलबुले बड़े होते हैं क्योंकि जब साबुन पानी में घुलता है, तो उसका पृष्ठ तनाव कम हो जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. In summers, the length of the pendulum increases and hence its time period also increases. As a result, pendulum clocks become slow in summers.\n2. Escape velocity is the minimum velocity with which a body, when thrown upwards, crosses the gravitational field of the earth and does not return to the earth.\n3. The density of kerosene is less than that of water, hence it floats on water.\n4. The bubbles of soap solution are big because when soap dissolves in water, its surface tension reduces.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "गर्मियों में पेंडुलम की लंबाई बढ़ जाती है और इसलिए इसकी आवर्त अवधि भी बढ़ जाती है परिणामतः गर्मियों में पेंडुलम घड़ियाँ धीमी हो जाती हैं.\nपलायन वेग वह न्यूनतम वेग है जिसके साथ एक पिंड, जब ऊपर की ओर फेंका जाता है, पृथ्वी के गुरुत्वाकर्षण क्षेत्र को पार करता है और पृथ्वी पर वापस नहीं आता है.\nकेरोसिन का घनत्व पानी से कम होता है, इसलिए यह पानी पर तैरता है.\nसाबुन के घोल के बुलबुले बड़े होते हैं क्योंकि जब साबुन पानी में घुलता है, तो उसका पृष्ठ तनाव कम हो जाता है.\nIn summers, the length of the pendulum increases and hence its time period also increases. As a result, pendulum clocks become slow in summers.\nEscape velocity is the minimum velocity with which a body, when thrown upwards, crosses the gravitational field of the earth and does not return to the earth.\nThe density of kerosene is less than that of water, hence it floats on water.\nThe bubbles of soap solution are big because when soap dissolves in water, its surface tension reduces.", "solution_video": ""}, {"id": "99162", "question": "निम्नलिखित कथनों पर विचार करें\n1. बिजली और गरज के साथ तूफान के दौरान उत्पन्न बिजली में बहुत अधिक विद्युत ऊर्जा होती है, जिससे पेड़ों में आग लग सकती है.\n2. रेक्टिफायर एक विद्युत उपकरण है जो प्रत्यावर्ती धारा को दिष्ट धारा में परिवर्तित करता है.\n3. टेलीविजन प्रसारण में, ध्वनि संचरण के लिए आवृत्ति मॉड्यूलेशन का उपयोग किया जाता है और चित्र संदेशों के प्रसारण के लिए आयाम मॉड्यूलेशन का उपयोग किया जाता है.\n4. सुपरसोनिक वाहन की मैक संख्या वायुमंडलीय तापमान पर सुपरसोनिक वाहन की गति और ध्वनि की गति के अनुपात के बराबर होती है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. The lightning produced during a storm with lightning and thunder contains a lot of electrical energy, which can cause trees to catch fire.\n2. Rectifier is an electrical device that converts alternating current into direct current.\n3. In television broadcasting, frequency modulation is used for sound transmission and amplitude modulation is used for transmission of picture messages.\n4. The Mach number of a supersonic vehicle is equal to the ratio of the speed of the supersonic vehicle and the speed of sound at atmospheric temperature.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "बिजली और गरज के साथ तूफान के दौरान उत्पन्न बिजली में बहुत अधिक विद्युत ऊर्जा होती है, जिससे पेड़ों में आग लग सकती है.\nरेक्टिफायर एक विद्युत उपकरण है जो प्रत्यावर्ती धारा को दिष्ट धारा में परिवर्तित करता है.\nटेलीविजन प्रसारण में, ध्वनि संचरण के लिए आवृत्ति मॉड्यूलेशन का उपयोग किया जाता है और चित्र संदेशों के प्रसारण के लिए आयाम मॉड्यूलेशन का उपयोग किया जाता है.\nसुपरसोनिक निकायों की गति को मैक संख्या में व्यक्त किया जाता है. सुपरसोनिक वाहन की मैक संख्या वायुमंडलीय तापमान पर सुपरसोनिक वाहन की गति और ध्वनि की गति के अनुपात के बराबर होती है.\nThe lightning produced during a storm with lightning and thunder contains a lot of electrical energy, which can cause trees to catch fire.\nRectifier is an electrical device that converts alternating current into direct current.\nIn television broadcasting, frequency modulation is used for sound transmission and amplitude modulation is used for transmission of picture messages.\nThe speed of supersonic bodies is expressed in Mach number. The Mach number of a supersonic vehicle is equal to the ratio of the speed of the supersonic vehicle and the speed of sound at atmospheric temperature.", "solution_video": ""}, {"id": "99163", "question": "निम्नलिखित कथनों पर विचार करें\n1. वायुदाबमापी रीडिंग में अचानक गिरावट तूफानी मौसम का संकेत देती है.\n2. वायुदाबमापी रीडिंग में धीरे-धीरे गिरावट बारिश की संभावना को दर्शाती है.\n3. वायुदाबमापी की ऊंचाई में धीरे-धीरे वृद्धि साफ मौसम का संकेत देती है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. A sudden drop in the barometer reading indicates stormy weather.\n2. A gradual drop in the barometer reading indicates the possibility of rainfall.\n3. A gradual rise in the barometer height indicates clear weather.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "वायुदाबमापी रीडिंग में अचानक गिरावट तूफानी मौसम का संकेत देती है.\nवायुदाबमापी रीडिंग में धीरे-धीरे गिरावट बारिश की संभावना को दर्शाती है.\nवायुदाबमापी की ऊंचाई में धीरे-धीरे वृद्धि साफ मौसम का संकेत देती है.\nA sudden drop in the barometer reading indicates stormy weather.\nA gradual drop in the barometer reading indicates the possibility of rainfall.\nA gradual rise in the barometer height indicates clear weather.", "solution_video": ""}, {"id": "99164", "question": "निम्नलिखित कथनों पर विचार करें\n1. आर्किमिडीज सिद्धांत के अनुसार, जब कोई वस्तु आंशिक रूप से या पूरी तरह से किसी द्रव में डूबी होती है, तो डूबने पर वस्तु का भार कम होता हुआ प्रतीत होता है.\n2. पास्कल के नियम के अनुसार, यदि गुरुत्वाकर्षण प्रभाव को नगण्य माना जाता है, तो संतुलन की स्थिति में, द्रव के भीतर हर स्थान पर समान दबाव होता है.\n3. हाइड्रोलिक ब्रेक, हाइड्रोलिक प्रेस और हाइड्रोलिक लिफ्ट पास्कल के नियम पर आधारित हैं.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. According to the Archimedes principle, when an object is partially or fully immersed in a fluid, the weight of the object appears to decrease upon immersion.\n2. According to Pascal's law, if the gravitational effect is considered negligible, then in a state of equilibrium, there is equal pressure at every place within a fluid.\n3. Hydraulic brakes, hydraulic presses and hydraulic lifts are based on Pascal's law.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "आर्किमिडीज सिद्धांत के अनुसार, जब कोई वस्तु आंशिक रूप से या पूरी तरह से किसी द्रव में डूबी होती है, तो डूबने पर वस्तु का भार कम होता हुआ प्रतीत होता है.\nपास्कल के नियम के अनुसार, यदि गुरुत्वाकर्षण प्रभाव को नगण्य माना जाता है, तो संतुलन की स्थिति में, द्रव के भीतर हर स्थान पर समान दबाव होता है.\nहाइड्रोलिक ब्रेक, हाइड्रोलिक प्रेस और हाइड्रोलिक लिफ्ट पास्कल के नियम पर आधारित हैं.\nAccording to the Archimedes principle, when an object is partially or fully immersed in a fluid, the weight of the object appears to decrease upon immersion.\nAccording to Pascal's law, if the gravitational effect is considered negligible, then in a state of equilibrium, there is equal pressure at every place within a fluid.\nHydraulic brakes, hydraulic presses and hydraulic lifts are based on Pascal's law.", "solution_video": ""}, {"id": "99165", "question": "निम्नलिखित कथनों पर विचार करें\n1. जब प्रकाश की किरण सघन माध्यम से विरल माध्यम में प्रवेश करती है, तो आपतन कोण क्रांतिक कोण से अधिक होने पर अपवर्तित किरण सघन माध्यम में वापस लौट जाती है, जिसे पूर्ण आंतरिक परावर्तन कहते हैं.\n2. प्रकाश के अपवर्तन के कारण सूर्योदय से कुछ समय पहले और सूर्यास्त के कुछ समय बाद तक सूर्य क्षितिज से नीचे होने पर भी दिखाई देता है.\n3. जब प्रकाश तरंग हवा से कांच में या एक माध्यम से दूसरे माध्यम में जाती है, तो प्रकाश की आवृत्ति वही रहती है, लेकिन उसकी तरंगदैर्घ्य और वेग बदल जाता है.\n4. ऑप्टिकल फाइबर, एंडोस्कोपी तकनीक और हीरे की चमक का मुख्य कारण इसका पूर्ण आंतरिक परावर्तन है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. When a ray of light enters a rarer medium from a denser medium, when the angle of incidence exceeds the critical angle, the refracted ray returns back to the denser medium, which is called total internal reflection.\n2. Due to the refraction of light, the sun is visible even when it is below the horizon for some time before sunrise and some time after sunset.\n3. When a light wave passes from air to glass or from one medium to another, the frequency of light remains the same but its wavelength and velocity change.\n4. The main reason for the shine of optical fiber, endoscopy technique and diamond is its total internal reflection.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "जब प्रकाश की किरण सघन माध्यम से विरल माध्यम में प्रवेश करती है, तो आपतन कोण क्रांतिक कोण से अधिक होने पर अपवर्तित किरण सघन माध्यम में वापस लौट जाती है, जिसे पूर्ण आंतरिक परावर्तन कहते हैं.\nप्रकाश के अपवर्तन के कारण सूर्योदय से कुछ समय पहले और सूर्यास्त के कुछ समय बाद तक सूर्य क्षितिज से नीचे होने पर भी दिखाई देता है.\nजब प्रकाश तरंग हवा से कांच में या एक माध्यम से दूसरे माध्यम में जाती है, तो प्रकाश की आवृत्ति वही रहती है, लेकिन उसकी तरंगदैर्घ्य और वेग बदल जाता है.\nऑप्टिकल फाइबर, एंडोस्कोपी तकनीक और हीरे की चमक का मुख्य कारण इसका पूर्ण आंतरिक परावर्तन है.\nWhen a ray of light enters a rarer medium from a denser medium, when the angle of incidence exceeds the critical angle, the refracted ray returns back to the denser medium, which is called total internal reflection.\nDue to the refraction of light, the sun is visible even when it is below the horizon for some time before sunrise and some time after sunset.\nWhen a light wave passes from air to glass or from one medium to another, the frequency of light remains the same but its wavelength and velocity change.\nThe main reason for the shine of optical fiber, endoscopy technique and diamond is its total internal reflection.", "solution_video": ""}, {"id": "99166", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. लेक्लांशे सेल, डैनियल सेल, वोल्टीय सेल और शुष्क सेल प्राथमिक सेल के उदाहरण हैं.\n2. लेक्लांशे सेल का उपयोग इलेक्ट्रिक बेल और टेलीफोन जैसे उपकरणों में किया जाता है.\n3. शुष्क सेल का उपयोग टॉर्च, ट्रांजिस्टर और रेडियो जैसे उपकरणों में किया जाता है.\n4. हैलोजन लैंप का फिलामेंट टंगस्टन और सोडियम के मिश्र धातु से बना होता है.\n5. लैंप के फिलामेंट में सोडियम की उपस्थिति के कारण, यह पीले रंग का प्रकाश उत्पन्न करता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. Leclanche cell, Daniel cell, voltaic cell and dry cell are examples of primary cells.\n2. Leclanche cell is used in instruments like electric bell and telephone.\n3. Dry cell is used in instruments like torch, transistor and radio.\n4. The filament of halogen lamp is made of alloy of tungsten and sodium.\n5. Due to presence of sodium in the filament of the lamp, it produces yellow coloured light.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "लेक्लांशे सेल, डैनियल सेल, वोल्टीय सेल और शुष्क सेल प्राथमिक सेल के उदाहरण हैं.\nलेक्लांशे सेल का उपयोग इलेक्ट्रिक बेल और टेलीफोन जैसे उपकरणों में किया जाता है.\nशुष्क सेल का उपयोग टॉर्च, ट्रांजिस्टर और रेडियो जैसे उपकरणों में किया जाता है.\nहैलोजन लैंप का फिलामेंट टंगस्टन और सोडियम के मिश्र धातु से बना होता है.\nलैंप के फिलामेंट में सोडियम की उपस्थिति के कारण, यह पीले रंग का प्रकाश उत्पन्न करता है.\nLeclanche cell, Daniel cell, voltaic cell and dry cell are examples of primary cells.\nLeclanche cell is used in instruments like electric bell and telephone.\nDry cell is used in instruments like torch, transistor and radio.\nThe filament of halogen lamp is made of alloy of tungsten and sodium.\nDue to presence of sodium in the filament of the lamp, it produces yellow coloured light.", "solution_video": ""}, {"id": "99167", "question": "निम्नलिखित कथनों पर विचार करें\n1. ऑर्गन गैस को डिस्चार्ज लैंप और ट्यूब तथा फ्लोरोसेंट बल्ब में भरा जाता है.\n2. लेजर एक ऐसा उपकरण है जिसके द्वारा उत्तेजित विकिरण उत्पन्न किया जाता है.\n3. घड़ी में क्वार्ट्ज क्रिस्टल का काम पीजोइलेक्ट्रिक प्रभाव पर आधारित है.\n4. किसी व्यक्ति की पूरी छवि देखने के लिए समतल दर्पण की ऊंचाई व्यक्ति की ऊंचाई से कम से कम आधी होनी चाहिए.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Argon gas is filled in discharge lamps and tubes and fluorescent bulbs.\n2. Laser is a device by which stimulated radiation is produced.\n3. The working of quartz crystal in a watch is based on piezoelectric effect.\n4. To see the full image of a person, the height of a plane mirror should be at least half the height of the person.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "नियॉन गैस को डिस्चार्ज लैंप और ट्यूब तथा फ्लोरोसेंट बल्ब में भरा जाता है.\nलेजर एक ऐसा उपकरण है जिसके द्वारा उत्तेजित विकिरण उत्पन्न किया जाता है.\nघड़ी में क्वार्ट्ज क्रिस्टल का काम पीजोइलेक्ट्रिक प्रभाव पर आधारित है.\nकिसी व्यक्ति की पूरी छवि देखने के लिए समतल दर्पण की ऊंचाई व्यक्ति की ऊंचाई से कम से कम आधी होनी चाहिए.\nNeon gas is filled in discharge lamps and tubes and fluorescent bulbs.\nLaser is a device by which stimulated radiation is produced.\nThe working of quartz crystal in a watch is based on piezoelectric effect.\nTo see the full image of a person, the height of a plane mirror should be at least half the height of the person.", "solution_video": ""}, {"id": "99168", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. न्यूट्रॉन की गति को धीमा करने के लिए भारी पानी, ग्रेफाइट या बेरिलियम ऑक्साइड का उपयोग मॉडरेटर के रूप में किया जाता है.\n2. थोरियम एक महत्वपूर्ण परमाणु ईंधन है जो भारत में प्रचुर मात्रा में उपलब्ध है.\n3. कैडमियम की छड़ों का उपयोग परमाणु रिएक्टरों में नियंत्रण छड़ के रूप में किया जाता है.\n4. हाइड्रोजन बम में ड्यूटेरियम और ट्रिटियम के संलयन से अपार ऊर्जा निकलती है.\n5. कलपक्कम में 'फास्ट ब्रीडर टेस्ट रिएक्टर' में पिघले हुए सोडियम का उपयोग शीतलक के रूप में किया जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. Heavy water, graphite or beryllium oxide is used as a moderator to slow down the speed of neutrons.\n2. Thorium is an important nuclear fuel which is available in abundance in India.\n3. Cadmium rods are used as control rods in nuclear reactors.\n4. In the hydrogen bomb, immense energy is released by the fusion of deuterium and tritium.\n5. Molten sodium is used as a coolant in the 'Fast Breeder Test Reactor' at Kalpakkam.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "न्यूट्रॉन की गति को धीमा करने के लिए भारी पानी, ग्रेफाइट या बेरिलियम ऑक्साइड का उपयोग मॉडरेटर के रूप में किया जाता है.\nथोरियम एक महत्वपूर्ण परमाणु ईंधन है जो भारत में प्रचुर मात्रा में उपलब्ध है.\nकैडमियम की छड़ों का उपयोग परमाणु रिएक्टरों में नियंत्रण छड़ के रूप में किया जाता है.\nहाइड्रोजन बम में ड्यूटेरियम और ट्रिटियम के संलयन से अपार ऊर्जा निकलती है.\nकलपक्कम में 'फास्ट ब्रीडर टेस्ट रिएक्टर' में पिघले हुए सोडियम का उपयोग शीतलक के रूप में किया जाता है.\nHeavy water, graphite or beryllium oxide is used as a moderator to slow down the speed of neutrons.\nThorium is an important nuclear fuel which is available in abundance in India.\nCadmium rods are used as control rods in nuclear reactors.\nIn the hydrogen bomb, immense energy is released by the fusion of deuterium and tritium.\nMolten sodium is used as a coolant in the 'Fast Breeder Test Reactor' at Kalpakkam.", "solution_video": ""}, {"id": "99169", "question": "निम्नलिखित कथनों पर विचार करें\n1. आइसोहेलाइन समुद्र में समान लवणता वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\n2. आइसोबार सामान वायुदाब वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\n3. आइसोहाइट सामान गहराई वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\n4. आइसोबाथ सामान ऊंचाई वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Isohaline represents the line connecting points of equal salinity in the sea.\n2. Isobar represents the line connecting points of equal atmospheric pressure.\n3. Isohyet represents the line connecting points of equal depth.\n4. Isobath represents the line connecting points of equal height.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "आइसोहेलाइन समुद्र में समान लवणता वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\nआइसोबार सामान वायुदाब वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\nआइसोहाइट सामान ऊंचाई वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\nआइसोबाथ सामान गहराई वाले बिंदुओं को जोड़ने वाली रेखा को प्रदर्शित करता है.\nIsohaline represents the line connecting points of equal salinity in the sea.\nIsobar represents the line connecting points of equal atmospheric pressure.\nIsohyet represents the line connecting points of equal height.\nIsobath represents the line connecting points of equal depth.", "solution_video": ""}, {"id": "99170", "question": "निम्नलिखित कथनों पर विचार करें\n1. बैंकिंग उद्योग में चेक की कंप्यूटर-सहायता प्राप्त प्रक्रिया के लिए चुंबकीय स्याही गुण पहचान तकनीक का उपयोग किया जाता है.\n2. क्रायोजेनिक इंजन आमतौर पर ऑक्सीडाइज़र के रूप में तरल ऑक्सीजन और ईंधन के रूप में तरल हाइड्रोजन का उपयोग करते हैं.\n3. हवाई जहाज के ब्लैक बॉक्स को दुर्घटना के बाद आसानी से ढूँढ़ने के लिए नारंगी रंग में रंगा जाता है.\n4. लिक्विड क्रिस्टल का उपयोग कलाई घड़ियों, डिस्प्ले डिवाइस और शक्तिशाली पॉकेट कैलकुलेटर में किया जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Magnetic ink property recognition technology is used in the banking industry for computer-aided processing of cheques.\n2. Cryogenic engines generally use liquid oxygen as the oxidizer and liquid hydrogen as the fuel.\n3. Aeroplane black boxes are coloured orange to make them easier to locate after an accident.\n4. Liquid crystals are used in wristwatches, display devices and powerful pocket calculators.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "बैंकिंग उद्योग में चेक की कंप्यूटर-सहायता प्राप्त प्रक्रिया के लिए चुंबकीय स्याही गुण पहचान तकनीक का उपयोग किया जाता है.\nक्रायोजेनिक इंजन आमतौर पर ऑक्सीडाइज़र के रूप में तरल ऑक्सीजन और ईंधन के रूप में तरल हाइड्रोजन का उपयोग करते हैं.\nहवाई जहाज के ब्लैक बॉक्स को दुर्घटना के बाद आसानी से ढूँढ़ने के लिए नारंगी रंग में रंगा जाता है.\nलिक्विड क्रिस्टल का उपयोग कलाई घड़ियों, डिस्प्ले डिवाइस और शक्तिशाली पॉकेट कैलकुलेटर में किया जाता है.\nMagnetic ink property recognition technology is used in the banking industry for computer-aided processing of cheques.\nCryogenic engines generally use liquid oxygen as the oxidizer and liquid hydrogen as the fuel.\nAeroplane black boxes are coloured orange to make them easier to locate after an accident.\nLiquid crystals are used in wristwatches, display devices and powerful pocket calculators.", "solution_video": ""}, {"id": "99171", "question": "निम्नलिखित कथनों पर विचार करें\n1. यंग प्रत्यास्थता गुणांक तथा अपरूपण गुणांक केवल ठोस पदार्थों के लिए प्रासंगिक हैं, इसका कारण यह है कि केवल ठोस पदार्थों में ही लंबाई और आकार होता है.\n2. जब हवा का बुलबुला झील के तल से ऊपर उठने लगता है, तो नीचे की तुलना में ऊपर दबाव कम होने लगता है जिससे हवा के बुलबुले का आयतन बढ़ जाता है.\n3. प्रेशर कुकर आदि खाना पकाने के बर्तनों में लकड़ी या एबोनाइट के हैंडल का उपयोग किया जाता है क्योंकि लकड़ी या एबोनाइट ऊष्मा के खराब संवाहक होते हैं.\n4. थर्मोस्टेट एक ऐसा उपकरण है जो किसी सिस्टम के तापमान को नियंत्रित करता है जिसकी मदद से किसी सिस्टम के तापमान को वांछित स्तर पर रखा जा सकता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Young's modulus and shear modulus are relevant only for solids, the reason for this is that only solids have length and shape.\n2. When the air bubble starts rising from the bottom of the lake, the pressure starts decreasing at the top as compared to the bottom due to which the volume of the air bubble increases.\n3. Wooden or ebonite handles are used in cooking utensils like pressure cookers etc. because wood or ebonite are poor conductors of heat.\n4. The thermostat is a device that controls the temperature of a system with the help of which the temperature of a system can be kept at the desired level.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "यंग प्रत्यास्थता गुणांक तथा अपरूपण गुणांक केवल ठोस पदार्थों के लिए प्रासंगिक हैं, इसका कारण यह है कि केवल ठोस पदार्थों में ही लंबाई और आकार होता है.\nजब हवा का बुलबुला झील के तल से ऊपर उठने लगता है, तो नीचे की तुलना में ऊपर दबाव कम होने लगता है जिससे हवा के बुलबुले का आयतन बढ़ जाता है.\nप्रेशर कुकर आदि खाना पकाने के बर्तनों में लकड़ी या एबोनाइट के हैंडल का उपयोग किया जाता है क्योंकि लकड़ी या एबोनाइट ऊष्मा के खराब संवाहक होते हैं.\nथर्मोस्टेट एक ऐसा उपकरण है जो किसी सिस्टम के तापमान को नियंत्रित करता है जिसकी मदद से किसी सिस्टम के तापमान को वांछित स्तर पर रखा जा सकता है.\nYoung's modulus and shear modulus are relevant only for solids, the reason for this is that only solids have length and shape.\nWhen the air bubble starts rising from the bottom of the lake, the pressure starts decreasing at the top as compared to the bottom due to which the volume of the air bubble increases.\nWooden or ebonite handles are used in cooking utensils like pressure cookers etc. because wood or ebonite are poor conductors of heat.\nThe thermostat is a device that controls the temperature of a system with the help of which the temperature of a system can be kept at the desired level.", "solution_video": ""}, {"id": "99172", "question": "निम्नलिखित कथनों पर विचार करें\n1. हीरा, ग्रेफाइट, लकड़ी का कोयला, हड्डी का कोयला, रक्त का कोयला आदि कार्बन के अपरूप हैं.\n2. सफेद या पीला फास्फोरस, लाल फास्फोरस, काला बैंगनी फास्फोरस आदि फास्फोरस के अपरूप हैं.\n3. रम्बिक सल्फर, मोनोक्लिनिक सल्फर, अनाकार, प्लास्टिक सल्फर आदि सल्फर के अपरूप हैं.\n4. ऑक्सीजन और ओजोन नाइट्रोजन के अपरूप हैं.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Diamond, graphite, charcoal, bone charcoal, blood charcoal etc. are allotropes of carbon.\n2. White or yellow phosphorus, red phosphorus, black violet phosphorus etc. are allotropes of phosphorus.\n3. Rhombic sulphur, monoclinic sulphur, amorphous, plastic sulphur etc. are allotropes of sulphur.\n4. Oxygen and ozone are allotropes of nitrogen.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "हीरा, ग्रेफाइट, लकड़ी का कोयला, हड्डी का कोयला, रक्त का कोयला आदि कार्बन के अपरूप हैं.\nसफेद या पीला फास्फोरस, लाल फास्फोरस, काला बैंगनी फास्फोरस आदि फास्फोरस के अपरूप हैं.\nरम्बिक सल्फर, मोनोक्लिनिक सल्फर, अनाकार, प्लास्टिक सल्फर आदि सल्फर के अपरूप हैं.\nऑक्सीजन और ओजोन ऑक्सीजन के अपरूप हैं.\nDiamond, graphite, charcoal, bone charcoal, blood charcoal etc. are allotropes of carbon.\nWhite or yellow phosphorus, red phosphorus, black violet phosphorus etc. are allotropes of phosphorus.\nRhombic sulphur, monoclinic sulphur, amorphous, plastic sulphur etc. are allotropes of sulphur.\nOxygen and ozone are allotropes of oxygen.", "solution_video": ""}, {"id": "99173", "question": "निम्नलिखित कथनों पर विचार करें\n1. सोडियम के अयस्क - क्रायोलाइट, ग्लॉबराइट, रॉक साल्ट\n2. पौटेशियम का अयस्क - शोनाइट, सिल्वाइन, कार्नेलाइट\n3. लेड का अयस्क - मैट्लोकाइट, गैलेना, मैलेकाइट\n4. कॉपर का अयस्क - ऐजुराइट, कैल्कोसाइट, सीरुसाइट\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Ore of Sodium - Cryolite, Glauberite, Rock Salt\n2. Ore of Potassium - Schonite, Sylvin, Carnallite\n3. Ore of Lead - Metallocite, Galena, Malachite\n4. Ore of Copper - Azurite, Chalcocite, Cerussite\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "सोडियम के अयस्क - क्रायोलाइट, ग्लॉबराइट, रॉक साल्ट\nपौटेशियम का अयस्क - शोनाइट, सिल्वाइन, कार्नेलाइट\nलेड का अयस्क - मैट्लोकाइट, गैलेना, सीरुसाइट\nकॉपर का अयस्क - ऐजुराइट, कैल्कोसाइट, मैलेकाइट\nOre of Sodium - Cryolite, Glauberite, Rock Salt\nOre of Potassium - Schonite, Sylvin, Carnallite\nOre of Lead - Metallocite, Galena, Cerussite\nOre of Copper - Azurite, Chalcocite, Malachite", "solution_video": ""}, {"id": "99174", "question": "निम्नलिखित कथनों पर विचार करें\n1. अधातुओं के समूह में ऊपर से नीचे की ओर जाने पर अधातुओं की अभिक्रियाशीलता बढ़ती है, जबकि धातुओं के समूह में ऊपर से नीचे की ओर जाने पर धातुओं की अभिक्रियाशीलता घटती है.\n2. ठोस कार्बन डाइऑक्साइड का उपयोग आइसक्रीम बनाने और प्रभावी शीतलक के रूप में किया जाता है.\n3. कपूर, नेफ्थलीन, अमोनियम क्लोराइड आदि पदार्थों को उर्ध्वपातन विधि द्वारा शुद्ध किया जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. The reactivity of non-metals increases as we move from top to bottom in a group of non-metals, whereas the reactivity of metals decreases as we move from top to bottom in a group of metals.\n2. Solid carbon dioxide is used in the manufacture of ice cream and as an effective coolant.\n3. Substances like camphor, naphthalene, ammonium chloride etc. are purified by the sublimation method.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "अधातुओं के समूह में ऊपर से नीचे की ओर जाने पर अधातुओं की अभिक्रियाशीलता घटती है, जबकि धातुओं के समूह में ऊपर से नीचे की ओर जाने पर धातुओं की अभिक्रियाशीलता बढ़ती है.\nठोस कार्बन डाइऑक्साइड को शुष्क बर्फ या सूखी बर्फ कहते हैं, यह गर्म करने पर सीधे गैस में बदल जाती है। इसका उपयोग आइसक्रीम बनाने और प्रभावी शीतलक के रूप में किया जाता है.\nकपूर, नेफ़थलीन, अमोनियम क्लोराइड आदि पदार्थों को उर्ध्वपातन विधि द्वारा शुद्ध किया जाता है.\nThe reactivity of non-metals decreases as we move from top to bottom in a group of non-metals, whereas the reactivity of metals increases as we move from top to bottom in a group of metals.\nSolid carbon dioxide is called dry ice or dry snow, it turns into gas directly on heating. It is used in the manufacture of ice cream and as an effective coolant.\nSubstances like camphor, naphthalene, ammonium chloride etc. are purified by the sublimation method.", "solution_video": ""}, {"id": "99175", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. बेन्जोइक अम्ल - घास, पत्तियां, पालक\n2. ऑक्जेलिक अम्ल - टमाटर, मूत्र\n3. फॉर्मिक अम्ल (मेथोनोइक अम्ल) - चींटी का डंक, मधुमक्खी का डंक\n4. टैनिक अम्ल - चाय\n5. ग्लूटामिक अम्ल - गेहूँ\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. Benzoic acid - Grass, Leaves, Spinach\n2. Oxalic acid - Tomatoes, Urine\n3. Formic acid (Methanoic acid) - Ant sting, Bee sting\n4. Tannic acid - Tea\n5. Glutamic acid - Wheat\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "बेन्जोइक अम्ल - घास, पत्तियां, मूत्र\nऑक्जेलिक अम्ल - टमाटर, पालक\nफॉर्मिक अम्ल (मेथोनोइक अम्ल) - चींटी का डंक, मधुमक्खी का डंक\nटैनिक अम्ल - चाय\nग्लूटामिक अम्ल - गेहूँ\nBenzoic acid - Grass, Leaves, Urine\nOxalic acid - Tomatoes, Spinach\nFormic acid (Methanoic acid) - Ant sting, Bee sting\nTannic acid - Tea\nGlutamic acid - Wheat", "solution_video": ""}, {"id": "99176", "question": "निम्नलिखित कथनों पर विचार करें\n1. साबुन को पारदर्शी बनाने के लिए उसमें उच्च तापमान पर एथिल एल्कोहल मिलाया जाता है.\n2. औषधीय साबुन में रोगाणुरोधी और कीटाणुनाशक पदार्थ मिलाए जाते हैं.\n3. तरल साबुन के निर्माण में आमतौर पर पोटेशियम हाइड्रॉक्साइड का उपयोग किया जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. To make soap transparent, ethyl alcohol is added to it at high temperature.\n2. Antimicrobial and disinfectant substances are added to medicinal soap.\n3. Potassium hydroxide is usually used in the manufacture of liquid soap.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "साबुन को पारदर्शी बनाने के लिए उसमें उच्च तापमान पर एथिल अल्कोहल मिलाया जाता है.\nऔषधीय साबुन में रोगाणुरोधी और कीटाणुनाशक पदार्थ मिलाए जाते हैं.\nतरल साबुन के निर्माण में आमतौर पर पोटेशियम हाइड्रॉक्साइड का उपयोग किया जाता है.\nTo make soap transparent, ethyl alcohol is added to it at high temperature.\nAntimicrobial and disinfectant substances are added to medicinal soap.\nPotassium hydroxide is usually used in the manufacture of liquid soap.", "solution_video": ""}, {"id": "99177", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. परमाणु के केंद्र में एक नाभिक होता है, जिसमें प्रोटॉन और न्यूट्रॉन स्थित होते हैं.\n2. न्यूट्रिनो द्रव्यमान और आवेश रहित एक मूलभूत कण है, इसकी खोज पाउली ने की थी.\n3. अल्फा कण हीलियम नाभिक की तरह दो प्रोटॉन और दो न्यूट्रॉन से बने होते हैं.\n4. किसी तत्व की द्रव्यमान संख्या (परमाणु भार) उसके नाभिक में मौजूद प्रोटॉन और न्यूट्रॉन की संख्या के योग के बराबर होती है.\n5. विभिन्न तत्वों के परमाणु जिनकी परमाणु संख्या अलग-अलग होती है लेकिन द्रव्यमान संख्या समान होती है, उन्हें समभारिक कहा जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. There is a nucleus at the centre of an atom, in which protons and neutrons are located.\n2. Neutrino is a fundamental particle without mass and charge, it was discovered by Pauli.\n3. Alpha particles are made up of two protons and two neutrons like the helium nucleus.\n4. The mass number (atomic weight) of an element is equal to the sum of the number of protons and neutrons present in its nucleus.\n5. Atoms of different elements which have different atomic numbers but the same mass number are called isobars.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "परमाणु के केंद्र में एक नाभिक होता है, जिसमें प्रोटॉन और न्यूट्रॉन स्थित होते हैं.\nन्यूट्रिनो द्रव्यमान और आवेश रहित एक मूलभूत कण है, इसकी खोज पाउली ने की थी.\nअल्फा कण हीलियम नाभिक की तरह दो प्रोटॉन और दो न्यूट्रॉन से बने होते हैं.\nकिसी तत्व की द्रव्यमान संख्या (परमाणु भार) उसके नाभिक में मौजूद प्रोटॉन और न्यूट्रॉन की संख्या के योग के बराबर होती है.\nविभिन्न तत्वों के परमाणु जिनकी परमाणु संख्या अलग-अलग होती है लेकिन द्रव्यमान संख्या समान होती है, उन्हें समभारिक कहा जाता है।\nThere is a nucleus at the centre of an atom, in which protons and neutrons are located.\nNeutrino is a fundamental particle without mass and charge, it was discovered by Pauli.\nAlpha particles are made up of two protons and two neutrons like the helium nucleus.\nThe mass number (atomic weight) of an element is equal to the sum of the number of protons and neutrons present in its nucleus.\nAtoms of different elements which have different atomic numbers but the same mass number are called isobars.", "solution_video": ""}, {"id": "99178", "question": "निम्नलिखित कथनों पर विचार करें\n1. ऊर्ध्वपातन और वाष्पीकरण भौतिक परिवर्तनों के अंतर्गत आते हैं.\n2. दूध का जमना, लोहे पर जंग लगना, दूध का फटना और कागज का जलना रासायनिक परिवर्तनों के उदाहरण हैं.\n3. हाइड्रोलिसिस में, नमक आयन और पानी के आयन या अणु एक दूसरे के साथ मिलकर अम्लीय या क्षारीय घोल बनाते हैं.\n4. पाश्चराइजेशन तरल खाद्य पदार्थों को संरक्षित करने की एक विधि है, इसकी खोज लुई पाश्चर ने की थी. इस प्रक्रिया से दूध में मौजूद हानिकारक कीटाणु नष्ट हो जाते हैं.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Sublimation and evaporation come under physical changes.\n2. Coagulation of milk, rusting of iron, curdling of milk and burning of paper are examples of chemical changes.\n3. In hydrolysis, salt ions and water ions or molecules combine with each other to form an acidic or alkaline solution.\n4. Pasteurization is a method of preserving liquid food items, it was discovered by Louis Pasteur. Harmful germs present in milk are destroyed by this process.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "ऊर्ध्वपातन और वाष्पीकरण भौतिक परिवर्तनों के अंतर्गत आते हैं.\nदूध का जमना, लोहे पर जंग लगना, दूध का फटना और कागज का जलना रासायनिक परिवर्तनों के उदाहरण हैं.\nहाइड्रोलिसिस में, नमक आयन और पानी के आयन या अणु एक दूसरे के साथ मिलकर अम्लीय या क्षारीय घोल बनाते हैं.\nपाश्चराइजेशन तरल खाद्य पदार्थों को संरक्षित करने की एक विधि है, इसकी खोज लुई पाश्चर ने की थी. इस प्रक्रिया से दूध में मौजूद हानिकारक कीटाणु नष्ट हो जाते हैं. इसमें दूध को 145° F से 150° F पर 30 मिनट तक गर्म किया जाता है, जिसके बाद इसे 55° F तक ठंडा किया जाता है.\nSublimation and evaporation come under physical changes.\nCoagulation of milk, rusting of iron, curdling of milk and burning of paper are examples of chemical changes.\nIn hydrolysis, salt ions and water ions or molecules combine with each other to form an acidic or alkaline solution.\nPasteurization is a method of preserving liquid food items, it was discovered by Louis Pasteur. Harmful germs present in milk are destroyed by this process. In this, milk is heated at 145° F to 150° F for 30 minutes, after which it is cooled to 55° F.", "solution_video": ""}, {"id": "99179", "question": "निम्नलिखित कथनों पर विचार करें\n1. नाइट्रो क्लोरोफॉर्म का उपयोग रोगाणुरोधी, कीटनाशक आदि के रूप में किया जाता है.\n2. ऑक्सालिक एसिड का उपयोग फोटोग्राफी में फेरस ऑक्सालेट के रूप में किया जाता है.\n3. ऑक्सीजन की अनुपस्थिति में किसी भी कार्बनिक पदार्थ के जैविक विघटन से उत्पन्न गैस को बायोगैस कहा जाता है. बायोगैस के मुख्य घटक मीथेन और कार्बन डाइऑक्साइड हैं.\n4. जब गंदे पानी में फिटकरी मिलाई जाती है, तो क्रमशः स्कंदन, ऊर्णन तथा अवसादन के माध्यम से जल शोधन होता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Nitro chloroform is used as antimicrobial, insecticide etc.\n2. Oxalic acid is used in photography in the form of ferrous oxalate.\n3. The gas produced from biological breakdown of any organic matter in the absence of oxygen is called biogas. The main components of biogas are methane and carbon dioxide.\n4. When alum is mixed in dirty water, water purification takes place through coagulation, flocculation and sedimentation respectively.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "नाइट्रो क्लोरोफॉर्म का उपयोग रोगाणुरोधी, कीटनाशक आदि के रूप में किया जाता है.\nऑक्सालिक एसिड का उपयोग फोटोग्राफी में फेरस ऑक्सालेट के रूप में किया जाता है.\nऑक्सीजन की अनुपस्थिति में किसी भी कार्बनिक पदार्थ के जैविक विघटन से उत्पन्न गैस को बायोगैस कहा जाता है. बायोगैस के मुख्य घटक मीथेन और कार्बन डाइऑक्साइड हैं.\nजब गंदे पानी में फिटकरी मिलाई जाती है, तो क्रमशः स्कंदन, ऊर्णन तथा अवसादन के माध्यम से जल शोधन होता है.\nNitro chloroform is used as antimicrobial, insecticide etc.\nOxalic acid is used in photography in the form of ferrous oxalate.\nThe gas produced from biological breakdown of any organic matter in the absence of oxygen is called biogas. The main components of biogas are methane and carbon dioxide.\nWhen alum is mixed in dirty water, water purification takes place through coagulation, flocculation and sedimentation respectively.", "solution_video": ""}, {"id": "99180", "question": "निम्नलिखित कथनों पर विचार करें\n1. एक्वा रेजिया या नाइट्रो हाइड्रोक्लोरिक एसिड नाइट्रिक एसिड और हाइड्रोक्लोरिक एसिड का मिश्रण है.\n2. आयनिक यौगिक इलेक्ट्रोलाइट्स होते हैं जो पानी में डालने पर अपने धनायनों और ऋणायनों में टूट जाते हैं.\n3. H₂SO₄ का उपयोग ज़्यादातर पेट्रोकेमिकल उद्योग में किया जाता है, इसका उपयोग प्रयोगशालाओं में गंदगी को साफ करने के लिए भी किया जाता है.\n4. धान के खेत, कोयला खदानें और पालतू जानवर वायुमंडल में मीथेन उत्सर्जन के मानवीय स्रोत हैं जबकि आर्द्रभूमि और महासागर मीथेन उत्सर्जन के प्राकृतिक स्रोत हैं.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Aqua regia or nitro hydrochloric acid is a mixture of nitric acid and hydrochloric acid.\n2. Ionic compounds are electrolytes which break down into their cations and anions when put into water.\n3. H₂SO₄ is mostly used in the petrochemical industry, it is also used to clean up dirt in laboratories.\n4. Paddy fields, coal mines and domestic animals are man made sources of methane emissions into the atmosphere while wetlands and oceans are natural sources of methane emissions.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "एक्वा रेजिया या नाइट्रो हाइड्रोक्लोरिक एसिड नाइट्रिक एसिड और हाइड्रोक्लोरिक एसिड का मिश्रण है.\nआयनिक यौगिक इलेक्ट्रोलाइट्स होते हैं जो पानी में डालने पर अपने धनायनों और ऋणायनों में टूट जाते हैं.\nH₂SO₄ का उपयोग ज़्यादातर पेट्रोकेमिकल उद्योग में किया जाता है, इसका उपयोग प्रयोगशालाओं में गंदगी को साफ करने के लिए भी किया जाता है.\nधान के खेत, कोयला खदानें और पालतू जानवर वायुमंडल में मीथेन उत्सर्जन के मानवीय स्रोत हैं जबकि आर्द्रभूमि और महासागर मीथेन उत्सर्जन के प्राकृतिक स्रोत हैं.\nAqua regia or nitro hydrochloric acid is a mixture of nitric acid and hydrochloric acid.\nIonic compounds are electrolytes which break down into their cations and anions when put into water.\nH₂SO₄ is mostly used in the petrochemical industry, it is also used to clean up dirt in laboratories.\nPaddy fields, coal mines and domestic animals are man made sources of methane emissions into the atmosphere while wetlands and oceans are natural sources of methane emissions.", "solution_video": ""}, {"id": "99181", "question": "निम्नलिखित कथनों पर विचार करें\n1. हाइड्रोजनीकरण प्रक्रिया में, जब हाइड्रोजन को निकेल उत्प्रेरक की उपस्थिति में खाद्य तेलों से गुजारा जाता है, तो यह वनस्पति घी में परिवर्तित हो जाता है.\n2. सोडियम का सापेक्ष घनत्व 0.97 है, पानी से हल्का होने के कारण यह पानी पर तैरता है.\n3. अभ्रक का उपयोग उच्च वोल्टेज वाले विद्युत उपकरणों के लिए कैपेसिटर और इंसुलेटर के निर्माण में किया जाता है.\n4. मोनाजाइट थोरियम, लैंथेनम और सेरियम का मिश्रण है, भारत में यह केरल तट पर प्रचुर मात्रा में पाया जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. In the hydrogenation process, when hydrogen is passed through edible oils in the presence of nickel catalyst, it is converted into vegetable ghee.\n2. The relative density of sodium is 0.97, being lighter than water, it floats on water.\n3. Mica is used in the manufacture of capacitors and insulators for high voltage electrical equipment.\n4. Monazite is a mixture of thorium, lanthanum and cerium, in India it is found in abundant quantities on the Kerala coast.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "हाइड्रोजनीकरण प्रक्रिया में, जब हाइड्रोजन को निकेल उत्प्रेरक की उपस्थिति में खाद्य तेलों से गुजारा जाता है, तो यह वनस्पति घी में परिवर्तित हो जाता है.\nसोडियम का सापेक्ष घनत्व 0.97 है, पानी से हल्का होने के कारण यह पानी पर तैरता है.\nअभ्रक का उपयोग उच्च वोल्टेज वाले विद्युत उपकरणों के लिए कैपेसिटर और इंसुलेटर के निर्माण में किया जाता है.\nमोनाजाइट थोरियम, लैंथेनम और सेरियम का मिश्रण है, भारत में यह केरल तट पर प्रचुर मात्रा में पाया जाता है.\nIn the hydrogenation process, when hydrogen is passed through edible oils in the presence of nickel catalyst, it is converted into vegetable ghee.\nThe relative density of sodium is 0.97, being lighter than water, it floats on water.\nMica is used in the manufacture of capacitors and insulators for high voltage electrical equipment.\nMonazite is a mixture of thorium, lanthanum and cerium, in India it is found in abundant quantities on the Kerala coast.", "solution_video": ""}, {"id": "99182", "question": "निम्नलिखित कथनों पर विचार करें\n1. हाइड्रोजन का एक समस्थानिक ड्यूटेरियम ऑक्सीजन के साथ प्रतिक्रिया करके ड्यूटेरियम ऑक्साइड बनाता है, जिसे भारी पानी कहा जाता है.\n2. पानी की स्थायी कठोरता कैल्शियम और मैग्नीशियम के क्लोराइड और सल्फेट के कारण होती है.\n3. पृथ्वी पर पाए जाने वाले पानी में अम्लीय और क्षारीय पदार्थ घुले होते हैं, जो पानी को अशुद्ध बनाते हैं.\n4. क्लोरीन का उपयोग ब्लीचिंग पाउडर, कीटाणुनाशक बनाने और पीने के पानी में कीटाणुनाशक के रूप में किया जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Deuterium, an isotope of hydrogen, reacts with oxygen to form deuterium oxide, which is called heavy water.\n2. Permanent hardness of water is caused by chlorides and sulphates of calcium and magnesium.\n3. Acidic and alkaline substances are dissolved in water found on earth, which makes water impure.\n4. Chlorine is used in making bleaching powder, disinfectants and as a germicide in drinking water.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "हाइड्रोजन का एक समस्थानिक ड्यूटेरियम ऑक्सीजन के साथ प्रतिक्रिया करके ड्यूटेरियम ऑक्साइड बनाता है, जिसे भारी पानी कहा जाता है.\nपानी की स्थायी कठोरता कैल्शियम और मैग्नीशियम के क्लोराइड और सल्फेट के कारण होती है.\nपृथ्वी पर पाए जाने वाले पानी में अम्लीय और क्षारीय पदार्थ घुले होते हैं, जो पानी को अशुद्ध बनाते हैं.\nक्लोरीन का उपयोग ब्लीचिंग पाउडर, कीटाणुनाशक बनाने और पीने के पानी में कीटाणुनाशक के रूप में किया जाता है.\nDeuterium, an isotope of hydrogen, reacts with oxygen to form deuterium oxide, which is called heavy water.\nPermanent hardness of water is caused by chlorides and sulphates of calcium and magnesium.\nAcidic and alkaline substances are dissolved in water found on earth, which makes water impure.\nChlorine is used in making bleaching powder, disinfectants and as a germicide in drinking water.", "solution_video": ""}, {"id": "99183", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. मस्टर्ड गैस का इस्तेमाल एक शक्तिशाली रासायनिक हथियार के रूप में किया जाता है.\n2. प्राकृतिक रबर 'आइसोप्रीन' का बहुलक है जो लेटेक्स के रूप में रबर के पेड़ से प्राप्त होता है.\n3. पॉलीस्टाइनिन, ड्यूप्रीन रबर, नियोप्रीन रबर, थियोकोल रबर आदि सिंथेटिक रबर के उदाहरण हैं.\n4. पॉलीइथिलीन, टेफ्लॉन और डेक्रॉन पॉलिमर के उदाहरण हैं. पॉलीथीन पॉलीइथिलीन का बहुलक है.\n5. बायोडिग्रेडेबल पॉलिमर वे होते हैं जो समय के साथ जैविक प्रक्रियाओं द्वारा प्राकृतिक और पर्यावरण की दृष्टि से सुरक्षित तरीके से विघटित हो जाते हैं.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. Mustard gas is used as a powerful chemical weapon.\n2. Natural rubber is a polymer of 'isoprene' which is obtained from rubber tree in the form of latex.\n3. Polystyrene, Duprene rubber, Neoprene rubber, Thiokol rubber etc. are examples of synthetic rubber.\n4. Polyethylene, Teflon and Dacron are examples of polymers. Polythene is a polymer of polyethylene.\n5. Biodegradable polymers are those which decompose over time by biological processes in a natural and environmentally safe manner.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "मस्टर्ड गैस का इस्तेमाल एक शक्तिशाली रासायनिक हथियार के रूप में किया जाता है. त्वचा और आंखों के अलावा फेफड़े और डीएनए कोशिकाएं इस घातक रसायन से सबसे अधिक प्रभावित होती हैं.\nप्राकृतिक रबर 'आइसोप्रीन' का बहुलक है जो लेटेक्स के रूप में रबर के पेड़ से प्राप्त होता है. कृत्रिम स्रोतों से प्राप्त रबर को सिंथेटिक रबर कहा जाता है.\nपॉलीस्टाइनिन, ड्यूप्रीन रबर, नियोप्रीन रबर, थियोकोल रबर आदि सिंथेटिक रबर के उदाहरण हैं.\nपॉलीइथिलीन, टेफ्लॉन और डेक्रॉन पॉलिमर के उदाहरण हैं. पॉलीथीन पॉलीइथिलीन का बहुलक है.\nबायोडिग्रेडेबल पॉलिमर वे होते हैं जो समय के साथ जैविक प्रक्रियाओं द्वारा प्राकृतिक और पर्यावरण की दृष्टि से सुरक्षित तरीके से विघटित हो जाते हैं.\nMustard gas is used as a powerful chemical weapon. Apart from skin and eyes, lungs and DNA cells are most affected by this lethal chemical.\nNatural rubber is a polymer of 'isoprene' which is obtained from rubber tree in the form of latex. Rubber obtained from artificial sources is called synthetic rubber.\nPolystyrene, Duprene rubber, Neoprene rubber, Thiokol rubber etc. are examples of synthetic rubber.\nPolyethylene, Teflon and Dacron are examples of polymers. Polythene is a polymer of polyethylene.\nBiodegradable polymers are those which are decomposed by biological processes over time in a natural and environmentally safe manner.", "solution_video": ""}, {"id": "99184", "question": "निम्नलिखित कथनों पर विचार करें\n1. ग्रेफाइट एक चिकना चमकदार कार्बनिक पदार्थ है जिसका रंग भूरा-काला होता है. ग्रेफाइट पाउडर का उपयोग भारी मशीनों में स्नेहक के रूप में किया जाता है.\n2. आतिशबाजी के दौरान, बेरियम की उपस्थिति के कारण हरा रंग उत्पन्न होता है जबकि स्ट्रोंटियम की उपस्थिति के कारण चमकीला लाल रंग उत्पन्न होता है.\n3. जंगरोधी बनाने के लिए लोहे पर जिंक पॉलिश लगाई जाती है, इसे गैल्वनाइजेशन कहते हैं.\n4. जंगरोधी बनाने के लिए लोहे में क्रोमियम मिलाया जाता है, जिससे स्टेनलेस स्टील नामक मिश्र धातु बनती है, जो जंगरोधी होती है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Graphite is a smooth shiny organic substance of greyish black colour. Graphite powder is used as a lubricant in heavy machines.\n2. During fireworks, green colour is produced due to the presence of barium while bright red colour is produced due to the presence of strontium.\n3. Zinc polish is applied on iron to make it rust-proof, this is called galvanization.\n4. Chromium is mixed in iron to make it rust-free, which produces an alloy called stainless steel, which is rust-free.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "ग्रेफाइट एक चिकना चमकदार कार्बनिक पदार्थ है जिसका रंग भूरा-काला होता है. ग्रेफाइट पाउडर का उपयोग भारी मशीनों में स्नेहक के रूप में किया जाता है.\nआतिशबाजी के दौरान, बेरियम की उपस्थिति के कारण हरा रंग उत्पन्न होता है जबकि स्ट्रोंटियम की उपस्थिति के कारण चमकीला लाल रंग उत्पन्न होता है.\nजंगरोधी बनाने के लिए लोहे पर जिंक पॉलिश लगाई जाती है, इसे गैल्वनाइजेशन कहते हैं.\nजंगरोधी बनाने के लिए लोहे में क्रोमियम मिलाया जाता है, जिससे स्टेनलेस स्टील नामक मिश्र धातु बनती है, जो जंगरोधी होती है.\nGraphite is a smooth shiny organic substance of greyish black colour. Graphite powder is used as a lubricant in heavy machines.\nDuring fireworks, green colour is produced due to the presence of barium while bright red colour is produced due to the presence of strontium.\nZinc polish is applied on iron to make it rust-proof, this is called galvanization.\nChromium is mixed in iron to make it rust-free, which produces an alloy called stainless steel, which is rust-free.", "solution_video": ""}, {"id": "99185", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. नाइट्रस ऑक्साइड को लाफिंग गैस कहा जाता है, इसका इस्तेमाल सर्जरी के दौरान एनेस्थीसिया के तौर पर भी किया जाता है.\n2. सोडियम थायोसल्फेट रसायन का इस्तेमाल फोटोग्राफी में नेगेटिव और पॉजिटिव के 'स्थिरीकरण' के लिए किया जाता है. इसका इस्तेमाल चांदी और सोने के निष्कर्षण में भी किया जाता है.\n3. हवाई जहाज के टायरों में नाइट्रोजन गैस भरने से टायरों का दबाव और तापमान बहुत अधिक हो जाता है, जिससे हवाई जहाज के उतरने और रुकने के दौरान टायरों के फटने की संभावना बढ़ जाती है.\n4. सोडियम बाइकार्बोनेट का इस्तेमाल बेकरी उद्योग और अग्निशामक यंत्रों में और मैग्नीशियम कार्बोनेट का इस्तेमाल टूथपेस्ट बनाने में किया जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. Nitrous oxide is called laughing gas, it is also used as anesthesia during surgery.\n2. Sodium thiosulphate chemical is used in photography for 'stabilization' of negative and positive. It is also used in the extraction of silver and gold.\n3. By filling nitrogen gas in the tyres of an airplane, the pressure and temperature of the tyres is very high, due to which the possibility of tyres exploding during landing and stopping of the airplane increases.\n4. Sodium bicarbonate is used in the bakery industry and fire extinguishers and magnesium carbonate is used in making toothpaste.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 1 और 3\nOnly 1 and 3", "option_3": "केवल 1 और 4\nOnly 1 and 4", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "नाइट्रस ऑक्साइड को लाफिंग गैस कहा जाता है, इसका इस्तेमाल सर्जरी के दौरान एनेस्थीसिया के तौर पर भी किया जाता है.\nसोडियम थायोसल्फेट रसायन का इस्तेमाल फोटोग्राफी में नेगेटिव और पॉजिटिव के 'स्थिरीकरण' के लिए किया जाता है. इसका इस्तेमाल चांदी और सोने के निष्कर्षण में भी किया जाता है.\nहवाई जहाज के टायरों में नाइट्रोजन गैस भरने से टायरों का दबाव और तापमान बहुत अधिक हो जाता है, जिससे हवाई जहाज के उतरने और रुकने के दौरान टायरों के फटने की संभावना बढ़ जाती है.\nसोडियम बाइकार्बोनेट का इस्तेमाल बेकरी उद्योग और अग्निशामक यंत्रों में और मैग्नीशियम कार्बोनेट का इस्तेमाल टूथपेस्ट बनाने में किया जाता है.\nNitrous oxide is called laughing gas, it is also used as anesthesia during surgery.\nSodium thiosulphate chemical is used in photography for 'stabilization' of negative and positive. It is also used in the extraction of silver and gold.\nBy filling nitrogen gas in the tyres of an airplane, the pressure and temperature of the tyres is very high, due to which the possibility of tyres exploding during landing and stopping of the airplane increases.\nSodium bicarbonate is used in the bakery industry and fire extinguishers and magnesium carbonate is used in making toothpaste.", "solution_video": ""}, {"id": "99186", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. सोडियम हाइड्रॉक्साइड को कास्टिक सोडा कहते है.\n2. सोडियम कार्बोनेट को वाशिंग सोडा कहते है.\n3. सोडियम बाइकार्बोनेट को बेकिंग सोडा कहते है.\n4. सोडियम नाइट्रेट को ग्लोबर साल्ट कहते है.\n5. सोडियम सल्फेट को चिली साल्टपीटर कहते है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. Sodium hydroxide is called Caustic soda.\n2. Sodium carbonate is called Washing soda.\n3. Sodium bicarbonate is called Baking soda.\n4. Sodium nitrate is called Glauber's salt.\n5. Sodium sulphate is called Chile saltpeter.\nSelect the correct answer using the code given below", "option_1": "केवल 1, 2 और 3\nOnly 1, 2 and 3", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "सोडियम हाइड्रॉक्साइड को कास्टिक सोडा कहते है.\nसोडियम कार्बोनेट को वाशिंग सोडा कहते है.\nसोडियम बाइकार्बोनेट को बेकिंग सोडा कहते है.\nसोडियम सल्फेट को ग्लोबर साल्ट कहते है.\nसोडियम नाइट्रेट को चिली साल्टपीटर कहते है.\nSodium hydroxide is called Caustic soda.\nSodium carbonate is called Washing soda.\nSodium bicarbonate is called Baking soda.\nSodium sulphate is called Glauber's salt.\nSodium nitrate is called Chile saltpeter.", "solution_video": ""}, {"id": "99187", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. हमारे शरीर का अधिकतम भार (लगभग दो तिहाई) पानी से बना है, यह प्रकृति का सबसे अच्छा विलायक है.\n2. कोशिका द्रव्य, ऊतक द्रव्य, रुधिर प्लाज्मा, मूत्र, पसीना आदि का आधारभूत तरल जल ही होता है.\n3. सर्जरी में, आर्थ्रोप्लास्टी के तहत, कूल्हे के जोड़ का प्रतिस्थापन, गठिया या अन्य कारणों से निष्क्रिय हो चुके जोड़ों को बदलना या फिर से जोड़ना होता है.\n4. रीढ़ की हड्डी से 31 जोड़ी तंत्रिकाएँ निकलती हैं जिन्हें रीढ़ की हड्डी की तंत्रिकाएँ कहा जाता है.\n5. सख्त गेहूँ में ग्लूटेन नामक प्रोटीन की मात्रा अधिक होती है जबकि नरम गेहूँ में ग्लूटेन की मात्रा कम होती है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nChoose the Correct option from the following\n1. Our body's maximum weight (about two-thirds) is made up of water, it is nature's best solvent.\n2. The basic fluid of cytoplasm, tissue fluid, blood plasma, urine, sweat etc. is water.\n3. In surgery, under arthroplasty, replacement of hip joint, replacement or reconnection of joints that have become inactive due to arthritis or other reasons is done.\n4. 31 pairs of nerves emerge from the vertebral cord which are called spinal nerves of the spine.\n5. Wheat roti is made from hard wheat flour. Hard wheat has more amount of a protein called gluten whereas soft wheat has less amount of gluten.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "हमारे शरीर का अधिकतम भार (लगभग दो तिहाई) पानी से बना है, यह प्रकृति का सबसे अच्छा विलायक है.\nकोशिका द्रव्य, ऊतक द्रव्य, रुधिर प्लाज्मा, मूत्र, पसीना आदि का आधारभूत तरल जल ही होता है.\nसर्जरी में, आर्थ्रोप्लास्टी के तहत, कूल्हे के जोड़ का प्रतिस्थापन, गठिया या अन्य कारणों से निष्क्रिय हो चुके जोड़ों को बदलना या फिर से जोड़ना होता है.\nरीढ़ की हड्डी से 31 जोड़ी तंत्रिकाएँ निकलती हैं जिन्हें रीढ़ की हड्डी की तंत्रिकाएँ कहा जाता है.\nगेहूँ की रोटी सख्त गेहूँ के आटे से बनाई जाती है। सख्त गेहूँ में ग्लूटेन नामक प्रोटीन की मात्रा अधिक होती है जबकि नरम गेहूँ में ग्लूटेन की मात्रा कम होती है.\nOur body's maximum weight (about two-thirds) is made up of water, it is nature's best solvent.\nThe basic fluid of cytoplasm, tissue fluid, blood plasma, urine, sweat etc. is water.\nIn surgery, under arthroplasty, replacement of hip joint, replacement or reconnection of joints that have become inactive due to arthritis or other reasons is done.\n31 pairs of nerves emerge from the vertebral cord which are called spinal nerves of the spine.\nWheat roti is made from hard wheat flour. Hard wheat has more amount of a protein called gluten whereas soft wheat has less amount of gluten.", "solution_video": ""}, {"id": "99188", "question": "निम्नलिखित कथनों पर विचार करें\n1. प्लाज्मा झिल्ली या कोशिका झिल्ली एक अर्द्ध पारगम्य सजीव झिल्ली है, जिसकी बाहरी एवं भीतरी परतों का निर्माण प्रोटीन द्वारा तथा मध्य वाली परत का निर्माण लिपिड या वसा द्वारा होता है.\n2. पादप कोशिका में कोशिका मित्ति तथा हरित लवक पाया जाता है जबकि जंतु कोशिका में इसका अभाव होता है.\n3. एक अंतःद्रव्यी जालिका की कला से राइबोसोम लगे रहते हैं तथा ये राइबोसोम प्रोटीन संश्लेषण के निर्माण स्थल होते हैं.\n4. D.N.A. की खोज 1869 में फ्रिडरिक मिशर ने की थी तथा D.N.A. का 'डबल हेलिक्स मॉडल' जेम्स वाटसन तथा फ्रांसिस क्रिक ने दिया था.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Plasma membrane or cell membrane is a semi-permeable living membrane, whose outer and inner layers are formed by proteins and the middle layer is formed by lipids or fats.\n2. Cytoplasma and chloroplasts are found in plant cells whereas these are absent in animal cells.\n3. Ribosomes are attached to the membrane of endoplasmic reticulum and these ribosomes are the production sites of protein synthesis.\n4. D.N.A. was discovered by Friedrich Miescher in 1869 and the 'double helix model' of D.N.A. was given by James Watson and Francis Crick.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "प्लाज्मा झिल्ली या कोशिका झिल्ली एक अर्द्ध पारगम्य सजीव झिल्ली है, जिसकी बाहरी एवं भीतरी परतों का निर्माण प्रोटीन द्वारा तथा मध्य वाली परत का निर्माण लिपिड या वसा द्वारा होता है.\nपादप कोशिका में कोशिका मित्ति तथा हरित लवक पाया जाता है जबकि जंतु कोशिका में इसका अभाव होता है.\nएक अंतःद्रव्यी जालिका की कला से राइबोसोम लगे रहते हैं तथा ये राइबोसोम प्रोटीन संश्लेषण के निर्माण स्थल होते हैं.\nD.N.A. की खोज 1869 में फ्रिडरिक मिशर ने की थी तथा D.N.A. का 'डबल हेलिक्स मॉडल' जेम्स वाटसन तथा फ्रांसिस क्रिक ने दिया था.\nPlasma membrane or cell membrane is a semi-permeable living membrane, whose outer and inner layers are formed by proteins and the middle layer is formed by lipids or fats.\nCytoplasma and chloroplasts are found in plant cells whereas these are absent in animal cells.\nRibosomes are attached to the membrane of endoplasmic reticulum and these ribosomes are the production sites of protein synthesis.\nD.N.A. was discovered by Friedrich Miescher in 1869 and the 'double helix model' of D.N.A. was given by James Watson and Francis Crick.", "solution_video": ""}, {"id": "99189", "question": "निम्नलिखित कथनों पर विचार करें\n1. माइटोकॉन्ड्रिया को कोशिका का श्वसनांग या पॉवर हाउस कहा जाता है.\n2. लाइसोसोम को कोशिका की आत्महत्या की थैली कहा जाता है.\n3. हरितलवक को कोशिका का रसोईघर कहा जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. Mitochondria is called the respiratory organ or power house of the cell.\n2. Lysosome is called the suicide bag of the cell.\n3. Chloroplast is called the kitchen of the cell.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "माइटोकॉन्ड्रिया को कोशिका का श्वसनांग या पॉवर हाउस कहा जाता है.\nलाइसोसोम को कोशिका की आत्महत्या की थैली कहा जाता है.\nहरितलवक को कोशिका का रसोईघर कहा जाता है.\nMitochondria is called the respiratory organ or power house of the cell.\nLysosome is called the suicide bag of the cell.\nChloroplast is called the kitchen of the cell.", "solution_video": ""}, {"id": "99190", "question": "निम्नलिखित में से गलत विकल्प का चयन कीजिये\n1. साँपों की विष ग्रंथियाँ कशेरुकियों की लार ग्रंथियों के समान होती हैं। साँप का विष वास्तव में उसकी लार का परिष्कृत रूप होता है.\n2. डार्विनवाद को प्राकृतिक चयन भी कहा जाता है, डार्विन का प्राकृतिक चयन अतिउत्पादन, अस्तित्व के लिए संघर्ष और विविधता तथा योग्यतम की उत्तरजीविता, इन तीनों पर आधारित है.\n3. विकासवादी परिकल्पना पर पहला तर्कसंगत सिद्धांत फ्रांसीसी जीवविज्ञानी जीन बैप्टिस्ट डी लैमार्क द्वारा प्रस्तुत किया गया था, इसे लैमार्क का सिद्धांत या अर्जित विशेषताओं की विरासत कहा जाता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nChoose the incorrect option from the following\n1. The venom glands of snakes are similar to the salivary glands of vertebrates. The venom of a snake is actually a refined form of its saliva.\n2. Darwinism is also called natural selection, Darwin's natural selection is based on overproduction, struggle for existence and variations and survival of the fittest, these three.\n3. The first rational theory on the evolutionary hypothesis was presented by French biologist Jean Baptiste de Lamarck. This is called Lamarck's theory or inheritance of acquired characteristics.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "साँपों की विष ग्रंथियाँ कशेरुकियों की लार ग्रंथियों के समान होती हैं। साँप का विष वास्तव में उसकी लार का परिष्कृत रूप होता है.\nडार्विनवाद को प्राकृतिक चयन भी कहा जाता है, डार्विन का प्राकृतिक चयन अतिउत्पादन, अस्तित्व के लिए संघर्ष और विविधता तथा योग्यतम की उत्तरजीविता, इन तीनों पर आधारित है.\nविकासवादी परिकल्पना पर पहला तर्कसंगत सिद्धांत फ्रांसीसी जीवविज्ञानी जीन बैप्टिस्ट डी लैमार्क द्वारा प्रस्तुत किया गया था, इसे लैमार्क का सिद्धांत या अर्जित विशेषताओं की विरासत कहा जाता है.\nThe venom glands of snakes are similar to the salivary glands of vertebrates. The venom of a snake is actually a refined form of its saliva.\nDarwinism is also called natural selection, Darwin's natural selection is based on overproduction, struggle for existence and variations and survival of the fittest, these three.\nThe first rational theory on the evolutionary hypothesis was presented by French biologist Jean Baptiste de Lamarck. This is called Lamarck's theory or inheritance of acquired characteristics.", "solution_video": ""}, {"id": "99191", "question": "निम्नलिखित कथनों पर विचार करें\n1. अफीम निकालने के लिए इसके कच्चे अपरिपक्व फल में चीरा लगाया जाता है, जिससे इसका दूध बहने लगता है, जो बाहर आने के बाद सूख जाता है.\n2. सिनकोना पौधे की छाल से कुनैन नामक एल्कलॉइड तैयार किया जाता है, जो मलेरिया के उपचार में उपयोगी है.\n3. केसर एक मसाला है, जो पौधे के फूल की वर्तिका और वर्तिकाग्र से प्राप्त होता है, पॉपी के अपरिपक्व फलों से मॉर्फिन प्राप्त होता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nConsider the Following Statements\n1. To extract opium, an incision is made in its raw immature fruit, due to which its milk starts flowing, which dries up after coming out.\n2. An alkaloid called quinine is prepared from the bark of the cinchona plant, which is useful in the treatment of malaria.\n3. Saffron is a spice, which is obtained from the style and stigma of the flower of the plant, morphine is obtained from the immature fruits of poppy.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "अफीम निकालने के लिए इसके कच्चे अपरिपक्व फल में चीरा लगाया जाता है, जिससे इसका दूध बहने लगता है, जो बाहर आने के बाद सूख जाता है.\nसिनकोना पौधे की छाल से कुनैन नामक एल्कलॉइड तैयार किया जाता है, जो मलेरिया के उपचार में उपयोगी है.\nकेसर एक मसाला है, जो पौधे के फूल की वर्तिका और कलंक से प्राप्त होता है, पॉपी के अपरिपक्व फलों से मॉर्फिन प्राप्त होता है.\nTo extract opium, an incision is made in its raw immature fruit, due to which its milk starts flowing, which dries up after coming out.\nAn alkaloid called quinine is prepared from the bark of the cinchona plant, which is useful in the treatment of malaria.\nSaffron is a spice, which is obtained from the style and stigma of the flower of the plant, morphine is obtained from the immature fruits of poppy.", "solution_video": ""}, {"id": "99192", "question": "निम्नलिखित कथनों पर विचार करें\n1. वह प्रक्रिया जिसके द्वारा डीएनए के एक स्ट्रैंड में आनुवंशिक जानकारी को मैसेंजर आरएनए के एक नए अणु में कॉपी किया जाता है, उसे ट्रांसक्रिप्शन कहा जाता है.\n2. फ्लोरीन की कमी एक विकार है जो दंत क्षय और संभवतः ऑस्टियोपोरोसिस का कारण बन सकता है.\n3. इंसुलिन एक पेप्टाइड हार्मोन है जो अग्न्याशय में बीटा कोशिकाओं और कुछ टेलोस्ट मछलियों में ब्रोकियल नलिकाओं द्वारा निर्मित होता है.\n4. कृत्रिम गर्भाधान वह प्रक्रिया है जिसमें एक पतली, लचीली ट्यूब का उपयोग करके कृत्रिम रूप से महिला के गर्भाशय ग्रीवा में शुक्राणु डाला जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. The process by which genetic information in a strand of DNA is copied into a new molecule of messenger RNA is called transcription.\n2. Fluorine deficiency is a disorder that can cause dental caries and possibly osteoporosis.\n3. Insulin is a peptide hormone produced by beta cells in the pancreas and by the brachial ducts in some teleost fish.\n4. Artificial insemination is the process in which a thin, flexible tube is used to artificially insert sperm into a woman's cervix.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "वह प्रक्रिया जिसके द्वारा डीएनए के एक स्ट्रैंड में आनुवंशिक जानकारी को मैसेंजर आरएनए के एक नए अणु में कॉपी किया जाता है, उसे ट्रांसक्रिप्शन कहा जाता है.\nफ्लोरीन की कमी एक विकार है जो दंत क्षय और संभवतः ऑस्टियोपोरोसिस का कारण बन सकता है.\nइंसुलिन एक पेप्टाइड हार्मोन है जो अग्न्याशय में बीटा कोशिकाओं और कुछ टेलोस्ट मछलियों में ब्रोकियल नलिकाओं द्वारा निर्मित होता है.\nकृत्रिम गर्भाधान वह प्रक्रिया है जिसमें एक पतली, लचीली ट्यूब का उपयोग करके कृत्रिम रूप से महिला के गर्भाशय ग्रीवा में शुक्राणु डाला जाता है.\nThe process by which genetic information in a strand of DNA is copied into a new molecule of messenger RNA is called transcription.\nFluorine deficiency is a disorder that can cause dental caries and possibly osteoporosis.\nInsulin is a peptide hormone produced by beta cells in the pancreas and by the brachial ducts in some teleost fish.\nArtificial insemination is the process in which a thin, flexible tube is used to artificially insert sperm into a woman's cervix.", "solution_video": ""}, {"id": "99193", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. पॉल बर्ग, एक अमेरिकी जैव रसायनज्ञ, को जेनेटिक इंजीनियरिंग का जनक माना जाता है. उन्होंने दो अलग-अलग जीवों के डीएनए को जोड़ने की तकनीक विकसित की थी.\n2. एनोरेक्सिया नर्वोसा एक खाने का विकार है, जिसमें अनुचित भोजन प्रतिबंध, अनुचित भोजन की आदतें, पतले शरीर के प्रति जुनून, वजन बढ़ने का तर्कहीन डर और विकृत शरीर की आत्मधारणा होती है.\n3. प्रोजेरिया एक प्रगतिशील आनुवंशिक बीमारी है जिसमें बच्चा जल्दी बूढ़ा हो जाता है और 12-13 साल की उम्र में मर जाता है. यह बीमारी जीन में उत्परिवर्तन के कारण होती है.\n4. डॉ. क्रिश्चियन बर्नार्ड दक्षिण अफ्रीका के एक प्रसिद्ध सर्जन थे जिन्होंने मानव हृदय का पहला सफल प्रत्यारोपण किया था.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nChoose the correct option from the following\n1. Paul Berg, an American biochemist, is considered the father of genetic engineering. He developed a technique to join DNA from two different organisms.\n2. Anorexia nervosa is an eating disorder characterized by unreasonable food restriction, inappropriate food habits, obsession with thin body, an irrational fear of gaining weight, and a distorted body self-perception.\n3. Progeria is a progressive genetic disease in which the child ages quickly and dies at the age of 12-13 years. This disease is caused by mutation in genes.\n4. Dr. Christian Barnard was a famous surgeon from South Africa who performed the first successful transplant of a human heart.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "पॉल बर्ग, एक अमेरिकी जैव रसायनज्ञ, को जेनेटिक इंजीनियरिंग का जनक माना जाता है. उन्होंने दो अलग-अलग जीवों के डीएनए को जोड़ने की तकनीक विकसित की थी.\nएनोरेक्सिया नर्वोसा एक खाने का विकार है, जिसमें अनुचित भोजन प्रतिबंध, अनुचित भोजन की आदतें, पतले शरीर के प्रति जुनून, वजन बढ़ने का तर्कहीन डर और विकृत शरीर की आत्मधारणा होती है.\nप्रोजेरिया एक प्रगतिशील आनुवंशिक बीमारी है जिसमें बच्चा जल्दी बूढ़ा हो जाता है और 12-13 साल की उम्र में मर जाता है. यह बीमारी जीन में उत्परिवर्तन के कारण होती है.\nडॉ. क्रिश्चियन बर्नार्ड दक्षिण अफ्रीका के एक प्रसिद्ध सर्जन थे जिन्होंने मानव हृदय का पहला सफल प्रतिस्थापन या प्रत्यारोपण किया था.\nPaul Berg, an American biochemist, is considered the father of genetic engineering. He developed a technique to join DNA from two different organisms.\nAnorexia nervosa is an eating disorder characterized by unreasonable food restriction, inappropriate food habits, obsession with thin body, an irrational fear of gaining weight, and a distorted body self-perception.\nProgeria is a progressive genetic disease in which the child ages quickly and dies at the age of 12-13 years. This disease is caused by mutation in genes.\nDr. Christian Barnard was a famous surgeon from South Africa who performed the first successful replacement or transplant of a human heart.", "solution_video": ""}, {"id": "99194", "question": "निम्नलिखित कथनों पर विचार करें\n1. फेरोमोन कीटों द्वारा उत्सर्जित रसायन होते हैं, जो विपरीत लिंग के कीटों को आकर्षित करते हैं और उनके स्वभाव को निर्धारित करते हैं.\n2. सूरजमुखी का तेल हृदय रोगियों के लिए उपयुक्त है क्योंकि इसमें वसा की मात्रा बहुत कम होती है.\n3. रेड रिबन एक्सप्रेस का उद्देश्य पूरे देश में यात्रा करना और लोगों को एचआईवी/एड्स रोग के खतरों और इससे बचाव के तरीकों के बारे में जागरूक करना है.\n4. आंवला के फल औषधीय गुणों से भरपूर होते हैं। इसमें विटामिन सी प्रचुर मात्रा में होता है, इन गुणों के कारण आंवला को \"होम डॉक्टर\" कहा जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Pheromones are chemicals emitted by insects, which attract insects of the opposite sex and determine their temperament.\n2. Sunflower oil is suitable for heart patients as it has very low fat content.\n3. The purpose of the Red Ribbon Express is to travel across the country and make people aware about the dangers of HIV/AIDS disease and ways to prevent it.\n4. Gooseberry fruits are rich in medicinal properties. It contains abundant amount of vitamin C, due to these properties, Amla is called \"Home Doctor\".\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "फेरोमोन कीटों द्वारा उत्सर्जित रसायन होते हैं, जो विपरीत लिंग के कीटों को आकर्षित करते हैं और उनके स्वभाव को निर्धारित करते हैं.\nसूरजमुखी का तेल हृदय रोगियों के लिए उपयुक्त है क्योंकि इसमें वसा की मात्रा बहुत कम होती है.\nरेड रिबन एक्सप्रेस का उद्देश्य पूरे देश में यात्रा करना और लोगों को एचआईवी/एड्स रोग के खतरों और इससे बचाव के तरीकों के बारे में जागरूक करना है.\nआंवला के फल औषधीय गुणों से भरपूर होते हैं। इसमें विटामिन सी प्रचुर मात्रा में होता है, इन गुणों के कारण आंवला को \"होम डॉक्टर\" कहा जाता है.\nPheromones are chemicals emitted by insects, which attract insects of the opposite sex and determine their temperament.\nSunflower oil is suitable for heart patients as it has very low fat content.\nThe purpose of the Red Ribbon Express is to travel across the country and make people aware about the dangers of HIV/AIDS disease and ways to prevent it.\nGooseberry fruits are rich in medicinal properties. It contains abundant amount of vitamin C, due to these properties, Amla is called \"Home Doctor\".", "solution_video": ""}, {"id": "99195", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\nविटामिन - कमी से होने वाले रोग\n1. राइबोफ्लेविन - रतौंधी\n2. रेटिनॉल - चीलोसिस\n3. एस्कॉर्बिक अम्ल - स्कर्वी रोग\n4. टोकोफेरॉल - जनन क्षमता की कमी\n5. नैफ्थेक्विनोन - चोट पर रक्त का थक्का न जमना\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\nVitamins - deficiency diseases\n1. Riboflavin - Night blindness\n2. Retinol - Cheilosis\n3. Ascorbic acid - Scurvy\n4. Tocopherol - Infertility\n5. Naphthoquinone - Failure of blood to clot on injury\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "विटामिन - कमी से होने वाले रोग\nविटामिन B2 (राइबोफ्लेविन) - चीलोसिस\nविटामिन A (रेटिनॉल) - रतौंधी, जीरोप्थैलमिया\nविटामिन C (एस्कॉर्बिक अम्ल) - स्कर्वी रोग\nविटामिन E (टोकोफेरॉल) - जनन क्षमता की कमी\nविटामिन K (नैफ्थेक्विनोन) - चोट पर रक्त का थक्का न जमना\nVitamins - deficiency diseases\nVitamin B2 (Riboflavin) - Cheilosis\nVitamin A (Retinol) - Night blindness, xerophthalmia\nVitamin C (Ascorbic acid) - Scurvy\nVitamin E (Tocopherol) - Infertility\nVitamin K (Naphthoquinone) - Failure of blood to clot on injury", "solution_video": ""}, {"id": "99196", "question": "निम्नलिखित कथनों पर विचार करें\nरोग - प्रभावित अंग\n1. पोलियो - मांसपेशियां और तंत्रिका तंत्र\n2. कनपेड़ा - लार ग्रन्थियों\n3. रेबीज - यकृत\n4. पीलिया - तंत्रिका तंत्र\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\nDisease - Affected Organs\n1. Polio - Muscles and nervous system\n2. Mumps - Salivary glands\n3. Rabies - Liver\n4. Jaundice - Nervous system\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (2) एवं (4)\nOnly (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "रोग - प्रभावित अंग\nपोलियो - मांसपेशियां और तंत्रिका तंत्र\nकनपेड़ा - लार ग्रन्थियों\nरेबीज - तंत्रिका तंत्र\nपीलिया - यकृत\nDisease - Affected Organs\nPolio - Muscles and nervous system\nMumps - Salivary glands\nRabies - Nervous system\nJaundice – Liver", "solution_video": ""}, {"id": "99197", "question": "निम्नलिखित कथनों पर विचार करें\n1. मोलिब्डेनम की कमी से पत्तागोभी में व्हिपटेल रोग होता है.\n2. जिंक की कमी से पौधों में लिटिल लीफ रोग होता है.\n3. चुकंदर में बोरॉन की कमी से हॉर्ट रॉट रोग होता है.\n4. ताँबे की कमी से मक्के में सफेद कली रोग होता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Molybdenum deficiency causes whiptail disease in cabbage.\n2. Zinc deficiency causes little leaf disease in plants.\n3. Boron deficiency causes heart rot disease in beetroot.\n4. Copper deficiency causes white bud disease in corn.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (3)\nOnly (1), (2) and (3)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "मोलिब्डेनम की कमी से पत्तागोभी में व्हिपटेल रोग होता है.\nजिंक की कमी से पौधों में लिटिल लीफ रोग होता है.\nचुकंदर में बोरॉन की कमी से हॉर्ट रॉट रोग होता है.\nजिंक की कमी से मक्के में सफेद कली रोग होता है.\nMolybdenum deficiency causes whiptail disease in cabbage.\nZinc deficiency causes little leaf disease in plants.\nBoron deficiency causes heart rot disease in beetroot.\nZinc deficiency causes white bud disease in corn.", "solution_video": ""}, {"id": "99198", "question": "निम्नलिखित कथनों पर विचार करें\n1. जोनास साल्क ने पोलियो की रोकथाम के लिए वैक्सीन की खोज की थी.\n2. कैसिमिर फंक ने मूल रूप से 1912 में 'प्रोटीन' शब्द गढ़ा था.\n3. रॉबर्ट हुक को \"कोशिका विज्ञान के जनक\" के रूप में जाना जाता है.\n4. अलेक्जेंडर फ्लेमिंग ने पेनिसिलिन की खोज की थी.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Jonas Salk had discovered the vaccine to prevent polio.\n2. Casimir Funk had originally coined the term \"Protien\" in 1912.\n3. Robert Hooke is known as the 'Father of cytology.'\n4. Alexander Fleming had discovered penicillin.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (1), (3) एवं (4)\nOnly (1), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "जोनास साल्क ने पोलियो की रोकथाम के लिए वैक्सीन की खोज की थी.\nकैसिमिर फंक ने मूल रूप से 1912 में \"विटामिन\" शब्द गढ़ा था.\nरॉबर्ट हुक को \"कोशिका विज्ञान के जनक\" के रूप में जाना जाता है.\nअलेक्जेंडर फ्लेमिंग ने पेनिसिलिन की खोज की थी.\nJonas Salk had discovered the vaccine to prevent polio.\nCasimir Funk had originally coined the term \"vitamin\" in 1912.\nRobert Hooke is known as the \"father of cytology.\"\nAlexander Fleming had discovered penicillin.", "solution_video": ""}, {"id": "99199", "question": "निम्नलिखित कथनों पर विचार करें\n1. खरगोशों में पाई जाने वाली गंध ग्रंथियों को फीमोरल ग्रंथियाँ कहा जाता है.\n2. सरीसृपों की जांघों पर पाई जाने वाली ग्रंथियों को पैरिनियल ग्रंथियाँ कहा जाता है.\n3. स्तनधारियों के कान गुहा में मोम जैसा पदार्थ स्रावित करने वाली ग्रंथियों को सेरुमिनस ग्रंथियाँ कहा जाता है.\n4. मनुष्यों की आहार नली में पाई जाने वाली और जहरीला तरल पदार्थ स्रावित करने वाली ग्रंथियों को एल्बुमिनस ग्रंथियाँ कहा जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. The scent glands found in rabbits are called Femoral glands.\n2. The glands found on the thighs of reptiles are called Parineal glands.\n3. The glands secreting wax like substance in the ear cavity of mammals are called Ceruminous glands.\n4. The glands found in the alimentary canal of humans and secreting poisonous fluid are called Albuminous glands.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (3) एवं (4)\nOnly (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "खरगोशों में पाई जाने वाली गंध ग्रंथियों को पैरिनियल ग्रंथियाँ कहा जाता है.\nसरीसृपों की जांघों पर पाई जाने वाली ग्रंथियों को फीमोरल ग्रंथियाँ कहा जाता है.\nस्तनधारियों के कान गुहा में मोम जैसा पदार्थ स्रावित करने वाली ग्रंथियों को सेरुमिनस ग्रंथियाँ कहा जाता है.\nमनुष्यों की आहार नली में पाई जाने वाली और जहरीला तरल पदार्थ स्रावित करने वाली ग्रंथियों को एल्बुमिनस ग्रंथियाँ कहा जाता है.\nThe scent glands found in rabbits are called Parineal glands.\nThe glands found on the thighs of reptiles are called Femoral glands.\nThe glands secreting wax like substance in the ear cavity of mammals are called Ceruminous glands.\nThe glands found in the alimentary canal of humans and secreting poisonous fluid are called Albuminous glands.", "solution_video": ""}, {"id": "99200", "question": "निम्नलिखित कथनों पर विचार करें\n1. स्टार्च पौधों के बीजों और फलियों में एमाइलेज या एमाइलोप्सिन के रूप में मौजूद होता है.\n2. हमारा शरीर भोजन से प्राप्त अप्रयुक्त ऊर्जा को ट्राइग्लिसराइड्स में परिवर्तित करता है, ट्राइग्लिसराइड्स वसा कोशिकाओं में जमा होते हैं.\n3. अल्फा-लिनोलेनिक एसिड एक ओमेगा-3 फैटी एसिड है जो रक्त वाहिकाओं में वसा के जमाव को रोकने में सक्षम है.\n4. शिशुओं के गैस्ट्रिक जूस में रेनिन नामक एक पाचक एंजाइम होता है, लेकिन वयस्कों में इसकी कमी होती है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Starch is present in the seeds and beans of plants in the form of amylase or amylopsin.\n2. Our body converts the unused energy obtained from food into triglycerides, Triglycerides are stored in fat cells.\n3. Alpha-linolenic acid is an omega-3 fatty acid that is capable of preventing the deposition of fat in the blood vessels.\n4. Infants have a digestive enzyme called rennin in their gastric juice, but adults lack it.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "स्टार्च पौधों के बीजों और फलियों में एमाइलेज या एमाइलोप्सिन के रूप में मौजूद होता है.\nहमारा शरीर भोजन से प्राप्त अप्रयुक्त ऊर्जा को ट्राइग्लिसराइड्स में परिवर्तित करता है, ट्राइग्लिसराइड्स वसा कोशिकाओं में जमा होते हैं.\nअल्फा-लिनोलेनिक एसिड एक ओमेगा-3 फैटी एसिड है जो रक्त वाहिकाओं में वसा के जमाव को रोकने में सक्षम है.\nशिशुओं के गैस्ट्रिक जूस में रेनिन नामक एक पाचक एंजाइम होता है, लेकिन वयस्कों में इसकी कमी होती है.\nStarch is present in the seeds and beans of plants in the form of amylase or amylopsin.\nOur body converts the unused energy obtained from food into triglycerides, Triglycerides are stored in fat cells.\nAlpha-linolenic acid is an omega-3 fatty acid that is capable of preventing the deposition of fat in the blood vessels.\nInfants have a digestive enzyme called rennin in their gastric juice, but adults lack it.", "solution_video": ""}, {"id": "99201", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. आंवले में कसैलापन टैनिन के कारण होता है.\n2. मिर्च में तीखापन कैप्साइसिन के कारण होता है.\n3. आलू का हरा रंग सोलनिन के कारण होता है.\n4. गाजर का नारंगी रंग लाइकोपीन के कारण होता है.\n5. टमाटर का लाल रंग कैरोटीन के कारण होता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nSelect the correct option from the following\n1. The astringency in gooseberry is due to tannin.\n2. The pungency in chilli is due to capsaicin.\n3. The green colour of potato is due to solanine.\n4. The orange colour in carrot is due to lycopene.\n5. The red colour in tomato is due to carotene.\nSelect the correct answer using the code given below", "option_1": "केवल 1, 2 और 3\nOnly 1, 2 and 3", "option_2": "केवल 2, 4 और 5\nOnly 2, 4 and 5", "option_3": "केवल 3, 4 और 5\nOnly 3, 4 and 5", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "आंवले में कसैलापन टैनिन के कारण होता है.\nमिर्च में तीखापन कैप्साइसिन के कारण होता है.\nआलू का हरा रंग सोलनिन के कारण होता है.\nगाजर का नारंगी रंग कैरोटीन के कारण होता है.\nटमाटर का लाल रंग लाइकोपीन के कारण होता है.\nThe astringency in gooseberry is due to Tannin.\nThe pungency in chilli is due to Capsaicin.\nThe green colour of potato is due to Solanine.\nThe orange colour in carrot is due to Carotene.\nThe red colour in tomato is due to Lycopene.", "solution_video": ""}, {"id": "99202", "question": "निम्नलिखित में से गलत विकल्प का चयन कीजिये\n1. मानव पश्चमस्तिष्क या रॉम्बेंसफेलॉन में मस्तिष्क का कॉडेट या मेडुला ऑबोंगटा शामिल होता है, जिसे मेडुला कहा जाता है.\n2. हाइपोथैलेमस को मस्तिष्क का थर्मोस्टेट भी कहा जाता है जो भूख-प्यास, प्रेम, घृणा, तृप्ति और तापमान को नियंत्रित करता है.\n3. सेरेब्रम मस्तिष्क का सबसे बड़ा हिस्सा है जो स्वैच्छिक क्रियाओं, स्मृति आदि को नियंत्रित करता है.\nनीचे दिए गए कोड का उपयोग करके सही उत्तर चुनें\nChoose the incorrect option from the following\n1. The human hindbrain or rhombencephalon includes the brain caudate or medulla oblongata, which is often called the medulla.\n2. The hypothalamus is also called the thermostat of the brain which controls hunger-thirst, love, hate, satiety and temperature.\n3. The cerebrum is the largest part of the brain which controls voluntary actions, memory, etc.\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "इनमें से कोई नहीं\nNone of these", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "मानव पश्चमस्तिष्क या रॉम्बेंसफेलॉन में मस्तिष्क का कॉडेट या मेडुला ऑबोंगटा शामिल होता है, जिसे अक्सर मेडुला कहा जाता है.\nहाइपोथैलेमस को मस्तिष्क का थर्मोस्टेट भी कहा जाता है जो भूख-प्यास, प्रेम, घृणा, तृप्ति और तापमान को नियंत्रित करता है.\nसेरेब्रम मस्तिष्क का सबसे बड़ा हिस्सा है जो स्वैच्छिक क्रियाओं, स्मृति आदि को नियंत्रित करता है.\nThe human hindbrain or rhombencephalon includes the brain caudate or medulla oblongata, which is often called the medulla.\nThe hypothalamus is also called the thermostat of the brain which controls hunger-thirst, love, hate, satiety and temperature.\nThe cerebrum is the largest part of the brain which controls voluntary actions, memory, etc.", "solution_video": ""}, {"id": "99203", "question": "निम्नलिखित कथनों पर विचार करें\n1. सामान्य गण्डमाला या घेंघा रोग और हाशिमोटो रोग भी आयोडीन की कमी के कारण होते हैं.\n2. मनुष्य में बारह जोड़ी कपाल तंत्रिकाएँ होती हैं, जिनमें से पहली, दूसरी और आठवीं जोड़ी संवेदी होती हैं और बाकी मिश्रित (संवेदी और चालक) होती हैं.\n3. प्लाज्मा में लगभग 91-92 प्रतिशत पानी होता है और शेष 8-9 प्रतिशत में विभिन्न प्रकार के अकार्बनिक और कार्बनिक पदार्थ होते हैं.\n4. एक सामान्य मनुष्य के रक्त के प्रति घन मिलीमीटर में लगभग 54 लाख लाल रक्त कोशिकाएँ होती हैं.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Common goiter or goiter and Hashimoto's disease are also caused by iodine deficiency.\n2. Humans have twelve pairs of cranial nerves, out of which the first, second and eighth pairs are sensory and the rest are mixed (sensory and motor).\n3. Plasma contains about 91-92 percent water and the remaining 8-9 percent contains various types of inorganic and organic substances.\n4. A normal human has about 54 lakh red blood cells per cubic millimeter of blood.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "सामान्य गण्डमाला या घेंघा रोग और हाशिमोटो रोग भी आयोडीन की कमी के कारण होते हैं.\nमनुष्य में बारह जोड़ी कपाल तंत्रिकाएँ होती हैं, जिनमें से पहली, दूसरी और आठवीं जोड़ी संवेदी होती हैं और बाकी मिश्रित (संवेदी और मोटर) होती हैं.\nप्लाज्मा में लगभग 91-92 प्रतिशत पानी होता है और शेष 8-9 प्रतिशत में विभिन्न प्रकार के अकार्बनिक और कार्बनिक पदार्थ होते हैं.\nएक सामान्य मनुष्य के रक्त के प्रति घन मिलीमीटर में लगभग 54 लाख लाल रक्त कोशिकाएँ होती हैं। महिलाओं में इसकी संख्या थोड़ी कम होती है.\nCommon goiter or goiter and Hashimoto's disease are also caused by iodine deficiency.\nHumans have twelve pairs of cranial nerves, out of which the first, second and eighth pairs are sensory and the rest are mixed (sensory and motor).\nPlasma contains about 91-92 percent water and the remaining 8-9 percent contains various types of inorganic and organic substances.\nA normal human has about 54 lakh red blood cells per cubic millimeter of blood. Its number is slightly less in women.", "solution_video": ""}, {"id": "99204", "question": "निम्नलिखित कथनों पर विचार करें\n1. लाल रक्त कोशिकाओं में मौजूद हीमोग्लोबिन प्रोटीन ऑक्सीजन के वाहक के रूप में कार्य करता है और इसे शरीर के विभिन्न अंगों के ऊतकों तक पहुँचाता है.\n2. मानव शरीर की सबसे छोटी हड्डी स्टेप्स है, जो मानव कान में पाई जाती है, जबकि सबसे बड़ी हड्डी फीमर है, जो जांघ में पाई जाती है.\n3. डीएनए, माइटोकॉन्ड्रिया, राइबोसोम और एंडोप्लाज्मिक रेटिकुलम परिपक्व स्तनधारियों की लाल रक्त कोशिकाओं में नहीं पाए जाते हैं.\n4. प्रोटीन विकृतीकरण के कुछ सामान्य उदाहरण अंडे को उबालने पर अंडे की सफेदी का जमना, दूध का फटना आदि हैं.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. The hemoglobin protein present in red blood cells acts as a carrier of oxygen and transports it to the tissues of various organs in the body.\n2. The smallest bone in the human body is the stapes, which is found in the human ear, while the largest bone is the femur, which is found in the thigh.\n3. DNA, mitochondria, ribosomes and endoplasmic reticulum are not found in the red blood cells of mature mammals.\n4. Some common examples of protein denaturation are the coagulation of egg white when boiling an egg, curdling of milk, etc.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "लाल रक्त कोशिकाओं में मौजूद हीमोग्लोबिन प्रोटीन ऑक्सीजन के वाहक के रूप में कार्य करता है और इसे शरीर के विभिन्न अंगों के ऊतकों तक पहुँचाता है.\nमानव शरीर की सबसे छोटी हड्डी स्टेप्स है, जो मानव कान में पाई जाती है, जबकि सबसे बड़ी हड्डी फीमर है, जो जांघ में पाई जाती है.\nडीएनए, माइटोकॉन्ड्रिया, राइबोसोम और एंडोप्लाज्मिक रेटिकुलम परिपक्व स्तनधारियों की लाल रक्त कोशिकाओं में नहीं पाए जाते हैं.\nप्रोटीन विकृतीकरण के कुछ सामान्य उदाहरण अंडे को उबालने पर अंडे की सफेदी का जमना, दूध का फटना आदि हैं.\nThe hemoglobin protein present in red blood cells acts as a carrier of oxygen and transports it to the tissues of various organs in the body.\nThe smallest bone in the human body is the stapes, which is found in the human ear, while the largest bone is the femur, which is found in the thigh.\nDNA, mitochondria, ribosomes and endoplasmic reticulum are not found in the red blood cells of mature mammals.\nSome common examples of protein denaturation are the coagulation of egg white when boiling an egg, curdling of milk, etc.", "solution_video": ""}, {"id": "99205", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\nकुल - सम्बंधित पौधे\n1. कुकुरबिटेसी - तरबूज, खरबूज, टिण्डा, कद्दू, लौकी\n2. मालवेसी - कपास, भिण्डी\n3. रोजेसी - सेब, नाशपाती, गुलाब, चाइना रोज\n4. रुटेसी - नींबू, संतरा, चकोतरा\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nSelect the correct option from the following\nFamily - Related Plants\n1. Cucurbitaceae - Watermelon, Muskmelon, Tinda, Pumpkin, Bottle Gourd\n2. Malvaceae - Cotton, Okra\n3. Rosaceae - Apple, Pear, Rose, China Rose\n4. Rutaceae - Lemon, Orange, Grapefruit\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "कुल - सम्बंधित पौधे\nकुकुरबिटेसी - तरबूज, खरबूज, टिण्डा, कद्दू, लौकी\nमालवेसी - कपास, भिण्डी, चाइना रोज\nरोजेसी - सेब, नाशपाती, गुलाब\nरुटेसी - नींबू, संतरा, चकोतरा\nFamily - Related Plants\nCucurbitaceae - Watermelon, Muskmelon, Tinda, Pumpkin, Bottle Gourd\nMalvaceae - Cotton, Okra, China Rose\nRosaceae - Apple, Pear, Rose\nRutaceae - Lemon, Orange, Grapefruit", "solution_video": ""}, {"id": "99206", "question": "निम्नलिखित कथनों पर विचार करें\n1. पोषण एवं पोषण विधियों का अध्ययन ट्रोफोलॉजी के अंतर्गत किया जाता है.\n2. उपार्जित लक्षणों का अध्ययन टेटोलॉजी के अंतर्गत किया जाता है.\n3. पादप जीवश्मों का अध्ययन पैलियोबॉयोलॉजी के अंतर्गत किया जाता है.\n4. मस्तिष्क के विभिन्न भागों की क्रियाशीलता तथा विकारों का अध्ययन फ्रेनोलॉजी के अंतर्गत किया जाता है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nConsider the Following Statements\n1. Nutrition and methods of nutrition are studied under Trophology.\n2. Acquired characteristics are studied under Tetology.\n3. Plant fossils are studied under Palaeobiology.\n4. The functioning and disorders of various parts of the brain are studied under Phrenology.\nSelect the correct answer using the code given below", "option_1": "केवल (1) एवं (2)\nOnly (1) and (2)", "option_2": "केवल (1), (2) एवं (4)\nOnly (1), (2) and (4)", "option_3": "केवल (2), (3) एवं (4)\nOnly (2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "पोषण एवं पोषण विधियों का अध्ययन ट्रोफोलॉजी के अंतर्गत किया जाता है.\nउपार्जित लक्षणों का अध्ययन टेटोलॉजी के अंतर्गत किया जाता है.\nपादप जीवश्मों का अध्ययन पैलियोबॉटनी के अंतर्गत किया जाता है.\nजीवों (जंतु एवं पादप) के जीवाश्मों का अध्ययन पैलियोबॉयोलॉजी/जीवाश्मिकी के अंतर्गत किया जाता है.\nमस्तिष्क के विभिन्न भागों की क्रियाशीलता तथा विकारों का अध्ययन फ्रेनोलॉजी के अंतर्गत किया जाता है.\nNutrition and methods of nutrition are studied under Trophology.\nAcquired characteristics are studied under Tetology.\nPlant fossils are studied under Palaeobotany.\nFossils of organisms (animals and plants) are studied under Palaeobiology/Palaeontology.\nThe functioning and disorders of various parts of the brain are studied under Phrenology.", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

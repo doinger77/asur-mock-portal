@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "HISTORY PYQ Practice Set - 9";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "175906", "question": "निम्न में से गांधी जी के राम राज्य के युगल सिद्धांत कौन थे?\nThe Twin principles of Mahatma Gandhi’s Ram Rajya were?", "option_1": "छुआछूत की समाप्ति तथा नशाबंदी\nAbolishment of untouchability and temperance.", "option_2": "सत्य तथा अहिंसा\nTruth and non - violence", "option_3": "खादी तथा चरखा\nKhadi and Spinning wheel.", "option_4": "सही लक्ष्य तथा सही उपाय\nRight means and right ends.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175907", "question": "गांधी जी की दृष्टि में अहिंसा का अर्थ है\nAccording to Gandhiji Non-Violence is", "option_1": "सत्य की प्राप्ति का रास्ता\nA way to attain truth", "option_2": "राजनीतिक स्वतंत्रता प्राप्ति का रास्ता\nA way to win political freedom", "option_3": "ईश्वर संस्मरण का एकमात्र रास्ता\nThe only way to realize God", "option_4": "आत्म विलीनीकरण\nAn end in itself", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175908", "question": "गांधी के संदर्भ में निम्न में से कौन सा सही है?\nWhich of the following may be true regarding Gandhiji?", "option_1": "बिना मार्क्सवाद के मार्क्सवादी\nA Marxist without Marxism", "option_2": "बिना समाजवाद के समाजवादी\nA Socialist without Socialism", "option_3": "बिना व्यक्तिवाद के व्यक्तिवादी\nAn Individualist without Individualism", "option_4": "समाजवादियों में एक व्यक्तिवादी और समाजवादियों में एक मार्क्सवादी\nAn Individualist among Socialist and a Marxist among Socialist.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175909", "question": "गांधी के सत्याग्रह रणनीति में निम्नलिखित में से किसे सबसे अंतिम स्थान प्राप्त है\nWhich one of the following was last step in the Gandhian strategy of Satyagraha?", "option_1": "बहिष्कार\nBoycott", "option_2": "धरना\nPicket", "option_3": "उपवास\nFast", "option_4": "हड़ताल\nStrike", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175910", "question": "गांधीजी के सिद्धांत के अनुसार निम्न में से कौन सा एक कथन सही नहीं है\nWhich of the following statements is not true as per Gandhian Principle?", "option_1": "सत्याग्रही का उद्देश्य शत्रु को पराजित करना है\nThe aim of Satyagrahi is to defeat the enemy", "option_2": "सत्याग्रही का शस्त्र अहिंसा है\nThe weapon of Satyagraha is ahimsa", "option_3": "सत्याग्रही को अपने संकल्प पर दृढ़ विश्वास होना चाहिए\nSatyagrahi should be firm in his belief", "option_4": "सत्याग्रही को विरोधियों के प्रति द्वेष भाव नहीं रखना चाहिए\nSatyagrahi should have ill feeling towards his enemies.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175911", "question": "दक्षिण अफ्रीका के किस रेलवे स्टेशन पर गांधी जी को ट्रेन से फेंका गया था?\nIn which of the following railways stations of South Africa, Mahatma Gandhi was thrown out of the train?", "option_1": "जोहांसबर्ग\nJohannesburg", "option_2": "पीटरमारित्सबर्ग\nPietermaritzburg", "option_3": "डरबन\nDurban", "option_4": "प्रिटोरिया\nPretoria", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175912", "question": "एम के गाँधी ने निम्नलिखित भारतीय राष्ट्रीय कांग्रेस के अधिवेशन में से किस एक में सर्वप्रथम भाग लिया था?\nWhich one of the following sessions of Indian National Congress was for the first time attended by MK Gandhi", "option_1": "लखनऊ अधिवेशन 1916\nLucknow Session 1916", "option_2": "कोलकाता अधिवेशन 1901\nCalcutta Session 1901", "option_3": "अमृतसर अधिवेशन 1919\nAmritsar Session 1919", "option_4": "नागपुर अधिवेशन 1920\nNagpur Session 1920", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175913", "question": "गांधी जी ने \"सेवा धर्म\" कहां अपनाया था?\nWhere did Gandhiji adopt Seva Dharma?", "option_1": "मुंबई\nMumbai", "option_2": "शांतिनिकेतन\nShantiniketan", "option_3": "दक्षिण अफ्रीका\nSouth Africa", "option_4": "पुणे\nPune", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175914", "question": "महात्मा गांधी के राजनीतिक गुरु कौन थे?\nWho among the following was the ‘Political Guru ‘ of Mahatma Gandhi?", "option_1": "सी आर दास\nCR Das", "option_2": "दादा भाई नौरोजी\nDada Bhai Naroji", "option_3": "तिलक\nTilak", "option_4": "गोपाल कृष्ण गोखले\nGK Gokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175915", "question": "महात्मा गाँधी के अनुसार, राजनीति का तात्पर्य था\nAs per Mahatma Gandhi politics meant", "option_1": "धर्म विहीन राजनीति\nReligious Politics", "option_2": "जनकल्याण के लिए सक्रियता\nActivity for public welfare", "option_3": "सत्य विहीन राजनीति\nTruthless politics", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175916", "question": "गांधी जी ने राजनीति का जो प्रतिमान प्रस्तुत किया है निम्न में से कौन सी विशेषता उनमें नहीं है?\nWhich of the following is not a feature of politics of the Gandhian Model?", "option_1": "नैतिकता\nEthics", "option_2": "धर्म\nReligion", "option_3": "मानवता\nHumanity", "option_4": "सत्ता\nAuthority", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175917", "question": "निम्नलिखित में से किसने सत्याग्रह शब्द को गढ़ा?\nWho amongst the following coined the word \"Satyagraha\"?", "option_1": "हरीलाल गांधी\nHarilal Gandhi", "option_2": "महात्मा गांधी\nMahatma Gandhi", "option_3": "रामदास गांधी\nRamdas Gandhi", "option_4": "मणिलाल गांधी\nManilal Gandhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175918", "question": "निम्नलिखित में से मोहनदास करमचंद गांधी किसके लिए सर्वाधिक जाने जाते हैं?\nMohandas Karamchandra Gandhi is best known for which of the following?", "option_1": "भारतीय स्वतंत्रता को प्राप्त करने के लिए निष्क्रिय विरोध करने के लिए\nUse of passive resistance to achieve Indian independence.", "option_2": "एक इस्लामी राष्ट्र स्थापित करने की इच्छा के लिए\nDesire to establish an Islamic nation.", "option_3": "हिंदुओं द्वारा राजनीतिक कार्यालय करने का विरोध करने के लिए\nOpposition to Hindus holding political office.", "option_4": "ब्रिटिश राज को समाप्त करने की हिंसा को प्रोत्साहित करने के लिए\nEncouragement of violence to end British rule.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175919", "question": "निम्नलिखित में से किसने कहा था : “विदेशी वस्त्रों की बर्बादी उनके साथ सर्वोत्तम व्यवहार है “\nWho among the following had told : “destruction is the best method of dealing with the foreign clothes\"?", "option_1": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_2": "महात्मा गांधी\nMahatma Gandhi", "option_3": "चितरंजन दास\nChittranjan Das", "option_4": "सुभाष चंद्र बोस\nSubhas Chandra Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175920", "question": "ब्रिटिश निर्मित उत्पादों का गांधी का बहिष्कार प्रभावी हुआ क्योंकि ब्रिटेन भारत को एक बड़ा\nGandhiji’s boycott of British made products was effective because British considered India, a major", "option_1": "नौपरिवहन केंद्र समझता था\nShipping centre", "option_2": "औद्योगिक केंद्र समझता था\nIndustrial centre", "option_3": "निर्मित वस्तुओं का बाजार समझता था\nMarket for manufactured goods.", "option_4": "खनिज संसाधनों का स्त्रोत समझता था\nSource of mineral resources", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175921", "question": "निम्न में से महात्मा गांधी का भारत में पहला सत्याग्रह कौन सा था?\nWhich of the following was the first Satyagraha of Mahatma Gandhi in India?", "option_1": "अहमदाबाद\nAhmedabad", "option_2": "बारदोली\nBardoli", "option_3": "चंपारण\nChamparan", "option_4": "वैयक्तिक\nIndividual", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175922", "question": "निम्नलिखित कथनों में कौन महात्मा गांधी के बारे में सही है?\n1. उन्होंने अपने प्रारंभिक शिक्षा राजकोट में प्राप्त की थी\n2. कस्तूरबा के साथ उनका विवाह 13 वर्ष की आयु में हुआ था\n3. उन्होंने विधि का अध्ययन द इनर टेंपल लंदन में किया था\n4. वे रस्किन की पुस्तक अनटू दि लास्ट से सर्वाधिक प्रभावित हुए थे\nनीचे दिए गए कूट से सही उत्तर चुनिए\nWhich of the following statements about Mahatma Gandhi are true?\nHe received his early education in Rajkot\nHe married Kasturba at the age of 13\nHe studied law at the Inner Temple,London.\nHe was most influenced by Ruskin’s book ‘ Unto the Last’.\nSelect the correct answer form the code given below", "option_1": "1, 2", "option_2": "1, 2, 3", "option_3": "1, 3, 4", "option_4": "1, 2, 3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175923", "question": "गांधीवादी विचारधारा किनसे प्रभावित रही है?\nWhose worked have influenced Gandhian concept?", "option_1": "रस्किन\nRuskin", "option_2": "थोरो से\nThoreau", "option_3": "टॉलस्टॉय से\nTolstoy", "option_4": "उपरोक्त सभी से\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175924", "question": "निम्नलिखित में से किस आंदोलन से गांधीजी सम्बंधित नहीं थे?\nWhich of the following Movement is not related with Gandhiji?", "option_1": "स्वदेशी आंदोलन\nSwadeshi Movement", "option_2": "खिलाफत आंदोलन\nKhilafat Movement", "option_3": "वैयक्तिक सत्याग्रह आंदोलन\nIndividual Satyagraha", "option_4": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175925", "question": "निम्नलिखित सत्याग्रहों में से किसका नेतृत्व महात्मा गांधी ने नहीं किया था?\nWhich one of the following Satyagraha was not lead by Mahatma Gandhi?", "option_1": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_2": "सविनय अवज्ञा आंदोलन\nCivil Disobedience", "option_3": "बारदोली\nBardoli", "option_4": "खेड़ा\nKheda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175926", "question": "निम्न कथनों में से गांधी के संदर्भ में कौन सही है\nWhich of the following statement is/are correct regarding Gandhi?", "option_1": "जाति विहीन अछूतों की दशा में सुधार के लिए कठोर संघर्ष किया\nFought hard to improve the status of casteless untouchables.", "option_2": "असहयोग आंदोलन शुरू किया\nLaunched the Non- Cooperation Movement", "option_3": "सविनय अवज्ञा आंदोलन शुरू किया\nBegan the Civil Disobedience Movement", "option_4": "उपर्युक्त सभी\nAll of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175927", "question": "महात्मा गांधी को सर्वप्रथम \"राष्ट्रपिता\" किसने कहा था?\nWho was the first person to call Mahatma Gandhi,” father of Nation “?", "option_1": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_2": "बल्लभ भाई पटेल\nVallabhbhai Patel", "option_3": "सी राजगोपालाचारी\nC Rajagopalachari", "option_4": "सुभाष चंद्र बोस\nS.C Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175928", "question": "गांधी के नाम के पहले महात्मा जोड़ा गया\nThe prefix ‘ Mahatma ‘ was added with the name of Gandhi ji?", "option_1": "चंपारण सत्याग्रह के दौरान\nDuring the Champaran Satyagraha", "option_2": "रौलट एक्ट के विरुद्ध सत्याग्रह के दौरान\nDuring the Satyagraha against Rowlatt Act", "option_3": "1919 में भारतीय राष्ट्रीय कांग्रेस के अमृतसर अधिवेशन में\nIn the Amritsar Session of the Indian National Congress 1919.", "option_4": "खिलाफत आंदोलन के आरंभ के समय\nDuring the Khilafat Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175929", "question": "निम्नलिखित में से किसने गांधीजी को सर्वप्रथम महात्मा के तौर पर संबोधित किया था?\nWho of the following called Gandhi \"Mahatma\" for the first time?", "option_1": "जवाहरलाल नेहरू ने\nJawahar Lal Nehru", "option_2": "मदन मोहन मालवीय ने\nMadan Mohan Malviya", "option_3": "रविंद्र नाथ टैगोर ने\nRabindra Nath Tagore", "option_4": "सुभाष चंद्र बोस ने\nSubash Chandra Bose", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175930", "question": "निम्नलिखित में से किस कारागार को गांधी जी ने मंदिर का नाम दिया था?\nWhich one of the following Jails was named as “Mandir“ by Gandhiji?", "option_1": "नैनी\nNaini", "option_2": "यरवदा\nYarvada", "option_3": "सेल्यूलर\nCellular", "option_4": "आगा खान पैलेस\nAgha khan Palace", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175931", "question": "गांधी जी को ‘वन मैन बाउंड्री फ़ोर्स ‘ कहकर किसने संबोधित किया?\nWho addressed Gandhiji as ‘ One –man boundary force ‘?", "option_1": "चर्चिल ने\nChurchill", "option_2": "एटली ने\nAttlee", "option_3": "माउंटबेटन ने\nMountbatten", "option_4": "साइमन ने\nSimon", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175932", "question": "निम्न में से किसने महात्मा गांधी को आदेशित किया था कि वह भारत में प्रथम वर्ष ‘खुले कान पर मुंह बंद कर’ व्यतीत करें\nWho one of the following had commanded Mahatma Gandhi to spend the first year in India \"with his ears open but his mouth shut\"?", "option_1": "दादा भाई नौरोजी\nDadabhai Naoroji", "option_2": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_3": "फिरोजशाह मेहता\nPherozeshah Mehta", "option_4": "गोपाल कृष्ण गोखले\nGopal Krishna Gokhale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175933", "question": "भारतीय राजनीति में प्रवेश के पूर्व 1 वर्ष तक देश में पर्यवेक्षक एवं विद्यार्थी के रूप में रहने की सलाह गांधी जी को किसने दी थी?\nWho had advised Gandhiji to be as an observer and student in the country for one year before entering in Indian Politics?", "option_1": "एनी बेसेंट\nAnnie Besant", "option_2": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_3": "गोपाल कृष्ण गोखले\nGopal Krishna Gokhale", "option_4": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175934", "question": "निम्नलिखित में से कौन कहा करते थे \"गलत साधन हमें कभी भी सही उद्देश्य तक नहीं ले जाते हैं\"?\nWho among the following used to say “ Wrong means never take us to right ends”?", "option_1": "सरदार पटेल\nSardar Patel", "option_2": "एम.के गांधी\nMK Gandhi", "option_3": "लाला लाजपत राय\nLala Lajpat Rai", "option_4": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175935", "question": "निम्नलिखित में से कौन इस सिद्धांत के प्रबल समर्थक थे कि “जो नैतिक दृष्टिकोण से गलत है वह राजनीति दृष्टिकोण से कभी सही नहीं हो सकता है “?\nWho among the following was the stronger supporter of the principle that \"Which is morally wrong, can never be politically right\"?", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_2": "सरदार पटेल\nSardar Patel", "option_3": "एम के गांधी\nM.K Gandhi", "option_4": "सी. राजगोपालाचारी\nC. Rajagopalachari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175936", "question": "गांधी जी ने अपना पहला सत्याग्रह आरंभ किया\nGandhiji started his first Satyagraha against", "option_1": "तुर्की पर ब्रिटिश आक्रमण के विरुद्ध\nBritish attack on Turkey.", "option_2": "1935 के भारत सरकार अधिनियम के विरुद्ध\nGovernment of India act 1935", "option_3": "मजदूरों को कम वेतन दिया जाने के विरुद्ध\nPayment of low wages to workers", "option_4": "रौलट एक्ट के विरुद्ध\nRowlatt Act", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175937", "question": "निम्न में से किस आंदोलन में महात्मा गांधी ने पहली बार भूख हड़ताल का प्रयोग हथियार के रूप में किया था?\nWhich of the following movements did Mahatma Gandhi make the first use of hunger strike as a weapon?", "option_1": "असहयोग आंदोलन\nNon Cooperation Movement.", "option_2": "रोलेट सत्याग्रह\nRowlatt Satyagraha", "option_3": "अहमदाबाद की हड़ताल\nAhmedabad Strike", "option_4": "बारदोली सत्याग्रह\nBardoli Satyagraha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175938", "question": "महात्मा गांधी ने भारत में अपना पहला जन भाषण कहां दिया था?\nMahatma Gandhi delivered his first public speech in India at", "option_1": "मुंबई में\nBombay", "option_2": "लखनऊ में\nLucknow", "option_3": "चंपारण में\nChamparan", "option_4": "वाराणसी में\nVaranasi (During BHU inauguration)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175939", "question": "निम्नलिखित में से महात्मा गांधी का कौन सा संघर्ष औद्योगिक श्रमिकों से संबंधित था?\nWhich of the following struggles of Mahatma Gandhi was related to industrial workers", "option_1": "चंपारण सत्याग्रह\nChamparan Satyagraha", "option_2": "अहमदाबाद संघर्ष\nAhmadabad Satyagraha", "option_3": "खेड़ा संघर्ष\nKheda Satyagraha", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175940", "question": "निम्नलिखित में से किसके लिए अहमदाबाद सत्याग्रह आरंभ किया गया था?\nFor whom among the following was Ahmadabad Satyagraha launched?", "option_1": "किसानों के लिए\nFarmers", "option_2": "सूती मिल कामगारों के लिए\nCotton Mill workers", "option_3": "आभूषण कारीगरों के लिए\nJewellery artisans", "option_4": "प्रेस की स्वतंत्रता के लिए\nPress Freedom", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175941", "question": "गांधीजी के ट्रस्टीशिप के सिद्धांत के प्रतिपादक के संबंध में निम्नलिखित युग्मों में से कौन सा एक सही है\nWhich of the following pairs is correctly matched regarding propounding the principle of Trusteeship of Mahatma Gandhi?", "option_1": "दक्षिण अफ्रीका 1903\nSouth Africa 1903", "option_2": "लंदन 1904\nLondon 1904", "option_3": "दिल्ली 1905\nDelhi 1905", "option_4": "अहमदाबाद 1906\nAhmedabad 1906", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175942", "question": "गाँधीवादी अर्थव्यवस्था के विषय में निम्नलिखित कथनों में से कौन सा एक सही नहीं है?\nWhich one of the following statements is not correct about Gandhian economy?", "option_1": "वे अहिंसा पर आधारित अर्थव्यवस्था पर बल देते थे।\nHe laid emphasis on the economy based on non-violence.", "option_2": "केंद्रीकरण शोषण और असमानता को जन्म देता है अतएव अहिंसक सामाजिक संरचना केंद्रीकरण विरोधी है\nCentralisation lead to exploitation and inequality, hence centralisation is opponent of formation", "option_3": "वे भारत में मशीनीकरण के पक्षधर नहीं थे\nHe was not in favour of mechanisation in India.", "option_4": "वह यूएसए में मशीनीकरण के पक्षधर नहीं थे\nHe did not favour mechanisation in USA.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175943", "question": "महात्मा गांधी के अनुसार अस्पृश्यों का सामाजिक आर्थिक सुधार संपन्न किया जा सकता है\nAccording to Mahatma Gandhi, socio-economic improvement of untouchables can be accomplished", "option_1": "उनके मंदिर प्रवेश द्वारा\nBy their temple entry", "option_2": "उनको सहायता प्रदान करके\nBy providing them assistance", "option_3": "उनके सामाजिक - आर्थिक विकास हेतु कोष अलग करके\nBy setting aside funds for their socio-economic development", "option_4": "उनके लिए कुटीर उद्योग स्थापित करके\nBy setting up cottage industries for them", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175944", "question": "गांधियन इनोवेशन का तात्पर्य है\nWhat does Gandhian Innovation mean?", "option_1": "अधिक उत्पादन से\nTo produce more", "option_2": "घरेलू अर्थव्यवस्था में अधिक उत्पादन से\nTo produce in domestic economy", "option_3": "उपभोग के उत्पादन से\nTo produce for consumption.", "option_4": "कम निवेश से अधिक उत्पादन अधिक लोगों के लिए\nTo Produce more from less input for more people.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175945", "question": "चंपारण में तिनकठिया प्रथा का तात्पर्य था?\nTinkathia system in Champaran meant", "option_1": "3/20 भूभाग पर नील की खेती करना\nCultivation of Indigo on the 3/20 area of land.", "option_2": "3/19 भूभाग पर नील की खेती करना\nCultivation of Indigo on the 3/19 area of land.", "option_3": "3/18 भूभाग पर नील की खेती करना\nCultivation of Indigo on the 3/18 area of land.", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175946", "question": "गांधीजी का चंपारण आंदोलन था\nGandhiji’s Champaran Movement was for", "option_1": "हरिजनों के अधिकारों की सुरक्षा हेतु\nThe Security of the rights of Harijans", "option_2": "सविनय अवज्ञा आंदोलन हेतु\nCivil Disobedience Movement.", "option_3": "हिंदू समाज की एकता बनाए रखने हेतु\nMaintaining of unity of Hindu Society.", "option_4": "नील कर्मियों की समस्याओं के समाधान हेतु\nSolving the problems of Indigo worker.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175947", "question": "तीन कठिया कानून किस स्थान पर किसकी खेती से संबंधित है?\nWith which place and cultivation \"Teen Kathia\" Kanoon is related?", "option_1": "गोरखपुर – अफीम\nGorakhpur – Opium", "option_2": "बेगूसराय – धान\nBegusarai – Paddy", "option_3": "चम्पारण – नील\nChamparan – Indigo", "option_4": "बर्दबान – धान\nBurdwan – Paddy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175948", "question": "चम्पारण संघर्ष में निम्नलिखित में से किन्होंने महात्मा गांधी का साथ दिया था?\nThose who joined Mahatma Gandhi during the Champaran Satyagraha included", "option_1": "बल्लभ भाई पटेल और विनोबा भावे\nVallabh Bhai Patel and Vinoba Bhave", "option_2": "जवाहरलाल नेहरू और राजेंद्र प्रसाद\nJawaharlal Nehru and Rajendra Prasad", "option_3": "राजेंद्र प्रसाद और अनुग्रह नारायण सिन्हा\nRajendra Prasad and Anugraha Narain Sinha", "option_4": "महादेव देसाई और मणिबेन पटेल\nMahadev Desai and Maniben Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175949", "question": "निम्नलिखित में से कौन महात्मा गांधी के चंपारण सत्याग्रह से संबंध है?\nWhich one of the following is associated with the Champaran Satyagraha of Mahatma Gandhi?", "option_1": "वल्लभभाई पटेल\nVallabhbhai Patel", "option_2": "मदन मोहन मालवीय\nMadan Mohan Malviya", "option_3": "शौकत अली\nShaukat Ali", "option_4": "राजकुमार शुक्ल\nRaj Kumar Shukla", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175950", "question": "दक्षिण अफ्रीका से लौटने के पश्चात गांधीजी ने प्रथम सफल सत्याग्रह आरंभ किया\nAfter returning from South Africa, Gandhiji launched his successful Satyagraha in", "option_1": "चौरी चौरा में\nChauri Chaura", "option_2": "दांडी में\nDandi", "option_3": "चंपारण में\nChamparan", "option_4": "बारदोली में\nBardoli", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175951", "question": "निम्नलिखित स्थानों में से कहां महात्मा गांधी ने भारत में सर्वप्रथम सत्याग्रह आरंभ किया?\nAt which one of the following places did Mahatma Gandhi first start his Satyagraha in India?", "option_1": "अहमदाबाद\nAhmedabad", "option_2": "बारदोली\nBardoli", "option_3": "चंपारण\nChamparan", "option_4": "खेड़ा\nKheda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175952", "question": "निम्नलिखित में से किसने नील की खेती के संबंध में चंपारण में महात्मा गांधी को आमंत्रित किया था?\nWho amongst the following invited Mahatma Gandhi to Champaran in connection with Indigo cultivation?", "option_1": "जे बी कृपलानी\nJ.B Kriplani", "option_2": "राजेंद्र प्रसाद\nRajendra Prasad", "option_3": "राजकुमार शुक्ला\nRaj Kumar Shukla", "option_4": "मोतीलाल नेहरू\nMotilal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175953", "question": "निम्नलिखित कथनों में से कौन चम्पारण सत्याग्रह के संबंध में सही नहीं है?\nWhich one of the following statements is not correct about Champaran Satyagraha?", "option_1": "यह किसानों से जुड़ा था\nIt was connected with the peasants.", "option_2": "इसे तिनकठिया प्रथा के विरुद्ध संचालित किया गया था\nIt was launched against \"Tinkathia\" system.", "option_3": "डॉ राजेंद्र प्रसाद तथा जेबी कृपलानी ने इसमें एमके गांधी को सहयोग दिया था\nDr Rajendra Prasad and JB Kripalani co operated with MK Gandhi in it.", "option_4": "यह प्रथम आंदोलन था जिसे एमके गांधी ने संपूर्ण भारत के स्तर पर आरंभ किया था\nIt was the first movement launched by MK Gandhi on All India Level.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175954", "question": "महात्मा गाँधी के चम्पारण सत्याग्रह का किसने विरोध किया था\nWho had opposed the Champaran Satyagraha of Mahatma Gandhi?", "option_1": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_2": "एन जी रंगा\nN.G. Ranga", "option_3": "राजकुमार शुक्ला\nRajkumar Shukla", "option_4": "राजेंद्र प्रसाद\nRajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175955", "question": "वह प्रदेश कौन था जहां बाबा रामचंद्र ने किसानों को संगठित किया?\nWhere had Baba Ramchandra organized the farmers?", "option_1": "अवध\nAwadh", "option_2": "बिहार\nBihar", "option_3": "बंगाल\nBengal", "option_4": "आंध्र\nAndhra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175956", "question": "1930 के दशक में देश में विभिन्न भागों के भिन्न-भिन्न नेताओं द्वारा किसान आंदोलन चलाए गए थे उनके प्रभाव क्षेत्रों से सुमेलित कीजिए\nA. सहजानंद सरस्वती 1. हैदराबाद\nB. खुदाई खिदमतगार 2. दक्षिणी असम\nC. स्वामी रामानंद 3. बिहार\nD. अब्दुल हमीद खान 4. एनएफडब्ल्यूपी\nकूट\na b c d\nIn the 1930 peasant movement were started in different parts of the country at the instance of various leaders. Match them with their respective areas of influence.\nSahajanand Saraswati 1. Hyderabad\nKhudai Khidmatgars 2. Southern Assam\nSwami Ramanand 3. Bihar\nAbdul Hamid Khan 4. NWFP\nCode\na b c d", "option_1": "1 2 3 4", "option_2": "3 4 1 2", "option_3": "4 3 2 1", "option_4": "2 4 1 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175957", "question": "निम्नलिखित में से किस एक कांग्रेसी नेता ने प्रथम अखिल भारतीय किसान सभा में भाग लिया था\nWhich one of the following Congress leaders had participated in the first meeting of All India Kisan Sabha?", "option_1": "जवाहर लाल नेहरू\nJawahar Lala Nehru", "option_2": "एम के गांधी\nMK Gandhi", "option_3": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_4": "राजेंद्र प्रसाद\nRajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175958", "question": "वह कौन जगह थी जहां अखिल भारतीय किसान सभा का पहला अधिवेशन हुआ था?\nWhere was the first Session of All India Kisan Sabha held?", "option_1": "इलाहाबाद\nAllahabad", "option_2": "कोलकाता\nKolkata", "option_3": "लखनऊ\nLucknow", "option_4": "पटना\nPatna", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175959", "question": "अखिल भारतीय किसान सभा के संस्थापक अध्यक्ष थे\nThe founder President of All India Kisan Sabha was", "option_1": "आचार्य नरेंद्र देव\nAcharya Narendra Dev", "option_2": "स्वामी सहजानंद सरस्वती\nSwami Sahajanand Saraswati", "option_3": "बंकिम मुखर्जी\nBamkim Mukherjee", "option_4": "जयप्रकाश नारायण\nJayprakash Narayan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175960", "question": "निम्न में से किस आंदोलन में सरदार वल्लभभाई पटेल ने मुख्य भूमिका निभाई?\nIn which of the following movement Sardar Patel played an important role?", "option_1": "बिजोलिया आंदोलन\nBijolia movement", "option_2": "दांडी मार्च\nDandi march", "option_3": "अहमदाबाद में कपड़ा मिल श्रमिकों की हड़ताल\nStrike of textile mill workers in Ahmedabad", "option_4": "बारदोली सत्याग्रह\nBardoli Satyagrah", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175961", "question": "भूदान आंदोलन का सर्वप्रथम आरंभ किस राज्य में हुआ था?\nIn which state was the Bhoodan Movement first started?", "option_1": "आंध्र प्रदेश में\nIn Andhra Pradesh", "option_2": "कर्नाटक में\nIn Karnataka", "option_3": "तमिलनाडु में\nIn Tamil Nadu", "option_4": "उत्तर प्रदेश में\nIn Uttar Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175962", "question": "निम्नलिखित में से कौन फिरोज़ तुगलक के नागरकोट अभियान के दौरान संग्रहित 300 संस्कृत पुस्तकों का अनुवाद किया?\nWho among the following translated 300 volumes of Sanskrit books collected by Firoz Tuglaq during the campaign of Nagarkot?", "option_1": "तालिब अमूल\nTalib Amuli", "option_2": "मुल्ला अब्दुल बाकी\nMulla Abdul Baqi", "option_3": "मिर्ज़ा मुहम्मद अली\nMirza Muhammad Ali", "option_4": "अज़ीजुद्दीन खान\nAzizuddin Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175963", "question": "भारत में 1918 में प्रथम मजदूर संघ की स्थापना की?\nThe first Trade Union was founded in India in the year 1918 by", "option_1": "एन एम जोशी\nNM Joshi", "option_2": "बी पी वाडिया\nB.P Wadia", "option_3": "वी वी गिरी\nVV Giri", "option_4": "एस ए डांगे ने\nSA Dange", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175964", "question": "अखिल भारतीय ट्रेड यूनियन कांग्रेस की 1920 में बम्बई में हुए प्रथम अधिवेशन की अध्यक्षता की थी?\nThe first session of All India Trade Union Congress held at Bombay in 1920 was presided over by", "option_1": "फिरोजशाह मेहता ने\nFeroz shah Mehta", "option_2": "वी वी गिरि ने\nVV Giri", "option_3": "लाला लाजपत राय ने\nLala Lajpat Rai", "option_4": "एन एम जोशी ने\nNM Joshi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175965", "question": "1929 में नागपुर में संपन्न ऑल इंडिया ट्रेड यूनियन कांग्रेस की अध्यक्षता किसने की थी?\nWho among the following had presided over the All India Trade Union Congress held at Nagpur in 1929.", "option_1": "जवाहरलाल नेहरू ने\nJawaharlal Nehru", "option_2": "आचार्य नरेंद्र देव ने\nAcharya Narendra Dev", "option_3": "सुभाष चंद्र बोस ने\nSubhash Chandra Bose", "option_4": "युसूफ मेहरअली ने\nYusuf Meherally", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175966", "question": "कानपुर षड्यंत्र मुकदमा किस आंदोलन के नेताओं के विरुद्ध था?\nKanpur conspiracy case was against the leaders of", "option_1": "खिलाफत आंदोलन\nKhilafat Movement", "option_2": "असहयोग आंदोलन\nNon- Cooperation", "option_3": "साम्यवादी आंदोलन\nCommunist Movement", "option_4": "क्रांतिकारी आंदोलन\nRevolutionary Movement.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175967", "question": "सोमेंद्र नाथ टैगोर द्वारा स्थापित दल का क्या नाम है?\nWhat is the name of the party founded by Saumyendra Nath Tagore.", "option_1": "भारतीय बोल्शेविक दल\nIndian Bolshevik Party", "option_2": "क्रांतिकारी साम्यवादी दल\nRevolutionary Communist Party", "option_3": "बोल्शेविक लेनिनिस्ट दल\nBolshevik Leninist Party", "option_4": "अतिवादी लोकतांत्रिक दल\nRadical Democratic Party", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175968", "question": "रौलट एक्ट भारत में लागू किया गया था", "option_1": "1909 में", "option_2": "1919 में", "option_3": "1930 में", "option_4": "1942 में", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175969", "question": "रोलेट एक्ट किस वायसराय के काल में पारित हुआ था?\nIn which Viceroyalty the ‘Rowlatt Act was passed?", "option_1": "लॉर्ड हार्डिंग II\nLord Harding II", "option_2": "लॉर्ड रीडिंग\nLord Reading", "option_3": "लॉर्ड चेम्सफोर्ड\nLord Chelmsford", "option_4": "लॉर्ड मिंटो II\nLord Minto II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175970", "question": "रौलट एक्ट के विरोध में किसने लगान न देने का आंदोलन चलाने का सुझाव दिया था?\nWho suggested launching of no tax campaign as a protest against Rowlatt Act?", "option_1": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_2": "गांधीजी\nGandhiji", "option_3": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_4": "स्वामी श्रद्धानंद\nSwami Shraddhanand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175971", "question": "कौन सी महत्वपूर्ण घटना जलियांवाला बाग नरसंहार के तुरंत पूर्व घटी थी?\nWhich important event immediately preceded Jallianwala Bagh massacre?", "option_1": "असहयोग आंदोलन\nNon –Cooperation Movement", "option_2": "रोलेट एक्ट का बनना\nEnactment of Rowlatt Act", "option_3": "सांप्रदायिक अवार्ड\nCommunal Award", "option_4": "साइमन कमीशन का आना\nArrival of Simon Commission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175972", "question": "काफी संख्या में लोग अमृतसर के जलियांवाला बाग में 13 अप्रैल 1919 को एकत्रित हुए थे, गिरफ्तारी के विरोध में\nDuring the Indian Freedom struggle,a large unarmed crowd gathered in the Jallianwala Bagh at Amritsar on April 13,1919to protest against the arrest of", "option_1": "स्वामी श्रद्धानंद और मजहरुल हक\nSwami Shraddhanand and Mazharul Haq.", "option_2": "मदन मोहन मालवीय और मोहम्मद अली जिन्ना\nMadan Mohan Malviya and Mohammad Ali Jinnah.", "option_3": "महात्मा गांधी और अबुल कलाम आजाद\nMahatma Gandhi and Abul Kalam Azad.", "option_4": "डॉक्टर सैफुद्दीन किचलू और डॉक्टर सत्यपाल\nDr. Saifuddin Kitchlu and Dr Satyapal.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175973", "question": "30 अप्रैल 1919 को अपना अलंकरण भारत सरकार को लौटाने वाले व्यक्ति थे\nThe person who returned his honour to Indian Government on May 30,1919 was", "option_1": "जमनालाल बजाज\nJamnalal Bajaj", "option_2": "तेज बहादुर सप्रू\nTej Bahadur Sapru", "option_3": "महात्मा गांधी\nMahatma Gandhi", "option_4": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175974", "question": "रवीद्र नाथ टैगोर को नोबल पुरस्कार दिया गया\nRabindra Nath Tagore was awarded Nobel Prize in the year", "option_1": "1913", "option_2": "1920", "option_3": "1922", "option_4": "1936", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175975", "question": "निम्नलिखित में से किसके विरोध में रविंद्र नाथ टैगोर ने अपनी नाइटहुड का परित्याग कर दिया था?\nRabindra Nath Tagore gave up his ‘ Knighthood ‘ in protest to which on of the following", "option_1": "रौलट एक्ट\nRowlatt Act", "option_2": "जलियांवाला बाग जनसंहार\nMassacre at Jallianwala Bagh", "option_3": "साइमन कमीशन\nSimon Commission", "option_4": "क्रिप्स मिशन\nCrips Mission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175976", "question": "जलियांवाला बाग हत्याकांड के विरोध में वायसराय की कार्यकारिणी परिषद की सदस्यता से किसने इस्तीफा दे दिया?\nWho resigned from the membership of Viceroy’s Executive Council as a protest against Jallianwala Bagh Massacre?", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_3": "शंकर नायर\nShankar Nair", "option_4": "जमनालाल बजाज गांधी\nJamnalal Bajaj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175977", "question": "निम्न में से किसके द्वारा जलियावाला बाग कांड के विरोध में सर की उपाधि त्यागी गई?\nWho among the following gave up the title of ‘ Sir ‘ in protest Against the Jallianwala Bagh incident?", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_3": "रवींद्र नाथ टैगोर\nRabindra Nath Tagore", "option_4": "तेज बहादुर सप्रू\nTej Bahadur Sapru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175978", "question": "निम्नलिखित घटनाओं का सही क्रम नीचे दिए गए कूट से ज्ञात करिए\nजलियांवाला बाग नरसंहार\nडॉ सत्यपाल का बंदी बनाया जाना\n1919 का अमृतसर कांग्रेस का अधिवेशन\nकूट\nSelect the correct sequence of the following events by using the code given below\nJallianwala Bagh Massacre\nDr Satyapal’s incarceration\nAmritsar Congress Session,1919\nCode", "option_1": "2, 1, 3", "option_2": "1, 2, 3", "option_3": "2, 3, 1", "option_4": "3, 2, 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175979", "question": "जलियांवाला बाग हत्याकांड के लिए जिम्मेदार ओ डायर को किसने मारा\nWho from the following killed O’Dwyer responsible for Jallianwala Bagh massacre?", "option_1": "पृथ्वी सिंह आजाद\nPrithvi Singh Azad", "option_2": "सरदार किशन सिंह\nSardar Kishan Singh", "option_3": "उधम सिंह\nUdham Singh", "option_4": "सोहन सिंह जोश\nSohan Singh Josh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175980", "question": "जलियांवाला बाग नरसंहार पर कांग्रेसी जांच समिति की रिपोर्ट के प्रारूप लिखने का कार्य सौंपा गया था\nThe task of drafting Congress Inquiry Committee report on Jallianwala Bagh Massacre was entrusted to", "option_1": "जवाहरलाल नेहरू को\nJawahar Lal Nehru", "option_2": "महात्मा गांधी को\nMahatma Gandhi", "option_3": "सी आर दास को\nCR Das", "option_4": "फजलुल हक को\nFazlul Haq", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175981", "question": "1919 में जघन्य जलियांवाला बाग कांड के समय भारत का वायसराय कौन था?\nWho was the Viceroy of India at the time of Jallianwala Bagh Massacre in 1919?", "option_1": "लॉर्ड चेम्सफोर्ड\nLord Chelmsford", "option_2": "लॉर्ड मिंटो\nLord Minto", "option_3": "लॉर्ड डलहौजी\nLord Dalhousie", "option_4": "लॉर्ड कैनिंग\nLord Canning", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175982", "question": "निम्नलिखित घटनाओं में से किसी एक को मोंटेग्यू ने निवारक हत्या के नाम से विशेषीकृत किया है?\nWhich of the following events, was characterized by Montague as Preventive Murder?", "option_1": "INA सक्रियता वादियों की हत्या\nKilling of INA activities", "option_2": "जलियांवाला बाग का नरसंहार\nMassacre of Jallianwala Bagh", "option_3": "महात्मा गांधी को गोली मारा जाना\nShooting of the Mahatma", "option_4": "कर्नल वाइथ को गोली मारा जाना\nShooting of Curzon- Wythe", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175983", "question": "निम्नलिखित में से किसने खिलाफत आंदोलन का प्रारंभ किया था नीचे दिए गए कूट से सही उत्तर का चयन कीजिए?\n1. शौकत अली\n2. मोहम्मद अली\n3. शरीयतुल्ला\n4. अबुल कलाम आजाद\nकूट", "option_1": "1, 2", "option_2": "1, 3, 4", "option_3": "1, 2, 3", "option_4": "1, 2, 3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175984", "question": "खिलाफत आंदोलन के प्रमुख नेता निम्नलिखित में से कौन थे?\nWho among the following, were prominent leaders of the Khilafat Movement?", "option_1": "मौलाना मोहम्मद अली और शौकत अली\nMaulana Mohammad Ali and Shaukat Ali", "option_2": "मोहम्मद अली जिन्ना और शौकत अली\nMohammad Ali Jinnah and Shaukat Ali", "option_3": "मौलाना अबुल कलाम आजाद और रफी अहमद किदवई\nMaulana Abul Kalam Azad and Rafi Ahmed Kidwai.", "option_4": "रफी अहमद किदवई और शौकत अली\nRafi Ahmed Kidwai and Shaukat Ali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175985", "question": "वर्ष 1919 में अखिल भारतीय खिलाफत सम्मेलन का अध्यक्ष किसे चुना गया?\nWho was elected as President of the All India Khilafat Conference in 1919?", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "मोहम्मद अली जिन्ना\nMuhammad Ali Jinnah", "option_3": "शौकत अली\nMaulana Shaukat Al", "option_4": "मोतीलाल नेहरू\nMotilal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175986", "question": "निम्नलिखित में से किस एक ने खिलाफत आंदोलन के दौरान हाजिक उल मुल्क की पदवी त्याग दी थी?\nWho one of the following had renounced the title of “ Haziq-ul-Mulk “ during Khilafat agitation?", "option_1": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_2": "मोहम्मद अली\nMohammad Ali", "option_3": "शौकत अली\nShaukat Ali", "option_4": "हकीम अजमल खान\nHakim Ajmal Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175987", "question": "गांधी जी को किसने सावधान किया था कि मुस्लिम धार्मिक नेताओं और उनके अनुयायियों के कट्टरपन को प्रोत्साहित ना करें?\nWho warned Gandhi ji not to encourage fanaticism of Muslim religious leader and their followers", "option_1": "आगा खान\nAgha Khan", "option_2": "अजमल खान\nAjmal Khan", "option_3": "हसन इमाम\nHasan Imam", "option_4": "मोहम्मद अली जिन्ना\nMohammad Ali Jinnah", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175988", "question": "निम्नलिखित में से किसने महात्मा गांधी की खिलाफत आंदोलन में भागीदारी की भर्त्सना की थी?\nWho among the following had denounced the participation of Mahatma Gandhi in the Khilafat Movement?", "option_1": "मोहम्मद अली\nMohammad Ali", "option_2": "शौकत अली\nShaukat Ali", "option_3": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_4": "एम. ए जिन्ना\nMA Jinnah", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175989", "question": "निम्नलिखित में से खिलाफत आंदोलन का परिणाम क्या था?\nWhich one of the following was the result of Khilafat movement?", "option_1": "हिंदू-मुस्लिम मतभेदो में कमी आई\nHindu-Muslim difference were narrowed down", "option_2": "भाषा की समस्या तीव्र हुई\nLanguage problem became acute.", "option_3": "हिंदू मुस्लिम दंगे बढ़े\nHindu-Muslim riots increased.", "option_4": "हिंदुओं को दबाया गया\nHindus were suppressed.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175990", "question": "वह व्यक्ति जिसने 4 अप्रैल 1919 को दिल्ली की जामा मस्जिद के प्रवचन मंच से हिंदू मुस्लिम एकता पर भाषण दिया वे थे\nThe person who on April 4,1919, delivered a speech on Hindu –Muslim unity from the pulpit of Jama Masjid in Delhi was", "option_1": "महात्मा गांधी\nMahatma Gandhi", "option_2": "महामना मालवीय\nMahamana Malviya", "option_3": "लाला लाजपत राय\nLala Lajpat Rai", "option_4": "स्वामी श्रद्धानंद\nSwami Shraddhanand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175991", "question": "कांग्रेस ने खिलाफत आंदोलन का समर्थन किया मुख्यत\n1. खलीफा की पुनः स्थापना के लिए\n2. खलीफा को हटाने के लिए\n3. मुसलमानों की सहानुभूति प्राप्त करने के लिए\n4. कांग्रेस में जिन्ना को हाशिए पर लाने के लिए\nकूट\nThe Congress supported the Khilafat Movement mainly for\nReinstatement of Caliph\nRemoval Of Caliph\nGetting the sympathy of the Muslims\nMarginalising Jinnah in the Congress\nCode", "option_1": "1 और 3", "option_2": "2 और 4", "option_3": "3 और 4", "option_4": "1 और 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175992", "question": "निम्नलिखित में से किस भारतीय नेता ने खिलाफत आंदोलन का समर्थन नहीं किया था?\nWhich of the following Indian leaders did not support the Khilafat Movement?", "option_1": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_2": "मदन मोहन मालवीय\nMadan Mohan Malviya", "option_3": "मोहम्मद अली\nMohammad Ali", "option_4": "स्वामी श्रद्धानंद\nSwami Shraddhanand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175993", "question": "निम्नलिखित में से किसने नागपुर के भारतीय राष्ट्रीय कांग्रेस के अधिवेशन में असहयोग के प्रस्ताव को प्रस्तावित किया था?\nWho among the following had moved the Non –Cooperation resolution in the Nagpur Session of the Indian National Congress in 1920?", "option_1": "सी. आर.दास\nCR Das", "option_2": "एनी बेसेंट ने\nAnnie Besant", "option_3": "बी. सी पाल ने\nBC Pal", "option_4": "मदन मोहन मालवीय ने\nMadan Mohan Malviya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175994", "question": "भारतीय राष्ट्रीय कांग्रेस ने असहयोग आंदोलन किस वर्ष प्रारम्भ किया गया\nThe Non Cooperation movement was started in", "option_1": "1918", "option_2": "1919", "option_3": "1920", "option_4": "1921", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175995", "question": "महात्मा गांधी द्वारा चलाया गया प्रथम जन आंदोलन था\nThe first Mass Movement launched by Mahatma Gandhi", "option_1": "असहयोग आंदोलन\nNon –Cooperation Movement", "option_2": "नमक आंदोलन\nSalt Movement", "option_3": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_4": "नील आंदोलन\nNeel Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175996", "question": "1 वर्ष के भीतर स्वराज प्राप्ति का नारा गांधीजी ने कब दिया?\nWhen did Gandhiji give the slogan of ‘Swaraj in a year‘?", "option_1": "दांडी मार्च के समय\nDuring Dandi March", "option_2": "असहयोग आंदोलन के समय\nDuring Non Cooperation Movement", "option_3": "सविनय अवज्ञा आंदोलन के समय\nDuring Civil Disobedience Movement", "option_4": "गोलमेज सम्मेलन के समय\nDuring Round Table Conference.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175997", "question": "निम्न में से कौन सा एक असहयोग आंदोलन को प्रारंभ करने का कारण नहीं था?\nWhich one of the following was not a cause for starting the Non –Cooperation Movement?", "option_1": "खिलाफत का प्रश्न\nQuestion of Khilafat", "option_2": "नमक कानून\nSalt Law", "option_3": "पंजाब में अत्याचार\nAtrocities in Punjab", "option_4": "रौलट एक्ट\nRowlatt Act", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175998", "question": "ब्रिटिश सरकार ने महात्मा गांधी को जो उपाधि दी थी और जिसे उन्होंने असहयोग आंदोलन में वापस कर दिया वह थी\nThe title given by the British Government to Mahatma Gandhi which he surrendered during the Non –Cooperation Movement was", "option_1": "हिंद केसरी\nHind Kesari", "option_2": "कैसर ए हिंद\nKaiser-i-Hind", "option_3": "राय बहादुर\nRai Bahadur", "option_4": "राइटच ऑनरबल\nRt. Honarable", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175999", "question": "निम्न में से किसने असहयोग आंदोलन के दौरान अपनी वकालत छोड़ दी थी?\nWho among the following gave up his legal practice during the Non-Cooperation Movement", "option_1": "महात्मा गांधी ने\nMahatma Gandhi", "option_2": "मदन मोहन मालवीय ने\nM.M. Malviya", "option_3": "तेज बहादुर सप्रू ने\nTej Bahadur Sapru", "option_4": "चितरंजन दास ने\nChittaranjan Das", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176000", "question": "निम्नलिखित में से किसने असहयोग आंदोलन का समर्थन दिया परंतु उसके परिणाम नहीं देख सके?\nWho of the following supported Non-Cooperation Movement, but could not see it’s result", "option_1": "बाल गंगाधर तिलक\nBal Gangadhar Tilak", "option_2": "लाला लाजपत राय\nLala Lajpat Rai", "option_3": "मोतीलाल नेहरू\nMoti Lal Nehru", "option_4": "चितरंजन दास\nChittaranjan Das", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176001", "question": "निम्नलिखित में से कौन चौरी चौरा कांड की वास्तविक तिथि है\nThe Chauri - Chaura episode took place on", "option_1": "5 फरवरी 1922\n5th February 1922", "option_2": "4 फरवरी 1922\n4th February 1922", "option_3": "2 फरवरी 1922\n2nd February 1922", "option_4": "6 फरवरी 1922\n6th February 1922", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176002", "question": "चौरी चौरा किस जनपद में स्थित है\nIn which district is Chauri Chaura situated?", "option_1": "देवरिया\nDeoria", "option_2": "गोरखपुर\nGorakhpur", "option_3": "कुशीनगर\nKushinagar", "option_4": "महाराजगंज\nMaharajganj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176003", "question": "महात्मा गांधी ने असहयोग आंदोलन स्थगित कर दिया क्योंकि\nMahatma Gandhi suspended the Non-Cooperation Movement because", "option_1": "आम जनता का समर्थन संतोषजनक नहीं था\nThe support of public was not satisfactory.", "option_2": "मुसलमानों ने आंदोलन से अपने आपको अलग रखा\nMuslims set himself apart from the movement.", "option_3": "ब्रिटिश सरकार ने कांग्रेस पार्टी की मांगों को सहृदता पूर्वक विचार करने का आश्वासन दिया\nRepressive measures adopted by the British Government.", "option_4": "चौरी चौरा में हिंसा भड़क उठी\nThe Violent incident at Chauri Chaura.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176004", "question": "महात्मा गांधी ने 1922 में असहयोग आंदोलन क्यों वापस ले लिया था?\nWhy did Mahatma Gandhi withdraw the Non-cooperation Movement in 1922?", "option_1": "अधिकतर नेता गिरफ्तार कर लिए गए थे एवं जेल में थे\nMost of the leaders were arrested and they were in prison", "option_2": "अंग्रेज अंशत: मांगे मानने को तैयार हो गए थे\nBritishers were ready to accept the demands partly.", "option_3": "चोरी चोरा में हुई हिंसा के कारण\nBecause of the violence in Chauri – Chaura.", "option_4": "उन्हें आंदोलन की सफलता की कोई संभावना नहीं दिखी\nThere was not any chance of success of the movement.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176005", "question": "चौरी चौरा की घटना के समय महात्मा गांधी कहां थे\nWhere was Mahatma Gandhi when Chauri Chaura episode took place?", "option_1": "दिल्ली में\nAt Delhi", "option_2": "कोलकाता में\nAt Calcutta", "option_3": "चौरी चौरा में\nAt Chauri Chaura", "option_4": "बारदोली में\nAt Bardoli", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176006", "question": "असहयोग आंदोलन 1920 में प्रारंभ हुआ था। बताइए यह कब समाप्त हुआ?\nNonCooperation Movement was launched in 1920. explain when it was ended?", "option_1": "1920", "option_2": "1921", "option_3": "1922", "option_4": "1924", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176007", "question": "दिल्ली में 24 फरवरी 1922 को आयोजित अखिल भारतीय कॉन्ग्रेस समिति की बैठक में असहयोग आंदोलन वापस लेने के लिए गांधीजी के विरुद्ध निंदा प्रस्ताव किसने प्रस्तुत किया था?\nWho tabled a vote of censure against Gandhiji for calling off the Non-Cooperation Movement at the meeting of All India Congress Committee held on February 24, 1922, at Delhi?", "option_1": "केटी शाह\nK.T. Shah", "option_2": "बिपिन चंद्र पाल\nBipin Chandra Pal", "option_3": "सुभाष चंद्र बोस\nSubash Chandra Bose", "option_4": "डॉ मुंजे\nDR Moonje", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176008", "question": "निम्नलिखित घटनाओं का सही क्रम नीचे दिए गए कूट से बतलाइए\n1. चौरी चौरा कांड\n2. असहयोग आंदोलन का स्थगन\n3. बारदोली प्रस्ताव\nकूट\nChoose the correct sequence of the events with the help of codes given below\nChauri Chaura incident\nSuspension of Non-Cooperation Movement\nBardoli Resolution\nCode", "option_1": "1, 2, 3", "option_2": "2, 3, 1", "option_3": "1, 3, 2", "option_4": "2, 1, 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176009", "question": "निम्नलिखित में से किसके असहयोग आंदोलन के दौरान विदेशी वस्तुओं के जलाये जाने का विरोध किया था और तर्कहीन कहा था?\nWho among the following had stopped the burning of the foreign clothes during the Non-Cooperation Movement?", "option_1": "रविंद्र नाथ टैगोर\nRabindra Nath Tagore", "option_2": "सुभाष चंद्र बोस\nSubhash Chandra Bose", "option_3": "शौकत अली\nShaukat Ali", "option_4": "सी आर दास\nCR Das", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176010", "question": "निम्नलिखित संस्थाओं में से कौन असहयोग आंदोलन के दौरान स्थापित की गई?\n1. काशी विद्यापीठ\n2. गुजरात विद्यापीठ\n3. जामिया मिलिया\n4. काशी हिंदू विश्वविद्यालय\nकूट\nWhich of the following institution were founded during the Non-Cooperation Movement?\nKashi Vidyapeeth\nGujrat Vidyapeeth\nJamia Milia\nKashi Hindu Vishva Vidyalaya\nSelect the correct answer from the code given below", "option_1": "1, 2", "option_2": "2, 3", "option_3": "1, 2, 3", "option_4": "उपरोक्त सभी\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176011", "question": "1921-22 के असहयोग आंदोलन का मुख्य प्रतिफल था?\nThe main outcome of 1921-22 Non –Cooperation Movement was", "option_1": "हिंदू मुस्लिम एकता\nHindu Muslim unity", "option_2": "सूबों को अधिक शक्तियां\nMore powers to provinces", "option_3": "केंद्रीय विधायिका सदन में चुने हुए सदस्यों की संख्या में वृद्धि\nIncrease in elected member to the Central Legislative Assembly.", "option_4": "भारतीय राष्ट्रीय कांग्रेस में विभाजन\nDivision in the Indian National Congress.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176012", "question": "निम्नलिखित में किसका सुमेल नहीं है\nWhich of the following pairs in is not correctly matched?", "option_1": "1885- भारतीय राष्ट्रीय कांग्रेस की स्थापना\n1885- Foundation of Indian National Congress", "option_2": "1905- बंगाल विभाजन\n1905- The Partition of Bengal", "option_3": "1909- मार्ले मिंटो सुधार\n1909- Morley –Minto Reforms", "option_4": "1930- असहयोग आंदोलन\n1930- Non-Cooperation Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176013", "question": "निम्नलिखित में से कौन सही सुमेलित है?\nWhich one of the following is correct matched?", "option_1": "1940 - भारतीय राष्ट्रीय कांग्रेस का लाहौर अधिवेशन\n1940- Lahore Session of Indian National Congress", "option_2": "1931 - राजगुरु को फांसी\n1931- Execution of Rajguru", "option_3": "1921 - असहयोग आंदोलन का प्रारंभ\n1921-Commencement of Non-Cooperation Movement.", "option_4": "1920 - रोलेट सत्याग्रह\n1920- Rowlatt Satyagraha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176014", "question": "निम्नलिखित कथनों पर विचार कीजिए\nकथन (A): महात्मा गांधी द्वारा 1922 में असहयोग आंदोलन स्थगित कर दिया गया\nकारण (R): इस स्थान का सीआर दास एवं मोतीलाल नेहरू द्वारा विरोध किया गया\nकूट\nConsider the following statements\nAssertion (A): Mahatma Gandhi postponed the Non-Cooperation Movement in 1922.\nReason(R): The postponement was opposed by CR Das and Motilal Nehru\nSelect the correct answer from the code given below\nCode", "option_1": "A और R दोनों सही हैं तथा R, A की सही व्याख्या करता है\nBoth A and R are true and R is Correct explanation of A.", "option_2": "A और R दोनों सही हैं तथा R, A की सही व्याख्या नहीं करता है।\nBoth A and R are true and R is not Correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is true but R is false", "option_4": "A गलत है परन्तु R सही है\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176015", "question": "निम्न में से किसने स्वराज पार्टी निर्माण करने के लिए कांग्रेस के अध्यक्ष पद से त्यागपत्र दिया था?\nWho among the following resigned from the presidency of the Congress for making Swaraj Party?", "option_1": "सी. आर. दास\nCR Das", "option_2": "मोतीलाल नेहरू\nMotilal Nehru", "option_3": "विट्ठल भाई पटेल\nVithalbhai Patel", "option_4": "फिरोजशाह मेहता\nPherozeshah Mehta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176016", "question": "स्वराज पार्टी को स्थापित किया था?\nSwaraj Party was formed by", "option_1": "बाल गंगाधर तिलक तथा महात्मा गांधी ने\nBal Gangadhar Tilak and Mahatma Gandhi", "option_2": "बिपिन चंद्र पाल तथा लाला लाजपत राय ने\nBipin Chandra Pal and Lala Lajpat Rai", "option_3": "सीआर दास तथा मोतीलाल नेहरू ने\nCR Das and Motilal Nehru", "option_4": "सरदार पटेल तथा राजेंद्र प्रसाद ने\nSardar Patel and Rajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176017", "question": "निम्न में कौन स्वराज पार्टी के गठन से संबंधित थे\n1. सुभाष चंद्र बोस\n2. सी आर दास\n3. जवाहरलाल नेहरू\n4. मोतीलाल नेहरू\nनीचे दिए का कूट से सही उत्तर चुनिए\nWho among the following were associated with the formation of ‘Swaraj Party ‘?\nSubash Chandra Bose\nCR Das\nJawaharlal Nehru\nMotilal Nehru\nSelect the correct answer from the code given below\nCode", "option_1": "1, 2, 3, 4", "option_2": "1, 2, 3", "option_3": "2, 3", "option_4": "2, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176018", "question": "मोतीलाल नेहरू और सी आर दास द्वारा 1923 में गठित पार्टी का क्या नाम था?\nWhat was the name of the party formed by Motilal Nehru and CR Das in January 1923?", "option_1": "इंडिपेंडेंस पार्टी\nIndependence Party", "option_2": "गदर पार्टी\nGhadar Party", "option_3": "स्वराज पार्टी\nSwaraj Party", "option_4": "इंडियन नेशनल पार्टी\nIndian National Party", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176019", "question": "मोतीलाल नेहरू स्वराज दल के नेता थे |निम्न में से कौन दल में नहीं था?\nMotilal Nehru was the leader of Swaraj Party. Who of the following was not in the Party?", "option_1": "श्रीनिवास अय्यर\nSrinivas Iyer", "option_2": "चितरंजन दास\nChittaranjan Das", "option_3": "विट्ठल भाई पटेल\nVithalbhai Patel", "option_4": "सी राजगोपालाचारी\nC. Rajagopalachari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176020", "question": "निम्न में से कौन एक स्वराज पार्टी से संबंधित नहीं थे?\nWho one of the following was not associated with Swaraj party?", "option_1": "मोतीलाल नेहरू\nMotilal Nehru", "option_2": "सी आर दास\nCR Das", "option_3": "एन सी केलकर\nNC Kelkar", "option_4": "राजेंद्र प्रसाद\nRajendra Prasad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176021", "question": "स्वतंत्रता पूर्व भारत में निम्नलिखित में से किसने केंद्रीय विधानसभा में स्वराज दल का समर्थन किया था?\nWho among the following supported Swaraj Party in Central Legislative Assembly in Pre-independent India?", "option_1": "एम ए जिन्ना\nM.A. Jinnah", "option_2": "मौलाना अबुल कलाम आजाद\nMaulana Abul Kalam Azad", "option_3": "डॉ राजेंद्र प्रसाद\nDr. Rajendra Prasad", "option_4": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176022", "question": "निम्नलिखित में से कौन देशबंधु के नाम से प्रसिद्ध है?\nWho of the following is known as “ Deshbandhu “?", "option_1": "चंद्रशेखर\nChandra Shekhar", "option_2": "चितरंजन दास\nChittaranjan Das", "option_3": "ए. ओ. ह्यूम\nA.O. Hume", "option_4": "एनी बेसेंट\nAnnie Besant", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176023", "question": "निम्नलिखित में से किन लोगों ने 16 दिसंबर 1922 को इंडिपेंडेंट पार्टी बनाने का निर्णय लिया था नीचे दिए गए कूट से सही उत्तर चुनिए\n1. लाला हरदयाल\n2. मदन मोहन मालवीय\n3. मोहम्मद अली जिन्ना\n4. मोतीलाल नेहरू\nकूट\nWho among the following decided to launch the \"Independent Party\" on 16 December 1922? Select the correct answer from the code given below\nLala Har Dayal\nMadan Mohan Malviya\nMohammad Ali Jinnah\nMoti Lal Nehru\nCode", "option_1": "1, 2", "option_2": "2, 3", "option_3": "3, 4", "option_4": "2, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176024", "question": "वे राष्ट्रीय नेता कौन थे जो 1925 में सेंट्रल लेजिसलेटिव असेंबली के अध्यक्ष निर्वाचित हुए थे?\nThe National Leader who was elected President of the Central Legislative Assembly in 1925 was", "option_1": "सी आर दास\nCR Das", "option_2": "मोतीलाल नेहरू\nMotilal Nehru", "option_3": "एम आर जयकर\nM.R. Jaikar", "option_4": "विट्ठल भाई पटेल\nVithalbhai Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176025", "question": "साइमन कमीशन भारत कब आया?\nWhen did Simon Commission visit India?", "option_1": "1927", "option_2": "1928", "option_3": "1929", "option_4": "1931", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176026", "question": "1928 में साइमन कमीशन भारत में किस उद्देश्य से आया?\nSimon Commission in 1928 came to India with the purpose", "option_1": "प्रशासनिक सुधार पर विचार के लिए\nTo consider Administrative reform", "option_2": "शिक्षा में सुधार के लिए\nTo improve Education", "option_3": "कृषि क्षेत्र में सुधार के लिए\nTo improve Agriculture sector", "option_4": "सैनिक क्षमता में मूल्यांकन हेतु\nTo evaluate Military capacity", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176027", "question": "निम्नलिखित में से साइमन कमीशन का कौन सा एक सदस्य उदारवादी दल का था\nWho among the following members of Simon Commission belonged to liberal party?", "option_1": "सर जॉन साइमन\nSir John Simon", "option_2": "मेजर एटली\nMajor Attlee", "option_3": "स्टीफन वाल्स\nStephen Walsh", "option_4": "स्कॉउंट बर्नहम\nViscount Burnham", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176028", "question": "किसके सुझावों पर भारतीयों को साइमन कमीशन से बाहर रखा गया\nOn whose suggestions were the Indians Kept out of the Simon Commission?", "option_1": "लॉर्ड रीडिंग\nLord Reading", "option_2": "लॉर्ड चेम्सफोर्ड\nLord Chelmsford", "option_3": "सर जॉन साइमन\nSir John Simon", "option_4": "लॉर्ड इरविन\nLord Irwin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176029", "question": "नीचे दो वक्तव्य कथन (A) एवं कारण (R) दिए गए हैं\nकथन (A) – कांग्रेस ने साइमन आयोग का बहिष्कार किया था\nकारण (R) – साइमन आयोग में कोई भी भारतीय सदस्य नहीं था।\nउपर्युक्त के संदर्भ में निम्नलिखित में से कौन एक सही है\nGiven below are two statements Assertion (A) and Reason (R)\nAssertion (A): The Congress boycotted the Simon Commission.\nReason (R) – There was no Indian member in the Simon Commission.\nSelect the correct answer by using the code given below", "option_1": "A तथा R दोनों सही है तथा R सही व्याख्या है A की\nBoth A and R are true and R is correct explanation of A.", "option_2": "A तथा R दोनों सही है तथा R सही व्याख्या नहीं है A की\nBoth A and R are true and R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is true and R is false", "option_4": "A गलत है परन्तु R सही है\nA is false and R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176030", "question": "साइमन कमीशन के बारे में निम्नलिखित में से कौन सा कथन सत्य है? नीचे दिए गए कोड से सही उत्तर चुनें\n1. इसे 1919 अधिनियम के कामकाज की जांच के लिए नियुक्त किया गया था।\n2. इसका नेतृत्व सर जॉन साइमन ने किया था।\n3. इसने सरकार के संघीय स्वरूप की सिफारिश की।\n4. इसका भारतीय नेताओं ने विरोध किया।\nकोड\nWhich of the following statements are true about the Simon Commission? Select the correct answer from the code given below\nIt was appointed to enquire into the working of the 1919 Act.\nIt was headed by Sir John Simon.\nIt recommended a Federal Form of Government.\nIt was opposed by the Indian leaders.\nCode", "option_1": "1 और 2\n1 and 2", "option_2": "1, 2 और 3\n1, 2 and 3", "option_3": "2, 3 और 4\n2, 3 and 4", "option_4": "ऊपर के सभी\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176031", "question": "लाला लाजपत राय घायल हुए थे\nLala Lajpat Rai was injured", "option_1": "साइमन कमीशन के विरोध में हुए लाठीचार्ज में\nIn Lathi Charge in protest to Simon Commission.", "option_2": "रौलट एक्ट के विरोध में हुए लाठीचार्ज में\nIn Lathi Charge in protest to Rowlett Act", "option_3": "भारत छोड़ो आंदोलन के समय हुए लाठीचार्ज में\nIn Lathi Charge in protest to Quit India Movement", "option_4": "गवर्नमेंट ऑफ इंडिया एक्ट के विरोध में हुये लाठीचार्ज में\nIn Lathi Charge in protest to Government of India Act.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176032", "question": "निम्नलिखित में से किसने सर्वप्रथम भारत के लिए औपनिवेशिक स्वराज्य की मांग की थी\nWho among the following had demanded first the dominion status for India?", "option_1": "राजगोपालाचारी और सरदार पटेल ने\nRajagopalachari and Sardar Patel", "option_2": "पंडित मोतीलाल नेहरु और गोविंद बल्लभ पंत ने\nPt. Motilal Nehru and Govind Ballabh Pant", "option_3": "सर तेज बहादुर सप्रू और जयकर ने\nSir Tej Bahadur Sapru and Jaykar", "option_4": "जवाहरलाल नेहरू और जगजीवन राम ने\nJawaharlal Nehru and Jagjeevanram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176033", "question": "निम्न में से कौन वर्ष 1928 में इंडिपेंडेंस फॉर इंडिया लीग के गठन से संबंधित है\n1. जवाहरलाल नेहरू\n2. सुभाष चंद्र बोस\n3. आचार्य नरेंद्र देव\n4. जयप्रकाश नारायण\nअपना उत्तर दिए थे कूट से चुनिए\nWho amongst the following was responsible for the formation of the \"Independence for India League\" in 1928?\nJawahar Lal Nehru\nSubash Chandra Bose\nAcharya Narendra Dev\nJaya Prakash Narayan\nChoose your answer from the code given below\nCode", "option_1": "1, 2, 3", "option_2": "2, 3, 4", "option_3": "1, 2", "option_4": "3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176034", "question": "मुस्लिम लीग के निम्नलिखित में से किस अधिवेशन में एम ए जिन्ना ने अपना 14 सूत्री प्रस्ताव रखा था\nIn which of the following session of Muslim League M.A. Jinnah put forth his 14-point proposal?", "option_1": "1927", "option_2": "1928", "option_3": "1929", "option_4": "1930", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176035", "question": "1921 में पहली बार 'पूर्ण स्वतंत्रता' की माँग किसने उठाई थी?\nThe first leader who first ever demanded \"Purna Swaraj\" or Complete Independence", "option_1": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_2": "मौलाना हसरत मोहानी\nMaulana Hasrat Mohani", "option_3": "दादाभाई नारोजी\nDadabhai Naoroji", "option_4": "बाल गंगाधर तिलक\nB.G Tilak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176036", "question": "निम्नलिखित में से किस एक ने भारतीय राष्ट्रीय कांग्रेस के अधिवेशन की अध्यक्षता की थी जिसमें पूर्ण स्वराज का प्रस्ताव पारित हुआ था?\nWho among the following was the President of the Indian national Congress when the resolution of ‘Purna Swaraj’ was passed?", "option_1": "दादाभाई नौरोजी\nDadabhai Naoroji", "option_2": "जवाहरलाल नेहरू\nJawaharlal Nehru", "option_3": "लाला लाजपत राय\nLala Lajpat Rai", "option_4": "सुरेंद्रनाथ बनर्जी\nSurendra Nath Banerjee", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176037", "question": "31 दिसंबर 1929 को अर्ध रात्रि में भारतीय राष्ट्र ध्वज को किसने फहराया था\nWho hoisted the Indian Flag at Midnight of December 31, 1929?", "option_1": "मोतीलाल नेहरू ने\nMotilal Nehru", "option_2": "डॉ राजेंद्र प्रसाद ने\nDr Rajendra Prasad", "option_3": "महात्मा गांधी ने\nMahatma Gandhi", "option_4": "जवाहरलाल नेहरू ने\nJawaharlal Nehru", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176038", "question": "स्वतंत्रता का नवग्रहीत तिरंगा पहली बार कब फहराया गया था\nWhen was the newly adopted tri-colour flag of freedom first hoisted?", "option_1": "31 दिसंबर 1928\n31st December 1928", "option_2": "31 दिसंबर 1929\n31st December 1929", "option_3": "31 दिसंबर 1930\n31st December 1930", "option_4": "31 दिसंबर 1931\n31st December 1931", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176039", "question": "भारतीय राष्ट्रीय कांग्रेस के निम्नलिखित अधिवेशन में से किसी एक की अध्यक्षता जवाहरलाल नेहरू ने सर्वप्रथम की थी?\nWhich one of the following sessions of Indian National Congress was presided over by Jawaharlal Nehru for the first time?", "option_1": "लाहौर अधिवेशन 1929\nLahore Session 1929.", "option_2": "कोलकाता अधिवेशन 1928\nCalcutta Session 1928", "option_3": "लखनऊ अधिवेशन 1936\nLucknow Session 1936", "option_4": "रामगढ़ अधिवेशन 1940\nRamgarh Session 1940", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176040", "question": "निम्नलिखित भारतीय राष्ट्रीय कांग्रेस के अधिवेशन में से किसमें कांग्रेस का पूर्ण स्वराज घोषित किया गया?\nIn Which one of the following Sessions of the Indian National Congress \"Poorna Swaraj\" was declared the goal of Congress?", "option_1": "लाहौर 1929\nLahore 1929", "option_2": "कराची\nKarachi", "option_3": "दिल्ली\nDelhi", "option_4": "मुंबई\nBombay", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176041", "question": "भारतीय राष्ट्रीय कांग्रेस के लाहौर अधिवेशन के अध्यक्ष थे\nThe President of Lahore Session of Indian National Congress was", "option_1": "अबुल कलाम आजाद\nAbul Kalam Azad", "option_2": "जवाहरलाल नेहरू\nJawahar Lal Nehru", "option_3": "राजेंद्र प्रसाद\nRajendra Prasad", "option_4": "सुभाष चंद्र बोस\nSubhash Chandra Bose.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176042", "question": "निम्नलिखित में से कौन सा 1929 में कांग्रेस के लाहौर अधिवेशन में पारित संकल्प मे शामिल नहीं था\nWhich of the following was not included in the resolutions of Lahore Session of Congress in 1929?", "option_1": "भारत की विदेश नीति की घोषणा\nDeclaration of India’s foreign policy", "option_2": "पूर्ण स्वराज्य के लक्ष्य की घोषणा\nDeclaration of complete independence.", "option_3": "सविनय अवज्ञा आंदोलन प्रारंभ करने की तैयारी\nPreparing to launch civil disobedience movement.", "option_4": "अस्पृश्यता उन्मूलन\nAbolition of untouchability.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176043", "question": "पूर्ण स्वराज्य संकल्प को भारतीय राष्ट्रीय कांग्रेस के लाहौर अधिवेशन में किसने प्रस्तुत किया था?\nThe Poorna Swaraj Resolution adopted at the Lahore Session of the Indian National Congress was moved by", "option_1": "बी. जी. तिलक\nBG Tilak", "option_2": "जे एल नेहरू\nJL Nehru", "option_3": "एम के गाँधी\nMK Gandhi", "option_4": "सरदार पटेल\nSardar Patel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176044", "question": "दांडी यात्रा के साथ निम्नलिखित में से क्या प्रारंभ हुआ?\nWhich one of the following began with the Dandi March?", "option_1": "होमरूल आंदोलन\nHome Rule Movement", "option_2": "असहयोग आंदोलन\nNon Cooperation Movement", "option_3": "सविनय अवज्ञा आंदोलन\nCivil Disobedience Movement", "option_4": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176045", "question": "गांधी जी ने दांडी यात्रा प्रारंभ की थी\nGandhiji started Dandi March from", "option_1": "चंपारण से\nHome Rule Movement", "option_2": "साबरमती से\nNon Cooperation Movement", "option_3": "बारदोली से\nCivil Disobedience Movement", "option_4": "दांडी से\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176046", "question": "निम्नलिखित प्रांतों में से किस प्रांत के सत्याग्रहियों की संख्या महात्मा गांधी के दांडी कूच में सर्वाधिक थी?\nWhich one of the following provinces had the highest number Satyagrahis in Mahatma Gandhi’s Dandi March?", "option_1": "बिहार\nBihar", "option_2": "गुजरात\nGujrat", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "बंगाल\nBengal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176047", "question": "निम्नलिखित में से किस आंदोलन में महिलाओं की भागीदारी सर्वाधिक मानी जाती है\nIn which of the following movements women’s participation is considered to be maximum?", "option_1": "असहयोग आंदोलन\nNon Cooperation Movement", "option_2": "नमक सत्याग्रह\nSalt Satyagraha", "option_3": "बारदोली कूच\nBardoli March", "option_4": "भारत छोड़ो आंदोलन\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176048", "question": "सविनय अवज्ञा आंदोलन शुरू हुआ\nThe Civil Disobedience Movement started with", "option_1": "होमरूल की घोषणा के बाद\nDeclaration of Home Rule", "option_2": "बंगाल के विभाजन के बाद\nPartition of Bengal", "option_3": "दांडी मार्च के बाद\nDandi March", "option_4": "कांग्रेस द्वारा पूर्ण स्वराज की घोषणा के बाद\nDeclaration of Poorna Swaraj by the Congress", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176049", "question": "दांडी मार्च शुरू किया गया था\nDandi March started to", "option_1": "नमक कानून के समर्थन हेतु\nSupport the salt law.", "option_2": "नमक कानून तोड़ने हेतु\nBreak the Salt Law.", "option_3": "रौलट एक्ट के समर्थन हेतु\nSupport the Rowlatt Act", "option_4": "रौलट एक्ट के विरोध में\nOppose the Rowlatt Act", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176050", "question": "ऐतिहासिक दांडी मार्च का संबंध है\nThe historic “Dandi March “ is associated with", "option_1": "निर्वाचन के बहिष्कार से\nBoycott of elections.", "option_2": "नमक कानून को तोड़ने से\nViolation of Salt Law.", "option_3": "हिंदू मुस्लिम एकता से\nHindu –Muslim Unity", "option_4": "छुआ छूत को दूर करने से\nAbolition of Untouchability", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176051", "question": "भारतीय इतिहास में 6 अप्रैल 1930 की तिथि मानी जाती है\nThe Date April 6, 1930 is known in Indian History for", "option_1": "महात्मा गांधी द्वारा दांडी मार्च हेतु\nDandi March of M. Gandhi", "option_2": "प्रथम गोलमेज सम्मेलन हेतु\nFirst Round Table Conference in London.", "option_3": "गांधी इरविन समझौता हेतु\nGandhi –Irwin Pact", "option_4": "जलियांवाला बाग हत्याकांड हेतु\nJallianwala Bagh Massacre.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176052", "question": "कथन (A) – महात्मा गांधी द्वारा नमक आंदोलन वर्ष 1930 में चलाया गया था।\nकारण (R) – महात्मा गांधी का उद्देश्य था कि गरीबों को नमक मुफ्त उपलब्ध हो।\nउपर्युक्त वक्तव्यों के संदर्भ में निम्नलिखित में से कौन सा सही है\nAssertion (A): The salt agitation was launched by Mahatma Gandhi in 1930.\nReason (R): Mahatma Gandhi ‘s object was to make salt available free to the poor.\nIn the context of the above statements which of the following is correct?", "option_1": "A तथा R दोनों सही हैं और R, A की सही व्याख्या करता है\nBoth A and R are true and R is correct explanation of A.", "option_2": "A तथा R दोनों सही हैं और R, A की सही व्याख्या नहीं करता है\nBoth A and R are true and R is not correct explanation of A.", "option_3": "A सही है परन्तु R गलत है\nA is true but R is false.", "option_4": "A गलत है परन्तु R सही है\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176053", "question": "“सत्ता के विरुद्ध अधिकार की इस लड़ाई में मैं विश्व की सहानुभूति चाहता हूं” । यह कथन किससे सम्बद्ध है\nThe Statement\n“I want world sympathy in this battle of Right against Might,” is associated with", "option_1": "असहयोग आंदोलन से\nNon Cooperation Movement", "option_2": "गांधी की दांडी यात्रा से\nGandhi’s Dandi March", "option_3": "वैयक्तिक सत्याग्रह से\nIndividual Satyagraha", "option_4": "भारत छोड़ो आंदोलन से\nQuit India Movement", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176054", "question": "गांधी के डांडी मार्च के संदर्भ में निम्नलिखित में से कौन सा कथन असत्य है\nWhich one of the following statements is not correct about Mahatma Gandhi’s March?", "option_1": "यह साबरमती आश्रम से दांडी ग्राम तक का मार्च था\nIt was started from Sabarmati Ashram", "option_2": "नमक कर का विरोध करना उसका विशेष प्रायोजन था\nThe march terminated at Dandi, a village beside the sea.", "option_3": "समुद्र के किनारे पहुंचकर गांधी ने नमक बनाया था\nMahatma Gandhi prepared salt at the seashore.", "option_4": "यह पूरी तरह से पैदल मार्च था\nIt was altogether a pedestrian march.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "176055", "question": "निम्नलिखित में से कौन सा कथन महात्मा गांधी की दांडी यात्रा के विषय में असत्य है\nWhich one of the following statements is not correct about Mahatma Gandhi’s Dandi March?", "option_1": "यह पूर्णतया एक पैदल यात्रा थी\nIt was an altogether a pedestrian march.", "option_2": "साबरमती आश्रम से आरंभ होकर इसका समापन दांडी में हुआ था\nIt started from Sabarmati Ashram and ended at Dandi", "option_3": "साबरमती आश्रम से शुरू समूची यात्रा 24 दिनों में पूरी हुई थी\nThe entire march from Sabarmati was covered in 24 days.", "option_4": "इसकी शुरुआत 15 मार्च 1930 को की गई थी\nThe march was started on 15 March 1930", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "HISTORY PYQ Practice Set - 3";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "174856", "question": "सूची 1 को सूची 2 से सुमेलित करें तथा नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची 1 सूची 2\nएलिफेंटा 1. स्तूप\nश्रवणबेलगोला 2. मंदिर\nखजुराहो 3. गुफा\nसाँची 4. मूर्ति\nकूट\na b c d\nMatch list 1 with list 2 and Select the correct answer using the code given below\nList 1 List 2\nElephanta 1. Stupa\nShravanbelagola 2. Temple\nKhajuraho 3. Cave\nSanchi 4. Statue\nCode\na b c d", "option_1": "2 4 3 1", "option_2": "3 4 2 1", "option_3": "2 4 3 1", "option_4": "3 2 4 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174857", "question": "सूची 1 को सूची 2 से सुमेलित करें तथा नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची-1 सूची-2\nभीमबेटका 1. असम\nशोर टेम्पल 2. मध्य प्रदेश\nहम्पी 3. तमिलनाडु\nमानस 4. कर्नाटक\nकूट\na b c d\nMatch list 1 with list 2 and select the correct answer from the code given below\nList 1 List 2\nBhimbetka 1. Assam\nShore temple 2. Madhya Pradesh\nHampi 3. Tamil Nadu\nManas 4 Karnataka\nCode\nA b c d", "option_1": "2 1 3 4", "option_2": "2 3 4 1", "option_3": "1 3 4 2", "option_4": "4 2 3 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174858", "question": "निम्नलिखित जोड़ों में किसका सुमेल है?\nWhich of the following is correctly matched?", "option_1": "एलोरा की गुफाएं – शक\nEllora caves- Shakas", "option_2": "मीनाक्षी मंदिर – पल्लव\nMeenakshi Temple- Pallavas", "option_3": "खजुराहो मंदिर – चंदेल\nKhajuraho Temple- Chandelas", "option_4": "महाबलीपुरम के मंदिर – राष्ट्रकूट\nMahabalipuram Temple- Rashtrakutas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174859", "question": "सूची 1 को सूची 2 से सुमेलित करें तथा नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची-1 सूची-2\nबैजनाथ धाम 1. जैन मंदिर\nसारनाथ 2. शिव मंदिर\nदिलवाड़ा 3. बुध का शांति का प्रथम प्रवचन स्थल\nबद्रीनाथ 4. विष्णु मंदिर\nकूट\na b c d\nMatch lsit 1 with list 2 and choose the correct answer using the code given below\nList 1 List 2\nBaijnath Dham 1. Jain Temple\nSarnath 2. Shiva Temple\nDilwara 3. First sermon place of Buddha\nBadrinath 4. Vishnu Temple\nCode\nA B C D", "option_1": "2 3 1 4", "option_2": "1 2 3 4", "option_3": "1 4 2 3", "option_4": "4 1 3 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174860", "question": "सुमेलित कीजिए\nसूर्य मंदिर 1. कर्नाटक\nलिंगराज मंदिर 2. कोणार्क\nहवा महल 3. जयपुर\nगोमतेश्वर की प्रतिमा 4. भुवनेश्वर\nकूट\na b c d\nMatch the following\nSun Temple 1. Karnataka\nLingaraja Temple 2. Konark\nKonark 3. Jaipur\nStatue of Gomteshwara 4. Bhuvaneshwar\nCode\nA B C D", "option_1": "2 4 3 1", "option_2": "2 4 1 3", "option_3": "4 2 1 3", "option_4": "3 1 2 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174861", "question": "प्राचीन नगर तक्षशिला निम्नलिखित में से किसके बीच स्थित था\nBetween which of the following was the ancient town of \"Takshashila\" located?", "option_1": "सिंधु तथा झेलम\nIndus and Jhelum", "option_2": "झेलम तथा चेनाब\nJhelum and Chenab", "option_3": "चेनाब तथा रावी\nChenab And Ravi", "option_4": "रावी तथा व्यास\nRavi and Beas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174862", "question": "सोनगिरि जहां 108 जैन मंदिर बने हुए हैं किसके सन्निकट स्थित है\nSonagiri the highest among 108 Jain temples, lie in the proximity of", "option_1": "दतिया\nDatia", "option_2": "झांसी\nJhansi", "option_3": "ओरछा\nOrchha", "option_4": "ललितपुर\nLalitpur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174863", "question": "सोनगिरि का ऐतिहासिक दिगंबर जैन तीर्थ स्थल स्थित है\nThe historical Digambar Jain temple of Sonagiri is in", "option_1": "उत्तर प्रदेश में\nUttar Pradesh", "option_2": "राजस्थान में\nRajasthan", "option_3": "मध्यप्रदेश में\nMadhya Pradesh", "option_4": "उड़ीसा में\nOrisa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174864", "question": "दिलवाड़ा जैन मंदिर स्थित है\nDilwara Jain temple is situated at", "option_1": "पालीताना में\nPalitana", "option_2": "माउंट आबू में\nMount Abu", "option_3": "सोनगिरी में\nSonagiri", "option_4": "गिरनार में\nGirnar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174865", "question": "दिलवाड़ा जैन मंदिर कहां स्थित है\nWhere is the Dilwara jain temple is located?", "option_1": "असम\nAssam", "option_2": "उत्तर प्रदेश\nUttar Pradesh", "option_3": "राजस्थान\nRajasthan", "option_4": "मध्य प्रदेश\nMadhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174866", "question": "प्रसिद्ध नैमिषारण्य तीर्थ निम्न जनपदों में से किस एक में उपस्थित है\nFamous pilgrimage Naimisharanya is located in which of the following district?", "option_1": "उज्जैन\nUjjain", "option_2": "मथुरा\nMathura", "option_3": "सीतापुर\nSitapur", "option_4": "जबलपुर\nJabalpur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174867", "question": "निम्नलिखित में से किस मंदिर परिसर में एक भारी-भरकम नंदी की मूर्ति है इसे भारत की विशालतम मूर्ति माना जाता है\nWhich of the following temple complexes has a massive statue of Nandi, considered to be biggest in India", "option_1": "वृहदीश्वर मंदिर\nBrihadeeshwara temple", "option_2": "लिंगराज मंदिर\nLingaraja Temple", "option_3": "कंदरिया महादेव मंदिर\nKandariya Mahadeo temple", "option_4": "लेपाक्षी मंदिर\nLepakshi Temple", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174868", "question": "तंजौर का बृहदेश्वर मंदिर निर्मित हुआ था, शासनकाल में चोल सम्राट\nBrihadeshwara Temple of Thanajavur was built by during he reign of Chola emperor", "option_1": "परान्तक प्रथम के\nParantaka -1", "option_2": "राजराज प्रथम के\nRajaraja 1", "option_3": "राजेंद्र प्रथम के\nRajendra 1", "option_4": "राजाधिराज प्रथम के\nRajadhiraja 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174869", "question": "चोलो का राज्य किस क्षेत्र में फैला था\nIn which region, the Chola emperor was expanded?", "option_1": "विजय नगर क्षेत्र\nVijayanagara Area", "option_2": "मालाबार तट\nMalabar coast", "option_3": "होयसल\nHoyasala", "option_4": "कोरोमंडल तट, दक्कन के कुछ भाग\nCoromandel Coast and some region of Deccan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174870", "question": "चोलों की राजधानी थी\nThe capital of Cholas was", "option_1": "कावेरी पत्तन\nKaveripattinam", "option_2": "महाबलीपुरम\nMahabalipuram", "option_3": "कांची\nKanchi", "option_4": "तंजौर\nTanjore", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174871", "question": "निम्नलिखित में कौन चोल प्रशासन की विशेषता थी\nWhich of the following was special feature of Chola administration", "option_1": "साम्राज्य का मंडलम में विभाजन\nDivision of empire into Mandalam", "option_2": "ग्राम प्रशासन की स्वायत्तता\nAutonomy of village administration", "option_3": "राज्य के मंत्रियों को समस्त अधिकार\nFull power of Ministers of State", "option_4": "कर संग्रह प्रणाली का सस्ता व उचित होना\nCheap and proper tax collection method", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174872", "question": "किस दक्षिण भारतीय राज्य में उत्तम ग्राम प्रशासन था\nWhich southern India state had excellent village administration?", "option_1": "चेर\nChera", "option_2": "चालुक्य\nChalukya", "option_3": "चोल\nChola", "option_4": "वातापी\nVatapi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174873", "question": "चोल शासकों के शासनकाल में निम्नलिखित में कौन सा वारियम उद्यान प्रशासन का कार्य देखता था?\nDuring the rule of the Chola Kings which of the following Vaiyams looked after garden administration?", "option_1": "पान वारियाम्\nPan Variyam", "option_2": "एरि वारियाम्\nAiri Vaiyam", "option_3": "टोट्ट वारियाम्\nThotta Variyam", "option_4": "सम्बत्सर वारियाम्\nSamvatsara Variyam", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174874", "question": "नटराज की प्रसिद्ध कांस्य मूर्ति किस कला का उदाहरण है\nThe famous bronze image of Nataraja is a fine example of", "option_1": "चोल कला का\nChola art", "option_2": "गंधार कला का\nGandhara art", "option_3": "गुप्त कला का\nGupta art", "option_4": "मौर्य कला का\nMauryan art", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174875", "question": "शिव की ‘दक्षिणामूर्ति’ प्रतिमा उन्हें किस रूप में प्रदर्शित करती है\nThe Dakshinamurti idol of Shiva depicts him in which form", "option_1": "शिक्षक\nTeacher", "option_2": "नृत्य करते हुए\nDancing", "option_3": "विश्राम करते हुए\nReclining", "option_4": "ध्यान मग्न\nMediating", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174876", "question": "72 व्यापारी चीन में किसके कार्यकाल में भेजे गए थे\nIn whose tenure,72 traders were sent to China?", "option_1": "कुलोत्तुंग – I\nKulottunga I", "option_2": "राजेंद्र प्रथम\nRajendra –I", "option_3": "राजराज प्रथम\nRajaraja I", "option_4": "राजाधिराज प्रथम\nRajadhiraja I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174877", "question": "निम्न में से दक्षिण भारत का कौन सा राजवंश अपनी नौसैनिक शक्ति के लिए प्रसिद्ध था\nWhich of the following South Indian State was famous for its naval power?", "option_1": "चोल\nChola", "option_2": "चेर\nChera", "option_3": "पल्लव\nPallava", "option_4": "राष्ट्रकूट\nRashtrakuta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174878", "question": "निम्नांकित राजवंशों में से किसके शासक अपने शासनकाल में ही अपना उत्तराधिकारी घोषित कर देते थे\nWhich among the following dynasties, king declared their successor in own tenure?", "option_1": "चालुक्य\nChalukyas", "option_2": "चोल\nChola", "option_3": "कदम्ब\nKadamba", "option_4": "कलचुरी\nKalchuri", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174879", "question": "'खरीतादार' कौन था?\nWho was 'Khareetadar'?", "option_1": "परगना का प्रमुख अफसर\nChief Officer of Pargana", "option_2": "शाही महल का प्रधान संरक्षक\nMain custodian of royal palace", "option_3": "अधिकारी जो हिसाब-किताब में प्रवीण होता था\nAn officer who was trained in keeping accounts", "option_4": "फरमानों को भेजने वाला अधिकारी\nDespatcher of royal decrees", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174880", "question": "‘गंगैकोंडचोलपुरम’ की स्थापना किसने की थी\nWho was the founder of Gangai Konda Cholapuram?", "option_1": "राजराज प्रथम\nRajaraja 1", "option_2": "राजधिराज\nRajadhiraj", "option_3": "राजेंद्र प्रथम\nRajendra 1", "option_4": "विजयादित्य\nVijayaditya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174881", "question": "निम्नलिखित में से किस चोल शासकों को चोल गंगम नामक कृत्रिम झील बनवाने का श्रेय दिया जाता है\nWho among the following Chola rulers is credited to have built huge artificial lake known as Chola Gangam?", "option_1": "राजराज प्रथम\nRajaraja 1", "option_2": "राजेंद्र\nRajendra 1", "option_3": "राजाधिराज\nRajadhiraja", "option_4": "राजराज द्वितीय\nRajaraja-2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174882", "question": "चोल शासक का नाम बताइए जिसमें श्रीलंका के उत्तरी भाग पर विजय प्राप्त की\nName the chola king who conquered the northern part of Sri Lanka?", "option_1": "राजराज प्रथम\nRajaraja -1", "option_2": "राजेंद्र प्रथम\nRajendra 1", "option_3": "परान्तक प्रथम\nParantaka 1", "option_4": "आदित्य प्रथम\nAditya -1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174883", "question": "वह चोल राजा कौन था जिसने श्रीलंका को पूर्ण स्वतंत्रता दी और सिंघल राजकुमार के साथ अपनी पुत्री का विवाह कर दिया था?\nWho among the Chola monarch who gave complete freedom to Sri Lanka and got his daughter married to the Sinhala Prince?", "option_1": "कुलोत्तुंग प्रथम\nKulottunga 1", "option_2": "राजेंद्र प्रथम\nRajendra 1", "option_3": "अधिराजेंद्र\nAdhirajendra", "option_4": "राजधिराज प्रथम\nRajadhiraj 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174884", "question": "चालुक्य वंश का सबसे महान शासक कौन था\nWho was the greatest King of Chalukya dynasty?", "option_1": "विक्रमादित्य\nVikramaditya", "option_2": "मंगलेश\nManglesh", "option_3": "पुलकेशिन द्वितीय\nPulakesin II", "option_4": "पुलकेशिन प्रथम\nPulakesin I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174885", "question": "निम्नलिखित में से किस वंश द्वारा प्रायः महिलाओं को प्रशासन में उच्च पद प्रदान किए जाते थे\nWhich of the following dynasties frequently assigned the women to high ranking positions in administration?", "option_1": "चोल\nChola", "option_2": "चालुक्य\nChalukya", "option_3": "पाल\nPala", "option_4": "सेन\nSena", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174886", "question": "चालुक्यों की राजधानी कहां थी?\nWhere was the capital of Chalukyas located?", "option_1": "वातापी\nVatapi", "option_2": "श्रावस्ती\nShravasti", "option_3": "कांची\nKanchi", "option_4": "कन्नौज\nKannauj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174887", "question": "संस्कृत के कवि और नाटककार कालिदास का उल्लेख हुआ है\nThe Sanskrit poet and dramatist Kalidasa find a mention in", "option_1": "पुलकेशिन II के ऐहोल अभिलेख में\nAihole inscription of Pulkesin –II", "option_2": "मिहिरभोज के ग्वालियर अभिलेख में\nGwalior inscription of Mihir Bhoja", "option_3": "कुमारगुप्त I के करमदंडा शिवलिंग अभिलेख में\nKaramdanda Sivalinga inscription of kumargupta -1", "option_4": "चंद्रगुप्त द्वितीय के मथुरा स्तंभ लेख में\nMathura Pillar inscription of Chandragupta II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174888", "question": "तोल्काप्पियम ग्रन्थ संबन्धित है\nTolkappiyam text deals with", "option_1": "प्रशासन से\nAdministration", "option_2": "विधि से\nLaw", "option_3": "व्याकरण और काव्य से\nGrammar and Poetry", "option_4": "उपरोक्त सभी से\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174889", "question": "संगम साहित्य में ‘तोलकाप्पियम’ एक ग्रन्थ है\nIn Sangam literature “Tolkapiyam” is a text of", "option_1": "तमिल कविता का\nTamil poetry", "option_2": "तमिल व्याकरण का\nTamil Grammar", "option_3": "तमिल वास्तु शास्त्र का\nTamil architecture", "option_4": "तमिल राज्यशास्त्र काल\nTamil polity", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174890", "question": "शिलप्पदिकारम का लेखक था\nThe author of the Silapadikram was", "option_1": "इलंगो\nIlango", "option_2": "परमर\nParmara", "option_3": "करिकाल\nKarikala", "option_4": "विष्णुस्वामिन\nVishnu swamin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174891", "question": "ईसा की प्रारंभिक शताब्दियों में भारत तथा रोम के बीच घनिष्ठ व्यापारिक संबंधों की सूचना किस पुरास्थल की खुदाईयों से प्राप्त होती है\nFrom the excavations of which ancient site, information has been gathered regarding brisk trade relations between India and Rome,during the early centuries of Christian era", "option_1": "मदुरै\nMadurai", "option_2": "ताम्रलिप्ति\nTamralipti", "option_3": "तोंडी\nTondi", "option_4": "अरिकामेडु\nArikamedu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174892", "question": "रोमन बस्ती कहां से प्राप्त हुई है\nThe Roman settlement has been found", "option_1": "कालीबंगा\nKalibangan", "option_2": "अरिकामेडु\nArikamedu", "option_3": "रंगपुर\nRangpur", "option_4": "सतारा\nSatara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174893", "question": "एम्फोरा जार होता है एक\nAmphora jar is", "option_1": "छिद्रयुक्त जार\nPerforated jar", "option_2": "लंबा एवं दोनों तरफ हत्थे दार जार\nTall double handle jar", "option_3": "चित्रित धूसर जार\nPainted grey jar", "option_4": "काला और लाल मिट्टी का जार\nBlack and Red ware Jar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174894", "question": "निम्नलिखित में से कौन एक तमिल देश के संगम युग का राजवंश नहीं था\nWhich one of the following was not a ruling dynasty of Tamil country during the Sangam Age?", "option_1": "चेर\nChera", "option_2": "चोल\nChola", "option_3": "पल्लव\nPallava", "option_4": "पांडय\nPandya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174895", "question": "निम्नलिखित तमिल ग्रंथों में किसे लघुवेद की संज्ञा दी गई\nWhich one of the following Tamil Texts has been called laghu Veda?", "option_1": "नन्दिकलंबकम\nNandhikalambagam", "option_2": "कलिंगत्तुपर्णि\nKalingattuparani", "option_3": "पेरियापुराणम\nPeriyapuranam", "option_4": "कुरल\nKural", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174896", "question": "निम्नलिखित में से कौन तमिल रामायणम या रामावताराम का लेखक था?\nWho among the following was the author of the Tamil Ramayanam or Ramavataram?", "option_1": "कंबन\nKamban", "option_2": "कुट्टन\nKuttan", "option_3": "नन्नय\nNannaya", "option_4": "टिक्कण\nTikkana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174897", "question": "दक्षिण भारत का प्रसिद्ध तक्कोलम का युद्ध हुआ था\nFamous South Indian “The Battle of Takkolam” was fought between?", "option_1": "चोल एवं उत्तर चालुक्यों के मध्य\nBetween Chola and North Chalukyas", "option_2": "चोल एवं राष्ट्रकूटो के मध्य\nBetween Chola and Rashtrakutas", "option_3": "चोल एवं होयसल के मध्य\nBetween Chola and Hoysala", "option_4": "चोल एवं पांडवों के मध्य\nBetween Chola and Pandya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174898", "question": "चोल साम्राज्य को अंततः किसने समाप्त किया\nWho devastated Chola dynasty eventually?", "option_1": "महमूद गजनवी ने\nMahmud Ghaznavi", "option_2": "बख्तियार खिलजी ने\nBakhtiyar Khalji", "option_3": "मोहम्मद गोरी ने\nMuhammad Gauri", "option_4": "मलिक काफूर ने\nMalik Kafur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174899", "question": "पांडय राज्य की जीवन रेखा कौन सी नदी थी\nWhich river was the lifeline of Pandya state?", "option_1": "गोदावरी\nGodavari", "option_2": "कृष्णा\nKrishna", "option_3": "तुंगभद्रा\nTungabhadra", "option_4": "वेंगी (या वैगई)\nVaigai (or Vengi)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174900", "question": "निम्नलिखित में से कौन से संगम पत्तन पश्चिम तट पर स्थित थे?\nनीचे दिए कूट से सही उत्तर चुनिये\nकोरकै\nपुहार\nतोंडी\nमुशिरी\nकूट\nWhich of the following Sangam ports were situated on the western coast? Select the correct answer from the code given below\nKorkai\nPuhar (Kaveripattinam)\nTondi\nMushiri\nCode", "option_1": "केवल 1, 2\n1 and 2 only", "option_2": "केवल 2, 3\n2 and 3 only", "option_3": "केवल 3, 4\n3 and 4 only", "option_4": "केवल 4, 1\n4 and 1 only", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174901", "question": "तृतीय संगम हुआ था\nThird Sangam was held at", "option_1": "अरिकामेडु में\nArikamedu", "option_2": "इरनाकुलम में\nErnakulam", "option_3": "मदुरई में\nMadurai", "option_4": "तूकोरिन में\nTuticorin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174902", "question": "सूची 1 और सूची 2 को सुमेलित कीजिए और नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची 1 सूची 2\nचालुक्य 1. मदुरई\nपल्लव 2. कन्नौज\nहर्ष 3. बादामी\nपांड्य 4. कांचीपुरम\nकूट\na b c d\nMatch list 1 with list 2 and select the correct answer from the code given below\nList 1 List2\nChalukyas 1. Madurai\nPallava 2. Kannauj\nHarsha 3. Badami\nPandya 4. Kanchipuram\nCode\na b c d", "option_1": "3 4 2 1", "option_2": "4 3 2 1", "option_3": "1 4 2 3", "option_4": "1 3 2 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174903", "question": "निम्न में से किस चीनी यात्री ने चालुक्यों के शासनकाल में चीन एवं भारत के संबंधों का विवरण दिया है?\nWho of the Chinese travellers has given an account of the relationship of China with India during the reign of Chalukyas?", "option_1": "फाह्यान\nFa- Hien", "option_2": "ह्वेनसांग\nHiuen-tsang", "option_3": "इत्सिंग\nIt-Sing", "option_4": "मात्वालिन\nMatwalin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174904", "question": "कदंब राजाओं की राजधानी थी\nThe capital of Kadamba King was", "option_1": "तंजौर\nTanjore", "option_2": "वनवासी\nVanavasi", "option_3": "कांची\nKanchi", "option_4": "बादामी\nBadami", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174905", "question": "मीनाक्षी मंदिर कहां अवस्थित है\nMeenakshi Temple is situated here", "option_1": "चेन्नई\nChennai", "option_2": "कोलकाता\nKolkata", "option_3": "मदुरई\nMadurai", "option_4": "महाबलीपुरम\nMahabalipuram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174906", "question": "मुद्राराक्षस के लेखक निम्न में से कौन है?\nWho of the following was the writer of Mudrarakshasa?", "option_1": "अश्वघोष\nAshwaghosha", "option_2": "विशाखदत्त\nVishakhadatta", "option_3": "कालिदास\nKalidasa", "option_4": "भास\nBhas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174907", "question": "निम्नलिखित साहित्य की शास्त्रीय पुस्तकों में से कौन गुप्त काल में लिखी गई थी\nअमरकोश\nकामसूत्र\nमेघदूत\nमुद्राराक्षस\nनीचे दिए गए कूट से सही उत्तर चुनिए\nWhich one of the following classical works of literature were written during the Gupta era?\nAmarakosh\nKamasutra\nMeghadutam\nMudrarakshasa\nSelect the correct answer from the code given below", "option_1": "केवल 1 और 2\n1 and 2 only", "option_2": "केवल 2 और 3\n2 and 3 only", "option_3": "केवल 1, 2, 3\n1,2 and 3 only", "option_4": "1, 2, 3, 4\n1,2,3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174908", "question": "दशकुमारचरितम के रचनाकार थे\nDaskumar Charitam was composed by", "option_1": "सूरदास\nSurdas", "option_2": "दण्डिन\nDandin", "option_3": "तुलसीदास\nTulsidas", "option_4": "कालिदास\nKalidas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174909", "question": "सुमेलित कीजिये\nपाणिनि 1. कामसूत्र\nवात्स्यायन 2. राजतरंगिणी\nचाणक्य 3. अष्टाध्यायी\nकल्हण 4. अर्थशास्त्र\nकूट\na b c d\nMatch the following\nPanini 1. Kamasutra\nVatsyayan 2. Rajatarangini\nChanakya 3. Ashtadhyayi\nKalhana 4. Arthashastra\nCode\nA B C D", "option_1": "3 1 4 2", "option_2": "4 1 2 3", "option_3": "2 3 1 4", "option_4": "1 2 3 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174910", "question": "अष्टाध्याई किसके द्वारा लिखी गई है?\nAshtadhyayi was written by", "option_1": "वेदव्यास\nVedavyas", "option_2": "पाणिनि\nPanini", "option_3": "शुकदेव\nShukadeva", "option_4": "बाल्मीकि\nValmiki", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174911", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची-1 सूची-2\nभारवि 1. कर्पूरमंजरी\nहर्ष 2. किरातार्जुनी यम्\nकालिदास 3. मालविकाग्निमित्रम्\nराजशेखर 4. नागानंद\nकूट\nA B C D\nMatch list 1 with list 2 and select the correct answer from the code given below\nlist 1 list 2\nBharavi 1. Kapurmanjari\nHarsha 2. Kiratarjuniya\nKalidasa 3. Malavikagnimitram\nRajasekhara 4. Nagananda\nCode\nA B C D", "option_1": "1 2 3 4", "option_2": "3 4 2 1", "option_3": "2 1 4 3", "option_4": "2 4 3 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174912", "question": "वराहमिहिर की पंचसिद्धांतिका आधारित है\nThe Panchasiddhantika of Varahmihira is based upon", "option_1": "पर्शियन ज्योतिर्विद्या पर\nPersian astronomy", "option_2": "यूनानी ज्योतिर्विद्या पर\nGreek astronomy", "option_3": "ईरानी ज्योतिर्विद्या पर\nIranian astronomy", "option_4": "मेसोपोटामियन ज्योतिर्विद्या पर\nMesopotamian astronomy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174913", "question": "निम्नलिखित में से कौन सही सुमेलित नहीं है\nWhich one of the following is not correctly matched?", "option_1": "कालिदास - रघुवंश\nKalidasa - Raghuvansa", "option_2": "भास - स्वप्नवासवदत्तम.\nBhasa - Svapna Vasavadattam", "option_3": "सुबंधु - कादंबरी\nSubandhu - Kadambari", "option_4": "हर्ष - रत्नावली\nHarsha - Ratnavali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174914", "question": "मिलिंदपन्हो है\nMilindapanha is a", "option_1": "संस्कृत नाटक है\nSanskrit drama", "option_2": "जैन वृतांत है\nJain chronicle", "option_3": "पाली ग्रंथ है\nPali text", "option_4": "फारसी महाकाव्य है\nPersian epic", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174915", "question": "सूची 1 को सूची 2 से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट से सही उत्तर चुनिए\nसूची 1 सूची 2\nअमीर खुसरो 1. चंद्रगुप्त द्वितीय\nकालिदास 2. समुद्रगुप्त\nहरिषेण 3. हर्षवर्धन\nबाणभट्ट 4. अलाउद्दीन खिलजी\nकूट\nA B C D\nMatch List 1 with List 2 and select the correct answer from the code given below\nlist 1 list 2\nAmir Khusrau 1. Chandra Gupta II\nKalidasa 2. Samudra gupta\nHarisena 3. Harshavardhana\nBanaBhatta 4. Allauddin Khalji\nCode\nA B C D", "option_1": "1 2 3 4", "option_2": "4 1 2 3", "option_3": "4 3 2 1", "option_4": "2 4 1 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174916", "question": "राज तरंगिणी के लेखक कल्हण के समय शासक था\nThe contemporary ruler of Kalhana, the author of Rajatarangini was", "option_1": "जयसिंह\nSri Harsha and Jai Simha", "option_2": "हर्ष\nHarsha", "option_3": "गोविंदचंद्र\nGovindchandra", "option_4": "जयचंद्र\nJayachandra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174917", "question": "कल्हण कृत राज तरंगिणी में कुल कितने तरंग है\nHow many Tarangas are in Rajtarangini?", "option_1": "8", "option_2": "9", "option_3": "10", "option_4": "11", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174918", "question": "कल्हण की राजतरंगिणी को किसने आगे बढ़ाया?\nWho among the following continued the Rajtarngini of Kalhana", "option_1": "बिल्हण एवं मेरुतुंग\nBilhana and Merutunga", "option_2": "बिल्हण एवं मम्मट\nBilhana and Mammata", "option_3": "जोनराज एवं मेरुतुंग\nJonaraja and Merutunga", "option_4": "जोनराज एवं श्रीवर\nJonaraja and Srivara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174919", "question": "हर्ष ने निम्नलिखित में से किन रचना को लेखन किया था\nप्रियदर्शिका\nनागानंद\nहर्षचरित\nरत्नावली\nनीचे दिए गए कूट का उपयोग करके अपना उत्तर दीजिए\nकूट\nWhich of the following works were authored by Harsha?\nPriyadarshika\nNagananda\nHarshacharita\nRatnavali\nSelect the answer from the code given below\nCode", "option_1": "1, 2, 3, 4", "option_2": "1, 2, 4", "option_3": "1, 2, 3", "option_4": "2, 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174920", "question": "निम्नलिखित युग्म में कौन एक सही सुमेलित नहीं है\nWhich of the following pair is not correctly matched?", "option_1": "कर्पूर मंजरी हर्ष\nKarpurmanjari - Harsha", "option_2": "मालविकाग्निमित्र - कालिदास\nMalavikagnimitra – Kalidasa", "option_3": "मुद्राराक्षस - विशाखदत्त\nMudrarakshasa- - Vishakhadatta", "option_4": "सौन्दरानन्द - अश्वघोष\nSaundaranda - Asvaghosha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174921", "question": "कालिदास द्वारा रचित मालविकाग्निमित्र नाटक का नायक था\nThe protagonist of the Play “Malvikagnimitra“ wrirren by Kalidasa is", "option_1": "पुष्यमित्र शुंग\nPushyamitra Shunga", "option_2": "गौतमीपुत्र शतकर्णी\nGautamiputra Satakarni", "option_3": "अग्निमित्र\nAgnimitra", "option_4": "चंद्रगुप्त द्वितीय\nChandragupta -II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174922", "question": "गीत गोविंद के गीतकार जय देव किस सेन शासक की सभा को अलंकृत करते थे?\nWhose court was embellished by “Jaydev” composer of Geet Govind”?", "option_1": "धर्मपाल\nDharmapala", "option_2": "देवपाल\nDevpala", "option_3": "विजयसेन\nVijayasen", "option_4": "लक्ष्मणसेन\nLakshmana Sen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174923", "question": "गीत गोविंद के रचयिता कौन था\nWho had composed the Gita Govinda?", "option_1": "धोयिन\nDhoyin", "option_2": "गोवर्द्धनाचार्य\nGovardhanacharya", "option_3": "जयदेव\nJayadeva", "option_4": "लक्ष्मण सेन\nLakshmana Sen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174924", "question": "सूची एक को सूची दो से सुमेलित कीजिए तथा सूचियों के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए\nसूची 1 सूची 2\nअष्टांग संग्रह 1. नाट्य कला\nदशरूपक 2. व्याकरण\nलीलावती 3. गणित\nमहाभाष्य 4. आयुर्विज्ञान\nकूट\nA B C D\nMatch list 1 with List 2 and select the correct answer from the code given below\nList 1 List 2\nAshtanga –Samgraha 1. Play\nDas Rupak 2. Grammar\nLilavati 3. Maths\nMahabhasya 4. Medical\nCode\nA B C D", "option_1": "3 2 1 4", "option_2": "4 1 3 2", "option_3": "2 3 4 1", "option_4": "1 4 2 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174925", "question": "तुम्हारा अधिकार कर्म पर है फल की प्राप्ति पर नहीं यह निम्न में से किस ग्रंथ में कहा गया है\nThy right is to work only, but never with its fruits, This is stated in which of the following book?", "option_1": "अष्टाध्यायी\nAstadhyayi", "option_2": "महाभाष्य\nMahabhasya", "option_3": "गीता\nGeeta", "option_4": "महाभारत\nMahabharata", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174926", "question": "‘ जो यहां है वह अन्यत्र भी है जो यहां नहीं है वह कहीं नहीं है’ यह निम्न में से किस ग्रंथ में कहा गया है\nIn Which epic it was told “ what is here is also found elsewhere but if not elsewhere,but if not here is found nowhere else", "option_1": "रामायण\nRamayana", "option_2": "महाभारत\nMahabharata", "option_3": "गीता\nGeeta", "option_4": "राजतरंगिणी\nRajtarangini", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174927", "question": "सूची 1 को सूची 2 फ्री सुमेलित कीजिए तथा सही उत्तर का चयन सूचियों के नीचे दिए गए कूट से कीजिए\nसूची-1 सूची-2\nA. सर्ववर्मा 1. मिताक्षरा\nB. शूद्रक 2. राजतरंगिणी\nC. विज्ञानेश्वर 3. मृच्छकटिकम\nD. कल्हड़ 4. कातन्त्र\nकूट\na b c d\nMatch list 1 with list 2 and select the correct answer from the code given below\nList 1 List 2\nA Sarvavarma 1. Mitakshara\nB Sudrak 2. Rajtarangini\nC Vigyaneshwara 3. Mrichchhakatikam\nD. Kalhana 4. Katantra\nCode\nA B C D", "option_1": "3 4 2 1", "option_2": "4 3 1 2", "option_3": "2 1 4 3", "option_4": "4 2 1 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174928", "question": "निम्नलिखित में से कौन बीजगणित के क्षेत्र में अपने योगदान के लिए विशेष रूप से जाना जाता है\nWho of the following is especially known for his contribution in the filed of Algebra?", "option_1": "आर्यभट्ट\nAryabhatta", "option_2": "ब्रह्मगुप्त\nBrahmagupta", "option_3": "भास्कर\nBhaskar", "option_4": "लल्ल\nLall", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174929", "question": "निम्नलिखित में से किस भारतीय गणितज्ञ ने दशमलव स्थानिक मान की खोज की थी\nWhich one of the following Indian Mathematician invented decimal place value?", "option_1": "भास्कर ने\nBhaskar", "option_2": "वराह मिहिर ने\nVarahmihira", "option_3": "ब्रह्मा गुप्त ने\nBrahmagupta", "option_4": "आर्यभट्ट ने\nAryabhatta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174930", "question": "‘ मत्तविलास प्रहसन’ का लेखक कौन था?\nWho was the author of \"Matta Vilasa Prahasana\"?", "option_1": "गौतमीपुत्र सातकर्णि\nGautamiputra Satakarni", "option_2": "महाछत्रप रुद्रदामन\nMahakshatrap Rudradaman", "option_3": "महेंद्र वर्मन\nMahendra Varman", "option_4": "पुलकेशिन द्वितीय\nPulkesin II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174931", "question": "मनुस्मृति मुख्यतः संबंधित है\nManusmriti is mainly related to", "option_1": "समाज व्यवस्था से\nSocial System", "option_2": "कानून से\nLaw", "option_3": "अर्थशास्त्र से\nEconomics", "option_4": "राज्य कार्य पद्धति से\nWorking method of State", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174932", "question": "प्राचीन काल के महान विधि निर्माता थे\nThe great lawgiver of ancient time was", "option_1": "अशोक\nAshoka", "option_2": "आर्यभट्ट\nArya Bhatta", "option_3": "मनु\nManu", "option_4": "वात्स्यायन\nVatsyayan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174933", "question": "निम्नलिखित में से किसे भारत का प्रथम विधि निर्माता माना जाता है\nWho among the following is considered to be the first law-giver of India", "option_1": "पाणिनी को\nPanini", "option_2": "मनु को\nManu", "option_3": "कौटिल्य को\nKautilya", "option_4": "कपिल को\nKapil", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174934", "question": "शून्य की खोज की\nZero was invented by", "option_1": "रोमवासियों ने\nRomans", "option_2": "चीनियों ने\nChinese", "option_3": "भारतीयों ने\nIndians", "option_4": "सुमेरियों ने\nSumerians", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174935", "question": "निम्नलिखित में से कौन सा जोड़ा सही सुमेलित नहीं है\nWhich one of the following pairs is not correctly matched?", "option_1": "लाइफ ऑफ ह्वेनसांग – हुई ली\nLife of Hiuen Tsang - Hui-li", "option_2": "द नेचुरल हिस्ट्री - टॉलेमी\nThe Natural History - Ptolemy", "option_3": "हिस्टोरियल फिलिप्पिकल – पॉम्पेइस ट्रॉगस\nHistorical Philippical - Pompeius Trogus", "option_4": "द हिस्ट्रीज - हेरोडोटस\nThe Histories - Herodotus", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174936", "question": "निम्न में से सबसे प्राचीन वाद्य यंत्र है\nThe most ancient musical instrument in given option is", "option_1": "सितार\nSitar", "option_2": "वीणा\nVeena", "option_3": "सरोद\nSarod", "option_4": "तबला\nTabla", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174937", "question": "निम्नलिखित में से कौन शासक पृथ्वीराज चौहान के नाम से प्रसिद्ध है\nWho among the following ruler is famous as “Prithvi Raj Chauhan”", "option_1": "पृथ्वीराज प्रथम\nPrithviraj –I", "option_2": "पृथ्वीराज द्वितीय\nPrithviraj –II", "option_3": "पृथ्वीराज तृतीय\nPrithviraj –III", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174938", "question": "गोविंदचंद्र गहड़वाल की एक रानी कुमार देवी ने धर्म चक्र जिन विहार कहां बनवाया था?\nKumardevi, a queen of Govind Chandra Gahadavala, constructed Dharma–Chakra–Jina Vihara at", "option_1": "बोध गया\nBodh Gaya", "option_2": "राजगृह\nRajgriha", "option_3": "कुशीनगर\nKushinagar", "option_4": "सारनाथ\nSarnath", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174939", "question": "निम्नलिखित में से कौन एक सुमेलित नहीं है\nWhich one of the following pairs is not correctly matched?", "option_1": "अब्दुल रहमान – हमीर रासो\nAbdur Rehman - Hammir Raso", "option_2": "चंदबरदाई – पृथ्वीराज रासो\nChand Bardai - Prithvi Raj Raso", "option_3": "जगनिक – आल्लाखंड\nJagnik - Alha-Khand", "option_4": "नरपति नाल्ह – बीसलदेव रासो\nNarpati-Nalh - Visal Dev Raso", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174940", "question": "जेजाकभुक्ति प्राचीन नाम था\nJejakabhukti was the ancient name of", "option_1": "बघेलखण्ड का\nBaghelkhand", "option_2": "बुंदेलखंड का\nBundelkhand", "option_3": "मालवा का\nMalwa", "option_4": "विदर्भ का\nVidarbha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174941", "question": "पुण्ड्रवर्धन भुक्ति अवस्थित थी\nPundravardhan Bhukti was located in", "option_1": "उत्तर बंगाल में\nNorth Bengal", "option_2": "बिहार में\nBihar", "option_3": "ओड़िसा में\nOdisa", "option_4": "असम में\nAssam", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174942", "question": "पाल वंश का संस्थापक कौन था\nWho among the founder of Pala dynasty?", "option_1": "धर्मपाल\nDharmpala", "option_2": "देवपाल\nDeopala", "option_3": "गोपाल\nGopala", "option_4": "रामपाल\nRamapala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174943", "question": "निम्नलिखित में से किसने सोमपुर महाविहार का निर्माण कराया था\nWho among the following had built the Sompura Mahavira", "option_1": "कुमारगुप्त I\nKumargupta I", "option_2": "हर्ष\nHarsha", "option_3": "धर्मपाल\nDharmapala", "option_4": "विजयसेन\nVijayasena", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174944", "question": "विक्रमशिला नामक प्राचीन विश्वविद्यालय की स्थापना बंगाल के किस शासक ने की थी\nWhich ruler of Bengal founded the ancient University called Vikramashila.", "option_1": "धर्मपाल\nDharmpala", "option_2": "गोपाल\nGopala", "option_3": "देवपाल\nDevpala", "option_4": "महिपाल\nMahipala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174945", "question": "विक्रमशिला महाविहार की स्थापना किस वंश के शासक द्वारा करवाई गई थी\nVikramshila Maha Vihar was established by the ruler of", "option_1": "पुष्यभूति वंश\nPushyabhuti Dynasty", "option_2": "वर्मन वंश\nVarman Dynasty", "option_3": "सेन वंश\nSen Dynasty", "option_4": "पाल वंश\nPala Dynasty", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174946", "question": "निम्नलिखित में से कौन विक्रमशिला विश्वविद्यालय के संस्थापक थे\nWho among the following was the founder of Vikramshila University?", "option_1": "गोपाल\nGopala", "option_2": "धर्मपाल\nDharmapala", "option_3": "देवपाल\nDevapala", "option_4": "महिपाल\nMahipala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174947", "question": "निम्नलिखित में से किसने ‘हिरण्यगर्भ’ धार्मिक कार्य कराया था\nWho out of the following performed a rituals called ‘ Hiranya –Garbha’?", "option_1": "मयूर शर्मन\nMayur Sharman", "option_2": "हरीचंद्र\nHarish Chandra", "option_3": "दन्तिदुर्ग\nDanti Durga", "option_4": "हर्ष\nHarsha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174948", "question": "निम्नलिखित में से कौन अपने पिता के अभियानों के क्रम में सैनिक छावनी में पैदा हुआ था\nWho among the following was born in a military camp in the course of his Fathers Campaign?", "option_1": "अमोघवर्ष राष्ट्रकूट\nAmoghavarasha Rashtrakuta", "option_2": "भोज परमार\nBhoja Parmar", "option_3": "धर्मपाल\nDharmapala", "option_4": "नागभट्ट II प्रतिहार\nNagabhatta II Pratihara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174949", "question": "निम्नलिखित ऐतिहासिक व्यक्तियों के नाम कालक्रमानुसार संयोजित कर नीचे दिए गए कूट से सही उत्तर चुनिए\nनागभट्ट द्वितीय\nमहिपाल\nमहेंद्र पाल\nवत्सराज\nकूट\nArrange the name of the following historical personalities in correct chronological order and select the correct answer from the code given below\nNagabhatta II\nMahipala\nMahendrapala\nVatsaraja\nCode", "option_1": "2, 3, 1, 4", "option_2": "4, 1, 3, 2", "option_3": "1, 2, 3, 4", "option_4": "3, 1, 4, 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174950", "question": "महानतम प्रतिहार राजा था\nThe great Pratihara King was", "option_1": "धर्मपाल\nDharampala", "option_2": "हर्ष\nHarsha", "option_3": "मिहिरभोज\nMihir Bhoj", "option_4": "महेन्द्रपाल\nMahendrapala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174951", "question": "महान जैन विद्वान हेमचंद्र किसकी सभा को अलंकृत करते थे\nThe great Jain Scholar Hemchandra adorned the court of", "option_1": "अमोघवर्ष\nAmoghavarsha", "option_2": "कुमारपाल\nKumara Pala", "option_3": "जयसिंह सिद्धराज\nJaysimha Siddharaja", "option_4": "विद्याधर\nVidhyadhara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174952", "question": "निम्नलिखित में से किसे एक नया संवत चलाने का एक यश प्राप्त है\nWho among the following is credited with initiating a new Samvat", "option_1": "धर्मपाल\nDharmpala", "option_2": "देवपाल\nDevapala", "option_3": "विजयसेन\nVijayasena", "option_4": "लक्ष्मणसेन\nLakshman Sen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174953", "question": "लक्ष्मण संवत का प्रारंभ निम्नलिखित किस वंश द्वारा किया गया था\nThe Lakshman Era started by which of the following dynasty?", "option_1": "प्रतिहारो द्वारा\nPratiharas", "option_2": "पालों द्वारा\nPals", "option_3": "चौहानों द्वारा\nChauhans", "option_4": "सेनों द्वारा\nSen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174954", "question": "निम्नलिखित में से कौन से मध्यकालीन भारत के प्रसिद्ध विधिवेत्ता थे\nविज्ञानेश्वर\nहिमाद्री\nराजशेखर\nजीमूतवाहन\nनीचे दिए हुए कुटों में से सही उत्तर का चयन कीजिए\nWho among the following were jurists of medieval India?\nVigyanesara\nHemadri\nRajashekhara\nJimutavahana\nCode", "option_1": "1, 2, 3", "option_2": "2, 3, 4", "option_3": "1, 2, 4", "option_4": "1, 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174955", "question": "गुर्जर प्रतिहार वंश की स्थापना की थी\nThe Gurjar–Pratiharas dynasty was founded by", "option_1": "नागभट्ट प्रथम\nNagabhatta-I", "option_2": "वत्सराज\nVatsraj", "option_3": "हर्षवर्धन\nHarshvardhan", "option_4": "मिहिरभोज\nMihir Bhoj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174956", "question": "निम्नलिखित में से कौन त्रिकोणात्मक संघर्ष का हिस्सा नहीं था", "option_1": "प्रतिहार", "option_2": "पाल", "option_3": "राष्ट्रकूट", "option_4": "चोल", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174957", "question": "राजवंश जो कन्नौज पर आधिपत्य स्थापित करने में त्रिकोणीय संघर्ष में उलझे हुए थे वह थे\nचोल\nपाल\nगुर्जर\nराष्ट्रकूट\nनीचे दिए गए कूट का प्रयोग करते हुए सही उत्तर का चयन कीजिए", "option_1": "1, 2, 3", "option_2": "1, 2, 4", "option_3": "2, 3, 4", "option_4": "1, 3, 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174958", "question": "महोदया किसका पुराना नाम है\nMahodaya is an old name of", "option_1": "इलाहाबाद\nAllahabad", "option_2": "खजुराहो\nKhajuraho", "option_3": "कन्नौज\nKannauj", "option_4": "पटना\nPatna", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174959", "question": "निम्नलिखित में से किसे ‘नगर महोदय श्री’ के नाम से जाना जाता था\nWhich of the following was Known as “Nagar Mahoday Shri\"?", "option_1": "महोबा\nMahoba", "option_2": "काम्पिल्य\nKampilya", "option_3": "मथुरा\nMathura", "option_4": "कन्नौज\nKannauj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174960", "question": "निम्नलिखित में से किसने खंभात में तोड़ी गई मस्जिद के पुनर्निर्माण के लिए आर्थिक सहायता प्रदान की थी\nWho among the following granted financial aid for the restoration of a demolished mosque in Khambhat?", "option_1": "चामुंडराय\nChamundaraya.", "option_2": "जयसिंह सिद्धराज\nJayasimha Siddharaja", "option_3": "कुमारपाल\nKumarapala", "option_4": "महिपाल देव\nMahipaladeva", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174961", "question": "निम्नलिखित में से किसने काल्पनिक वैज्ञानिक उपकरणों पर पुस्तक लिखी है\nWho amongst the following wrote a book on artificial scientific equipments?", "option_1": "भोज\nBhoj", "option_2": "गोविंदराज\nGovindraj", "option_3": "चंद्रवर्मन\nChandraverman", "option_4": "महिपाल\nMahipala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174962", "question": "भोजशाला मंदिर की अधिष्ठात्री देवी हैं\nThe presiding deity of Bhojshala Temple is", "option_1": "भगवती दुर्गा\nGoddess Durga", "option_2": "भगवती पार्वती\nGoddess Parvati", "option_3": "भगवती लक्ष्मी\nGoddess Lakshmi", "option_4": "भगवती सरस्वती\nGoddess Saraswati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174963", "question": "गौड़वहो के रचयिता थे\nThe author of Gaudavaho was", "option_1": "हरिषेण\nHarishena", "option_2": "आर्यभट्ट\nAryabhatta", "option_3": "वाक्पति\nVakpati", "option_4": "बाणभट्ट\nBanabhatta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174964", "question": "पैगंबर हजरत मोहम्मद का जन्म हुआ था\nHazrat Muhammad, the prophet was born in the year?", "option_1": "570 ई पूर्व\n570 AD.", "option_2": "622 ई पूर्व\n622 AD", "option_3": "642 ई पूर्व\n642 AD", "option_4": "670 ई पूर्व\n670 AD", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174965", "question": "मोहम्मद बिन कासिम द्वारा सिंध की विजय कब हुई\nWhen Muhammad Bin-Qasim conquered Sindh", "option_1": "713 ई.\n713 AD", "option_2": "716 ई\n716 AD", "option_3": "712 ई\n712 AD", "option_4": "719 ई\n719 AD", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174966", "question": "भारत में प्रथम मुस्लिम आक्रमणकारी था\nFirst Muslim invader in India was", "option_1": "कुतुबुद्दीन ऐबक\nQutbuddin Aybak", "option_2": "महमूद गजनी\nMuhammad Ghazni", "option_3": "मोहम्मद बिन कासिम\nMuhammad –Bin-Quasim", "option_4": "मोहम्मद गोरी\nMuhammad Ghori", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174967", "question": "भारत पर सर्वप्रथम मुस्लिम आक्रमणकारी थे\nThe first Muslim invaders of India were", "option_1": "गजनी के\nThe Ghaznavids", "option_2": "गोर के\nThe Ghurids", "option_3": "अरब के\nThe Arabs", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174968", "question": "मोहम्मद बिन कासिम था\nMuhammad- Bin-Quasim was a", "option_1": "तुर्क\nTurk", "option_2": "मंगोल\nMongol", "option_3": "अरब\nArab", "option_4": "तुर्क अफगान\nTurk Afghan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174969", "question": "इनमें से कौन गजनी राजवंश का संस्थापक था\nWho among the following was founder of Ghaznavi dynasty?", "option_1": "अल्पतगीन\nAlaptigin", "option_2": "महमूद\nMahmud", "option_3": "सेबुक्तिगीन\nSebuktigin", "option_4": "इस्माइल\nIsmail", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174970", "question": "निम्न में से कौन चंदेल शासक महमूद गजनवी से पराजित नहीं हुआ था\nWhich of the following Chandela King was not defeated by Mahmud Ghaznavi?", "option_1": "धंग\nDhanga", "option_2": "विद्याधर\nVidhyadhar", "option_3": "जयशक्ति\nJaishakti", "option_4": "डंग\nDanga", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174971", "question": "कथन (A): महमूद गजनवी ने भारत पर 17 बार आक्रमण किया!\nकारण (R): वह भारत में स्थाई मुस्लिम शासन की स्थापना करना चाहता था\nनीचे दिए गए कूट से सही उत्तर चुनिए\nकूट\nAssertion (A): Mohd Ghazni invaded India seventeen times.\nReason(R): He wanted to establish permanent muslim empire in India.\nSelect the correct answer from the given code\nCode", "option_1": "A तथा R दोनों सही हैं तथा R, A की सही व्याख्या है।\nBoth A and R are true and R is the correct explanation of A.", "option_2": "A तथा R दोनों सही हैं तथा R, A की सही व्याख्या नहीं है।\nBoth A and R are true and R is not the correct explanation of A.", "option_3": "A सही है परन्तु R गलत है।\nA is true but R is false.", "option_4": "A गलत है परन्तु R सही है।\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174972", "question": "महमूद गजनवी का दरबारी इतिहासकार कौन था\nWho was the court historian of Mahmud of Ghazni?", "option_1": "हसन निजामी\nHassan Nizami", "option_2": "उत्बी\nUtbi", "option_3": "मिन्हाज-उस-सिराज\nMinhaj-us-Siraj", "option_4": "चंदबरदाई\nChand Bardai", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174973", "question": "अलबरूनी भारत में आया था\nAl –Biruni came to India in", "option_1": "9 वीं शताब्दी में\n9th century A.D.", "option_2": "10 वीं शताब्दी में\n10th century A.D.", "option_3": "11 वीं शताब्दी में\n11th century A.D.", "option_4": "12 वीं शताब्दी में\n12th century A.D.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174974", "question": "निम्नलिखित कथनों में से कौन अलबरूनी के संबंध में सही नहीं है\nWhich one of the following statements about Alberuni is not correct?", "option_1": "वह एक धर्मनिरपेक्ष लेखक था\nHe was a secular Author.", "option_2": "उसका ग्रंथ उस समय के जीवंत भारत से प्रभावित था\nHis writing was influenced by India", "option_3": "वह संस्कृत का विद्वान था\nHe was a Sanskrit Scholar", "option_4": "वह त्रिकोणमिति का विशेषज्ञ था\nHe was an expert of trigonometry", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174975", "question": "पुराणों का अध्ययन करने वाला प्रथम मुसलमान था\nThe first Muslim who studied Puranas was", "option_1": "अबुल फजल\nAbdul Fazal", "option_2": "अब्दुल कादिर बदायूनी\nAbdul Qadir Badayuni", "option_3": "अलबरूनी\nAl-Biruni", "option_4": "दारा शिकोह\nDara Shikoh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174976", "question": "किसने एक तरफ संस्कृत मुद्रा लेखक के साथ चांदी के सिक्के निर्गत किए\nWho among the following issued silver coins with Sanskrit legend on one side", "option_1": "मोहम्मद बिन कासिम\nMuhammad bin Qasim", "option_2": "महमूद गजनवी\nMahmud of Ghazni", "option_3": "शेरशाह\nSher Shah", "option_4": "अकबर\nAkbar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174977", "question": "निम्नलिखित में से मध्य एशिया के किस शासक ने 1192 में उत्तर भारत को जीता\nWhich one of the following rulers from central Asia conquered North India in 1192.", "option_1": "जलालुद्दीन मँगबरनी\nJalaluddin Mingburni", "option_2": "गजनी का महमूद\nMahmud of Ghazni", "option_3": "शिहाबुद्दीन मोहम्मद गोरी\nShihabuddin Muhammad ghori", "option_4": "चंगेज खान\nGenghis Khan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174978", "question": "मोहम्मद गोरी को सबसे पहले किसने पराजित किया\nWho defeated Muhammad Ghori for the first time?", "option_1": "भीम II\nBhima II", "option_2": "पृथ्वीराज चौहान\nPrithviraj Chauhan", "option_3": "जयचंद\nJai Chand", "option_4": "पृथ्वीराज II\nPrithviraj II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174979", "question": "मोहम्मद गोरी ने जयचंद को किस युद्ध में पराजित किया था\nIn which battle Muhammad Ghori defeated Jaichand", "option_1": "तराइन का युद्ध 1191 ईस्वी\nBattle of Tarain (1191 A.D.)", "option_2": "तराइन का युद्ध 1192 ईस्वी\nBattle of Tarain (1192 A.D.)\nBattle of Tarain (1192 A.D.)", "option_3": "चंदावर का युद्ध 1194 ईस्वी\nBattle of Chandawar (1194 A.D.)", "option_4": "कन्नौज का युद्ध 1194 ईस्वी\nBattle of Kannauj (1194 A.D.)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174980", "question": "निम्नलिखित में से कौन राजा मोहम्मद गौरी द्वारा चंदावर के युद्ध में पराजित किया गया था\nWhich one of the following kings was defeated by Muhammad Ghori in the battle of Chandawar?", "option_1": "पृथ्वीराज चौहान\nPrithviraj Chauhan", "option_2": "जयचंद\nJai Chand", "option_3": "कुमारपाल\nKumarpala", "option_4": "भीम II\nBhima II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174981", "question": "युद्ध जिससे भारत में मुस्लिम शक्ति की स्थापना हुई\nBattle of laid of foundation of Muslim domination in India was", "option_1": "तराइन का प्रथम युद्ध\nFirst Battle of Tarain", "option_2": "तराइन का द्वितीय युद्ध\nSecond Battle of Tarain", "option_3": "पानीपत का प्रथम युद्ध\nFirst Battle of Panipat", "option_4": "पानीपत का द्वितीय युद्ध\nSecond Battle of Panipat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174982", "question": "निम्नलिखित नामों को कालक्रमानुसार में व्यवस्थित करें व नीचे दिए गए कूट से सही उत्तर प्राप्त करें\nचंगेज खान\nमहमूद गजनवी\nमोहम्मद गोरी\nतैमूर\nकूट\nArrange the following name chronologically and select correct answer from the code given below\nGenghis Khan\nMahmud Ghaznavi\nMuhammad Ghori\nTaimur\nCode", "option_1": "1, 2, 3, 4", "option_2": "2, 3, 1, 4", "option_3": "3, 4, 1, 2", "option_4": "4, 1, 2, 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174983", "question": "मोहम्मद गोरी के किस दास ने बंगाल एवं बिहार पर विजय प्राप्त की\nWhich slave of Muhammad Ghori conquered Bengal and Bihar", "option_1": "कुतुबुद्दीन ऐबक\nQutbudin Aybak", "option_2": "इल्तुतमिश\nIltutmis", "option_3": "बख्तियार खिलजी\nBakhityar Khalji", "option_4": "यल्दौज\nYaldau", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174984", "question": "गुलाम वंश का संस्थापक कौन था?\nWho was the founder of Slave Dynasty?", "option_1": "इल्तुतमिश\nIltutmish", "option_2": "अलाउद्दीन खिलजी\nAlauddin Khalj", "option_3": "बलबन\nBalban", "option_4": "कुतुबुद्दीन ऐबक\nQutbuddin Aibak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174985", "question": "गुलाम वंश का प्रथम शासक कौन था\nWho was the first ruler of the Slave Dynasty?", "option_1": "इल्तुतमिश\nIltutmis", "option_2": "कुतुबुद्दीन ऐबक\nQutbuddin Aibak", "option_3": "रजिया\nRazia", "option_4": "बलबन\nBalban", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174986", "question": "निम्नलिखित में से किसने प्रसिद्ध कुतुब मीनार के निर्माण में योगदान नहीं दिया\nWho among the following did not contribute to building the famous ‘Qutb –Minar?", "option_1": "कुतुबुद्दीन ऐबक\nQutbuddin Aibak", "option_2": "इल्तुतमिश\nIltutmish", "option_3": "गयासुद्दीन तुगलक\nGhiyasuddin Tughluq", "option_4": "फिरोजशाह तुगलक\nFiruz Shah Tughluq", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174987", "question": "कुतुबुद्दीन ऐबक की राजधानी थी\nThe capital of Qutbuddin Aibak was", "option_1": "लाहौर\nLahore", "option_2": "दिल्ली\nDelhi", "option_3": "अजमेर\nAjmer", "option_4": "लखनौती\nLakhnauti", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174988", "question": "निम्नलिखित में से किसने दिल्ली की सल्तनत को राजधानी के रूप में स्थापित किया था\nWho among the following established Delhi as the Capital of sultanate?", "option_1": "कुतुबुद्दीन ऐबक\nQutbuddin Aybak", "option_2": "इल्तुतमिश\nIltutmish", "option_3": "रजिया\nRazia", "option_4": "मुइज्जुद्दीन गौरी\nMuizzuddin Ghori", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174989", "question": "दिल्ली का प्रथम सुल्तान कौन था जिसने नियमित सिक्के जारी किए तथा दिल्ली को अपने साम्राज्य की राजधानी घोषित किया\nWho among the first Sultan of Delhi who introduced regular coins and declared Delhi the capital of his empire?", "option_1": "नसीरुद्दीन महमूद\nNasiruddin Mahmud", "option_2": "इल्तुतमिश\nIltutmish", "option_3": "आरामशाह\nAram Shah", "option_4": "बलबन\nBalban", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174990", "question": "निम्नलिखित में से कौन सी इल्तुतमिश के राज्य काल में सल्तनत की राजधानी थी?\nWhich one of the following was the capital of the Sultanate during the reign of Iltutmish?", "option_1": "आगरा\nAgra", "option_2": "लाहौर\nLahore", "option_3": "बदायूं\nBadaun", "option_4": "दिल्ली\nDelhi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174991", "question": "सल्तनत के निम्नलिखित सुल्तानों में से किसने सर्वप्रथम अपनी राजधानी दिल्ली स्थानांतरित की थी\nWho amongst the following Sultans of the Sultanate was the first to shift his capital to Delhi?", "option_1": "आराम शाह\nAram Shah", "option_2": "बलबन\nBalban", "option_3": "इल्तुतमिश\nIltutmish", "option_4": "कुतुबुद्दीन ऐबक\nQutbuddin Aybak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174992", "question": "दिल्ली का प्रथम मुस्लिम शासक कौन था\nWho was the first Muslim ruler of Delhi?", "option_1": "कुतुबुद्दीन ऐबक\nQutbuddin Aibak", "option_2": "इल्तुतमिश\nIltutmish", "option_3": "रजिया\nRazia", "option_4": "बलबन\nBalban", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174993", "question": "गुलामो का गुलाम किसे कहा गया था\nWho was called ‘a slave of a slave’?", "option_1": "मोहम्मद गोरी\nMohd Ghori", "option_2": "कुतुबुद्दीन ऐबक\nQutbuddin Aybak", "option_3": "बलबन\nBalban", "option_4": "इल्तुतमिश\nIltutmish", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174994", "question": "निम्नलिखित में से कौन मध्यकालीन भारत की प्रथम महिला शासिका थी\nWho of the following was the first women ruler of medieval India?", "option_1": "रजिया सुल्तान\nRazia Sultan", "option_2": "चांद बीबी\nChand Bibi", "option_3": "दुर्गावती\nDurgavati", "option_4": "नूरजहां\nNoorjahan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174995", "question": "मंगोल आक्रमणकारी चंगेज खान भारत की उत्तर पश्चिम सीमा पर निम्न में से किसके काल में आया था?\nDuring whose reign Mongol invader Genghis Khan came through the North–West Frontier of India?", "option_1": "अलाउद्दीन खिलजी\nAlauddin Khalji", "option_2": "इल्तुतमिश\nIltutmish", "option_3": "बलबन\nBalban", "option_4": "ऐबक\nAybak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174996", "question": "दिल्ली का कौन सुल्तान मंगोल नेता चंगेज खान का समकालीन था\nWhich sultan of Delhi was a contemporary of the Mongol leader Genghis Khan?", "option_1": "इल्तुतमिश\nIltutmish", "option_2": "रजिया\nRazia", "option_3": "बलबन\nBalban", "option_4": "अलाउद्दीन खिलजी\nAlauddin Khalji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174997", "question": "किसके शासनकाल में मंगोल प्रथम बार सिंधु के तट पर देखे गए?\nIn whose region Mongols were seen on the bank of river for the first time?", "option_1": "बलबन\nBalban", "option_2": "इल्तुतमिश\nIltutmish", "option_3": "कुतुबुद्दीन ऐबक\nQutbuddin Aybak", "option_4": "रजिया\nRazia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174998", "question": "चंगेज खान का मूल नाम था\nThe original name of Changez Khan was", "option_1": "खासुल खान\nKhasul Khan", "option_2": "एषुगई\nYesugai", "option_3": "तेमुचिन\nTemuchin", "option_4": "ओगदी\nOgadi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "174999", "question": "रजिया बेगम को सत्ताच्युत करने में किसका हाथ था?\nWho was behind the dethroning of Razia Begum?", "option_1": "अफगानों का\nAfghans", "option_2": "मंगोलो का\nMongols", "option_3": "तुर्को का\nTurks", "option_4": "अरबों का\nArabs", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175000", "question": "दिल्ली के किस सुल्तान के विषय में कहा गया है कि उसने रक्त और लौह की नीति अपनाई थी?\nWhich Sultan of Delhi is said to have followed the policy of “blood and iron”?", "option_1": "इल्तुतमिश\nIltutmish", "option_2": "बलबन\nBalban", "option_3": "जलालुद्दीन फिरोज खिलजी\nJalaluddin Firuz Khalji", "option_4": "फिरोजशाह तुगलक\nFiruz shah tughluq", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175001", "question": "नीचे दो वक्तव्य दिए गए हैं एक को कथन A और दूसरे को कारण R कहा गया है\nकथन (A): बलबन ने अपने शासन को शक्तिशाली बनाया और सारी सत्ता अपने हाथ में केंद्रित कर ली।\nकारण (R): वह उत्तर-पश्चिम सीमा को मंगोल आक्रमण से सुरक्षित करना चाहता था।\nGiven below are two statements, one labelled as Assertion (A) and Reason (R)\nAssertion(A): Balban made his government firm stable and centralized all authority in his hands.\nReason (R): He wanted to protect North West frontier against Mongol invasions.\nCode", "option_1": "A और R दोनों सही हैं और A की समुचित व्याख्या R है\nBoth A and R are True and R is correct explanation of A", "option_2": "A और R दोनों सही हैं और A की समुचित व्याख्या R नहीं है\nBoth A and R are True And R is not correct explanation of A", "option_3": "A सही है किन्तु R गलत है\nA is true but R is false.", "option_4": "A गलत है किन्तु R सही है\nA is false but R is True.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175002", "question": "निम्नलिखित सुल्तानों में से किसने गढ़मुक्तेश्वर की मस्जिद की दीवारों पर अपने शिलालेख में स्वयं को खलीफा का सहायक कहा है?\nWhich of the following Sultans has called himself the Helper of a Caliph in his inscription on the wall of the Mosque at Garhmukteshwar?", "option_1": "बलबन\nBalban", "option_2": "कैकूबाद\nKaiqubad", "option_3": "जलालुद्दीन खिलजी\nJalaludin Khalji", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175003", "question": "दिल्ली के किस सुल्तान ने ‘सिकंदर सानी’ की मनोपाधि धारण की थी\nWhich sultan of Delhi assumed the title of ‘Alexander the Great’", "option_1": "बलबन\nBalban", "option_2": "अलाउद्दीन खिलजी\nAlauddin Khalj", "option_3": "मोहम्मद बिन तुगलक\nMuhammad –Bin- Tughluq", "option_4": "सिकंदर लोधी\nSikandar Lodi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175004", "question": "कथन (A): अलाउद्दीन के दक्षिणी अभियान धन प्राप्ति के अभियान थे।\nकारण (R): अलाउद्दीन दक्षिणी राज्यों को कब्जे में करना चाहता था।\nकूट\nAssertion (A) – Alauddin’s Deccan expeditions were financial ventures.\nReason (R) – He wanted to annex the deccan states.\nCode", "option_1": "A तथा R दोनों सही है तथा R, A की सही व्याख्या करता है\nBoth a and R are true and R is correct explanation of A", "option_2": "A तथा R दोनों सही है तथा R, A की सही व्याख्या नहीं करता है\nBoth a and R are true and R is not correct explanation of A", "option_3": "A सही है परन्तु R गलत है\nA is true but R is false", "option_4": "A गलत है परन्तु R सही है\nA is false but R is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}, {"id": "175005", "question": "निम्न कथन पर विचार कीजिए जो अलाउद्दीन खिलजी से संबंधित है\nउसने कृष्ट जमीनों की पैमाइश के बाद जमीन की मालगुजारी वसूल की\nउसने लगान व्यवस्था को अपनी पूरी सल्तनत में लागू किया\nउसने प्रांतों के गवर्नरो के अधिकार को समाप्त किया\nनिम्न कूटों में से सही उत्तर चुनिए\nConsider the following statement connected with Alauddin khalji\n1. He collected revenue by measuring the cultivated land.\n2. He enforced revenue measures in his entire empire.\n3. He abolished the power of provincial Governors.\nSelect the correct answer from the coding scheme given below", "option_1": "1 व 2\n1 and 2", "option_2": "2 व 3\n2 and 3", "option_3": "1 व 3\n1 and 3", "option_4": "1, 2, 3\n1,2 and 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.00", "negative_marks": "0.33", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>
