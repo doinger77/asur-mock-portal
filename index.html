@@ -638,7 +638,7 @@
         icon: "📐",
         mocks: []
       }
-       };
+    };
 
     let currentSubjectKey = null;
     let currentFilter = 'all';
@@ -1059,15 +1059,9 @@
           }
         };
 
-<<<<<<< HEAD
         folderSet.forEach(folderName => {
           loadFolder(folderName, `mocks/${folderName}`);
         });
-=======
-        loadFolder("hindi", "mocks/hindi");
-        loadFolder("maths", "mocks/maths");
-        loadFolder("roaro2027", "mocks/roaro2027");
->>>>>>> 8c665df8bbc69698e97eb29a1720e83e877a295b
 
         renderFolders();
         if (currentSubjectKey) renderMockList();
