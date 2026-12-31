@@ -1005,7 +1005,7 @@
       });
     });
 
-    // ===== PERMANENT AUTO-LOAD FROM GITHUB TREE API (NO 404!) =====
+    // ===== PERMANENT AUTO-LOAD FROM GITHUB TREE API (AUTO-DETECTS ALL FOLDERS!) =====
     const GH_USER = "doinger77";
     const GH_REPO = "asur-mock-portal";
 
@@ -1017,7 +1017,30 @@
         const treeData = await res.json();
         if (!Array.isArray(treeData.tree)) return;
 
+        // Auto-detect every folder inside mocks/ (e.g. hindi, maths, roaro2027, or any future folder)
+        const folderSet = new Set(["hindi", "maths"]);
+        treeData.tree.forEach(item => {
+          if (item.type === "blob" && item.path.startsWith("mocks/") && item.path.toLowerCase().endsWith(".html")) {
+            const parts = item.path.split("/");
+            if (parts.length >= 3) {
+              folderSet.add(parts[1]);
+            }
+          }
+        });
+
         const loadFolder = (subjectKey, folderPrefix) => {
+          if (!data[subjectKey]) {
+            const niceName = subjectKey
+              .replace(/([a-zA-Z]+)(\d+)/g, "$1 $2")
+              .replace(/[_-]+/g, " ")
+              .toUpperCase();
+            data[subjectKey] = {
+              name: niceName,
+              icon: "🏛️",
+              mocks: []
+            };
+          }
+
           const files = treeData.tree
             .filter(item =>
               item.type === "blob" &&
@@ -1036,8 +1059,9 @@
           }
         };
 
-        loadFolder("hindi", "mocks/hindi");
-        loadFolder("maths", "mocks/maths");
+        folderSet.forEach(folderName => {
+          loadFolder(folderName, `mocks/${folderName}`);
+        });
 
         renderFolders();
         if (currentSubjectKey) renderMockList();
