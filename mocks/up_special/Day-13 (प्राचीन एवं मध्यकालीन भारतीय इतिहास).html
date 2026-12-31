@@ -1,0 +1,1505 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "Day-13 (प्राचीन एवं मध्यकालीन भारतीय इतिहास)";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "4462", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "‘नर्तकी’ (डांसिंग गर्ल) की कांस्य प्रतिमा किस सिंधु घाटी स्थल से खोज़ी गई थी?", "option_1": "लोथल", "option_2": "हड़प्पा", "option_3": "मोहनजोदड़ो", "option_4": "कालीबंगा", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "नर्तकी (डांसिंग गर्ल) की कांस्य प्रतिमा मोहन जोदडों सिंधु घाटी स्थल से खोजी गई थी। हड़प्पा से एक पुरूष नर्तक की पाषाण मूर्ति प्राप्त हुई है, जो कला की दृष्टि से काफी उन्नत हैं। सिन्धु घाटी सभ्यता में मूर्तिकला की उत्कृष्ट स्थिति थी। इस काल की अनेक मूर्तियाँ प्राप्त हुई है। सिन्धु घाटी के कलाकार धातु पिघलाना और दो धातुओं के संयोग से मिश्रित धातु बनाना जानते थे।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4463", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "मानवता को भारत के सबसे बड़े उपहार दो महाकाव्य ‘रामायण’ और………… हैं।", "option_1": "बुद्धिचारित", "option_2": "महाभारत", "option_3": "पंचतंत्र", "option_4": "अर्थशास्त्र", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "रामायण और महाभारत दो महाकाव्य, जो मानवता को सबसे बड़े उपहार के रूप में प्रदान है। रामायण, आदिकवि महर्षि वाल्मीकि द्वारा 23,000 श्लोकों और 7 कांड में लिखा गया है। महाभारत के रचयिता वेदव्यास को माना जाता है। यह एक काव्य ग्रंथ है जो स्मृति के इतिहास वर्ग में आता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4464", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "भीतरी स्तंभ शिलालेख गुप्त साम्म्राज्य के शासनकाल के समय की हैं जो शासक……….. से संबंधित हैं।", "option_1": "समुद्रगुप्त", "option_2": "स्कंदगुप्त", "option_3": "चंद्रगुप्त", "option_4": "कुमारगुप्त", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "भीतरी स्तम्भ लेख गुप्त साम्राज्य के शासनकाल के समय का है, जो शासक स्कन्दगुप्त से संबंधित है। इस स्तम्भ का निर्माण स्कन्दगुप्त ने कराया था, स्तम्भ के शीर्ष पर भगवान विष्णु की मूर्ति थी। इस पर संस्कृत में एक विस्तृत अभिलेख अंकित है। अभिलेख में स्कन्द गुप्त की वंशावली और पुष्यमित्र तथा हृणों से हुए युद्ध का विवरण मिलता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4465", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "कालिदास के मालविकाग्निमित्रम का नायक अग्निमित्र,………. का पुत्र था।", "option_1": "पुष्पमित्र", "option_2": "कनिष्क", "option_3": "बिंदुसार", "option_4": "अशोक", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "कवि कालिदास द्वारा रचित मालविकाग्निमित्रम् की रचना के नायक विदिशा के राज्यपाल पुष्यमित्र शुंग के पुत्र अग्निमित्र थे तथा इस रचना की नायिका मालवदेश की राजकुमारी मालविका है। यह श्रृंगार रस प्रधान 5 अंकों का नाटक है। यह कालिदास की प्रथम नाट्य कृति है, वस्तुतः यह नाटक राजमहलों में चलने वाले प्रणय षड्यंत्रों का उन्मूलक है तथा इसमें नाट्य क्रिया का समग्र सूत्र विदूषक के हाथों में समर्पित है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4466", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किस व्यक्ति को हिन्दू दर्शन की सांख्य पद्धति के संस्थापक के रूप में जाना जाता है?", "option_1": "गौतम", "option_2": "बद्रयान", "option_3": "पतंजलि", "option_4": "कपिल ऋषि", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "कपिल ऋषि को हिन्दू दर्शन की सांख्य पद्धति के संस्थापक के रूप में जाना जाता है। यह अद्वैत वेदान्त के विपरीत मान्यता रखने वाला दर्शन है। जिसका शाब्दिक अर्थ है संख्या संबंधी या विश्लेषण। इन्होंने सर्वप्रथम विकासवाद का प्रतिपादन किया और संसार को एक क्रम के रूप में देखा। गीता में इनको श्रेष्ठ मुनि कहा गया है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4467", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "हड़प्पा सभ्यता में ‘गढ़ी’ जगह किस के लिए जानी जाती थी?", "option_1": "वहाँ उच्च वर्ग के लोग बसते थे।", "option_2": "वहाँ पुस्तक रखी जाती थी।", "option_3": "वहाँ पूरे शहर के लिए भोजन तैयार किया जाता था।", "option_4": "वहाँ निचले वर्ग के लोग बसते थे।", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "सिन्धु सभ्यता की बसावट ज्यादातर दो भागों में बंटी थी पहला दुर्ग या गढ़ी क्षेत्र जहाँ उच्च वर्ग रहता था तथा दूसरा नगर क्षेत्र जहां सामान्य वर्ग निवास करता था, नगर क्षेत्र सामान्यतः दुर्गीकृत नहीं होते थे।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4468", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "वैदिक काल में निम्नलिखित में से किस अनाज के लिये ‘व्रीहि’ शब्द का प्रयोग किया जाता था?", "option_1": "गेहूँ", "option_2": "मक्का", "option_3": "जौ", "option_4": "चावल", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "वैदिक काल में व्रीहि धान के लिए प्रयोग किया जाता था। यव (जौ), माण (उड़द), मुद्ग (मूंग), गोधूम (गेहूँ) आदि अनाजों का वर्णन यजुर्वेद में मिलता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4469", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सा स्थान बुद्ध वंश के शासकों द्वारा शासित था?", "option_1": "कपिलवस्तु", "option_2": "अंग", "option_3": "मगध", "option_4": "गांधार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "बौद्ध धर्म के प्रवर्तक गौतम बुद्ध का जन्म 563 ई०पू० में कपिलवस्तु के लुम्बिनी नामक स्थान पर हुआ था। इनके पिता शुद्धोधन शाक्य गण के मुखिया थे। इनकी माता महामाया कोलिय वंशीय थी। इनका लालन-पालन विमाता प्रजापति गौतमी ने किया था। इनके बचपन का नाम सिद्धार्थ था। सिद्धार्थ का विवाह 16 वर्ष की अवस्था में शाक्य वंश की कन्या यशोधरा से हुआ। इनके पुत्र का नाम राहुल था। कालान्तर में राहुल तथा यशोधरा दोनों बौद्ध भिक्षु बन गये।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4470", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "‘सोम’, ऋग्वैदिक युग के नर देवता,……….के देवता थे।", "option_1": "पौधों", "option_2": "आँधी-तूफान", "option_3": "ज्वालामुखी", "option_4": "युद्ध", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "ऋग्वैदिक लोग प्राकृतिक शक्तियों का मानवीकरण कर उसकी पूजा करते थे। प्रारम्भ में आर्यों के प्रमुख देवता वरूण थे लेकिन ऋग्वेद के रचनाकाल तक इन्द्र सर्वप्रथम देवता हो गये। ऋग्वेद में 33 देवताओं का उल्लेख है। इस काल में इन्द्र को युद्ध का देवता तथा वर्षा का देवता माना जाता था। सोम को वनस्पति देवता, उषा को प्रगति एवं उत्थान देवता, अश्विनी को विपत्ति हरण देवता, पूषन को पशु देवता, मारूत को आँधी-तूफान का देवता विष्णु को विश्व के संरक्षण और पालनकर्ता का देवता तथा द्यौ को आकाश का देवता (सबसे प्राचीन), रूद्र को संहारक देवता के रूप में माना जाता था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4471", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "अन्हिलवाड़ किस राजवंश की राजधानी थी?", "option_1": "राष्ट्रकूट", "option_2": "मित्राका राजवंश", "option_3": "पाल राजवंश", "option_4": "सोलंकी राजवंश", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "अन्हिलवाड़ सोलंकी राजवंश की राजधानी थी।\nराजवंश राजधानी\n1. राष्ट्रकूट - मान्यखेत\n2. मित्राका - वल्लभी\n3. पाल - मुंगेर\n4. सोलंकी - अन्हिलवाड़ा", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4472", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "कान्यकुब्ज किस भारतीय शहर का प्राचीन नाम है?", "option_1": "कुम्भोज", "option_2": "कन्याकुमारी", "option_3": "कन्नौज", "option_4": "कांचीपुरम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "कान्यकुब्ज, गंगा नदी के किनारे स्थित कन्नौज का प्राचीन नाम है। कान्यकुब्ज का प्राचीन नाम “महोदय” था। वर्तमान में कन्नौज के रूप में विकसित यह शहर गुलाब जल, इत्र, तम्बाकू, और अपनी सुगन्धित वस्तुओं के व्यापार के लिये प्रसिद्ध है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4473", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "निम्न में से किस वास्तुकार ने राजा बिम्बिसार के महल | को बनाया?", "option_1": "उदयन", "option_2": "कालशोक", "option_3": "शुद्धोधन", "option_4": "महागोविंद", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "वास्तुकार महागोविन्द ने राजा बिम्बिसार के महल को बनाया था। बिम्बिसार को मगध साम्राज्य का वास्तविक संस्थापक माना जाता है। उहोंने गिरिव्रज (राजगृह) को अपनी राजधानी बनाया था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4474", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "प्राचीन समुद्री बंदरगाह ‘मुजिरिस’ किस भारतीय राज्य में स्थित था?", "option_1": "केरल", "option_2": "गुजरात", "option_3": "कर्नाटक", "option_4": "तमिलनाडु", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "‘मुजिरिस’ केरल राज्य के मालाबार तट पर स्थित एक प्राचीन समुद्री बंदरगाह है। प्राचीन समय में यह दक्षिण भारत तथा मिस्त्र, यूनान, रोम के मध्य मसाले के व्यापार के लिए प्रसिद्ध था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4475", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "एक पौराणिक कथा के अनुसार, किस देवता ने दशाश्वमेध घाट पर किये जाने वाले दशाश्वमेध यज्ञ के दौरान दस घोड़ों की बलि दी थी?", "option_1": "भगवान विष्णु", "option_2": "भगवान ब्रह्मा", "option_3": "भगवान शिव", "option_4": "देवी काली", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "दशाश्वमेध घाट वाराणसी (काशी) में गंगा तट पर 4 किमी में बसे 84 घाटों में से एक है। दशाश्वमेध का शाब्दिक अर्थ होता है, ‘दस घोड़ों का बलिदान’। पौराणिक कथा के अनुसार भगवान ब्रह्मा ने इस घाट पर दशाश्वमेध यज्ञ किया था, जिसमें दस घोड़ों की बलि दी थी। ऐसी मान्यता है कि इस घाट पर डुबकी लगाने से दस अश्वमेध यज्ञ के बराबर पुण्य की प्राप्ति होती है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4476", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "मौर्य राजवंश की स्थापना मगध में हुई थी जो वर्तमान में......... के नाम से जाना जाता है", "option_1": "पश्चिम बंगाल", "option_2": "पंजाब", "option_3": "बिहार", "option_4": "आंध्र प्रदेश", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "मौर्य राजवंश की स्थापना मगध में हुई थी, जिसका संस्थापक चन्द्रगुप्त मौर्य था। चन्द्रगुप्त मौर्य का जन्म 345 ईसा पूर्व में हुआ था। चन्द्रगुप्त मगध की राजगद्दी पर 322 ईसा पूर्व में बैठा। वर्तमान बिहार राज्य के पटना तथा गया जिले मगध महाजनपद के हिस्से थे।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4477", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "हिन्दू पौराणिक कथाओं के अनुसार, महाकाव्य रामायण में भगवान श्री राम अयोध्या के शासक थे, जो....... की राजधानी थी", "option_1": "हस्तिनापुर", "option_2": "कुरु", "option_3": "कलिंग", "option_4": "कोशल", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "हिन्दू पौराणिक कथाओं के अनुसार भगवान राम अयोध्या के शासक थे। पहले अयोध्या कोशल जनपद की राजधानी थी। वर्तमान में प्राचीन मंदिरों में सीता रसोई तथा हनुमानगढ़ी मुख्य है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4478", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "चंद्रगुप्त के पुत्र का नाम बताएं, जिन्होंने 298-272 ईसा पूर्व के बीच शासन किया था और संपूर्ण भारत में साम्राज्य को बढ़ाया था", "option_1": "हर्षवर्धन", "option_2": "अनिरुद्ध", "option_3": "बिंदुसार", "option_4": "वासुदेव", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "बिन्दुसार मौर्य वंश के राजा थे जो चन्द्रगुप्त मौर्य के पुत्र थे। बिन्दुसार को अमित्रघात, सिंहसेन भी कहा जाता है। बिन्दुसार मौर्य शासक अशोक के पिता थे। बिन्दुसार की मृत्यु 272 ईसा पूर्व (कुछ तथ्य 268 ई.पू. की तरफ इशारा करते हैं) में हुयी थी। बिन्दुसार को ‘पिता का पुत्र और पुत्र का पिता’ नाम से से भी जाना जाता है क्योंकि यह प्रसिद्ध व पराक्रमी शासक चन्द्रगुप्त मौर्य के पुत्र एवं महान राजा अशोक के पिता थे।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4479", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "वैदिक सभ्यता………नदी के तट पर विकसित हुई", "option_1": "गोदावरी", "option_2": "कावेरी", "option_3": "कृष्णा", "option_4": "सरस्वती", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "वैदिक सभ्यता सरस्वती नदी के किनारे विकसित हुई। वैदिक सभ्यता के दौरान ही वेदों की रचना हुयी। भारतीय विद्वान तो इस सभ्यता को अनादि परम्परा द्वारा आया मानते हैं। अधिकतर विद्वान वैदिक सभ्यता का काल 1500 BC-500BC के मध्य मानते हैं। इस काल में हिन्दू धर्म की नीव पड़ी थी। वेदांग सूत्रों की रचना, ब्राह्मण ग्रन्थ और उपनिषद, इन वैदिक ग्रन्थों को व्यवस्थित करने का काम इसी काल में हुआ", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4480", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "भारत में पहले कवि के रूप में किसे श्रद्धेय माना जाता है?", "option_1": "वेद व्यास", "option_2": "टोलकपियर", "option_3": "कल्कि", "option_4": "वाल्मीकि", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "महर्षि वाल्मीकि को संस्कृत भाषा के आदि कवि तथा भारत के पहले कवि के रूप में माना जाता है। इन्होंने हिन्दुओं के आदि काव्य ‘रामायण’ की रचना की है जबकि तोलकप्पियर द्वितीय संगम काल के कवि थे तथा तमिल भाषा के प्राचीनतम व्याकरण ‘तोल्काप्पियम्’ की रचना की थी। वेद व्यास हिन्दुओं के प्रसिद्ध धार्मिक महाकाव्य ‘महाभारत’ के रचयिता थे।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4481", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "गच्छा नामक संगठन निम्नलिखित में से किस धर्म से संबंधित है?", "option_1": "हिंदू w", "option_2": "जैन धर्म", "option_3": "बौद्ध धर्म", "option_4": "सिख धर्म", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "गच्छा नामक संगठन जैन धर्म से सम्बन्धित है। गाछा, जिसे वैकल्पिक रूप से गच्छ कहा जाता है, जैन धर्म के मूर्तिपूजक श्वेताम्बर सम्प्रदाय के अनुयायी थे। इस शब्द का प्रयोग दिगंबर संप्रदाय में भी किया जाता है। जैनों ग्रंथों में 84 गच्छों की संख्या का जिक्र मिलता है। गच्छा का शाब्दिक अर्थ है “जो एक साथ यात्रा करते हैं।“", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4482", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "तीसरी बौद्ध परिषद किस शहर में आयोजित की गई। थी?", "option_1": "यांगून", "option_2": "पाटलिपुत्र", "option_3": "वैशाली", "option_4": "राजगीर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "सम्राट अशोक के शासन में तृतीय बौद्ध परिषद का आयोजन 251 ई. पू. में पाटलिपुत्र शहर में हुआ था। जिसकी अध्यक्षता मोग्गलिपुत्त तिस्स ने की थी। प्रथम बौद्ध परिषद का आयोजन अजातशत्रु के शासन काल में 483 ई.पू. में राजगृह में हुआ जिसकी अध्यक्षता महाकश्यप ने की थी। कुल चार बौद्ध संगीतियाँ हुई थी तथा आखिरी संगीत का आयोजन कश्मीर के कुण्डलवन में कनिष्क के काल में हुई।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4483", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "मौर्य राजवंश के अंतिम शासक कौन थे", "option_1": "अशोक", "option_2": "बिंदुसार", "option_3": "बृहद्रथ", "option_4": "पुष्यमित्र", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "मौर्यवंश का अंतिम शासक बृहद्रथ था। इसकी हत्या इसके सेनापति पुष्यमित्र शुंग ने 185 ईसा पूर्व में की और मगध पर शुंग वंश की नीव डाली। मौर्य वंश के संस्थापक चन्द्रगुप्त मौर्य थे तथा इनके प्रधानमंत्री चाणक्य (कौटिल्य/विष्णुगुप्त) ने ‘अर्थशास्त्र’ की रचना की थी, जिसका संबंध राजनीति से है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4484", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "प्राचीन भारत में, जमदाग्नि ऋषि का आश्रम, जमानिया में था, जो कि वर्तमान उत्तर प्रदेश के..... जिला में स्थित है", "option_1": "लखनऊ", "option_2": "गाज़ीपुर", "option_3": "वाराणसी", "option_4": "सीतापुर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "प्राचीन भारत में जमदाग्नि ऋषि का आश्रम, जमानिया में था, जो कि वर्तमान उत्तर प्रदेश के गाजीपुर जिले में स्थित है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4485", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "पाल राजवंश के सर्वप्रथम राजा कौन थे", "option_1": "गोपाल", "option_2": "नंदलाल", "option_3": "धर्मपाल", "option_4": "देवपाल", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "पालवंश की स्थापना गोपाल ने की थी। इसकी राजधानी मुंगेर थी। इस वंश का सबसे महान शासक धर्मपाल था, जिसने विक्रमशिला विश्वविद्यालय की स्थापना की थी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4486", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "किसने मगध की राजधानी राजगृह से पाटलिपुत्र 32. स्थानांतरित की?", "option_1": "बिम्बिसार", "option_2": "अशोक", "option_3": "चाणक्य", "option_4": "अजातशत्रु", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "अजातशत्रु ने गंगा एवं सोन नदियों के संगम पर स्थित पाटलिग्राम (पाटलिपुत्र) के रणनीतिक महत्व के कारण उसकी किले बन्दी की। कालान्तर में उसके पुत्र उदायिन ने पाटलिपुत्र को मगध साम्राज्य की राजधानी बनाया।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4487", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "वह इतावली यात्री जिसने विजयनगर साम्राज्य का अत्यंत प्रशंसात्मक विस्तृत वर्णन किया है, वह है", "option_1": "मार्को पोलो", "option_2": "निकोलो कोंटी", "option_3": "बरबेर", "option_4": "उपर्युक्त में से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "इतावली यात्री निकोलो कोन्टी ने विजयनगर साम्राज्य का अत्यंत प्रशंसात्मक रूप से विस्तृत वर्णन किया है। यह इतावली यात्री संगम वंश के महान् शासक देवराय प्रथम (1406-22 ई.) के शासनकाल में भारत आया था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4488", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "हर्षवर्धन की राजधानी कहाँ थी?", "option_1": "नालन्दा", "option_2": "प्रयाग", "option_3": "कन्नौज", "option_4": "थानेश्वर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "हर्षवर्धन (606-647 ई.) पुष्यभूति वंश का प्रतापी शासक था। हर्षवर्धन को अपने राज्य के साथ-साथ अपनी बहन के राज्य का शासन भी देखना था इसीलिए उसने अपनी राजधानी थानेश्वर से कन्नौज ले आया। हर्ष ने उत्तरी भारत में पंजाब, कन्नौज, बंगाल, उड़ीसा और मिथिला को जीत लिया। पश्चिमी भारत में बल्लभी शासक ध्रुवसेन को पराजित कर उससे अपनी पुत्री का विवाह कर दिया। हर्ष के काल में चीनी यात्री ह्वेनसांग (629-42 ई.) भारत आया था। हर्षचरित्र का लेखक बाणभट्ट हर्ष का दरबारी कवि था। हर्ष ने स्वयं नागानंद, रत्नावली और प्रियदर्शिका नामक ग्रंथ की रचना की थी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4489", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "जैन धर्म के 23वें तीर्थकर कौन थे?", "option_1": "ऋषभदेव", "option_2": "महावीर स्वामी", "option_3": "पार्श्वनाथ", "option_4": "मल्लिनाथ", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "जैन धर्म के 23वें तीर्थंकर पार्श्वनाथ काशी नरेश अश्वसेन के पुत्र थे। इनकी माता का नाम वामा था। इनका समय महावीर स्वामी से 250 वर्ष पहले माना जाता है। पार्श्वनाथ को तपस्या के 84वें दिन सम्मेद पर्वत पर ज्ञान प्राप्त हुआ। इनके अनुयायियों को ‘निर्ग्रन्थ’ कहा गया। पार्श्वनाथ ने चार महाव्रत सत्य, अहिंसा, आस्तेय, अपरिग्रह का प्रतिपादन किया। इन्होंने भिक्षुओं को श्वेत वस्त्र पहनने का आदेश दिया। महावीर स्वामी 24 वें तीर्थंकर थे इन्होंने ही पांचवे महाव्रत ‘ब्रह्मचर्य’ का प्रतिपादन किया था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4490", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "मगध साम्राज्य का अन्तिम शासक कौन था?", "option_1": "बिम्बिसार", "option_2": "अजातशत्रु", "option_3": "उदयन", "option_4": "कालाशोक", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "बिम्बिसार का शासन काल 544-492 ई. पू., अजातशत्रु का शासन काल 492-460 ई. पू., उदयन का शासन-काल 460-444 ई. पू. तथा कालाशोक (काकवर्ण) का शासन-काल 412-345 ई. पू. था। उपर्युक्त कालानुक्रम देखने से विदित है कि कालाशोक मगध साम्राज्य का अन्तिम शासक था।\nनोट-दिये गये विकल्प के अनुसार कालाशोक मगध का अन्तिम शासक था जबकि वास्तव में मगध वंश का अन्तिम शासक घनानंद (महापद्म का आठवां पुत्र) था, जो सिकन्दर का समकालीन था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4491", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "आर्यभट्ट था एक प्रसिद्ध", "option_1": "चिकित्सक", "option_2": "चित्रकार", "option_3": "खगोलवेंता", "option_4": "वैज्ञानिक", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "आर्यभट्ट प्राचीन भारत के एक महान खगोलवेत्ता, ज्योतिषविद् और गणितज्ञ थे। इन्होंने मात्र 23 वर्ष की अवस्था में ‘आर्यभट्टीयम् ग्रंथ’ लिखा था। आर्यभट्ट ने दशमलव प्रणाली का विकास किया तथा साथ में यह भी बताया कि पृथ्वी अपनी धुरी पर घूमती हुई सूर्य का चक्कर लगाती है। इन्होंने सूर्यग्रहण व चन्द्रग्रहण होने के वास्तविक कारण पर प्रकाश डाला। खगोलशास्त्र में इनके अभूतपूर्व योगदान के कारण भारत का प्रथम उपग्रह को आर्यभट्ट का नाम दिया गया।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4492", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "दिल्ली के किस सुल्तान ने इब्न बतूता का उसकी विद्वता और कला के उदार संरक्षक के रूप में उसकी प्रतिष्ठा के लिए दिल्ली के काज़ी/न्यायाधीश के रूप में नियुक्त किया था?", "option_1": "मुहम्मद बिन तुगलक", "option_2": "अलाउद्दीन खिलजी", "option_3": "इब्राहिम लोदी", "option_4": "हुमायूँ", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "इब्नबतूता प्रसिद्ध अफ्रीकी यात्री, विद्वान तथा लेखक था। इसका पूरा नाम मुहम्मद बिन अब्दुल्ला इब्नबतूता था। ये 1333 ई० में दिल्ली सल्तनत के सुल्तान मुहम्मद बिन तुगलक के शासन काल में भारत आया। सुल्तान ने इसका खूब स्वागत किया और उसकी विद्वता देखकर इसे दिल्ली का काजी नियुक्त किया।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4493", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "किस मुगल शासक ने धार्मिक आधार पर लगाए गए जजिया और तीर्थयात्रा कर को समाप्त किया था?", "option_1": "बहादुर शाह प्रथम", "option_2": "औरंगजेब", "option_3": "अकबर", "option_4": "शेर शाह सूरी", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "मुगल शासक अकबर ने धार्मिक आधार पर लगाए गए जजिया और तीर्थयात्रा कर को समाप्त किया था। अकबर तीसरे मुगल बादशाह थे, जिन्होंने 1556 से 1605 ई. तक शासन किया। उन्होंने ‘दीन-ए-इलाही’ नामक एक नए धर्म की शुरुआत की। बहादुर शाह प्रथम दिल्ली का सातवाँ मुगल बादशाह (1707-1712) था। औरंगजेब का कार्यकाल (1658-1707 ई.) तक था। औरंगजेब सुन्नी मत को मानता था उसे जिन्दा पीर कहा जाता था। शेरशाह (1540-1545 ई.) ने भूमि की माप के 32 अंक वाला सिकन्दरी गज एवं सन की डंडी का प्रयोग किया। इसने 178 ग्रेन चाँदी का रुपया व 300 ग्रेन ताँबे का दाम चलवाया। कबूलियत एवं पट्टा प्रथा की शुरुआत शेरशाह ने की।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4494", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "ईरान से दिल्ली तक कलाकारों मीर सैय्यद अली और अब्दुस समद के साथ कौन सा मुगल शासक आया था?", "option_1": "शाहजहाँ", "option_2": "जहांगीर", "option_3": "हुमायूँ", "option_4": "अकबर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "मुगल चित्रकला की शुरूआत हुमायूँ के काल से होती है। हुमायूँ ने फारस के शाह के यहाँ यहाँ शरण के दौरान दो फारसी (ईरानी) चित्रकारों की सेवायें प्राप्त की। ये चित्रकार मीर सैय्यद अली तबरीजी और अब्दुस्समद थे और उन्ही के साथ वह भारत आया था। साथ ही मीर सैय्यद अली को ‘नादिर-उल-अस्त्र’ और अब्दुस्समद को ‘शीरी कलम’ की उपाधि दी थी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4495", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "'शाही फरमान' के मुद्दे पर कौन-से मुगल सम्राट का\nसंबंध थॉमस रो से था?", "option_1": "शाहजहाँ", "option_2": "बहादुरशाह", "option_3": "हुमायूँ", "option_4": "जहांगीर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "'शाही फरमान' के मुद्दे पर मुगल सम्राट जहाँगीर का सम्बन्ध थॉमस रो से था। अंग्रेजी राजनयिक, सर थॉमस रो ने मुगल साम्राज्य में इंग्लैंड का प्रतिनिधित्व किया। 18 सिंतबर 1615 को मुगल सम्राट जहाँगीर के दरबार में अंग्रेज जेम्स प्रथम के राजदूत के रूप में सूरत बंदरगाह पहुंचा। थॉमस रो फरवरी 1619 ई0 तक भारत में रहा। थॉमस रो जहाँगीर एवं खुर्रम (शाहजहाँ) से अंग्रेजों के लिए कुछ व्यापारिक छूट प्राप्त करने में सफल हुआ।\nनोट- इंग्लैण्ड के जेम्स प्रथम ने टॉमस रो के हाथों आइजक ओलिवर द्वारा चित्रित लघुचित्र जहाँगीर को भेंट कराया था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4496", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "किस वर्ष में बाबर, तैमूर वंश में फरगना के अपने पैतृक सिंहासन पर बैठा?", "option_1": "1994", "option_2": "1526", "option_3": "1504", "option_4": "1556", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "जहीरुद्दीन मुहम्मद बाबर का जन्म 14 फरवरी, 1483 को फरगना में हुआ था। बाबर अपने पिता की ओर से तैमूर और माता की ओर से चंगेज खाँ का वंशज था। पिता ‘उमर शेख मिर्जा’ की मृत्यु के बाद 11 वर्ष की आयु में 1494 ई. फरगना का शासक बना। उसने अपने फरगना के शासन काल में 1501 ई. में समरकन्द पर अधिकार किया जो मात्र 8 महीने तक ही उसके कब्जे में रहा। 1504 ई. में काबुल पर विजय के उपरान्त वावर ने अपने पूर्वजों द्वारा दी गई उपाधि ‘मिर्जा’ त्याग कर नई उपाधि ‘पादशाह’ धारण की। उसने 1526 ई. में पानीपत के प्रथम युद्ध में दिल्ली सल्तनत के अंतिम वंश (लोदी वंश) के सुल्तान इब्राहिम लोदी को पराजित कर मुगल वंश की स्थापना की।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4497", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "पुरी में पुरूषोत्तम जगन्नाथ मंदिर के निर्माण का संबंध किस राजवंश से था?", "option_1": "राष्ट्रकूट", "option_2": "पाल", "option_3": "गंग", "option_4": "कलिंग", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "पुरी में पुरूषोत्तम जगन्नाथ मंदिर का निर्माण 12 वीं शताब्दी में पूर्वी गंग राजवंश के राजा अनंतवर्मन चोडगंग देव द्वारा किया गया था। मुख्य मंदिर वक्ररेखीय आकार का है जिसके शिखर पर विष्णु का श्री सुदर्शन चक्र मंदिर है। भगवान जगन्नाथ, बालभद्र और सुभद्रा इस मंदिर के मुख्य देवता है। मंदिर को हिन्दुओं के चार धाम में से एक माना जाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4498", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "अमुक्तमाल्यद, जो तेलुगु में राजकौशल (शासन कला) पर एक कृति है, की रचना किसने की?", "option_1": "कृष्णदेव राय", "option_2": "राम राय", "option_3": "प्रौढ़ राय", "option_4": "हरिहर राय", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "16वीं सदी में राजा कृष्ण देवराय का तेलुगू साहित्य का स्वर्ण युग था। कृष्ण देव राय ने आमुक्त माल्यद की रचना की। उनके दरबार में आठ तेलुगू कवि थे, जो अष्टदिग्गज कहलाते थे। इनमें प्रमुख थे अल्लसानी, पेद्दन्ना, नदी तिम्मन्न, अय्याला राजू, मदीयगरी आदि। तेलुगू भाषा आन्ध्र प्रदेश में बोली जाती है। नन्नय भट्ट को तेलुगू का आदि कवि कहा जाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4499", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "वह अरब जनरल कौन था जिसने 711 AD में सिंध पर विजय प्राप्त की और खलीफा के शासन क्षेत्र के एक भाग के रूप में उस पर कब्जा कर लिया?", "option_1": "महमूद गजनी", "option_2": "इब्राहिम लोदी", "option_3": "मुहम्मद बिन कासिम", "option_4": "मुहम्मद गोरी", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "मुहम्मद बिन कासिम एक अरब सेनापति था, जिसे इराक के गवर्नर अल हज्जाज ने सिन्ध के शासक दाहिर को दण्ड देने के लिए भेजा था। 711 ई. में उसने सिंध पर विजय प्राप्त कर खलीफा के शासन क्षेत्र के एक भाग के रूप में शामिल किया। अल हज्जाज ने दाहिर से अपने लूटे गए जहाजों के बदले जुर्माने की माँग की। किन्तु दाहिर ने असमर्थता दिखाते हुए कहा कि उसका उन लुटेरों पर कोई नियंत्रण नहीं है। क्रुद्ध होकर खलीफा अल हज्जाज ने सिन्ध पर आक्रमण करने के लिए कासिम को भेजा।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4500", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "हरिहर और बुक्का भाइयों ने किस वर्ष विजय नगर साम्म्राज्य स्थापित किया?", "option_1": "1336", "option_2": "1346", "option_3": "1356", "option_4": "1367", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "विजय नगर राज्य दक्षिण भारत में दक्कन के पठार क्षेत्र में स्थित था और इसकी स्थापना 1336 में हरिहर प्रथम और संगम वंश के उनके भाई बुक्का राय प्रथम ने की थी। जो मोहम्मद बिन तुगलक दक्कन क्षेत्र में अपनी शक्ति खो रहा था और हरिहर और बुक्का ने 1336 में कृष्णा और तुंगभद्रा नदी के बीच के क्षेत्र में एक स्वतंत्र राज्य की स्थापना की और दोनों भाइयों ने दक्षिण में कावेरी और उत्तर में कृष्णा के बीच पूरे क्षेत्र में अपना राज्य स्थापित किया और कृष्ण देव राय विजय नगर के सबसे प्रसिद्ध राजा थे। वह जितने भी युद्ध लड़े उन सभी में उन्हें सफलता मिली।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4501", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "12वीं शताब्दी के दौरान कर्नाटक में वीरशैव परंपरा या लिंगायत आंदोलन का नेतृत्व किसने किया?", "option_1": "बासवण्णा", "option_2": "सुंदरा", "option_3": "सम्बंधरा", "option_4": "चिन्नम्मा", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "12 वीं शताब्दी के दौरान कर्नाटक में वीरशैव परम्परा या लिंगायत आंदोलन का नेतृत्व बासवण्णा ने किया। लिंगायत संप्रदाय अद्वैतवाद पर बल देता है। इस संप्रदाय से संबंधित लोग भगवान शिव की पूजा करते हैं। लिंगायत संप्रदाय जाति व्यवस्था, वेद, पुराण तथा सामाजिक व्यवस्था को नहीं मानता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4502", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "यमुना नदी के तट पर ‘दीन पनाह’ शहर की नींव किसने रखी?", "option_1": "अकबर", "option_2": "शाहजहाँ", "option_3": "हुमायूँ", "option_4": "जहांगीर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "यमुना नदी के तट पर (दिल्ली) ‘दीन पनाह’ शहर की नींव हुमायूं ने रखी थी। मुगल सल्तनत के दूसरे बादशाह हुमायूं ने 1533ई. में दीनपनाह की स्थापना की थी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4503", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "किस मकबरे को “अहमदाबाद का एक्रोपोलिस” कहा जाता है?", "option_1": "लोधी गार्डन", "option_2": "इत्मामुदौला का मकबरा", "option_3": "हुमायूँ का मकबरा", "option_4": "सरखेर रोजा", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "सरखेज रोजा मकबरा को “अहमदाबाद का एक्रोपोलिस” कहा जाता है। सरखेज रोजा का निर्माण मुगल शासक अहमद शाह के शासनकाल में किया गया। मान्यता है कि सुल्तान अहमद ने पीर शेख अहमद गड्डू गंज बख्श की याद में उसका निर्माण करवाया था। यह अहमदाबाद के खूबसूरत ऐतिहासिक इमारतों में से एक है। इस मकबरे के निर्माण का कार्य सुल्तान मोहम्मद शाह द्वारा कराया गया था परन्तु इसे पूर्ण करने का श्रेय कुतुबुद्दीन अहमद शाह को जाता है। यह एक पर्यटन स्थल भी है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4504", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "होयसलेश्वर मंदिर कर्नाटक में कहाँ स्थित है।", "option_1": "हैलेबिडु", "option_2": "वारंगल", "option_3": "हम्पी", "option_4": "हावेरी", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "होयसलेश्वर मंदिर, भगवान शिव को समर्पित एक मंदिर है, जो कर्नाटक के हैलेबिडु नामक स्थान पर स्थित है। इसका निर्माण 12वीं शताब्दी में राजा विष्णुवर्धन के काल में हुआ था। होयसलेश्वर मंदिर एक सितारे के आकार की स्मारक है। यह मंदिर द्विकुटा है जिसका अर्थ हैं होयसलेश्वर और शांतलेश्वर नामक दो मंदिर है। मन्दिर का एक अन्य आकर्षण गरुण स्तम्भ भी है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4505", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "छत्रपति शिवाजी किस मराठा घराने से सम्बन्धित हैं?", "option_1": "होल्कर", "option_2": "गायकवाड़", "option_3": "सिंधिया", "option_4": "भोंसले", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "छत्रपति शिवाजी, भोंसले राजघराने से सम्बन्धित थे। छत्रपति शिवाजी (1630-1680 ई.) मराठा राज्य के संस्थापक थे। शिवाजी ने अपनी अनुशासित सेना एवं सुसंगठित प्रशासनिक इकाइयों की सहायता से एक योग्य एवं प्रगतिशील प्रशासन प्रदान किया। उन्होंने छापामार युद्ध (Gorilla war) की नयी शैली (शिवसूत्र) विकसित की।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4506", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "वह पहला मुग़ल शासक कौन था जिसने अपने सैन्य-विजय अभियान में “तुलगमा रणनीति” का प्रयोग किया?", "option_1": "हुमायूँ", "option_2": "मुहम्मद गोरी", "option_3": "आदिल शाह", "option_4": "बाबर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "बाबर पहला मुगल शासक था, जिसने अपने सैन्य विजय अभियान में ‘तुलगमा युद्ध नीति’ का प्रयोग किया। ऐसा उसने पानीपत के प्रथम युद्ध में किया था। इसी युद्ध में बाबर ने तोपों को सजाने में ‘उस्मानी विधि’ (रूमी विधि) का प्रयोग किया था। बाबर ने तुलगमा युद्ध पद्धति उज्बेकों से ग्रहण की थी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4507", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किस प्रसिद्ध ऐतिहासिक स्मारक का निर्माण कुतुबुद्दीन ऐबक द्वारा शुरू किया गया था, लेकिन इल्तुतमिश द्वारा समाप्त किया गया?", "option_1": "चारमीनार", "option_2": "लाल किला", "option_3": "ताज महल", "option_4": "कुतुबमीनार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "कुतुबुद्दीन ऐबक ने कुतुब मीनार का निर्माण प्रारम्भकरवाया था एवं इल्तुतमिश ने कुतुब मीनार को बनवाकर पूरा किया। कुतुब मीनार लाल और बलुएँ पत्थर से बनी भारत की सबसे ऊँची मीनार है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4508", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "निम्न में से अकबर के दरबार के मुख्य चित्रकार कौन थे?", "option_1": "मीर मासव्विर", "option_2": "दोस्त मुहम्मद", "option_3": "दसवंत", "option_4": "मीर सैय्यद अली", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "दसवंत तथा बसावन अकबर के दरबार के मुख्य चित्रकार थे। अकबर के नवरत्न (1) अबुल फजल (2) फैजी (3) मिंया तानसेन (4) राजा बीरबल (5) राजा टोडरमल (6) राजा मान सिंह (7) अब्दुरहीम खान खाना (8) हकीम हुमाम (9) मुल्ला दो प्याजा", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4509", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "जौनपुर के शर्की शासक, सुल्तान हुसैन शर्की एक महान संगीतकार थे और उन्होंने………के तर्ज पर बड़ा ख्याल विकसित किया था।", "option_1": "ठुमरी", "option_2": "ग़ज़ल", "option_3": "कव्वाली", "option_4": "दादरा", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "ठुमरी भारतीय संगीत की एक गायन शैली है यह एक शास्त्रीय संगीत है इसमें रस रंग व भाव की प्रधानता होती है। जौनपुर के शर्की शासक, सुल्तान हुसैन शर्की एक महान संगीतकार थे। उन्होंने ठुमरी की तर्ज पर बड़ा ख्याल विकसित किया था।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4510", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "सत्रहवीं सदी के दौरान इब्राहिम आदिल शाह ।। द्वारा लिखी गई कौन-सी निम्नलिखित पुस्तक, हिंदू देवताओं एवं मुस्लिम सूफियों के गुणगान से संबंधित गानों का संग्रहण है", "option_1": "गीत-गोविंद", "option_2": "किताब-ए-नवरस", "option_3": "पादशाहनामा", "option_4": "मुंतखाब-उल-तवारिख", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "4511", "test_series_id": "18", "test_id": "121", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित मुगलों में से उनके साम्राज्य का संस्थापक कौन था?", "option_1": "बाबर", "option_2": "बहादुर शाह", "option_3": "शाहजहाँ", "option_4": "अकबर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "जहीरुद्दीन मुहम्मद बाबर का जन्म 14 फरवरी 1483 को हुआ जो बाबर के नाम से प्रसिद्ध हुआ, वह एक मुगल शासक था, जिसका मूल निवास मध्य एशिया था। वह भारत में मुगल वंश का संस्थापक था, वह तैमूर लंग का परपोता था और विश्वास रखता था कि चंगेज खाँ उसके वंश का पूर्वज था, मुबईयान नामक पद्य शैली का जन्मदाता भी बाबर को माना जाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

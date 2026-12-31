@@ -1,0 +1,1505 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "Day-07 (जीव विज्ञान) PYQ";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "3429", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "SARS (सार्य) का पूर्ण रूप क्या है?", "option_1": "सिवियर अक्वाकार्ड रेस्पिरेटरी सिंड्रोम", "option_2": "एक्यूट रेस्पिरेटरी सिंड्रोम", "option_3": "रेस्पिरेटरी सिंड्रोम", "option_4": "रेस्पिरेटरी सिंड्रोम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "SARS (सार्स) (सिवियर एक्यूट रेस्पिरेटरी सिंड्रोम) कोरोनावायरस के कारण होने वाला एक रोग है और यह जूनोटिक मल का एक वायरल श्वसन रोग है। जो नवम्बर 2002 और जुलाई 2003 के बीच दक्षिणी चीन में इस महामारी के फैलने से 8096 मामले दर्ज किए गये, जिसके परिणाम स्वरूप उन देशों में 774 मौते हुई, जिसमें हांगकांग में इस महामारी का अधिकतम प्रकोप रहा। सौभाग्य से 2004 के बाद से सार्स के कोई भी मामले (WHO के अनुसार) दर्ज नहीं किए गये हैं। इस रोग में जुकाम, बुखार, ठंड लगना, थकान, सरदर्द आदि लक्षण दिखाई देते हैं।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3430", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सा यौन संक्रमण है?", "option_1": "आंत्र ज्वर", "option_2": "हैज़ा", "option_3": "रेबीज़", "option_4": "उपदंश (Syphilis)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "सिफलिस (Syphilis) या उपदंश एक यौन संचारित संक्रमण (STI Sexually Transmitted Infection) है जो एक प्रकार के बैक्टीरिया ट्रेपोनिया पैलिडम, के कारण होता है। यह प्रायः यौन संपर्क से संचारित होता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3431", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "प्रवाल (कोरल), प्रवाल पुर्वंगक (कोरल पॉलीप्स) और के बीच सहजीवी संबंध का एक उदाहरण है।", "option_1": "जोक्संथेला", "option_2": "क्लोस्ट्रीडियम", "option_3": "सालमोनेला", "option_4": "राइजोबियम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "प्रवाल, प्रवाल पुर्वगक और जोक्सथिला नामक शैवाल के बीच सहजीवी संबंध का उदाहरण है। प्रवाल कठोर संरचना वाले चुना प्रधान जीव होते हैं। इन प्रवालों की कठोर सतह के अंदर सहजीवी संबंध में रंगीन शैवाल जूजैथिली पाए जाते हैं। प्रवाल मुख्य रूप से कम गहराई वाले क्षेत्र में स्वच्छ एवं अवसादरहित जल में पाए जाते हैं। प्रवाल जीवों द्वारा छोड़े गए कैल्शियम कार्बोनेट से बनी संरचना को प्रवाल भित्ती के नाम से जाना जाता है। विश्व की सबसे बड़ी प्रवाल भित्ती ‘ग्रेट वैरियर रीफ’ है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3432", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन सा संगठन राष्ट्रीय स्वास्थ्य प्रोफ़ाइलं रिपोर्ट तैयार करता है?", "option_1": "भारतीय चिकित्सा और अनुसंधान परिषद", "option_2": "केंद्रीय स्वास्थ्य सूचना ब्यूरो", "option_3": "आयुष मंत्रालय", "option_4": "राष्ट्रीय स्वास्थ्य संस्थान", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3433", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन से विषाणु से स्वाइन फ्लू होता है?", "option_1": "H1N1 विषाणु", "option_2": "इबोला विषाणु", "option_3": "अलर्क विषाणु (रेबीज़)", "option_4": "मारबर्ग विषाणु", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "स्वाइन फ्लू एच 1 एन 1 (HINI) वायरस के कारण होता है। यह वायरस सुअरों की श्वासनली (श्वसन तंत्र) को संक्रमित करता है तथा बाद में यह वायरस मनुष्य में संचारित हो जाता है। इसके परिणामस्वरूप नाक बहना, खाँसी, भूख में कमी और व्यवहार में बेचैनी होती है। स्वाइन फ्लू की पहचान सन् 2001 में की गई थी। इबोला वायरस एक विषाणु है। यह वर्तमान में एक गंभीर बीमारी का रूप धारण कर चुका है। इस बीमारी में शरीर में नसों से खून बाहर आना शुरू हो जाता है। जिससे अंदरूनी रक्तस्त्राव प्रारम्भहो जाता है। यह एक अत्यन्त घातक रोग है। इससे 10% रोगियों की मृत्यु हो जाती है। मारबर्ग वायरस फिलोविरिडे परिवार का एक रक्तस्त्रावी वायरस बुखार है। मारबर्ग वायरस (MARV) मनुष्यों और प्राइमेट्स में मारबर्ग वायरस रोग का कारण बनता है, जो वायरल रक्तस्त्रावी बुखार का एक रूप है। विश्व स्वास्थ्य संगठन (डबल्यू एच ओ) ने जोखिम समूह 4 पैथोजन वर्ग में रखा है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3434", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "पादप निकाय के किस भाग को पौधों का खाद्य कारखाना कहा जाता है?", "option_1": "फूल", "option_2": "पत्ता", "option_3": "तना", "option_4": "जड़", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3435", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "स्वस्थ लाल रक्त कोशिकाओं के लिए कौन-सा खनिज आवश्यक है जिसकी कमी के कारण एनीमिया (अरक्तता) हो सकता है?", "option_1": "आयरन", "option_2": "मैग्नीशियम", "option_3": "आयोडीन", "option_4": "क्रोमियम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "स्वस्थ लाल रक्त कोशिकाओं के लिए आयरन आवश्यक होता है, जिसकी कमी के कारण एनीमिया रोग हो सकता है। एनीमिया रोग के कारण से शरीर के अंगों में ऑक्सीजन पहुँचना कम हो जाता है। इस रोग के लक्षण में थकान, त्वचा का पीला होना, साँस फूलना, सर घूमना, चक्कर आना और दिल की धड़कन तेज होना, शामिल हो सकते हैं। भारत में 80% से अधिक गर्भवती महिलाएँ एनीमिया से पीड़ित होती हैं।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3436", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "लाइकेन…. प्रकार के संबंध का एक उदाहरण है।", "option_1": "परभाक्षिता", "option_2": "असहभोजीता", "option_3": "सहभोजिता", "option_4": "सहोपकारिता", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3437", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन से सूक्ष्मजीव के कारण प्लेग होता है?", "option_1": "जीवाणु", "option_2": "प्रोटोजोआ", "option_3": "कवक", "option_4": "विषाणु", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "जीवाणु सूक्ष्मजीव के कारण प्लेग रोग होता है। प्लेग एक प्रकार का इन्फेक्शन है जो “पेर्सिनिया पेस्टिस” नामक बैक्टीरिया के कारण होता है। यह बैक्टीरिया मुख्य रूप से चूहों में पाया जाता है या उन पिस्सूओं में पाया जाता है जो चूहों को काटते है। चूहों व उन पिस्सू से मनुष्यों व अन्य जानवरों में प्लेग रोग फैल सकता है। प्लेग के लक्षण में तेज बुखार सीने में दर्द, खांसी, सांस फूलना और बलगम में खून आना आदि शामिल है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3438", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन सा वजन, शिशुओं में कम\nजन्म के वजन से संबंधित है?", "option_1": "2.5kg या 2.5kg से कम", "option_2": "3500g या 4.5से कम", "option_3": "4500g या.5kg से कम", "option_4": "8500g या 8.5केजी से कम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "जन्म के समय कम वजन उन नवजात लिए प्रयोग होता है जिनका वजन 5 पाउंड, 8 औस (2500 gm या 2.5 kg) से कम होता है। एक औसत नवजात का वजन आमतौर पर लगभग 8 पाउंड होता है। जन्म के समय कम वजन वाले बच्चे को कई गंभीर स्वास्थ्य समस्याएं भी हो सकती है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3439", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "एंथ्रेक्स जो एक घातक रक्त रोग का कारण बनता है, किस प्रकार का सूक्ष्मजीव है?", "option_1": "विषाणु", "option_2": "जीवाणु", "option_3": "प्रोटोजोआ", "option_4": "फफूंदी (कवक)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "ऐब्रेक्स एक गंभीर संक्रामक रोग है जो बेसिलस एंथेसिस नामक ग्राम-पॉजिटिव, रॉड के आकार के जीवाणु के कारण होता है। ऐथ्रेक्स प्राकृतिक रूप से मिट्टी में पाया जाता है। यह आमतौर पर दुनिया भर के घरेलू और जंगली जानवरों को प्रभावित करता है यदि लोग संक्रमित जानवरों या दूषित पशु उत्पादों के संपर्क में आते हैं तो वे ऐब्रेक्स रोग से पीड़ित हो सकते हैं।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3440", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "मिनामाता रोग का प्रकोप कारण हुआ था।..द्वारा जल प्रदूषण के", "option_1": "सीसा (लेड)", "option_2": "आर्सेनिक", "option_3": "कैल्शियम", "option_4": "पारा (मरकरी)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "मिनामाता रोग पारे (मरकरी) की विषाक्तता के कारण होता है। क्रियात्मक नियंत्रण खोना, आंशिक लकवा और बोलने में दुर्बलता मिनामाता रोग के कुछ लक्षण हैं। जापान के मिनामाता खाड़ी के पास 1968 में पहली बार यह रोग प्रकाश में आया था। यह पर्यावरण प्रदूषण के कारण जपान में होने वाले चार प्रमुख प्रदूषण रोगों में से एक है। मुख्य रूप से यह औद्योगिक उत्सर्जन और सोने के खनन जैसे माध्यमों से पर्यावरण में प्रवेश करता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3441", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "पोषण की वह कौन सी विधि है जिसमें जीव, मृत और क्षयकारी पदार्थ से पोषक तत्वों को घोल के रूप में\nग्रहण करते हैं?", "option_1": "स्वपोषी पोषण", "option_2": "विषमपोशी पोषण", "option_3": "परजीवी पोषण", "option_4": "मृतपोषित पोषण", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "मृतपोषित पोषण विधि में जीव मृत और क्षयकारी पदार्थ से पोषक तत्वों को पोल के रूप में ग्रहण करते हैं। जो जीव मृत सड़े जैव पदार्थों पर बढ़ते हैं तथा पोषण प्राप्त करते है वे मूतजीवी कहलाते है। इसमें कवक तथा फंजाई कहते है। ये कवक तथा फंजाई मृत तथा सड़ने वाले जैव पदायों पर पाचक रस का स्राव करते हैं जिससे वे विलयन के रूप में बदल जाते है उसके बाद ये उस विलयन को पोषण प्राप्त करने के लिए अवशोषित कर लेते है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3442", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "शरीर में ऊतकों की अनियंत्रित वृद्धि के कारण\nनिम्नलिखित में से कौन सा रोग होता है?", "option_1": "इन्फ्लूएंजा", "option_2": "स्वाइन फ्लू", "option_3": "कैंसर", "option_4": "अतिसार (डयरिया)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "शरीर में ऊतकों की अनियंत्रित वृद्धि के कारण व्यक्ति कैंसर का शिकार हो जाता है। भारतीय चिकित्सा अनुसंधान परिषद् (ICMR) और राष्ट्रीय रोग सूचना विज्ञान और अनुसंधान केन्द्र (NCDIR) द्वारा जारी किये गये आंकड़ों के अनुसार वर्तमान प्रवृत्तियों के लिहाज से वर्ष 2025 तक भारत में कैंसर के मामलों की संख्या बढ़कर 15.6 लाख होने की संभावना है। महिलाओं में स्तन कैंसर के कुल 2.0 लाख और गर्भाशय ग्रीवा कैंसर के कुल 0.75 लाख मामले होने का अनुमान है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3443", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "कोशिका का शक्ति गृह (पावर हाउस) है।", "option_1": "ग़ाल्जी सम्मिश्र", "option_2": "अंतर्द्रव्यी जालिका", "option_3": "लयनकाय", "option_4": "सूत्रकणिका", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "कोशिका का शक्ति गृह (पावर हाउस) सूत्रकणिका है श्वसन सम्बन्धित प्रारम्भिक क्रियाएँ साइटोप्लाज्य में होती है तथा शेष कियाएँ माइटोकाण्डियों में होती है चूंकी क्रिया के अंतिम चरण में ही अधिकांश ऊर्जा उत्पन्न होती है इसलिए माइटोकाण्ड्रिया को कोशिका का श्रसनांग या शक्तिगृह (पावर हाउस) कहा जाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3444", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "किसी कोशिका के भीतर केन्द्र में स्थित विशिष्ट गोलाकार संरचना को क्या कहा जाता है?", "option_1": "रंध्र", "option_2": "कोशिका द्रव्य", "option_3": "नाभिक", "option_4": "कोशिका झिल्ली", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3445", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "गुर्दे की पथरी (किडनी स्टोन्स) का चिकित्सीय शब्दपद निम्नलिखित में से कौन सा है?", "option_1": "बृक्काश्यामा", "option_2": "मित्रवाहिनीशोध", "option_3": "पिन्ताशयमरता", "option_4": "लघुअशमरता", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "गुर्दे की पथरी (किडनी स्टोन्स) का चिकित्सीय शब्द पद वृक्काश्मता (नेफ्रोलिथिए‌सिस) है। किडनी स्टोन या गुर्दे की पथरी (वृक्कीय कैल्कली, रीनल कॅल्क्युली, नेफरोलि वियासिस (Kidney Stones) गुर्दे की मूत्रानायिका की बीमारी है, जिसमें, वृक्क गुर्दे के अन्दर छोटे-छोटे या बड़े पत्थर का निर्माण होता है, गुर्दे में एक समय में एक या अधिक पथरी हो सकती है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3446", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "राइ‌जोबियम और कुछ नीलहरित शैवाल जैसे सूक्ष्मजीव\nकिसके स्थिरीकरण में मदद करते हैं?", "option_1": "कार्बन डाइऑक्साइड", "option_2": "कार्बन मोनोऑक्साइड", "option_3": "सल्फर डाइऑक्साइड", "option_4": "नाइट्रोजन", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "राइजोबियम और नीलहरित शैवाल जैसे सूक्ष्मजीव नाइट्रोजन स्थिरीकरण में मदद करते हैं। इन रोगाणुओं को आमतौर पर जैविक नाइट्रोजन फिक्सन कहा जाता है। मिट्टी में मौजूद राइजोधियम और कुछ नीलहरित शैवाल जैसे बैक्टीरिया वायुमंडलीय नाइट्रोजन को ठीक कर सकते हैं और प्रयोग करने योग्य नाइट्रोजन यौगिकों में परिवर्तन कर सकते हैं। जिनका उपयोग पौधों द्वारा पौधों के प्रोटीन और अन्य यौगिकों के संश्लेषण के लिए किया जाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3447", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "कौन विटामिन की कमी के कारण इंसानों में रक्तअल्पता रोग (एनीमिया) होता है?", "option_1": "विटामिन B2", "option_2": "विटामिन B12", "option_3": "विटामिन B1", "option_4": "विटामिन B6", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3448", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्न में से कौन सा रोग लिवर कैंसर से जुड़ा हुआ है?", "option_1": "इन्फ्लूएंजा", "option_2": "सुखा रोग", "option_3": "रतौंधी", "option_4": "हेपेटाइटिस B(यकृतशोथ बी)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3449", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किसे नील हरित शैवाल के रूप में भी जाना जाता है?", "option_1": "अनाबेना", "option_2": "ऐजोस्पाइरिलम", "option_3": "सायनाबैक्टेरिया", "option_4": "मशरूम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "सायनोबैक्टीरिया को नील हरित शैवाल के रूप में जाना जाता है। ये एकल कोशिका वाले सूक्ष्म जीव होते हैं जो प्राकृतिक रूप से मिट्टी और सभी प्रकार के पानी में पाए जाते हैं। ये अपना भोजन स्वयं बनाने के लिए सूर्य के प्रकाश का उपयोग करते हैं। इसमें प्रकाश संश्लेषण वर्णक क्लोरोफिल और फाइकोसाइनिन होते हैं एक जलीय प्रणाली में शैवाल या सायनोबैक्टीरिया में तेजी से वृद्धि को ‘अल्गल ब्लूम’ कहते हैं।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3450", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन सा रोग फ्लाइंग फॉक्स या फल जतूक के माध्यम से फैलता है?", "option_1": "रोटावायरस", "option_2": "पोलियो वायरस", "option_3": "कैलिसिवायरस", "option_4": "निपाह वायरस", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "निपाह वायरस मुख्य रूप से फ्लाइंग फॉक्स या फल जतूक के माध्यम से फैलता है। निपाह वायरस की पहचान पहली बार 1999 ई. में मलेशिया के सुअर पालने वाले किसानों में की गई थी। विश्व स्वास्थ्य संगठन के अनुसार यह जानवरों से मनुष्यों में फैलता है। भारत में पहली बार केरल में इसकी पहचान की गई।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3451", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन, काला-अजार रोग के लिए रोगवाहक के रूप में कार्य करता है?", "option_1": "कुत्ता", "option_2": "चूहा", "option_3": "बड़मक्खी/सैंड फ्लाई", "option_4": "बिल्ली", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "काला-अजार एक संक्रामक बीमारी है, जो परजीवी लिश्मेनिया डोनोवानी के कारण होता हैं कालाजार का परजीवी बड़ मक्खी (सैंडफ्लाई) के द्वारा फैलता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3452", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन से विषाणु के कारण लघु मसूरिका (चिकनपॉक्स) होता है?", "option_1": "क्रिप्टोलॉकर विषाणु (क्रिप्टोलॉकर वायरस)", "option_2": "मानव अंकुरार्बुद विषाणु (ह्यूमन पैपिलोमा वायरस)", "option_3": "अपूर्णता विषाणु (ह्यूमन इम्युनोडेफिशिएंसी वायरस)", "option_4": "वैरिसेला जोस्टर विषाणु (वैरिसेला जोस्टर वायरस)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "वैरिसेला जोस्टर विषाणु (वैरिसेला जोस्टर वायरस) के द्वारा (कारण) लघु ममूरिका (चिकनपॉक्स) होता है।\nयह बहुत की संक्रामक होती है, और संक्रमित निमृत पदार्थों को सांस के साथ अंदर ले जाने से फैलती है, छोटी माता (चिकनपॉक्स) के संक्रमण से पूरे शरीर में फुंसियों जैसे चकत्ते विकसित हो जाते है। जो दिखने में खसरे की बीमारी की तरह भी लगती हैं इस बीमारी में पूरे शरीर में खुजली होने लगती है। चिकनपॉक्स का संक्रमण महामारी की तरह फैलता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3453", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किस रोग को 'रूबिओला' भी कहा जाता है?", "option_1": "जलांतक (रेबीज़)", "option_2": "खसरा", "option_3": "छोटी माता/चिकन पॉक्स", "option_4": "उपार्जित प्रतिरक्षी अपूर्णता सहलक्षण (अव्कायर्ड इम्युनोडिफीसिअन्सी सिंड्रोम)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "खसरा रोग को 'रुबिओला' भी कहा जाता है। यह रूबेला वायरस के कारण होता है। इस बीमारी में लोगों को आमतौर पर फैले हुए दाने, बुखार, सिरदर्द तथा लसिका ग्रंथि बढ़ जाती है। रेबीज (जलांतक) ये रेबीज नामक विषाणु से होते है. यह मुख्य रूप से पशुओं की बीमारी है। यह संक्रमित पशुओं की लार से मनुष्यों में फैलता है।\nछोटीमाता (चिकन पॉक्स) इसके संक्रमण से पूरे शरीर में फुंसियों जैसे चकत्ते विकसित होते हैं।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3454", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "मस्तिष्क का कौन-सा हिस्सा लारत्रवण और रक्तचाप जैसी अस्वैच्छिक क्रियाओं को नियंत्रित करता है?", "option_1": "पीयूष ग्रंथि", "option_2": "प्रमस्तिष्क", "option_3": "अनुमअस्तिष्क", "option_4": "मज्जा", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3455", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन सा रोग संक्रमित पशुओं की लार से प्रसारित होता है?", "option_1": "वेस्ट नील वायरस", "option_2": "लाइम रोग", "option_3": "मलेरिया", "option_4": "रेबीज़", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3456", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "कैक्टस किस प्रकार के पौधे का एक उदाहरण है?", "option_1": "काई", "option_2": "समोद्भिद", "option_3": "जलीय पादप", "option_4": "गुदेदार पादप", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3457", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सा संक्रमणशील रोग का एक उदाहरण है?", "option_1": "क्षय रोग", "option_2": "सुखा रोग", "option_3": "कैंसर", "option_4": "मधुमेह रोग", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3458", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किस रोग में लार ग्रंथियों की सूजन के लक्षण दिखते हैं?", "option_1": "मोतियाबिंद", "option_2": "करोनरी धमनी रोग", "option_3": "परिहृदयशोध", "option_4": "कंठमाला/Mumps", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3459", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "माइकोशाकनाशी (माइकोहीसाइड) एक पौधनाशक पदार्थ है?", "option_1": "विषाणु", "option_2": "शैवाल", "option_3": "कवक", "option_4": "जीवाणु", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3460", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन से विटामिन की कमी से रतौंधी रोग होता है जो मानव में पूर्ण दृष्टिहीनता का कारण बनता है?", "option_1": "विटामिन D", "option_2": "विटामिन A", "option_3": "विटामिन A", "option_4": "विटामिन C", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3461", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "स्पाइना बिफिडा नामक जन्म दोष को रोकन के लिए किस विटामिन की आवश्यकता होती है?", "option_1": "विटामिन A", "option_2": "विटामिन E", "option_3": "विटामिन D", "option_4": "फोलेट", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "स्पाइना विफिडा नामक दोष रोकने के लिए फोलेट (B) विटामिन की आवश्यकता होती है। ये हरी पत्तियों, सोयाबीन, बीस्ट, गुर्यो, फलियों तथा जिगर आदि में पाया जाता है। स्पाइना विकिहा की समस्या तब होती है जब अजन्मे शिशु के मेरुरज्जु यानि रीढ़ के विकास के दौरान कुछ गड़बड़ हो जाए।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3462", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किस रोग को आमतौर पर ‘मस्तिष्क ज्वा’ के नाम से जाना जाता है?", "option_1": "प्रमेह", "option_2": "टिटेनस", "option_3": "हैजा", "option_4": "मस्तिष्ककोप", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "के नाम से जाना जाता है। यह क्यूलिक्स मच्छर काटने से फैलता है। इस रोग से पीड़ित व्यक्ति के मस्तिष्क अत्यधिक सूजन आ जाती है। ज्वर, सिरदर्द, ऐंठन, उल्टी और बेहोशी जैसी समस्याएं पैदा हो जाती है। द. एशिया व अफ्रीका इस रोग से सबसे ज्यादा पीड़ित क्षेत्र है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3463", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन सा एक आनुवंशिक विकार\nनहीं है?", "option_1": "मिक्सीडियम", "option_2": "वर्णांधता", "option_3": "अतिरकतस्राव रोग", "option_4": "अरंजकता", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3464", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "गैस्ट्रॉक्नीमियस मांसपेशी मानव शरीर के किस भाग में\nस्थित है?", "option_1": "कुहनी", "option_2": "अंगुलियां", "option_3": "गर्दन", "option_4": "निचली टांग", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "गैस्ट्रविनीमियम मांसपेशी की उत्पति घुटने के बोढ़ के पीले में पैर के नीचे की ओर पार्श्व सिरे के समान्तर होता है। यह मांसपेशियों मानव शरीर में टांग के निचले सतह यानी घुटनों के नीचे पाणी जाती है", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3465", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "श्वसन के दौरान मनुष्य के द्वारा छोड़ी जाने वाली सांस में कार्बनडाई ऑक्साइड का प्रतिशत लगभग क्या होता है?", "option_1": "0.04%", "option_2": "4%", "option_3": "16%", "option_4": "21%", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3466", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "भूजल 'ब्लू बेबी सिंड्रोम' में खनिज प्रदूषण के कारण\nहोता है?", "option_1": "मैग्नीशियम", "option_2": "नाइट्रेट", "option_3": "मैग्नीशियम", "option_4": "पोटेशियम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3467", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "छोटी आंत का उंगली की तरह का छोटा हिस्सा जो\nपोषक तत्वों को सोख लेता है", "option_1": "बोमन कैप्सूल", "option_2": "सिलिया", "option_3": "विली", "option_4": "एल्विओली", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3468", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "हाइपोकलेमिया किस की कमी के कारण होता है?", "option_1": "आयरन", "option_2": "आयोडीन", "option_3": "पोटेशियम", "option_4": "सोडियम", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3469", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "बौनेपन, बच्चों को होने वाला बौनेपन का रोग किस की कमी के कारण होता है?", "option_1": "थायरॉक्सिन हार्मोन", "option_2": "एपीनफ्रीन हार्मोन", "option_3": "ल्यूटीनीकारी", "option_4": "पैराथेरॉइड हार्मोन", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "थायरोक्सिन हार्मोन की कमी से बच्चों में बौनेपन का रोग होता है। हमारे गले में सामने की ओर सांस नत्ती के ऊपर बाँयराइड नाम की ग्रंथि (ग्लैंड) स्थित होती है। इसमें थायरोक्सिन हार्मोन बनते हैं। यह हार्मोन सारे शरीर के मेटाबॉलिज्म को नियंत्रित करते हैं। मेटाबॉलिज्म उन प्रक्रियाओं को कहते हैं जिनसे शरीर में ऊर्जा उत्पन्न होती है। इससे 1 व 1, कोशिकाओं की सामान्य क्रियाओं और विकास को बढ़ावा मिलता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3470", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "पोलियो टीके के लिए नैनोपैच का आविष्कार किसने किया?", "option_1": "सत्सन बॉक्समैन", "option_2": "मार्क केंडल", "option_3": "जोनास सॉल्क", "option_4": "लिनस पॉलिंग", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "पोलियो टीके के लिए नैनोपैच का आविष्कार ‘मार्क केन्डल’ ने किया है। मार्क केन्डल ने बताया नैनोपैच के माध्यम से टीका लगाने से यह मांसपेशियों के बजाय त्वचा के बाहरी परत में मौजूद इम्यून सेल की सीधा निशाना बनाता है। इसलिए यह आम टीकों से ज्यादा असरदार है। पोलियो वैक्सीन की खोज ‘जॉन सात्क’ ने की थी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3471", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सा यौन संचारित रोग नहीं है?", "option_1": "क्लैमाइडिया", "option_2": "गोनोरिया", "option_3": "टाईफस", "option_4": "यकृतशोध ख (हेपाटाइटिस बी)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3472", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "क्यू बुखार’ किस जीवाणु के कारण होता है?", "option_1": "बेसिलस", "option_2": "रिकेट्स", "option_3": "कॉक्सियला बर्नेटी", "option_4": "इयाँकस", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "क्यू बुखार एक संक्रमण है जो कॉक्सियला बर्नेटी जीवाणु द्वारा होता है, यह मनुष्यों में जानवरों (भेड़, बकरी, मवेशी) के द्वारा फैलता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3473", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "शरीर के किस भाग में त्रिज्या अस्थि स्थित है?", "option_1": "कलाई", "option_2": "जबड़ा", "option_3": "जांघ", "option_4": "पैर", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3474", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से किसे मांसपेशीय कंकालीय (मस्कुलोस्केटेटल) प्रणाली, विशेष रूप से रीढ़, के यांत्रिक विकारों का निदान और उपचार कहा जाता है?", "option_1": "ओस्टेट्रिक्स", "option_2": "काइरोप्रैक्टिक चिकित्सा पद्धति", "option_3": "आर्थोपेडिक", "option_4": "जेरीऐट्रिक्स", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3475", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "प्रतिरक्षात्मक रोगों का इलाज निम्न में से किस दवा से किया जा सकता है?", "option_1": "गामा ग्लोबुलिन", "option_2": "एब-2 रिसेप्टर ब्लॉकर्स", "option_3": "एसीटालोपराम", "option_4": "पैरोक्सटाइन", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "गामा ग्लोबुलिन मनुष्यों और अन्य स्तनधारियों के रक्त प्लाज्मा में उपस्थित ग्लोब्यूलिन का एक वर्ग है जो शरीर की प्रतिरक्षा प्रणाली के भाग के रूप में कार्य करता है। इसमें अधिकांश एंटीबॉडी शामिल रहते हैं। इसका प्रयोग प्रतिरक्षात्मक रोगों के इलाज के रूप में किया जाता है, जिसमें पोलियोमाइलाइटिस तथा हेपेटाइटिस जैसी कुछ बीमारियाँ प्रमुख है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3476", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "अंडे की सफेदी में मौजूद प्रोटीन जो विटामिन बी-7 के अवशोषण को रोकता है वह दिए गए विकल्पों में से\nकौन सा है?", "option_1": "एल्बुमिन", "option_2": "ग्लूटामाइन", "option_3": "कैरोटिन", "option_4": "स्वीडीन", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3477", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "रोजेशिया एक आम बीमारी है जो मानव शरीर के किस भाग को प्रभावित करता है?", "option_1": "नस", "option_2": "ऊतक", "option_3": "त्वचा", "option_4": "हड्डी", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "रोजेशिया मुहासों का बिगड़ा रूप है जो मध्यम आयु की गोरी त्वचा वाली महिलाओं को ज्यादा होती है। महिलाओं में यह हार्मोन के असंतुलन, प्रेग्नेंसी, गर्भनिरोधक गोलियों के गलत प्रयोग से होता है। इसके अलावा सूर्य के प्रकाश के सम्पर्क में आने, तनाव, धूम्रपान आदि से भी यह समस्या उत्पन्न हो जाती है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3478", "test_series_id": "18", "test_id": "97", "question_type": "1", "question_ui_type": "1", "question": "मानव शरीर में श्रोणि कंकाल का आकार क्या होता है?", "option_1": "वर्ग", "option_2": "त्रिकोण", "option_3": "आयात", "option_4": "षड्भुज", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "मानव शरीर में श्रोणि कंकाल का आकार त्रिकोण होता है। श्रोणि मेखला पैरों की अस्थियों को अपने से जोड़ने के लिए संधि स्थान प्रदान करती है। यह अन्तरांगो को सुरक्षा प्रदान करती है। श्रोणि मेखला तीन प्रकार की अस्थियों से मिलकर बनी होती है। ये तीनों अस्थियाँ हैं- इलियम, इश्चियम तथा प्यूबिस।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,1505 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "Day-01 (राजव्यवस्था) PYQ";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "3039", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "प्रस्तावना को \"संविधान की राजनीतिक कुंडली\" के रूप में किसने वर्णित किया था?", "option_1": "डॉ भीम राव अम्बेडकर", "option_2": "राजेंद्र प्रसाद", "option_3": "के.एम.मुंशी", "option_4": "एन.माधव राव", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "▪️के.एम.मुंशी ने प्रस्तावना को संविधान की कुंजी माना है।\n▪️प्रस्तावना को संविधान की आत्मा कहने वाले पंडित ठाकुरदास भार्गव थे।\n▪️प्रस्तावना \"संविधान का परिचय पत्र\" है - एन.ए. पालकीवाला ने कहा है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3040", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "प्रस्तावना के अनुसार, भारतीय संविधान अपना अधिकारसे प्राप्त करता है।", "option_1": "भारत की जनता", "option_2": "भारतीय संसद", "option_3": "ब्रिटिश संविधान", "option_4": "भारत का उच्चतम न्यायालय", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "▪️प्रस्तावना के अनुसार, भारतीय संविधान अपना अधिकार भारतीय जनता से प्राप्त करती है, जिसे प्रस्तावना में 'हम भारत के लोग' के रूप में देखा जा सकता है।\n▪️ प्रस्तावना में कुल 3 प्रकार के न्याय(सामाजिक,आर्थिक,राजनैतिक)\n▪️5 प्रकार की स्वतंत्रता का भी उल्लेख किया गया है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3041", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "किस अंग्रेजी राजनीतिक वैज्ञानिक ने उद्देशिका को भारतीय संविधान की ‘कुंजी (कीनोट)’ कहा था?", "option_1": "सर अर्नेस्ट बार्कर", "option_2": "जान स्टुअर्ट मिल", "option_3": "एडमंड बर्क", "option_4": "ग्रेनविल ऑस्टिन", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "व्याख्या: प्रसिद्ध अंग्रेज राजनीतिज्ञ अर्नेष्ट बार्कर ने भारतीय संविधान की उद्देशिका की प्रशंसा करते हुए कहा है कि 'उद्देशिका में इस पुस्तक के समस्त तर्क संक्षिप्त रूप में समाहित हैं और वह इस पुस्तक की कुंजी (की नोट) के रूप में कार्य कर सकती है।'", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3042", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सी, वस्तुपरक संकल्प में अभिव्यक्त मौलिक प्रतिबद्धताओं की वह सूची है, जिसे हमारे संविधान में स्थान दिया गया है?", "option_1": "समानता, स्वतंत्रता, लोकतंत्र, सम्प्रभुता और समतावाद", "option_2": "समानता, स्वतंत्रता, भ्रातृत्व, समाजवाद और सम्प्रभुता", "option_3": "समानता, स्वतंत्रता, लोकतंत्र, सम्प्रभुता और एक\nसर्वदेशीय पहचान", "option_4": "समानता, स्वतंत्रता, भ्रातृत्व, लोकतंत्र और सम्प्रभुता", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3043", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "किस संशोधन द्वारा प्रस्तावना में संशोधन किया गया और भारत विवरण को \"सार्वभौम लोकतांत्रिक गणराज्य से \"सार्वभौम,समाजवादी, धर्मनिरपेक्ष, लोकतांत्रिक गणराज्य\" में बदल दिया?", "option_1": "41 वां संशोधन", "option_2": "42 वां संशोधन", "option_3": "44 वां संशोधन", "option_4": "71 वां संशोधन", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "▪️भारतीय संविधान को मूल रूप से 26 नवम्बर, 1949 ई० को अंगीकृत, अधिनियमित और आत्मार्पित किया गया। संविधान की प्रस्तावना में पहले “सार्वभौमिक लोकतान्त्रिक गणराज्य” शब्द का प्रयोग किया गया था। 42 वें संविधान संशोधन अधिनियम 1976 के द्वारा इन शब्दों को हटाकर इनके स्थान पर “सम्पूर्ण प्रभुत्वसम्पन्न, समाजवादी, पंथनिरपेक्ष, लोकतंत्रात्मक गणराज्य” शब्द का प्रयोग किया गया है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3044", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "किस वर्ष में शब्द 'समाजवाद, धर्मनिरपेक्षता, एकता और अखंडता\" संविधान की प्रस्तावना में शामिल किए गए थे।", "option_1": "1974", "option_2": "1944", "option_3": "1992", "option_4": "1976", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "▪️42वें संविधान संशोधन अधिनियम 1976 द्वारा समाजवादी, धर्मनिरपेक्ष, एकता और अखण्डता” शब्द संविधान की प्रस्तावना में शामिल किये गये थे। उद्देशिका में केवल एक बार संशोधन किया गया है। प्रस्तावना को संविधान में कोई विधिक महत्व नहीं प्रदान किया गया था किन्तु केशवानन्द भारती बनाम केरल राज्य वर्ष 1973 के मामले में उच्चतम न्यायालय ने यह अभिनिर्धारित किया कि प्रस्तावना संविधान का एक भाग है। 42वें संविधान संशोधन अधिनियम द्वारा संविधान के भाग-4 के पश्चात एक नया अध्याय भाग 4-A जोड़ा गया जिसमें मूल कर्तव्यों का उल्लेख किया गया।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3045", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "कौन-सा अनुच्छेद सशस्त्र बलों, अर्धसैनिक बलों, पुलिस बलों, खुफिया एजेसियों आदि के सदस्यों के मौलिक अधिकारों को प्रतिबंधित करने या निरस्त करने के लिए संसद को अधिकार देता है?", "option_1": "अनुच्छेद 28", "option_2": "अनुच्छेद 30", "option_3": "अनुच्छेद 33", "option_4": "अनुच्छेद 32", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "▪️भारतीय संविधान का अनु0 33 सशस्त्र बलों, अर्धसैनिक बलों, पुलिस बलों, खुफिया एजेंसियों आदि के सदस्यों के मौलिक अधिकारों को प्रतिबंधित करने या निरस्त करने के लिए संसद को अधिकार देता है।\n▪️ अनुच्छेद 33 के अंतर्गत केवल संसद को विधि बनाने की शक्ति दी गई है। राज्य विधान मंडलों को नहीं।\nअनु० 28: निश्चित शैक्षणिक संस्थानों में धार्मिक शिक्षा या उपासना में उपस्थित होने की स्वतंत्रता। राज्य निधि से पूर्णतः पोषित शिक्षण संस्थाओं में विद्यार्थियों को किसी धार्मिक अनुष्ठान में भाग लेने या किसी धर्मोपदेश को बलात् सुनने हेतु बाध्य नहीं कर सकते।\n▪️अनु० 30 शिक्षा संस्थाओं की स्थापना और प्रशासन करने का अल्पसंख्यक वर्गों का अधिकार। कोई भी अल्पसंख्यक वर्ग अपनी पसंद का शैक्षिणिक संस्था चला सकता है और सरकार उसे अनुदान देने में किसी भी तरह का भेद-भाव नहीं करेगी।\n▪️अनु0 32 संवैधानिक उपचारों का अधिकार एक अत्यन्त महत्वपूर्ण मूलाधिकार है। डॉ. भीमराव अम्बेडकर ने इसे भारतीय संविधान का हृदय और आत्मा कहा, हो इस अधिकार के अन्तर्गत जब किसी व्यक्ति के मूलाधिकार का उल्लंघन होता है, तब वह उपचार के लिए उच्चतम न्यायालय की शरण में जा सकता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3046", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सा/से भारत में एक व्यक्ति के अधिकारों के बारे में सही है/हैं?\n(P) यदि किसी व्यक्ति के मौलिक अधिकार का उल्लंघन होता है, तो संविधान कहता है कि पीड़ित व्यक्ति उच्च न्यायालय या सर्वोच्च न्यायालय में जा सकता है।\n(Q) यदि किसी व्यक्ति के कानूनी अधिकार का उल्लंघन होता है, तो वह एक सामान्य न्यायालय में जा सकता है।", "option_1": "P और Q दोनों", "option_2": "केवल P", "option_3": "केवल Q", "option_4": "न तो P और न ही Q", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "▪️यदि किसी व्यक्ति के मौलिक अधिकार का उल्लंघन होता है, तो संविधान कहता है कि पीड़ित व्यक्ति उच्च न्यायालय (अनु. 226) या सर्वोच्च न्यायालय (अनु. 32) में जा सकता है। 29. यदि किसी व्यक्ति के कानूनी अधिकार का उल्लंघन होता है, तो वह एक सामान्य न्यायालय में जा सकता है। भारतीय संविधान के भाग 3 द्वारा प्रदत्त मूल अधिकार अमेरिका के संविधान से लिया गया है।\n▪️यह अनुच्छेद 12 से 35 तक में प्रावधानित है। भारतीय संविधान के अलावा अन्य जो भी अधिकार दूसरे अधिनियम में दिये गये हैं वे कानूनी अधिकार हैं। जैसे भारतीय न्याय संहिता (भा.न.सं.), दण्ड प्रक्रिया संहिता (सी.आर.पी.सी.), नागरिक प्रक्रिया संहिता\n(ना.प्रा.सं.), संविदा अधिनियम इत्यादि।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3047", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्न मौलिक अधिकारों को उस अनुच्छेद के आरोही क्रम में लगायें जिसके तहत वे संविधान में दिखाई देते हैं।\n(A) स्वतंत्रता का अधिकार\n(B) शोषण के विरुद्ध अधिकार\n(C) समानता का अधिकार\n(D) सांस्कृतिक और शैक्षिक अधिकार", "option_1": "CABD", "option_2": "ACBD", "option_3": "ACDB", "option_4": "CADB", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "मौलिक अधिकारों का संविधान के अनुरूप सही क्रस| निम्नलिखित है\n(a) समानता का अधिकार, (अनुच्छेद 14-18)\nअनु. 14- विधि के समक्ष समता।\nअनु. 15- धर्म, मूलवंश, जाति, लिंग या जन्मस्थान के आधार पर विभेद का प्रतिषेध।\nअनु. 16- लोक नियोजन के विषय में अवसर की समता।\nअनु. 17- अस्पृश्यता का अन्त।\nअनु. 18- उपाधियों का अन्त।\n(b) स्वतंत्रता का अधिकार, (अनुच्छेद 19-22)\nअनु. 19- वाक् और अभिव्यक्ति की स्वतंत्रता।\nअनु. 20- अपराधों के लिए दोष सिद्धि के संबंध में संरक्षण\nअनु. 21- प्राण और दैहिक स्वतंत्रता का अधिकार।\nअनु. 21(क)- 6 से 14 वर्ष के बालकों को निःशुल्क और अनिवार्य शिक्षा का अधिकार।\nअनु. 22- कुछ दशाओं में गिरफ्तारी और निरोध से संरक्षण\n(c) शोषण के विरुद्ध अधिकार, (अनुच्छेद 23-24)\nअनु. 23- मानव के दुर्व्यापार और बलातश्रम का प्रतिषेध।\nअनु. 24- कारखानों आदि में बालकों के नियोजन का प्रतिषेध\n* धर्म की स्वतंत्रता का अधिकार (अनुच्छेद 25-28)\n(d) सांस्कृतिक और शैक्षिक अधिकार, अनुच्छेद 29-30\nअनु. 29- अल्पसंख्यक वर्गों के हितों का संरक्षण\nअनु. 30- शिक्षा संस्थानों की स्थापना और प्रशासन करने का अल्पसंख्यक वर्गों का अधिकार।\n* संवैधानिक उपचारों का अधिकार अनुच्छेद (32)\n* (सम्पत्ति का अधिकार अब अनु. 300(क) के तहत् एक विधिक अधिकार है।)", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3048", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "नागरिकों के मौलिक अधिकारों के संदर्भ में, दिए गए विकल्पों में से कौन सा वक्तव्य सही है?\n(a)कोई व्यक्ति विशेष अपने मौलिक अधिकार त्याग सकता है।\n(b)जो कानून तथा कार्यकारी कार्यवाही मौलिक अधिकारों के विरुद्ध हो, वे अमान्य और रद्द माने जाएंगे।", "option_1": "A तथा B दोनों", "option_2": "A तथा B दोनों नहीं", "option_3": "केवल A", "option_4": "केवल B", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "▪️भारतीय संविधान के भाग-3 में अनु. 12 से 35 तक मूल अधिकारों का विवरण है। मूल अधिकारों को यह नाम इसलिए दिया गया है क्योंकि इन्हें संविधान द्वारा गारंटी एवं सुरक्षा प्रदान की गई है, जो राष्ट्र कानून का मूल सिद्धान्त है। ये मूल इसलिए भी है क्योंकि ये व्यक्ति के चहुमुखी विकास के लिए आवश्यक है। कोई भी व्यक्ति सामान्य या विशेष अपने मौलिक अधिकारों को त्याग नहीं सकता, लेकिन आपातकाल के दौरान अनु. 20 और 21 को छोड़कर अन्य मौलिक अधिकारों का निलंबन हो सकता है। अनु. 13 घोषित करता है कि मूल अधिकारों के विरूद्ध कोई कानून तथा कार्यकारी कार्यवाही जो मूल अधिकारों का अल्पीकरण करते हो या मूल अधिकारों से असंगत हो, वे अमान्य और रद्द माने जाएंगे।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3049", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के किस भाग को भारत का ‘मैग्नाकार्टा’ कहा जाता है?", "option_1": "भाग 5", "option_2": "भाग 3", "option_3": "भाग 1", "option_4": "भाग 9", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3050", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "मौलिक अधिकारों के प्रवर्तन के संबंध में उच्चतम न्यायालय का क्षेत्राधिकार क्या है?", "option_1": "मौलिक और अनन्य", "option_2": "मौलिक नहीं", "option_3": "मौलिक अभी अनन्य नहीं", "option_4": "अनन्य", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3051", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के अनुसार, कारखाने में रोजगार के लिए बच्चे की न्यूनतम आयु कितनी होनी चाहिए?", "option_1": "12 वर्ष", "option_2": "18 वर्ष", "option_3": "21 वर्ष", "option_4": "14 वर्ष", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "▪️भारतीय संविधान का अनुच्छेद 24, 14 वर्ष के कम उम्र के बच्चों को कारखानों आदि में नियोजन से प्रतिषेध करता है परन्तु अभिनय के क्षेत्र में बाल कलाकार के रूप में और घर के कार्य के लिए इसमें छूट प्रदान की गई है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3052", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान का कौन सा अनुच्छेद ‘बेगार’ (बंधुआ मजदूरी) पर रोक लगाता है?", "option_1": "अनुच्छेद 14", "option_2": "अनुच्छेद 7", "option_3": "अनुच्छेद 32", "option_4": "अनुच्छेद 23", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "भारतीय संविधान का अनुच्छेद 23, मानव का दुर्व्यापार\nऔर बेगार तथा इसी प्रकार के अन्य बलात् श्रम पर रोक लगाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3053", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारत के संविधान का कौन सा अनुच्छेद व्यक्तिगत\nसंपत्ति के लिए सुरक्षा प्रदान करता है?", "option_1": "अनुच्छेद 19(1)f", "option_2": "अनुच्छेद 300 A", "option_3": "अनुच्छेद 108", "option_4": "अनुच्छेद 265", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3054", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "जब कारावास की अवधि तीन महीने से कम हो, तब एकांत कैद की सजा को क्रियान्वित करने में ऐसा कारावास किसी भी स्थिति में से अधिक नहीं होगा।", "option_1": "एक समय पर तीन दिन", "option_2": "एक समय पर सात दिन", "option_3": "एक समय पर चौदह दिन", "option_4": "एक समय पर एक माह", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3055", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान में वाक्यांश “कानून द्वारा स्थापित प्रक्रिया” की अवधारणा से ली गई है।", "option_1": "ऑस्ट्रेलिया के संविधान", "option_2": "कनाडा के संविधान", "option_3": "संयुक्त राज्य अमेरिका के संविधान", "option_4": "जापान के संविधान", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3056", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "बच्चों को मुफ्त और अनिवार्य शिक्षा का अधिकार अधिनियम, 2009', शिक्षा को……से……वर्ष की आयु के बीच के हर बच्चे का मौलिक अधिकार बनाता है।", "option_1": "8,16", "option_2": "6,16", "option_3": "8,14", "option_4": "6,14", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3057", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "हैबियस कॉर्पस’ याचिका का शाब्दिक अर्थ क्या है?", "option_1": "हम वर्जित करते है।", "option_2": "प्रमाणित किया जाए।", "option_3": "किसी को सशरीर पेश करना।", "option_4": "हम आदेश करते है।", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "बंदी प्रत्यक्षीकरण (हैबियस कॉर्पस) एक प्रकार का कानूनी आज्ञापत्र होता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3058", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "मौलिक अधिकार उनके आधुनिक नाम हैं, जिन्हें पारंपरिक रूप से...के रूप में जाना जाता है।", "option_1": "प्राकृतिक अधिकार", "option_2": "नागरिक अधिकार", "option_3": "राजनीतिज्ञ अधिकार", "option_4": "संवैधानिक अधिकार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3059", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के अनुच्छेद 26 द्वारा निम्नलिखित में से कौन-से अधिकार की गारंटी दी जाती है?", "option_1": "धार्मिक स्वतंत्रता का अधिकार", "option_2": "अंतरात्त्मा की स्वतंत्रता का अधिकार", "option_3": "धार्मिक और धर्मार्थ उद्देश्यों के लिए संस्थानों की स्थापना और रख-रखाव करने का अधिकार", "option_4": "किसी भी धर्म को मानने का अधिकार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "भारतीय संविधान के अनुच्छेद 26 द्वारा धार्मिक और धर्मार्थ उद्देश्यों के लिए संस्थानों की स्थापना और रख रखाव करना के अधिकार की गारंटी दी जाती हैं। अनुच्छेद 25 मैं अतः करण की और धर्म के अबाध रूप से मानने, आचरण और प्रचार करने की स्वतंत्रता के बारे में दिया गया है। भारतीय संविधान के अनुच्छेद 25 से 28 में धार्मिक स्वतंत्रता को एक मौलिक अधिकार के रूप में वर्णित किया गया है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3060", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के निर्माताओं द्वारा मौलिक अधिकारों के विचार को कहाँ से लिया गया था?", "option_1": "संयुक्त राज्य अमेरिका के संविधान", "option_2": "यूनाइटेड किंगडम के संविधान", "option_3": "सोवियत संघ के संविधान", "option_4": "जापान के संविधान से", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3061", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "स्वतंत्रता के अधिकार में निहित है।\nA.कोई भी पेशा अपनाना।\nB.भाषण की स्वतंत्रता।\nC.अस्पृश्यता का उन्मूलन।\nD.धर्म का पालन एवं प्रचार।", "option_1": "A और C", "option_2": "A,B तथा D", "option_3": "A तथा B", "option_4": "B तथा C", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3062", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय नागरिकों के मौलिक अधिकारों के संदर्भ में निम्नलिखित में से कौन सा सही है?\nA.राज्य किसी भी नागरिक के भाषण एवं अभिव्यक्ति की स्वतत्रंता पर प्रतिबंध लगा सकता है यदि वह दूसरे देशों के साथ भारत के मैत्रीपूर्ण संबंधों पर प्रभाव डालती है।\nB.आपातकाल के दौरान स्वतंत्रता के अधिकार को स्थगित किया जाता है तथा प्रतिबंध लगाए जाते हैं?", "option_1": "केवल B", "option_2": "A और B दोनों", "option_3": "केवल A", "option_4": "इनमें से कोई नहीं।", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3063", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्न में से कौन सा नागरिकों के मौलिक अधिकारों के तहत भारत के संविधान में कहा गया है?\nA.राज्य, शैक्षिक संस्थानों को सहायता देने में, किसी भी शिक्षण संस्थान के साथ इस आधार पर भेदभाव नहीं करेगा कि यह अल्पसंख्यक प्रबंधन के तहत है चाहे वह धर्म पर आधारित हो या भाषा पर।\nB.यदि कोई व्यक्ति भारत की संप्रभुता, एकता और अखंडता को अक्षुण्ण बनाये रखने में तथा उसकी रक्षा करने में विफल रहता है तो उसकी स्वतंत्रता के अधिकार को प्रतिबंधित किया जा सकता है।", "option_1": "केवल A", "option_2": "केवल B", "option_3": "A तथा B दोनों", "option_4": "इनमें से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3064", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "किस मौलिक अधिकार का लक्ष्य है, सामाजिक विभेद-का उन्मूलन करना?", "option_1": "समानता का अधिकार", "option_2": "धर्म की स्वतंत्रता का अधिकार", "option_3": "शोषण के विरुद्ध अधिकार", "option_4": "स्वतंत्रता का अधिकार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3065", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन-सा सही मिलान है?", "option_1": "अनुच्छेद 19(e) - संघ बनाने का अधिकार", "option_2": "अनुच्छेद 19 (b) - किसी पेशे का अभ्यास करने का अधिकार", "option_3": "अनुच्छेद 19 (a) – भाषण और अभिव्यक्ति की स्वतंत्रता का अधिकार", "option_4": "अनुच्छेद 19 (g)\nशांतिपूर्वक और हथियारों के बिना इकट्ठा होने का अधिकार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "दिए गए विकल्पों में अनुच्छेद 19 (a) – भाषण और अभिव्यक्ति की स्वतंत्रता का अधिकार, सही सुमेलित है। अन्य तीन का मेल अन्य अनुच्छेद से है।\nअनुच्छेद 19(b) शांतिपूर्वक व निरायुध सभा एवं सम्मेलन की स्वतंत्रता।\nअनुच्छेद 19 (d)संगठन या संघ बनाने की स्वतंत्रता ।\nअनुच्छेद 19(c)देश के किसी भी क्षेत्र में आवागमन की स्वतंत्रता ।\nअनुच्छेद 19 (e) निवास की स्वतंत्रता।\nअनुच्छेद 19(g) - उपजीविका प्राप्ति, व्यापार, कारोबार की स्वतंत्रता।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3066", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के अन्तर्गत कानून के समक्ष समानता के सन्दर्भ में अपवाद किसके सन्दर्भ में है?", "option_1": "राष्ट्रपति या राज्यपाल", "option_2": "केवल संप्रभु विदेशी के लिए", "option_3": "केवल राष्ट्रपति के लिए", "option_4": "किसी के लिए नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3067", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "किस शिक्षण संस्था में धार्मिक शिक्षा दी जा सकती है?", "option_1": "राजकीय विद्यालय", "option_2": "राजकीय महाविद्यालय", "option_3": "राज्य द्वारा सहायता प्राप्त विद्यालय", "option_4": "उपरोक्त में से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "▪️संविधान के अनुच्छेद 28 के अनुसार राज्य द्वारा पूर्णतः पोषित शिक्षण संस्था में किसी प्रकार की धार्मिक शिक्षा नहीं दी जा सकती है लेकिन यदि ऐसी शिक्षण संस्था की स्थापना न्यास के तहत की गई है तो उसमें धार्मिक शिक्षा दी जा सकती है। राज्य द्वारा सहायता प्राप्त करने वाले शिक्षण संस्थाओं में धार्मिक शिक्षा तभी दी जा सकती है, जब इसके लिए सम्बन्धित छात्र/छात्रा ने या यदि वह अवयस्क है तो उसके अभिभावक ने सहमति दी हो।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3068", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "नैसर्गिक न्याय के सिद्धांत निम्नलिखित में लागू होते है", "option_1": "प्रशासनिक कार्यवाहियों में।", "option_2": "अर्धन्यायिक कार्यवाहियों में।", "option_3": "न्यायिक कार्यवाहियों में।", "option_4": "उपरोक्त लिखित प्रत्येक कार्यवाही में।", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "नैसर्गिक न्याय के सिद्धान्त प्रशासनिक, अर्धन्यायिक एवं न्यायिक कार्यवाही में लागू होते हैं। नैसर्गिक न्याय के सिद्धान्त निम्नलिखित है\n(1) कोई भी व्यक्ति अपने मामलों में तथ्यों को आँकने वाला नहीं होगा। (ii) व्यक्ति को यवोचित अवसर दिए बिना उसके विरूद्ध कोई भी निर्णय नहीं लिया जाएगा।\n(iii) किसी भी व्यक्ति को दोहरे संकट में नहीं डाला जाएगा।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3069", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "एक नागरिक द्वारा सभा करने के अधिकार का प्रयोग किया जा सकता है, बशर्ते कि", "option_1": "सभा शांतिपूर्ण हो", "option_2": "सभा शांतिविहीन हो", "option_3": "दोनों", "option_4": "इनमें से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3070", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "आपातकाल के दौरान किस मौलिक अधिकार के अनुच्छेद 359 के अधीन राष्ट्रपति द्वारा निलंबित करने का अधिकार है?", "option_1": "अनुच्छेद 14", "option_2": "अनुच्छेद 20 तथा 21 को छोड़कर अन्य सभी", "option_3": "अनुच्छेद 19", "option_4": "इनमें से सभी कथन सत्य है।", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "राष्ट्रपति राष्ट्रीय अपातकाल के दौरान अनुच्छेद 20 एवं 21 के अतिरिक्त अन्य मौलिक अधिकारों को निलंबित कर सकता है। युद्ध या बाह्य आक्रमण के समय अनुच्छेद 19 भी स्थागित हो जाता है परंतु यह अनुच्छेद 358 के अंतर्गत स्वतः निलम्बित हो जाता है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3071", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान का अनुच्छेद 25 संबंधित है", "option_1": "धर्म की स्वतंत्रता", "option_2": "निजी स्वतंत्रता से", "option_3": "आर्थिक समानता से", "option_4": "सामाजिक स्वतंत्रता से", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3072", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान का कौन सा अनुच्छेद मौलिक अधिकारों का संवैधानिक उपचार प्रदान करता है?", "option_1": "अनुच्छेद 32", "option_2": "अनुच्छेद 23", "option_3": "अनुच्छेद 33", "option_4": "अनुच्छेद 226", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3073", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से अब कौन सा मूलभूत अधिकार नहीं है?", "option_1": "समानता का अधिकार", "option_2": "संपति का अधिकार", "option_3": "शोषण के विरुद्ध अधिकार", "option_4": "बोलने की स्वतंत्रता का अधिकार", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "यह अब कानूनी अधिकार है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3074", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के निम्नलिखित अनुच्छेद में से कौन सा राज्यों को “गायों के वध पर रोक लगाने” का निर्देश देता है?", "option_1": "अनुच्छेद 54", "option_2": "अनुच्छेद 50", "option_3": "अनुच्छेद 52", "option_4": "अनुच्छेद 48", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3075", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के अनुच्छेद-48 (A)के अनुसार, “राज्य. के लिए प्रयास करेगा।", "option_1": "पर्यावरण की रक्षा", "option_2": "पर्यावरण में सुधार", "option_3": "देश के वनों और वन्यजीवो के संक्षरण", "option_4": "अंतराष्ट्रीय पर्यावरण संगठनों के साथ सहयोग", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3076", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्नलिखित में से कौन भारतीय संविधान के भाग IV-A में वर्णित एक मौलिक कर्तव्य है?", "option_1": "कर भुगतान का कर्तव्य", "option_2": "भारत सरकार की प्रशंसा करने का कर्तव्य", "option_3": "मतदान का कर्तव्य", "option_4": "सार्वजनिक संपत्ति के सुरक्षा का कर्तव्य", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3077", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान में दस मौलिक कर्तव्यों के समावेशन के समय भारत के प्रधानमंत्री कौन थे/थीं?", "option_1": "इंदिरा गांधी", "option_2": "जवाहर लाल नेहरू", "option_3": "राजीव गांधी", "option_4": "मोरारजी देसाई", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "भारतीय संविधान में दस मौलिक कर्तव्यों को सरदार स्वर्ण सिंह समिति की सिफारिश पर 42वें संविधान संशोधन अधिनियम 1976 द्वारा संविधान में एक नया भाग बनाकर भाग 4क के अनुच्छेद 51क के रूप में जोड़ा गया। यह संशोधन प्रधानमंत्री इंदिरा गांधी के कार्यकाल में हुआ। अनुच्छेद 51क के तहत भारत के प्रत्येक नागरिक का कर्त्तव्य होगा कि वह (i) संविधान का पालन करें और उसके आदर्शों, संस्थाओं, राष्ट्र ध्वज और राष्ट्रभाषा का आदर करें। (ii) स्वतंत्रता के लिए हमारे राष्ट्रीय आंदोलन को प्रेरित करने वाले उच्च आदशों को हृदय में संजोए रखे और उनका पालन करें। (iii) भारत की प्रभुता, एकता और अखंडता की रक्षा करें और उसे अक्षुण्ण रखें। (iv) देश की रक्षा करें और आह्वान किए जाने पर राष्ट्र की सेवा करें। (v) भारत के सभी लोगों में समरसता और समान भ्रातृत्व की भावना का निर्माण करें जो धर्म भाषा और प्रदेश या वर्ग आधारित सभी भेदभाव से परे हो तथा ऐसी प्रथाओं का त्याग करें जो स्त्रियों के सम्मान के विरूद्ध है। (vi) हमारी सामाजिक-सांस्कृतिक गौरवशाली परम्परा का महत्व समझें और उसका परिक्षण करें। (vii) प्राकृतिक पर्यावरण जिसके अंतर्गत वन, झील, नदी और वन्य जीव की रक्षा करें, उसका संवर्द्धन करें और प्राणिमात्र के प्रति दया भाव रखें। (viii) वैज्ञानिक दृष्टिकोण, मानववाद, ज्ञानार्जन तथा सुधार का भावना का विकास करें। (ix) सार्वजनिक सम्पत्ति को सुरक्षित रखें तथा हिंसा से दूर रहे। (x) व्यक्तिगत और सामूहिक गतिविधियों के सभी क्षेत्रों में उत्कर्ष की ओर बढ़ने का प्रयास करें जिससे राष्ट्र निरंतर बढ़ते हुए प्रयत्न और उपलब्धि को नई ऊंचाईयों को छू ले 86 वें संविधान संशोधन 2002 द्वारा 11वां कर्त्तव्य-6 से 14 की आयु के बच्चों के माता पिता या संरक्षक उन्हें शिक्षा के अवसर प्रदान करें, जोड़ा गया।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3078", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निदेशक सिद्धान्तों में परिवर्तनों के लिए एक संवैधानिक संशोधन की आवश्यकता होती है जिसे निम्न के द्वारा पारित किया जाना आवश्यक होता है\nA.संसद में उपस्थित दो-तिहाई सदस्यों का अनुमोदन और मतदान।\nB.संसद के दोनों सदन", "option_1": "केवल B", "option_2": "केवल A", "option_3": "A तथा B दोनों", "option_4": "इनमें से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "निदेशक सिद्धांतों में परिवर्तन के लिए विशेष संवैधानिक संशोधन हेतु संसद के दोनों सदनों में उपस्थित दो तिहाई सदस्यों का अनुमोदन और मतदान की आवश्यकता होती है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3079", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारत की राज्य नीति के निदेशक सिद्धान्तों के सन्दर्भमें, इनमें से कौन-सा वक्तव्य सही है?\n(a) ऐसा कहा जाता है कि ये सकारात्मक प्रकृति के हैं और इनका लक्ष्य है राज्य के अधिकारों और कार्यों में वृद्धि लाना।\n(b) इनका लक्ष्य है सामाजिक और आर्थिक न्याय प्राप्त करके एक लोक हितकारी राज्य की स्थापना करना।", "option_1": "केवल A", "option_2": "A तथा B दोनों", "option_3": "केवक B", "option_4": "इनमें से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3080", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारतीय संविधान के भाग IV में का विवरण प्रस्तुत है", "option_1": "मूलभूत अधिकार", "option_2": "राज्य के नीति निदेशक तत्व", "option_3": "संघ की न्यायपालिका", "option_4": "संसद", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "संविधान के भाग। विवरण\n1. भाग-3। मूल (मौलिक) अधिकार (अनुच्छेद- 12-35)\n2. भाग-4। नीति-निदेशक तत्त्व (अनुच्छेद 36-51)\n3. भाग-4 क। मूल कर्त्तव्य [(अनुच्छेद 51 क]\n4. भाग-5 संघ (अनुच्छेद 52-151)", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3081", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "1921 में केंद्रीय बजट से रेल बजट को अलग करने के लिए किस समिति ने प्रस्ताव रखा था?", "option_1": "एकवर्थ समिति", "option_2": "विवेक देवराय समिति", "option_3": "एस.पी.गांगुली समिति", "option_4": "सुरेश तेंदुलकर समिति", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "A वर्ष 1920 में विलियम एकवर्थ के नेतृत्व में एक समिति का गठन किया गया था। एकवर्थ समिति ने अपनी सिफारिशों में रेल बजट को आम बजट से अलग करने का सुझाव दिया। सन् 1924 ई. में रेल बजट को आम बजट से अलग कर दिया गया। 21 सितम्बर, 2016 को केन्द्रीय मंत्री मण्डल द्वारा सामान्य बजट के साथ रेल बजट को मिला दिया गया", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3082", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "गणपूर्ति (कोरम) पूरा करने के लिए राज्यसभा में कितने सदस्य (पीठासीन अधिकारी सहित) मौजूद होने चाहिए?", "option_1": "59 सदस्य", "option_2": "50 सदस्य", "option_3": "25 सदस्य", "option_4": "100 सदस्य", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "संविधान के अनु० 100 के तहत संसद के किसी भी सदन की बैठक का गठन करने के लिए गणपूर्ति सदन के कुल सदस्यों की संख्या का दसवां हिस्सा होना चाहिए। यदि सदन की बैठक के दौरान किसी भी समय गणपूर्ति नहीं होती है, तो सभापति या उस रूप में कार्य करने वाले व्यक्ति का यह कर्तव्य होगा कि वह या तो सदन को स्थगित कर दे या बैठक को गणपूर्ति पूरा होने तक स्थापित कर दे। राज्यसभा की कुल सदस्यता 245 है इसलिए 25 सदस्यों की उपस्थिति इसकी बैठक के गठन के लिए पर्याप्त गणपूर्ति है। और इसी तरह से लोक सभा में भी गणपूर्ति के लिए 55 सदस्य होने चाहिए।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3083", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "एक मंत्री के अलावा संसद के किसी भी सदस्य द्वारा पेश किए गए एक विधेयक को क्या कहा जाता है?", "option_1": "सार्वजनिक विधेयक", "option_2": "निजी विधेयक", "option_3": "धन विधेयक", "option_4": "कोषागार(ट्रेज़री)विधेयक", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "एक मंत्री के अलावा संसद के किसी भी सदस्य द्वारा पेश किए गए एक विधेयक को निजी विधेयक कहा जाता है।\nसंसद में प्रस्तुत विधेयकों को चार भागों में बांटा गया है\n1. साधारण विधेयक : वित्तीय विषयों के अलावा अन्य सभी विषयों से संबंधित विधेयक है।\n2. धन विधेयक : यह वित्तीय विषयों, जैसे-करारोपण, लोक व्यय आदि से संबंधित है।\n3. वित्त विधेयक : यह भी वित्तीय विषय से संबंधित है। (धन विधेयकों से भिन्न)\n4. संविधान संधोशन विधेयक: ये विधेयक संविधान के उपबंधों में संशोधन से संबंधित है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3084", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "संघ लोक सेवा आयोग के अध्यक्ष और अन्य सदस्यों की सेवा शर्तें कौन निर्धारित करता है?", "option_1": "भारत की संसद", "option_2": "भारत के राष्ट्रपति", "option_3": "उच्च न्यायालय के मुख्य न्यायाधीश", "option_4": "भारत के राष्ट्रपति", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "4", "solution_heading": "Full Solution", "solution_text": "", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3085", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "निम्न में से कौन सा केंद्र की कानून बनाने के अधिकार के संबंध में सही है?\n(A) संसद, किसी भी अन्य देश के साथ किसी भी संधि या अंतर्राष्ट्रीय समझौते को लागू करने के लिए पूरे या भारत के राज्य क्षेत्र के किसी भी हिस्से के लिए कानून बना सकती है।\n(B) इस उद्देश्य के लिए संसद द्वारा पारित किसी भी कानून को राज्य सूची में उल्लिखित विषय से संबंधित होने के आधार पर अवैध नहीं ठहराया जा सकता।", "option_1": "केवल A", "option_2": "केवल B", "option_3": "A तथा B दोनों", "option_4": "इनमें से कोई नहीं", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "3", "solution_heading": "Full Solution", "solution_text": "▪️भारतीय संविधान के अनुच्छेद 253 के अनुसार संसद किसी भी अन्य देश के साथ किसी भी संधि या अन्तर्राष्ट्रीय समझौते को लागू करने के लिए पूरे भारत के राज्य क्षेत्र के लिए या किसी भी हिस्से के लिए कानून बना सकती है तथा इस उद्देश्य के लिए संसद द्वारा पारित किसी भी कानून को राज्य सूची में उल्लिखित विषय से संबंधित होने के आधार पर अवैध नहीं ठहराया जा सकता।\nकेन्द्र को कानून बनाने का अधिकार निम्न है\n▪️अनु0 249 राष्ट्रहित में राज्य सूची से संबंधित किसी मामले में संसद की कानून बनाने की शक्ति, अनु. 250 राज्य सूची के किसी विषय पर आपातकाल की स्थिति में संसद की कानून बनाने की शक्ति, अनु. 252 दो या अधिक राज्यों के लिए, उनकी सहमति के पश्चात् संसद द्वारा कानून बनाने की शक्ति तथा किसी अन्य राज्य द्वारा इस विधायन को अंगीकार करना इत्यादि।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3086", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "भारत में संसदीय क्षेत्रों की संख्या कितनी है और लोकसभा में कितने सांसद हैं?", "option_1": "543,545", "option_2": "543,543", "option_3": "541,545", "option_4": "545,545", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "लोक सभा की कुल अधिकतम संख्या 550 हो सकती है, जिसमें राज्यों से 530 सदस्य तथा संघ राज्य क्षेत्रों से 20 सदस्य होते है। वर्तमान में भारत में कुल संसदीय क्षेत्रों की संख्या 543 है तथा लोक सभा में कुल 545 सदस्य (सांसद) है, यह सदस्य संख्या सन् 2026 तक अपरिवर्तित रहेगी।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3087", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "संसद की कार्यवाही के सन्दर्भ में निम्नलिखित में से कौन-सा सही है?\n(a) सदन को संसद की बहस और कार्यवाही के प्रकाशन पर रोक लगाने का अधिकार है।\n(b) सदन को संसद की गैलरियों में गैर-सदस्यों और अतिथियों के प्रवेश पर, किसी भी वक्त, रोक लगाने का अधिकार है।", "option_1": "A तथा B दोनों सही है", "option_2": "केवल B सही है", "option_3": "केवल A", "option_4": "कोई नहीं सही है", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "1", "solution_heading": "Full Solution", "solution_text": "संविधान में संसद को कुछ विशेषाधिकार और उन्मुक्तियां प्राप्त हैं जो संसद के दोनों सदनों, इनकी समितियों और इनके सदस्यों को प्राप्त होते हैं। संसद अपनी रिपोर्ट, वाद-विवाद और कार्यवाही को प्रकाशित करने तथा अन्यों को इसे प्रकाशित न करने देने का भी अधिकार है। 1978 के 44वें संशोधन अधिनियम ने सदन की पूर्व अनुमति बिना संसद की कार्यवाही सही रिपोर्ट के प्रकाशन की प्रेस की स्वतंत्रता को पुनस्र्थापित किया। किन्तु यह सदन की गुप्त बैठक के मामले में लागू नहीं होता है। यह अपनी कार्यवाही से अतिथियों को बाहर कर सकती है तथा कुछ आवश्यक मामलों पर विचार-विमर्श हेतु गुप्त बैठक कर सकती है", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}, {"id": "3088", "test_series_id": "18", "test_id": "65", "question_type": "1", "question_ui_type": "1", "question": "किसके तत्वावधान में भारत के राष्ट्रपति शपथ ग्रहण करते हैं?", "option_1": "मुख्य चुनाव आयुक्त", "option_2": "भारत के मुख्य न्यायाधीश", "option_3": "भारत के उपराष्ट्रपति", "option_4": "लोकसभा अध्यक्ष", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "option_image_1": "", "option_image_2": "", "option_image_3": "", "option_image_4": "", "option_image_5": "", "option_image_6": "", "option_image_7": "", "option_image_8": "", "option_image_9": "", "option_image_10": "", "image_link_1": "", "image_link_2": "", "image_link_3": "", "answer": "2", "solution_heading": "Full Solution", "solution_text": "राष्ट्रपति पद धारण करने से पूर्व राष्ट्रपति को एक निर्धारित प्रपत्र पर भारत के मुख्य न्यायाधीश अथवा उनकी अनुपस्थिति में उच्चतम न्यायालय के वरिष्ठतम न्यायाधीश के सम्मुख शपथ लेनी पड़ती है।", "solution_image_1": "", "solution_image_2": "", "solution_video": "", "difficulty_level": "0", "topic": "", "exam": "", "section_id": "7", "subject": "", "concept": "", "report_count": "0", "set_no": "0", "positive_marks": "2.50", "negative_marks": "0.00", "sortingparam": "0.00", "question_heading": "", "directive": "", "deleted": "0", "image_check": "0"}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>
