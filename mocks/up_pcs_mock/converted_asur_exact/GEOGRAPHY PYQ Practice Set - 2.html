@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "GEOGRAPHY PYQ Practice Set - 2";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "179056", "question": "भारतीय मानक समय (IST)निम्नलिखित स्थानों में से किसके समीप से लिया जाता है?\nThe Indian standard Time is taken from which of the following city?", "option_1": "इलाहाबाद (नैनी)\nAllahabad (Naini)", "option_2": "लखनऊ\nLucknow", "option_3": "मेरठ\nMeerut", "option_4": "मुजफ्फरनगर\nMuzaffarnagar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179057", "question": "यदि अरूणांचल प्रदेश में तिराप (TIRAP) में सूर्योदय 5.00 बजे प्रात: (IST) होता है, तो गुजरात में कांडला में सूर्योदय किस समय (IST) पर होगा?\nIf the Sun rises at TIRAP in Arunachal Pradesh at 5.00 am (IST) then what time (IST) will the sun rise in Kandla in Gujarat?", "option_1": "लगभग 5.30 बजे प्रात\nAbout 5.30 a.m.", "option_2": "लगभग 6.00 बजे प्रात\nAbout 6.00 a.m.", "option_3": "लगभग 7.00 बजे प्रात\nAbout 7.00 a.m.", "option_4": "लगभग 7.30 बजे प्रात\nAbout 7.30 a.m.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179058", "question": "भारत का दक्षिणतम बिंदु कहां है?\nWhere is the southern most point of India located?", "option_1": "कन्याकुमारी\nKanyakumari", "option_2": "ग्रेट निकोबार\nGreat Nikobar", "option_3": "लक्षद्वीप\nLakshadweep", "option_4": "मद्रास\nMadras", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179059", "question": "निम्न में किस राज्य की सीमा बांग्लादेश से नहीं मिलती है?\nWhich one of the following states does not share the border with Bangladesh", "option_1": "मेघालय\nMeghalaya", "option_2": "त्रिपुरा\nTripura", "option_3": "मणिपुर\nManipur", "option_4": "मिजोरम\nMizoram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179060", "question": "निम्नलिखित में से भारत के किस राज्य की सीमा म्यांमार से उभयनिष्ठ नहीं है?\nWhich of the following states of India does not have a common border with Myanmar?", "option_1": "असम\nAssam", "option_2": "नगालैंड\nNagaland", "option_3": "अरूणाचल प्रदेश\nArunachal Pradesh", "option_4": "मिजोरम\nMizoram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179061", "question": "भारत के निम्नलिखित राज्यों के समूहों में से कौन-सा समूह पाकिस्तान से सीमा बनाता है?\nWhich of the following group of Indian states share its boundaries with Pakistan?", "option_1": "जम्मू एवं कश्मीर, हिमाचल प्रदेश, पंजाब तथा राजस्थान\nJammu and Kashmir, Himachal Pradesh, Punjab and Rajasthan.", "option_2": "पंजाब, जम्मू एवं कश्मीर, राजस्थान तथा गुजरात\nPunjab, Jammu and Kashmir, Rajasthan and Gujarat.", "option_3": "पंजाब, हरियाणा, जम्मू एवं कश्मीर तथा राजस्थान\nPunjab, Haryana, Jammu and Kashmir and Rajasthan.", "option_4": "पंजाब, हिमाचल प्रदेश, राजस्थान तथा गुजरात\nPunjab, Himachal Pradesh, Rajasthan, Gujarat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179062", "question": "निम्नलिखित राज्यों में से कौन-सा राज्य बांग्लादेश से अपनी सीमा नहीं बनाता है?\nWhich of the following states does not form its boundary with Bangladesh?", "option_1": "असम\nAssam", "option_2": "नगालैंड\nNagaland", "option_3": "मेघालय\nMeghalaya", "option_4": "मिजोरम\nMizoram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179063", "question": "भारत तथा पाकिस्तान के बीच सीमा निर्धारित की गई थी\nThe boundary between India and Pakistan was demarcated by", "option_1": "डूरंड रेखा द्वारा\nDurand Line", "option_2": "मैकमोहन रेखा द्वारा\nMc Mohan Line", "option_3": "मैगीनॉट रेखा द्वारा\nMaginot Line", "option_4": "रेडक्लिफ रेखा द्वारा\nRadcliff line", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179064", "question": "मैकमोहन रेखा सीमा रेखा बनाती है\nMc Mohan line forms the boundary between", "option_1": "भारत एवं चीन के बीच\nIndian and China", "option_2": "भारत एवं पाकिस्तान के बीच\nIndia and Pakistan", "option_3": "भारत एवं म्यांमार के बीच\nIndia and Myanmar", "option_4": "भारत एवं नेपाल के बीच\nIndia and Nepal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179065", "question": "भारत के निम्नांकित राज्यों में से किसके तीन तरफ अंतर्राष्ट्रीय सीमाएं हैं?\nWhich one of the following states of India has an international boundary on its three sides?", "option_1": "असम\nAssam", "option_2": "नागालैंड\nNagaland", "option_3": "त्रिपुरा\nTripura", "option_4": "पश्चिम बंगाल\nWest Bengal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179066", "question": "भारत से उपबंध पुराचुंबकीय परिणामों से संकेत मिलते है कि भूतकाल में भारतीय स्थलपिंड ने अपने स्थान में बदलाव किया है\nThe paleomagnetic results obtained from India indicate that in the past, the Indian land mass has moved", "option_1": "उत्तर को\nNorthward", "option_2": "दक्षिण को\nSouthward", "option_3": "पूर्व को\nEastward", "option_4": "पश्चिम को\nWestward", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179067", "question": "निम्न वक्तव्यों पर विचार कीजिए तथा सही उत्तर का चयन नीचे दिए कूट से कीजिए\nकथन (A) : हिमालय से निकलने वाली सभी नदियां सतत वाहिनी हैं।\nकथन (R): हिमालय अपनी वर्षा का अधिकांश दक्षिणी-पश्चिमी मानसून से प्राप्त करता है।\nकूट\nConsider the following statements and select the correct answer from the code given below\nAssertion (A): All rivers originating from the Himalayas are perennial.\nReason (R): Himalayas receive much of their precipitation from South-Western monsoon.\nCode", "option_1": "(A) तथा (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A)", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A)", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179068", "question": "उत्तर भारत में उप हिमालय क्षेत्र के सहारे फैले समतल मैदान को कहा जाता है\nThe flat plains along the sub-Himalayan region in North India, are called", "option_1": "तराई\nTarai", "option_2": "दून\nDoon", "option_3": "खादर\nKhadar", "option_4": "भाबर\nBhabar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179069", "question": "‘ शिवालिक’ शैल समूह के दक्षिण में भाबर क्षेत्र उदाहरण है\nThe south of ‘Shiwalik’ rock series, Bhabar region is an example of?", "option_1": "मध्यभूमि स्थिति का\nMidland Situation.", "option_2": "अंतरा पर्वतीय स्थिति का\nIntermountain situation.", "option_3": "गिरिपद की स्थिति का\nPiedmont situation", "option_4": "अनुसमुद्री स्थिति का\nLittoral Region", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179070", "question": "निम्नलिखित में से कौन-से चट्टान प्रणाली, भारत में नवीनतम है?\nWhich of the following rock systems in India is the latest one?", "option_1": "विंध्यन\nVindhyan", "option_2": "कुडप्पा\nCuddapah", "option_3": "धारवाड़\nDharwar", "option_4": "गोंडवाना\nGondwana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179071", "question": "पूर्वी हिमालय की तुलना में ट्री-लाइन का ऊंचाई मान पश्चिमी हिमालय में होता है\nCompared to the Eastern Himalayas, the height of the tree-line in the Western Himalayas is", "option_1": "अधिक\nMore", "option_2": "कम\nLess", "option_3": "वैसा ही\nSame", "option_4": "असंबंधित परिवर्ती\nUnrelated variable", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179072", "question": "निम्नलिखित राज्यों में से कौन-सा पटकाई पहाड़ियों से संलग्न नहीं है?\nWhich one of the following states does not lie along Patkai hills?", "option_1": "नागालैंड\nNagaland", "option_2": "त्रिपुरा\nTripura", "option_3": "मणिपुर\nManipur", "option_4": "मिजोरम\nMizoram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179073", "question": "पीर पंजाल श्रेणी पाई जाती है\nPir Panjal Range is located/found in", "option_1": "अरूणाचल प्रदेश में\nArunachal Pradesh", "option_2": "जम्मू एवं कश्मीर में\nJammu and Kashmir", "option_3": "पंजाब में\nPunjab", "option_4": "उत्तराखंड में\nUttarakhand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179074", "question": "निम्नलिखित में कौन अक्साई चीन का भाग है?\nWhich of the following is a part of Aksai Chin region", "option_1": "काराकोरम श्रेणी\nKaraKoram", "option_2": "शिवालिक श्रेणी\nSiwalik Range", "option_3": "कश्मीर घाटी\nKashmir Valley", "option_4": "लद्दाख पठार\nLadakh Plateau", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179075", "question": "भारत के निम्नलिखित पर्वत प्रणालियों में से कौन पुरानी है?\nWhich of the following mountain systems of India is the oldest?", "option_1": "अरावली\nAravalli", "option_2": "हिमालय\nHimalayas", "option_3": "सतपुड़ा\nSatpura", "option_4": "नीलगिरी\nNilgiri", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179076", "question": "निम्न में से कौन ‘अवशिष्ट पर्वत’ का उदाहरण है?\nWhich of the following is the example of ‘Residual Mountain’?", "option_1": "हिमालय\nHimalaya", "option_2": "किलिमंजारो\nKilimanjaro", "option_3": "एटना\nEtna", "option_4": "अरावली\nArawali", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179077", "question": "दक्षिण भारत की सबसे ऊॅची चोटी है\nWhich of the following is the highest peak in South India?", "option_1": "अनाइमुडी\nAnaimudi", "option_2": "दोड्डाबेट्टा\nDodabetta", "option_3": "अमरकंटक\nAmarkantak", "option_4": "महेंद्रगिरि\nMahendragiri", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179078", "question": "भारतीय प्रायद्वीप की सबसे ऊँची चोटी है\nThe highest peak of the Indian peninsula is", "option_1": "उटकमंड\nOotakamund", "option_2": "अन्नाईमुदी\nAnaimudi", "option_3": "दोद्दाबेट्टा\nDodabetta", "option_4": "महाबलेश्वर\nMahabaleshwar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179079", "question": "नर्मदा एवं ताप्ती नदियों के मध्य स्थित है\nWhich of the following is situated between Narmada and Tapti rivers", "option_1": "विंध्य पर्वत\nVindhyan Mountains", "option_2": "सतपुड़ा श्रेणियां\nSatpura Ranges", "option_3": "राजमहल पहाड़ियां\nRajmahal Hills", "option_4": "अरावली पहाड़ियां\nAravalli Hills", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179080", "question": "निम्नलिखित में से कौन एक कर्नाटक, केरल एवं तमिलनाडु राज्यों के मिलन स्थल पर स्थित है?\nWhich one of the following lies at the junction of Karnataka, Kerala and Tamil Nadu states?", "option_1": "अन्नामलाई पहाड़ियां\nAnaimalai Hills", "option_2": "पालनी पहाड़ियां\nPalni Hills", "option_3": "नंदी पहाड़िंयां\nNandi Hills", "option_4": "नीलगिरि पहाड़ियां\nNilgiri Hills", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179081", "question": "नीचे दिए गए कूट से निम्नलिखित पहाड़ियों का दक्षिण से उत्तर की ओर बढ़ते हुए सही अवस्थिगत अनुक्रम चुनिए\nसतमाला पहाड़ियां\nकैमूर पहाड़ियां\nपीर पंजाल श्रेणी\nनागा पहाड़ियां\nकूट\nSelect the correct positional sequence of the following hills from the code given below, moving from south to north.\nSatmala hills\nKaimur hills\nPir Panjal Range\nNaga hills\nCode", "option_1": "2, 3, 1, 4", "option_2": "1, 2, 4, 3", "option_3": "1, 2, 3, 4", "option_4": "4, 3, 2, 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179082", "question": "निम्नलिखित में से कौन महाराष्ट्र में नहीं स्थित है?\nWhich one of the following does not lie in Maharashtra?", "option_1": "बालाघाट श्रेणी\nBalaghat Range", "option_2": "हरिश्चंद्र श्रेणी\nHarishchandra Range", "option_3": "माण्डव पहाडियां\nMandav Hills", "option_4": "सतमाला पहाड़ियां\nSatmala Hills", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179083", "question": "निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?\nWhich one of the following pairs is not correctly matched?", "option_1": "गढ़जात पहाड़ियां – ओडिशा\nGarhjat Hills : Orissa", "option_2": "माण्डव पहाड़िया - महाराष्ट्र\nMandav Hills : Maharashtra", "option_3": "नल्लामलाई पहाड़ियां – आंध्र प्रदेश\nNallamalai Hills : Andhra Pradesh", "option_4": "शेवरॉय पहाड़ियां - तमिलनाडु\nShevaroy Hills : Tamil Nadu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179084", "question": "संयुक्त राज्य अमेरिका तथा मैक्सिको के बीच सीमा पर स्थित नदी है।\nThe river situated along the border between the United States of America and Mexico is", "option_1": "मिसिसिपी\nThe Mississippi", "option_2": "कोलोरेडो\nThe Colorado", "option_3": "रियो ग्रांडे\nThe Rio Grande", "option_4": "अमेज़न\nThe Amazon", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179085", "question": "प्रथम भारतीय नारी, जो एवरेस्ट शिखर पर चढ़ने में सफल हुई थी, हैं", "option_1": "बछेंद्री पाल\nBachendri Pal", "option_2": "डिक्की डोलमा\nDicky Dolma", "option_3": "संतोष यादव\nSantosh yadav", "option_4": "पी.टी. ऊषा\nP.T.Usha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179086", "question": "भारत वर्ष की सबसे ऊंची चोटी कौन-सी है?\nWhich of the following is the highest mountain peak in India?", "option_1": "एवरेस्ट\nEverest", "option_2": "सियाचिन\nSiachen", "option_3": "के-2\nK2", "option_4": "कारगिल\nKargil", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179087", "question": "निम्नलिखित में से कौन हिमालय की चोटियों के पूर्व से पश्चिम दिशा में सही क्रम को प्रस्तुत करता है?\n. Which one of the following gives correct sequence of Himalayan peaks in the direction east to west", "option_1": "धौलागिरि, कंचनजंगा, मकालू, माउंट एवरेस्ट\nDhaulagiri, Kanchenjunga, Makalu, Mount Everest", "option_2": "नमचा बरवा, कंचनजंगा, नंदादेवी, माउंट एवरेस्ट\nNamcha Barwa, Kanchenjunga, Nanda Devi, Mount Everest", "option_3": "मकालू, धौलागिरि, कुमाऊँ, नमचा बरवा\nMakalu, Dhaulagirri, Kumaun, Namcha Barwa", "option_4": "नामचा बरवा, कंचनजंगा, माउंट एवरेस्ट, नंदा देवी\nNamcha Barwa, Kanchenjunga, Mount Everest, Nanda Devi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179088", "question": "निम्नलिखित पर्वत शिखरों में कौन- सा एक भारत में अवस्थित नहीं है?\nWhich one of the following mountain peaks is not located in India?", "option_1": "गोसाईथान\nGosain Than", "option_2": "कामेत\nKamet", "option_3": "नंदादेवी\nNanda Devi", "option_4": "त्रिशूल\nTrishul", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179089", "question": "नेलांग घाटी किस राज्य में स्थित है?\nIn which state is the Nelang Valley located?", "option_1": "हिमाचल प्रदेश\nHimachal Pradesh", "option_2": "सिक्किम\nSikkim", "option_3": "जम्मू एवं कश्मीर\nJammu and Kashmir", "option_4": "उत्तराखंड\nUttarakhand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179090", "question": "निम्नलिखित में से कौन एक सही सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "चांग ला – जम्मू एवं कश्मीर\nChang La - Jammu and Kashmir", "option_2": "रोहतांग – हिमाचल प्रदेश\nRohtang - Himachal Pradesh", "option_3": "बोमडिला - अरूणाचल प्रदेश\nBomdi La - Arunachal Pradesh", "option_4": "सेला – उत्तराखंड\nSe La - Uttarakhand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179091", "question": "निम्नांकित युग्मों में से किसका सुमेल नहीं है?\nWhich of the following is not correctly matched", "option_1": "बोमडिला - अरूणाचल प्रदेश\nBomdi-la pass - Arunachal Pradesh", "option_2": "नाथू ला - सिक्किम\nNathu – la pass - Sikkim", "option_3": "भोरघाट - हिमाचल प्रदेश\nBhorghat Pass - Himachal Pradesh", "option_4": "पालघाट - केरल\nPalghat - Kerala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179092", "question": "निम्नलिखित में से कौन सुमेलित नहीं है?\nWhich one of the following is not correctly matched", "option_1": "शिपकी ला - हिमाचल प्रदेश\nShipki La – Himachal Pradesh", "option_2": "लिपु लेख - उत्तर प्रदेश\nLipu Lekh – Uttar Pradesh", "option_3": "नाथू ला - सिक्किम\nNathu La – Sikkim", "option_4": "जोजिला - कश्मीर\nJozila - Kashmir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179093", "question": "निम्नलिखित दर्रों में से किससे होकर लेह जाने का रास्ता है?\nThrough which of the following passes is the way to Leh?", "option_1": "जोजिला\nZojila", "option_2": "शिपकी ला\nShipki La", "option_3": "चुंबी घाटी\nChumbi Valley", "option_4": "बनिहाल\nBanihal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179094", "question": "नाथू ला किस राज्य में स्थित है?\nIn which state is Nathu La pass located", "option_1": "अरूणाचल में\nIn arunachal", "option_2": "असम में\nIn Assam", "option_3": "मेघालय में\nIn Meghalaya", "option_4": "सिक्किम में\nIn sikkim", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179095", "question": "निम्नलिखित दर्रों में से कौन उत्तराखंड में अवस्थित है?\nWhich one of the following passes is located in Uttaraknand?", "option_1": "जेलेप ला\nJelep la", "option_2": "लिपुलेख\nLipulekh", "option_3": "नाथू ला\nNathula", "option_4": "शिपकी ला\nShipki la", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179096", "question": "सबसे बड़ा हिमनद, निम्नलिखित में कौन है?\nWhich of the following is the largest glacier?", "option_1": "कंचनजंगा\nKanchenjunga", "option_2": "रून्डुन\nRundun", "option_3": "गंगोत्री\nGangotri", "option_4": "केदारनाथ\nKedarnath", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179097", "question": "निम्न में से कौन- सा विशालतम हिमनद है?\nWhich amongst the following is the largest glacier?", "option_1": "ससाइनी\nSasaini", "option_2": "गंगोत्री\nGangotri", "option_3": "जेमू\nZemu", "option_4": "सियाचिन\nSiachin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179098", "question": "चौराबाड़ी ग्लेशियर स्थित है\nChaurabari Glacier is located towards", "option_1": "केदारनाथ मंदिर के दक्षिण में\nSouth of Kedarnath temple", "option_2": "केदारनाथ मंदिर के पश्चिम में\nWest of Kedarnath temple", "option_3": "केदारनाथ मंदिर के उत्तर में\nNorth of Kedrnath temple", "option_4": "केदारनाथ मंदिर के पूर्व में\nEast of Kedarnath temple", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179099", "question": "निम्नलिखित हिमनदों में कौन-सा उत्तराखंड के कुमाऊँ प्रक्षेत्र में अवस्थित है?\nWhich one of the following glaciers is located in Kumaun region of Uttarakhand?", "option_1": "हिस्पार\nHispar", "option_2": "जेमू\nZemu", "option_3": "मिलाम\nMilam", "option_4": "रूपल\nRupal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179100", "question": "छोटानागपुर पठार का सर्वाधिक घना बसा जिला धनबाद क्यों है?\nWhy is Dhanbad most densely inhabited district of chhotanagpur plateau?", "option_1": "उपजाऊ मिट्टी तथा दामोदर से निकाली गई नहरों द्वारा सिंचाई की सुविधा।\nFertile soil irrigational facilities by canals from the Damodar.", "option_2": "कोयला, लोहा, अभ्रक, तांबा इत्यादि का पाया जाना ।\nAvailability of coal, iron ore, mica, copper etc.", "option_3": "खनन उद्योग का विकास तथा औद्योगीकरण।\nDevelopment of mining industries and industrialization.", "option_4": "उपरोक्त सभी।\nAll of the above.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179101", "question": "दंडकारण्य क्षेत्र अवस्थित है\nDandakaranya lies in", "option_1": "छत्तीसगढ़ एवं मध्य प्रदेश में\nChhattisgarh and Madhya Pradesh", "option_2": "छत्तीसगढ़ एवं ओडिशा में\nChhattisgarh and Orissa", "option_3": "झारखंड एवं ओडिशा में\nJharkhand and Orissa", "option_4": "आंध्र प्रदेश एवं झारखंड में\nAndhra Pradesh and Jharkhand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179102", "question": "भारत के प्रादेशिक जल क्षेत्र का विस्तार है\nThe limit of the territorial water of India extends upto", "option_1": "तट से 3 समुद्री मील तक\n3 nautical miles from the coast", "option_2": "तट से 6 समुद्री मील तक\n6 nautical miles from the coast", "option_3": "तट से 12 समुद्री मील तक\n12 nautical miles from the coast", "option_4": "तट से 24 समुद्री मील तक\n24 nautical miles from the coast", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179103", "question": "भारत के किस राज्य का समुद्री तट सबसे अधिक लंबा है?\nWhich of the following Indian states has the longest sea coast?", "option_1": "आंध्रप्रदेश\nAndhra Pradesh", "option_2": "महाराष्ट्र\nMaharashtra", "option_3": "गुजरात\nGujarat", "option_4": "तमिलनाडु\nTamil Nadu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179104", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(समुद्र तट) (राज्य)\nदीघा 1. तमिलनाड़ु\nगोपालपुर 2. पश्चिम बंगाल\nकलांगुट 3. ओडिशा\nमरीना 4. गोवा\nकूट\nA B C D\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList – I List – II\n(Sea Beach) (State)\nDeegha 1. Tamil Nadu\nGopalpur 2. West Bengal\nCalangute 3. Orissa\nMarina 4. Goa\nCode\nA B C D", "option_1": "1 2 4 3", "option_2": "2 3 4 1", "option_3": "2 1 3 4", "option_4": "4 3 2 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179105", "question": "भारत के निम्नलिखित तटों में से कौन कृष्णा डेल्टा एवं केप कॉमोरिन के मध्य स्थित है?\nWhich one of the following coasts of India is located between Krishna delta and cape comorin?", "option_1": "कोरोमंडल तट\nCoromandel Coast", "option_2": "उत्तरी सरकार\nNorth Circar", "option_3": "मालाबार तट\nMalabar Coast", "option_4": "कोंकण तट\nKonkan Coast", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179106", "question": "अंडमान और निकोबार द्वीपसमूह में सबसे अधिक ऊंचाई वाली चोटी कौन है?\nWhich of the following is the highest peak of Andaman and Nicobar group of islands?", "option_1": "सैडल पीक\nSaddle peak", "option_2": "माउंट थुइल्लर\nMount Thuillier", "option_3": "माउंट दियावोलो\nMount Diavolo", "option_4": "माउंट कोयेल\nMount Koyale", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179107", "question": "दस डिग्री चैनल पृथक करता है\nTen degree channel separates", "option_1": "अंडमान को निकोबर द्वीप से\nAndaman from Nicobar Islands", "option_2": "अंडमान को म्यांमार से\nAndaman from Myanmar", "option_3": "भारत को श्रीलंका से\nIndia from Sri Lanka", "option_4": "लक्षद्वीप को मालदीव से\nLakshadweep from Maldives", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179108", "question": "बैरेन द्वीप अवस्थित है\nBarren island is located in", "option_1": "बंगाल की खाड़ी में\nBay of Bengal", "option_2": "अरब सागर में\nArabian sea", "option_3": "भूमध्य सागर में\nMediterranean Sea", "option_4": "चीन सागर में\nChina sea", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179109", "question": "भारत के पश्चिमी तटीय मैदान के उत्तरी भाग को जिस अन्य नाम से भी जाना जाता है, वह है\nThe northern part of the Western Coastal plain of India is also known as", "option_1": "कर्नाटक तट\nKarnataka Coast", "option_2": "मालाबार\nMalabar", "option_3": "कोंकण\nKonkan", "option_4": "कोरोमंडल\nCoromandel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179110", "question": "निम्नलिखित में से कौन भारत में ज्वालामुखी द्वीप है?\nWhich one of the following is a volcanic island of India?", "option_1": "लिटिल अंडमान\nLittle Andaman", "option_2": "लिटिल निकोबार\nLittle Nicobar", "option_3": "ग्रेट निकोबार\nGreat Nicobar", "option_4": "बैरेन द्वीप\nBarren Island", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179111", "question": "निम्नलिखित भारतीय द्वीपों में से कौन-सा द्वीप भारत एवं श्रीलंका के मध्य है?\nWhich one of the following Indian island lies between India and Sri Lanka?", "option_1": "एलीफैंटा\nElephanta", "option_2": "निकोबार\nNicobar", "option_3": "रामेश्वरम\nRameshwaram", "option_4": "सालसेत\nSalsette", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179112", "question": "भारत का सर्वाधिक आबादी वाला द्वीप है\nThe most populous island in India is", "option_1": "माजुली\nMajuli", "option_2": "अंडमान\nAndaman", "option_3": "लक्षद्वीप\nLakshadweep", "option_4": "सालसेट\nSalcette", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179113", "question": "कोरी क्रीक (निवेशिका) स्थित है\nKori Creek lies in", "option_1": "कच्छ की खाड़ी में\nGulf of Kutch", "option_2": "खम्भात की खाड़ी में\nGulf of Khambhat", "option_3": "कच्छ के लिटिल रन में\nLittle Rann of Kutch", "option_4": "कच्छ के रन में\nRann of Kutch", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179114", "question": "निम्नलिखित में से कौन सुमेलित नहीं है?\nWhich of the following is not correctly matched?", "option_1": "छत्तीसगढ़ – छत्तीसगढ़ मैदान\nChhattisgarh – Chhattisgarh plain", "option_2": "झारखंड - छोटानागपुर पठार\nJharkhand – Chota nagpur plateau.", "option_3": "महाराष्ट्र – वृष्टिछाया प्रदेश\nMaharashtra – Rain shadow Region", "option_4": "आंध्र प्रदेश - मालनड\nAndhra Pradesh – Malnad", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179115", "question": "निम्नलिखित नगरों में से कौन राष्ट्रीय राजधानी प्रदेश में अवस्थित है?\nअम्बाला\nखुर्जा\nकरनाल\nरोहतक\nनीचे दिए गए कूट से सही उत्तर चुनिए\nकूट\n210. Which of the following towns lie in the National Capital Region?\nAmbala\nKhurja\nKarnal\nRohtak\nSelect the correct answer from the code given below\nCode", "option_1": "केवल 1 तथा 2\n1 and 2 only", "option_2": "केवल 3 तथा 4\n3 and 4 only", "option_3": "केवल 1,2 तथा 3\n1, 2 and 3 only", "option_4": "केवल 2, 3 तथा 4\n2,3 and 4 only", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179116", "question": "राष्ट्रीय राजधानी क्षेत्र में नहीं सम्मिलित है\nThe National Capital Region does not include parts of", "option_1": "हरियाणा का भाग\nHaryana", "option_2": "पंजाब का भाग\nPunjab", "option_3": "राजस्थान का भाग\nRajasthan", "option_4": "उत्तर प्रदेश का भाग\nUttar Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179117", "question": "निम्न वाक्यों में कौन-सा सही है?\nWhich of the following statements is correct", "option_1": "मध्य प्रदेश की सीमा पाँच राज्यों से लगती है\nBoundary of Madhya Pradesh touches five States.", "option_2": "भोपाल कर्क रेखा के उत्तर में स्थित है।\nBhopal is located to the north of the Tropic of Cancer.", "option_3": "पंजाब राज्य की सीमा कहीं भी जम्मू-कश्मीर से नहीं मिलती।\nJammu & Kashmir does not touch the boundary of Punjab.", "option_4": "अरूणाचल प्रदेश में कोई राष्ट्रीय पार्क नहीं है।\nArunachal Pradesh does not have any National park.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179118", "question": "भारत का लगभग 30 प्रतिशत क्षेत्र तीन राज्यों में समाहित है। ये तीन राज्य हैं\nAbout 30 precent of India ‘s area lies in the three states of", "option_1": "राजस्थान, उत्तर प्रदेश एवं आंध्र प्रदेश\nRajasthan, Uttar Pradesh and Andhra Pradesh", "option_2": "मध्य प्रदेश, आंध्र प्रदेश एवं गुजरात\nMadhya Pradesh, Andhra Pradesh and Gujarat", "option_3": "राजस्थान, मध्य प्रदेश एवं महाराष्ट्र\nRajasthan, Madhya Pradesh and Maharashtra", "option_4": "महाराष्ट्र, आंध्र प्रदेश, एवं उत्तर प्रदेश\nMaharashtra, Andhra Pradesh and Uttar Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179119", "question": "निम्न में से कौन- से कथन राजस्थान के मरूक्षेत्र के लिए सही है?\nयह विश्व का सबसे घना बसा मरूस्थल है।\nयह लगभग 10,000 वर्ष पुराना है, जिसका कारण अत्यधिक मानवीय हस्तक्षेत्र रहा है।\nयहां केवल 40 से 60 प्रतिशत क्षेत्र ही कृषि हेतु उपयुक्त है।\nशुद्ध बोए गए क्षेत्र में वृद्धि के कारण चरागाह क्षेत्र के विस्तार पर कुप्रभाव पड़ा है।\nकूट\nWhich of the following statements are true about the Rajasthan desert? Use the code given below to select the correct answer?\nIt is the most densely populated desert of the world.\nIt is about 10,000 years old mainly caused by excessive human interference.\nHere only 40 to 60 percent of the area is suitable for farming.\nThe increase in net sown area has adversely affected the coverage of grazing lands.\nCode", "option_1": "1,2 और 3\n1,2 and 3", "option_2": "2,3 और 4\n2,3 and 4", "option_3": "1,2 और 4\n1,2 and 4", "option_4": "1,2,3 और 4\n1,2,3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179120", "question": "देश के किस प्रदेश में सबसे अधिक जिले हैं?\nWhich state in the country has the largest number of districts?", "option_1": "मध्य प्रदेश\nMadhya Pradesh", "option_2": "महाराष्ट्र\nMaharashtra", "option_3": "तमिलनाडु\nTamil Nadu", "option_4": "उत्तर प्रदेश\nUttar Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179121", "question": "सोनभद्र जिले को स्पर्श करती है\nSonbhadra district is touched by", "option_1": "दो राज्यों की सीमाएं\nBoundaries of two states", "option_2": "तीन राज्यों की सीमाएं\nBoundaries of three states", "option_3": "चार राज्यों की सीमाएं\nBoundaries of four states", "option_4": "पांच राज्यों की सीमाएं\nBoundaries of five states", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179122", "question": "निम्नलिखित राज्यों के समूहों में से कौन एक तेलंगाना राज्य की सीमा बनाता है?\nWhich one of the following groups of states borders the state of Telangana?", "option_1": "आंध्र प्रदेश, कर्नाटक, महाराष्ट्र, छत्तीसगढ़\nAndhra Pradesh, Karnataka, Maharashtra, Chhattisgarh", "option_2": "कर्नाटक, महाराष्ट्र, मंप्र०., आंध्र प्रदेश\nKarnataka, Maharashtra, M.P., Andhra Pradesh.", "option_3": "आंध्र प्रदेश, छत्तीसगढ़, कर्नाटक, झारखंड\nChhattisgarh, Karnataka, Maharashtra, M.P.", "option_4": "छत्तीसगढ़, कर्नाटक, महाराष्ट्र, म.प्र.\nChhattisgarh, Karnataka, Maharashtra, M.P.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179123", "question": "निम्न में कौन सुमेल नहीं है?\nWhich of the following is not correctly matched?", "option_1": "त्रिपुरा - अगरतला\nTripura – Agartala", "option_2": "मणिपुर - आइजोल\nManipur – Aizawl", "option_3": "नगालैंड - कोहिमा\nNagaland – Kohima", "option_4": "अरूणचल प्रदेश – ईटानगर\nArunachal Pradesh – Itanagar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179124", "question": "सूची – I (राज्य) को सूची – II (राजधानियों) से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nअसम 1. शिलांग\nनगालैंड 2. कोहिमा\nअरूणांचल प्रदेश 3.दिसपुर\nमेघालय 4. ईटानगर\nकूट\na b c d\nMatch List-I(States) with List-II(Capitals) and select the correct answer from the code given below the list.\nList – I List – II\nAssam 1. Shillong\nNagaland 2.Kohima\nArunachal Pradesh 3. Dispur\nMeghalaya 4. Itanagar\nCode\nA B C D", "option_1": "2 3 1 4", "option_2": "3 2 4 1", "option_3": "4 1 3 2", "option_4": "1 4 2 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179125", "question": "भारत का सबसे बड़ा केन्द्र शासित प्रदेश है\nThe largest Union Territory of India is", "option_1": "दमन और दीव\nDaman and Diu", "option_2": "पुडुचेरी\nPuducherry", "option_3": "दिल्ली\nDelhi", "option_4": "चंडीगढ़\nChandigarh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179126", "question": "पुडुचेरी का क्षेत्र विभाजित पाया जाता है\nThe territory of puducherry lies divided in the states of", "option_1": "तमिलनाडु, आंध्र प्रदेश एवं महाराष्ट्र राज्यों में\nTamil Nadu, Andhra Pradesh and Maharashtra", "option_2": "तमिलनाडु, कर्नाटक एवं केवल राज्यों में\nTamil Nadu, Karnataka and Kerala.", "option_3": "तमिलनाडु, केरल एवं आंध्र प्रदेश राज्यों में\nTamil Nadu, Kerala and Andhra Pradesh", "option_4": "तमिलनाडु, कर्नाटक एवं गोवा राज्यों में\nTamil Nadu, Karnataka and Goa.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179127", "question": "उत्तरपूर्वी भारत के पहाड़ी एवं जंगली क्षेत्रों में निम्नलिखित में से कौन-सा एक प्रजातीय समूह पाया जाता है?\nWhich one of the following racial groups is found in hilly and forested areas of north-eastern India", "option_1": "दिनारिक\nDinarics", "option_2": "मेडिटेरेनियन\nMediterranean", "option_3": "मंगोलायड\nMongoloids", "option_4": "प्रोटो- ऑस्ट्रेलॉयड\nProto-Australoids", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179128", "question": "भारत की निम्नलिखित में से कौन-सी जनजाति प्रोटो- आस्ट्रलॉयड प्रजाति से संबंधित है?\nWhich one of the following tribes of India belongs to the proto-Australoid race", "option_1": "इरूला\nIrula", "option_2": "खासी\nKhasi", "option_3": "संथाल\nSanthal", "option_4": "थारू\nTharu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179129", "question": "निम्नलिखित में से कौन-सी अनुसूचित जनजाति दीपावली को शोक के रूप में मनाती है?\nWhich one of the following scheduled tribes observe Deepawali as a sad day?", "option_1": "सहरिया\nSahariya", "option_2": "बागा\nBaga", "option_3": "पाहरिया\nPaharia", "option_4": "थारू\nTharu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179130", "question": "ऋतु प्रवास किया करते हैं\nTranshumance is practised by the", "option_1": "भूटिया\nBhotias", "option_2": "भुक्सा\nBhoksas", "option_3": "जौनसारी\nJaunsaris", "option_4": "थारू\nTharus", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179131", "question": "भारत की सर्वाधिक बड़ी जनजाति है\nThe largest tribes of India is", "option_1": "भील\nBhils", "option_2": "गोंड\nGonds", "option_3": "संथाल\nSathals", "option_4": "थारू\nTharus", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179132", "question": "टोडा एक जनजाति है, जो निवास करती है\nToda Tribe is the inhabitant of", "option_1": "अरावली पहाड़ियों पर\nAravali Hills", "option_2": "मध्य प्रदेश में\nMadhya Pradesh", "option_3": "नीलगिरि की पहाड़ियों पर\nNilgiri Hills", "option_4": "विंध्याचल की पहाड़ियों पर\nVindhyachal Hills", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179133", "question": "निम्नलिखित जनजातियों में कौन बहुपति विवाह की प्रथा को मानता है?\nWhich of the following tribes practise polyandry?", "option_1": "कादर\nKadar", "option_2": "लोढ़ा\nLodha", "option_3": "मुंडा\nMunda", "option_4": "टोडा\nToda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179134", "question": "एक जनजाति, जो सरहुल त्यौहार मनाती है, वह है\nOne of the tribes which celebrates ‘Sarhul’ festival is", "option_1": "संथाल\nSanthal", "option_2": "मुंडा\nMunda", "option_3": "भील\nBhil", "option_4": "थारू\nTharu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179135", "question": "निम्नलिखित में कौन-सा एक सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "बिहू - असम\nBihu - Assam", "option_2": "ओणम – आंध्र प्रदेश\nOnam - Andhra Pradesh", "option_3": "पोंगल – तमिलनाडु\nPongal - Tamil Nadu", "option_4": "बैसाखी – पंजाब\nBaisakhi - Punjab", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179136", "question": "निम्नलिखित में से कौन- सा युग्म सही सुमेलित नहीं है?\nWhich one of the following pairs is not correctly matched?\nState Main Language", "option_1": "गोवा - कोंकणी\nGoa Konkani", "option_2": "मेघालय – खासी\nMeghalaya Khasi", "option_3": "नगालैंड – अंगामी\nNagaland Angami", "option_4": "सिक्किम - तिब्बती\nSikkim Tibetan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179137", "question": "भारत की निम्नलिखित जनजातियों में से किसमें बहुपतित्व की प्रथा मानी जाती है?\nगोंड\nनागा\nजौनसारी\nटोडा\nनीचे दिए गए कूटों में से सही उत्तर का चयन कीजिए\nकूट\nWhich of the following tribes of India practice polyandry?\nSelect the answer from the code given below: ‘\nGonds\nNegas\nJaunsaris\nTodas\nCode", "option_1": "1 और 2\n1 and 2", "option_2": "2 और 3\n2 and 3", "option_3": "3 और 4\n3 and 4", "option_4": "1 और 4\n1 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179138", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(जनजाति) (क्षेत्र)\nबुमला 1. अंडमूान एवं निकोबार द्वीपसमूह\nभूटिया 2. तमिलनाडु\nटोडा 3. सिक्किम\nसेंटिनेलीज 4. झारखंड\nकूट\na b c d\nMatch List-I(Tribe) with List-II(Region) and select the correct answer from the code given below the list.\nList – I List – II\nBum la 1. Andaman and Nicobar Islands\nBhotia 2. Tamil Nadu\nToda 3. Sikkim\nSentinelese 4. Jharkhand\nCode\nA B C D", "option_1": "4 3 2 1", "option_2": "2 4 1 3", "option_3": "3 2 4 1", "option_4": "4 1 3 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179139", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nटोडा 1. सिक्किम\nलेप्चा 2. मेघालय\nबीरहोर 3.तमिलनाडु\nगारो 4. झारखंड\nकूट\na b c d\nMatch List-I with List-IIand select the correct answer from the code given below the list.\nList – I List – II\nToda 1. Sikkim\nLepcha 2. Meghalaya\nBirhor 3. Tamil Nadu\nGaro 4. Jharkhand\nCode\nA B C D", "option_1": "3 2 1 4", "option_2": "3 1 4 2", "option_3": "2 3 4 1", "option_4": "4 2 1 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179140", "question": "भारत में जनजातियों के निर्धारण का क्या आधार है?\nWhat is the basis of the determination of Tribes in India?", "option_1": "सांस्कृतिक विशेषीकरण और विभिन्न आवास\nCultural specification and different habitation.", "option_2": "भाषा और बोली\nLanguage and dialect", "option_3": "सामाजिक रीति-रिवाज की विभिन्नताएं\nDifferences in social customs", "option_4": "आर्थिक स्तर\nEconomic status", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179141", "question": "भारत की सर्वाधिक आद्य जनजाति है\nThe most proto tribe of India is", "option_1": "गोंड\nGonds", "option_2": "जारवा\nJarawas", "option_3": "जुआंग\nJuangs", "option_4": "लेप्चा\nLepchas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179142", "question": "झूमिंग करते हैं\nJhooming is practiced by", "option_1": "भोटिया\nThe Bhotiyas", "option_2": "खासी\nThe khasis", "option_3": "संथाल\nThe Santhals", "option_4": "टोडा\nThe Todas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179143", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nगद्दीस 1.मेघालय\nटोडा 2. हिमाचल प्रदेश\nखासी 3.मणिपुर\nनागा 4. तमिलनाडु\nकूट\na b c d\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList – I List - II\nGaddis 1. Meghalaya\nToda 2. Himachal Pradesh\nKhasi 3. Manipur\nNaga 4. Tamil Nadu\nCode\nA B C D", "option_1": "1 2 4 3", "option_2": "3 1 2 4", "option_3": "4 3 2 1", "option_4": "2 4 1 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179144", "question": "बांग्लादेश में प्रवेश करने के बाद गंगा नदी को निम्नलिखित में से किस नाम से जाना जाता है?\nRiver Ganga, after entering Bangladesh is known by which of the following names?", "option_1": "लोहित\nLohit", "option_2": "पद्मा\nPadma", "option_3": "काली गंगा\nKaliganga", "option_4": "नबगंगा\nNabaganga", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179145", "question": "कथन (A): गंगा बहुत ही प्रदूषित नदी है।\nकारण (R) : जो नदी जितनी पवित्र होती है, वह उतनी ही अधिक प्रदूषित होती है।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : The Ganga is a highly polluted river.\nReason (R) : the holier the river, the more polluted it is.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179146", "question": "निम्नलिखित स्थानों में से कहां पर भागीरथी एवं अलकनंदा नदियां मिलती हैं?\nBhagirathi and Alaknanda rivers meet at", "option_1": "देव प्रयाग\nDev prayag", "option_2": "कर्ण प्रयाग\nKarna Prayag", "option_3": "विष्णु प्रयाग\nVishnu Prayag", "option_4": "रूद्र प्रयाग\nRudra Prayag", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179147", "question": "कथन (A): दिल्ली और आगरा के मध्य वर्ष के अधिकांश समय में यमुना नदी मृत हो जाती है।\nकारण (R) : यमुना असतत वाहिनी नदी है।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : Yamuna becomes a dead river between Delhi and Agra most of the year.\nReason (R) : Yamuna is a non-perennial river.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179148", "question": "निम्नलिखित नदियों में से कौन एक यमुना की सहायक नदी नही है?\nWhich one of the following rivers is not a tributary a Yamuna?", "option_1": "बेतवा\nBetwa", "option_2": "चंबल\nChambal", "option_3": "केन\nKen", "option_4": "रामगंगा\nRam Ganga", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179149", "question": "ब्रह्मपुत्र नदी का बहाव क्षेत्र है\nThe catchment area of river Brahmaputra is", "option_1": "तिब्बत, बांग्लादेश, भारत\nTibet, Bangladesh, India", "option_2": "भारत, चीन, बांग्लादेश, तिब्बत\nIndia, China, Bangladesh, Tibet", "option_3": "भारत, पाकिस्तान, बांग्लादेश, सिक्किम\nIndia, Pakistan, Bangladesh, Sikkim", "option_4": "बांग्लादेश, पश्चिम बंगाल, भूटान, नेपाल\nBangladesh, West Bengal, Bhutan, Nepal.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179150", "question": "निम्नलिखित नदियों में से किनके स्रोत बिंदु लगभग एक ही है?\nWhich of the following rivers have almost the same point of the beginning?", "option_1": "ब्रह्मपुत्र और गंगा\nBrahmaputra and Ganga", "option_2": "तापी और व्यास\nTapi and Beas", "option_3": "ब्रह्मपुत्र और सिंधु\nBrahmaputra and Indus", "option_4": "सिंधु और गंगा\nIndus and Ganga", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179151", "question": "कथन (A): पश्चिमी घाट की नदियां डेल्टा का निर्माण नहीं करती हैं।\nकारण (R) : वे छोटे मार्ग से तीव्र गति से कड़ी (कठोर) चट्टानों के ऊपर से प्रवाहित होती हैं।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : The rivers of Western Ghats do not form the delta.\nReason (R) : They flow through short courses with high speed over hard-rocks.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179152", "question": "कथन (A): प्रायद्वीपीय भारत की सभी प्रमुख नदियां बंगाल की खाड़ी में गिरती हैं, परंतु नर्मदा तथा तापी नदियां अरब सागर में गिरती हैं।\nकारण (R) : नर्मदा और तापी विभ्रंश घाटी से होकर बहती हैं।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : While all major rivers of peninsular India flow into the Bay of Bengal, the Narmada and the Tapi flow into the Arabian sea.\nReason (R) : The Narmada and the Tapi rivers flow in rift valley.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179153", "question": "कथन (A): नर्मदा अपने मुहाने पर डेल्टा का निर्माण करती है।\nकारण (R) : वह एक भ्रंश घाटी में बहती है।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : The Narmada forms a delta at its mouth\nReason (R) : it flows through a rift valley.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179154", "question": "अमरकंटक से कौन-सी नदी का उद्गम होता है?\nWhich one of the following rivers originates at Amarkantak?", "option_1": "दामोदर\nDamodar", "option_2": "महानदी\nMahanadi", "option_3": "नर्मदा\nNarmada", "option_4": "ताप्ती\nTapti", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179155", "question": "कौन- सी नदी ‘रिफ्ट या भ्रंश – द्रोणी (Fault Trough) से होकर बहती है?\nWhich river flows through a 'rift' or 'fault trough'?", "option_1": "नर्मदा\nNarmada", "option_2": "ब्रह्मपुत्र\nBrahmaputra", "option_3": "गंगा\nGanga", "option_4": "कृष्णा\nKrishna", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179156", "question": "इन पश्चिम वाहिनी नदियों में से कौन दो पर्वत श्रेणियों के बीच बहती है?\nWhich of these west flowing rivers flows between two mountain ranges?", "option_1": "शरावती\nSharavati", "option_2": "नर्मदा\nNarmada", "option_3": "माही\nMahi", "option_4": "साबरमती\nSabarmati", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179157", "question": "निम्न में अरब सागर में गिरने वाली नदी कौन है?\nWhich of the following rivers falls into the Arabian Sea?", "option_1": "गोदावरी\nGodavari", "option_2": "ताप्ती\nTapti", "option_3": "कृष्ण्ण\nKrishna", "option_4": "महानदी\nMahanadi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179158", "question": "भारत की निम्नलिखित नदियों में कौन पश्चिमी घाट से नहीं निकलती है?\nWhich of the following rivers of India does not originate from the Western Ghats?", "option_1": "गोदावरी\nGodavari", "option_2": "ताप्ती/तापी\nTapti/Tapi", "option_3": "कावेरी\nKaveri", "option_4": "कबाम\nKabam", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179159", "question": "कावेरी नदी का उद्गम है\nThe source of Cauvery River lies in", "option_1": "सह्मद्रि में\nSahyadri", "option_2": "ब्रह्मगिरि पहाड़ियों में\nBrahmagiri Hills", "option_3": "गवालीगढ़ पहाड़ियों में\nGavaligarh Hills", "option_4": "अमरकंटक में\nAmarkantak", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179160", "question": "निम्नलिखित नदियों में से किसको दक्ष्रिण की गंगा कहा जाता है?\nWhich one of the following rivers is called the Ganga of the South?", "option_1": "कावेरी को\nCauvery", "option_2": "कृष्णा को\nKrishna", "option_3": "गोदावरी को\nGodavari", "option_4": "नर्मदा को\nNarmada", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179161", "question": "निम्नलिखित भारतीय नदियों में से कौन एश्चुअरी बनाती है?\nWhich one of the following Indian rivers forms an estuary?", "option_1": "गोदावरी\nGodavari", "option_2": "कावेरी\nCauvery", "option_3": "ताप्ती\nTapti", "option_4": "महानदी\nMahanadi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179162", "question": "दक्षिण भारत की नदियां प्रमुख रूप से निम्न में से कौन-सा अपवाह तंत्र रखती हैं?\nThe rivers of South India mainly have which of the following drainage patterns?", "option_1": "अरीय\nRadial", "option_2": "खंडित\nIntermittent", "option_3": "द्रुमाकृतिक\nDendritic", "option_4": "जालीदार\nTrellis", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179163", "question": "निम्न नदियों में से किस का सर्वाधिक बड़ा जलग्रहण क्षेत्र है?\nWhich of the following rivers has the largest catchment area?", "option_1": "नर्मदा\nNarmada", "option_2": "महानदी\nCauvery", "option_3": "गोदावरी\nGodavari", "option_4": "कृष्णा\nKrishna", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179164", "question": "हगरी सहायक नदी है\nThe Hagari river is a tributary of", "option_1": "भीमा की\nBhima", "option_2": "गोदावरी की\nGodavari", "option_3": "कृष्णा की\nKrishna", "option_4": "तुंगभद्रा की\nTungbhadra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179165", "question": "निम्नलिखित में से कौन सोन नदी का वास्तविक स्त्रोत है?\nWhich one of the following is the actual source of the son river?", "option_1": "शहडोल जिले में अमरकंटक\nAmarkantak in shahdol district", "option_2": "शहडोल जिले में सोनमुड़ा\nSon Muda in Shahdol district", "option_3": "बिलासपुर जिले में सोन बच्छरवार\nSon Bachharwar in Bilaspur district", "option_4": "मंडला पठार\nMandla plateau", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179166", "question": "निम्न नहरों में से किसे दामोदर नदी से निकाला गया है?\nWhich of the following canals has been taken out from Damodar river?", "option_1": "सरहिंद नहर\nSirhind Canal", "option_2": "एडन नहर\nEdon Canal", "option_3": "बिस्ट दोआब नहर\nBist Doab Canal", "option_4": "ईस्टर्न ग्रे नहर\nEastern Grey Canal", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179167", "question": "दामोदर जिसकी सहायक नदी है, वह है\nDamodar is a tributary of river", "option_1": "गंगा\nGanga", "option_2": "हुगली\nHooghly", "option_3": "पद्मा\nPadma", "option_4": "सुवर्ण रेखा\nSwaranrekha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179168", "question": "निम्नलिखित बांधों में से कौन बेतवा नदी पर बनाया गया है?\nWhich one of the following dams is built across the Betwa river?", "option_1": "लव-कुश बैराज\nLuv Kush Barrage", "option_2": "रिहंद बांध\nRihand Dam", "option_3": "शारदा बैराज\nSharda Barrage", "option_4": "राजघाट बांध\nRajghat Dam", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179169", "question": "महात्मा गांधी सेतु स्थित है\nThe Mahatma Gandhi Setu is located in", "option_1": "बिहार\nBihar", "option_2": "उत्तर प्रदेश\nUttar Pradesh", "option_3": "मध्य प्रदेश\nMadhya Pradesh", "option_4": "आंध्र प्रदेश\nAndhra Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179170", "question": "निम्नलिखित में से किस नदी का उद्गम – स्थल भारत में नहीं है?\nWhich one of the following rivers does not originate in India?", "option_1": "व्यास\nBeas", "option_2": "चिनाब\nChenab", "option_3": "रावी\nRavi", "option_4": "सतलज\nSutlej", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179171", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(नदी) (सहायक नदी)\nगंगा 1.भीमा\nगोदावरी 2.केन\nकृष्णा 3.मंजरा\nयमुना 4.सोन\nकूट\na b c d\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList – I List - II\n(River) (Tributary)\nGanga 1. Bhima\nGodavari 2. Ken\nKrishna 3. Manjra\nYamuna 4. Son\nCode\nA B C D", "option_1": "4 2 3 1", "option_2": "2 3 4 1", "option_3": "3 4 1 2", "option_4": "4 3 1 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179172", "question": "निम्नलिखित नदियों में कौन अध्यारोपित नदी का उदाहरण है?\nWhich of the following rivers is an example of the superimposed river?", "option_1": "अलकनंदा\nAlaknanda", "option_2": "कोसी\nKosi", "option_3": "चंबल\nChambal", "option_4": "गोदावरी\nGodavari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179173", "question": "संकोश नदी किसकी सीमा बनाती है\nSankosh river forms the boundary between", "option_1": "बिहार एवं पश्चिम बंगाल के बीच\nBihar and West Bengal", "option_2": "असम एवं अरूणाचल प्रदेश के बीच\nAssam and Arunachal Pradesh", "option_3": "असम एवं पश्चिम बंगाल के बीच\nAssam and West Bengal", "option_4": "बिहार एवं झारखंड के बीच\nBihar and Jharkhand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179174", "question": "किशनगंगा एक सहायक नदी है\nKishanganga is tributary of", "option_1": "रावी की\nRavi", "option_2": "चेनाब की\nChenab", "option_3": "झेलम की\nJhelum", "option_4": "व्यास की\nBeas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179175", "question": "निम्नांकित में से किसका सुमेल नहीं है?\nWhich one of the following not correctly matched?", "option_1": "अहमदाबाद - साबरमती\nAhmedabad - Sabarmati", "option_2": "हैदराबाद - कृष्णा\nHyderabad - Krishna", "option_3": "कोटा - चम्बल\nKota - Chambal", "option_4": "नासिक – गोदावरी\nNasik - Godavari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179176", "question": "निम्नांकित में से कौन-सा जोड़ा गलत है?\nWhich one of the following is not correctly matched", "option_1": "कोटा – चम्बल\nKota - Chambal", "option_2": "भुवनेश्वर – महानदी\nBhubaneswar - Mahanadi", "option_3": "जबलपुर – नर्मदा\nJabalpur - Narmada", "option_4": "सूरत – ताप्ती\nSurat - Tapti", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179177", "question": "सुमेलित कीजिए\nकटक 1. गोदावरी\nलुधियाना 2. क्षिप्रा\nनासिक 3. महानदी\nउज्जैन 4. सतलज\nकूट\nMatch the following\nCuttack 1. Godavari\nLudhiana 2. Kshipra\nNashik 3. Mahanadi\nUjjain 4. Satluj\nCode", "option_1": "A-3 B-4 C-1 D-2", "option_2": "A-3 B-2 C-1 D-4", "option_3": "A-4 B-1 C-3 D-2", "option_4": "A-1 B-2 C-3 D-4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179178", "question": "निम्न में से कौन एक मंदाकिनी नदी के किनारे अवस्थित नहीं है?\nWhich one of the following is not located along the Mandakini river?", "option_1": "गौरीकुंड\nGaurikund", "option_2": "रामबाड़ा\nRambara", "option_3": "गोविंद घाट\nGovindghat", "option_4": "गुप्तकाशी\nGupta Kashi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179179", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(जल प्रपात) (नदी)\nदूधसागर 1. घाट प्रभा\nडुडुमा 2. मच्छकुंड\nगोकक 3.शरावती\nजोग 4. मांडवी\nकूट\na b c d\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList – I List - II\n(Waterfall) (Rivers)\nDudhsagar 1. Ghatparabha\nDuduma 2. Machhkund\nGokak 3. Sharavati\nJog 4. Mandavi\nCode\na b c d", "option_1": "4 2 1 3", "option_2": "4 2 3 1", "option_3": "2 4 1 3", "option_4": "2 3 4 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179180", "question": "निम्नलिखत युग्मों में से कौन-सा सुमेलित नहीं है?\nWhich one of the following pairs is not correctly matched?", "option_1": "शिवसमुद्रम प्रपात - कावेरी\nShivasamudram Waterfall - Cauvery", "option_2": "चुलिया प्रपात - चम्बल\nChulia - Chambal", "option_3": "जोग प्रपात - कृष्णा\nJog Waterfall - Krishna", "option_4": "धुआंधार प्रपात - नर्मदा\nDhuandhar Waterfall - Narmada", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179181", "question": "भारत के निम्न जलप्रपातों में से कौन गोवा में स्थित है?\nWhich of the following water-falls of India is located in Goa?", "option_1": "धुआंधार प्रपात\nDhuandhar Falls", "option_2": "दूधसागर प्रपात\nDudhsagar Falls", "option_3": "नोखालीकई प्रपात\nNokhalikai Falls", "option_4": "लैडसिंग प्रपात\nLandshing Falls", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179182", "question": "निम्नलिखित में से कुंचीकल जल प्रपात की सही ऊंचाई कौन-सी है?\nWhich one of the following is the correct height of Kunchikal Waterfall?", "option_1": "335 मी.\n335 metre", "option_2": "337 मी.\n337 metre", "option_3": "399 मी.\n399 metre", "option_4": "455 मी.\n455 metre", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179183", "question": "वेम्बनाद झील है\nVembanad lake is in", "option_1": "आंध्र प्रदेश में\nAndhra Pradesh", "option_2": "केरल में\nKerala", "option_3": "ओडिशा में\nOrissa", "option_4": "तमिलनाडु में\nTamil nadu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179184", "question": "निम्नांकित में से कौन दो भारतीय राज्यों की साझेदारी वाली झील है?\nWhich of the following lake is shared by two Indian States?", "option_1": "चिल्का\nChilika", "option_2": "कोलेरू\nKolleru", "option_3": "लोनार\nLonar", "option_4": "पुलिकट\nPulicat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179185", "question": "भारत के किस राज्य में फुल्हर झील स्थित है?\nIn Which state of India, Fulhar Lake is situated?", "option_1": "मध्य प्रदेश में\nMadhya Pradesh", "option_2": "उत्तराखंड में\nUttarakhand", "option_3": "उत्तर प्रदेश में\nUttar Pradesh", "option_4": "बिहार में\nJammu and Kashmir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179186", "question": "निम्नलिखित में से कौन सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "वेम्बनाद - केरल\nVembanad - Kerala", "option_2": "लोकटक - मेघालय\nLoktak - Meghalaya", "option_3": "डल - कश्मीर\nDal - Kashmir", "option_4": "पुलिकट - आंध्र प्रदेश\nPulicat - Andhra Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179187", "question": "निम्न में से कौन सही सुमेलित है?\n(झील) (अवस्थिति)\nWhich of the following is correctly matched?\nLakes Locations", "option_1": "लोनार - मध्यप्रदेश\nLonar - Madhya Pradesh", "option_2": "नक्की - गुजरात\nNakki - Gujarat", "option_3": "कोलेरू - आंध्र प्रदेश\nKolleru - Andhra Pradesh", "option_4": "पुलिकट - केरल\nPulicat - Kerala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179188", "question": "भारत की निम्न झीलों में से कौन असम में अवस्थित है?\nWhich of the following lakes of India is located in Assam?", "option_1": "हमीरसर झील\nHamirsar Lake", "option_2": "कोलेरू झील\nKoleru Lake", "option_3": "सला झील\nSala Lake", "option_4": "चपनाला झील\nChapanala Lake", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179189", "question": "निम्नलिखित में किसको ‘रहस्यमयी झील’ कहा जाता है?\nWhich one of the following is called the “mystery lake”?", "option_1": "जोर पोखरी झील\nJor pokhri Lake", "option_2": "डोडीताल झील\nDodital Lake", "option_3": "रूपकुण्ड झील\nRoopkund Lake", "option_4": "रेड हिल्स झील\nRed Hills Lake", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179190", "question": "भारत की निम्न झीलों में से कौन जम्मू एवं कश्मीर में अवस्थित है?\nWhich of the following lakes of India is located in Jammu and Kashmir?", "option_1": "फुलहर झील\nPhulijhar lake", "option_2": "कोलेरू झील\nKoleru lake", "option_3": "अंचार झील\nAnchar lake", "option_4": "हमीरसर झील\nHamirsar lake", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179191", "question": "बर्फ से ढकी झील घेपन स्थित है\nThe snow-covered Ghepan Lake is located in", "option_1": "उत्तराखंड में\nUttarakhand", "option_2": "हिमाचल प्रदेश में\nHimachal pradesh", "option_3": "सिक्किम में\nSikkim", "option_4": "जम्मू एवं कश्मीर में\nJammu and kashmir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179192", "question": "भारत के किस राज्य में मानसून का आगमन सबसे पहले होता है?\nIn which of the following States does the Monsoon arrive first?", "option_1": "असम\nAssam", "option_2": "पश्चिम बंगाल\nWest Bengal", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "केरल\nKerala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179193", "question": "उत्तर-पूर्वी मानसून से सबसे अधिक वर्षा प्राप्त करने वाला राज्य है\nWhich amongst the following States gets the highest average annual rainfall from north eastern monsoon?", "option_1": "असम\nAssam", "option_2": "पश्चिम बंगाल\nWest Bengal", "option_3": "तमिलनाडु\nTamil Nadu", "option_4": "ओडिशा\nOdisha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179194", "question": "निम्नलिखित राज्यों में से किसमें अधिकतम औसत वार्षिक वर्षा होती है?\nWhich Amongst the following States gets the highest average annual rainfall?", "option_1": "अरूणांचल प्रदेश में\nArunachal Pradesh", "option_2": "मेघालय में\nMeghalaya", "option_3": "केरल में\nKerala", "option_4": "जम्मू एवं कश्मीर में\nJammu and Kashmir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179195", "question": "भारत में सबसे कम वर्षा वाला स्थान है\nAmong the following places which one gets the least rainfall?", "option_1": "लेह\nLeh", "option_2": "बीकानेर\nBikaner", "option_3": "जैसलमेर\nJaisalmer", "option_4": "चेरापूंजी\nCherrapunji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179196", "question": "भारत में वर्षा का आधिक्य होते हुए भी यह देश प्यासी धरती समझा जाता है। इसका कारण है\nIndia has an abundant volume of rainfall but is still regarded as a thirsty land. This is due to", "option_1": "वर्षा के पानी का तेजी से बह जाना\nRapid run off of water", "option_2": "वर्षा के पानी का शीघ्रता से भाप बनकर उड़ जाना\nQuick evaporation of rainwater", "option_3": "वर्षा का कुछ थोड़े ही महीनों में जोर होना\nConcentration of rainfall during a few months only", "option_4": "उपर्युक्त सभी\nAll the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179197", "question": "निम्नलिखित में से कौन सा (सहायक नदी- नदी) सही सुमेलित नहीं है?\nWhich one of the following (Tributary - River) is not correctly matched?", "option_1": "प्राणहिता – महानदी\nPranhita - Mahanadi", "option_2": "हेमावती - कावेरी\nHemavathi – Kaveri", "option_3": "मालप्रभा – कृष्णा\nMalaprabha – Krishna", "option_4": "मंजरा – गोदावरी\nManjra - Godavari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179198", "question": "कथन (A): भारत में अन्तर्देशीय जल मार्गों का पर्याप्त विकास नहीं हुआ है।\nकारण (R): भारत के अधिकतम भागों में वर्षा साल के चार महीनों में ही होती है।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : Inland waterways are not well developed in India.\nReason (R) : Most parts of India receive rainfall only for four months in a year.\ncode", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179199", "question": "भारत के उत्तरी मैदानों में शीतऋतु में वर्षा होती है\n. India’s Northern plains get winter rainfall due to", "option_1": "प. विक्षोभों से\nWestern Disturbance", "option_2": "बंगाल की खाड़ी के मानसून से\nMonsoon is Bay of Bengal", "option_3": "अरब सागर मानसून से\nMonsoon in Arabian Sea.", "option_4": "लौटते मानसून से.\nRetreating Monsoon.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179200", "question": "तमिलनाडु में शरदकालीन वर्षा अधिकांशत: जिन कारणों से होती है, वे हैं\nWinter rainfall in Tamil Nadu is mostly due to", "option_1": "पश्चिमी - विक्षोभ\nWestern disturbances", "option_2": "दक्षिणी – पश्चिमी मानसून\nSouth-west monsoon", "option_3": "उत्तर - पूर्वी मानसून\nNorth-East monsoon", "option_4": "दक्षिणी - पूर्वी मानसून\nSouth-East monsoon", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179201", "question": "कथन (A): भारत के उत्तरी मैदान में जाड़ों में कुछ वर्षा हो जाती है।\nकारण (R): जाड़े में उत्तर- पूर्वी मानसून सक्रिय होती है।\nनीचे दिए गए कूट से सही उत्तर चुनिए\nAssertion (A) : Northern plains of India receive some rainfall in winter.\nReason (R) : North East Monsoon is active in winter.", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179202", "question": "भारत के निम्नलिखित में से किस क्षेत्र में शीतकाल में वर्षा होती है?\nWhich of the following areas of India receives winter rainfall?", "option_1": "उत्तर - पश्चिम\nNorth-west", "option_2": "दक्षिण - पश्चिम\nSouth-west", "option_3": "उत्तर - पूर्व\nNorth-East", "option_4": "दक्षिण - पूर्व\nSouth-East", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179203", "question": "भारत में ‘सुनामी वार्निंग सेन्टर’ अवस्थित है\nTsunami warning Center in India is located in", "option_1": "चेन्नई में\nChennai", "option_2": "विशाखापट्टनम में\nVishakhapatnam", "option_3": "हैदराबाद में\nHyderabad", "option_4": "पोर्ट ब्लेयर में\nPort Blair", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179204", "question": "भारतीय मौसम विज्ञान विभाग स्थापित है\nIndian Meteorological Department is established at", "option_1": "नई दिल्ली में\nNew Delhi", "option_2": "नागपुर में\nNagpur", "option_3": "जोधपुर में\nJodhpur", "option_4": "पुणे में\nPune", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179205", "question": "कथन (A): हिमालय में भूस्खलन की आवृत्ति में वृद्धि हुई है।\nकारण (R): हाल के वर्षों में हिमालय में बड़े पैमाने पर खनन कार्य हुआ है।\nAssertion (A) : The frequency of landslides has increased in the Himalayas.\nReason (R) : There has been large scale mining in the Himalayas in recent years.\nCode", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

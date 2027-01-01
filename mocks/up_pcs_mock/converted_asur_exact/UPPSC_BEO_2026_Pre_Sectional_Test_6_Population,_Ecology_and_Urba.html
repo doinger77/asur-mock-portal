@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Sectional Test 6 - Population, Ecology and Urbanization";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "29733", "question": "2011 की जनगणना के अनुसार निम्नलिखित में से किस राज्य में 10 लाख या उससे अधिक जनसंख्या वाले शहरों की संख्या सबसे कम है?\nWhich among the following state has the least number of cities with a population of 10 lakh or more as per the Census of 2011?", "option_1": "बिहार\nBihar", "option_2": "छत्तीसगढ़\nChhattisgarh", "option_3": "झारखंड\nJharkhand", "option_4": "मध्यप्रदेश\nMadhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना के अनुसार भारत के 10 लाख या अधिक (वन मिलियन प्लस) जनसंख्या वाले नगर\nबिहार - पटना\nपश्चिम बंगाल - कोलकाता तथा आसनसोल\nकर्नाटका - बेंगलुरु\nहरियाणा - फरीदाबाद\nछत्तीसगढ़ - रायपुर तथा दुर्ग भिलाई नगर\nमध्यप्रदेश में 4 जिले - इंदौर, भोपाल, जबलपुर तथा ग्वालियर\nझारखंड - जमशेदपुर, धनबाद तथा रांची\nराजस्थान - जयपुर, जोधपुर तथा कोटा\nपंजाब - लुधियाना तथा अमृतसर\nगुजरात - अहमदाबाद, सूरत, वड़ोदरा तथा राजकोट\nAccording to the 2011 census, cities of India with a population of 10 lakh or more (one million plus)\nBihar - Patna\nWest Bengal - Kolkata and Asansol\nKarnataka - Bengaluru\nHaryana - Faridabad\nChhattisgarh - Raipur and Durg Bhilai Nagar\n4 districts in Madhya Pradesh - Indore, Bhopal, Jabalpur and Gwalior\nJharkhand - Jamshedpur, Dhanbad and Ranchi\nRajasthan - Jaipur, Jodhpur and Kota\nPunjab - Ludhiana and Amritsar\nGujarat - Ahmedabad, Surat, Vadodara and Rajkot", "solution_video": ""}, {"id": "29734", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. भारत को 'जनसांख्यिकीय लाभांश' वाले देश के रूप में गिना जाता है क्योंकि यहां 15 से 39 वर्ष के आयु वर्ग में जनसंख्या का प्रतिशत सबसे अधिक है।\nII. भारत में 15 से 39 आयु वर्ग को 'युवा वर्ग' समझा जाता है।\nIII. भारत में 40 से 64 आयु वर्ग को 'प्रौढ़ वर्ग' समझा जाता है।\nSelect the Correct option from the following\nI. India is counted as a country with 'demographic dividend' as it has the highest percentage of population in the age group of 15 to 39 years.\nII. In India, the age group of 15 to 39 is considered as 'Youth Group'.\nIII. In India, the age group of 40 to 64 is considered as 'Adult Group'.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत को 'जनसांख्यिकीय लाभांश' वाले देश के रूप में गिना जाता है क्योंकि यहां 15 से 64 वर्ष के आयु वर्ग में जनसंख्या का प्रतिशत सबसे अधिक है।\nभारत में दो प्रकार के वयस्क आयु वर्ग हैं - '15 से 39 वर्ष' और '40 से 64 वर्ष'।\nभारत में 15 से 39 आयु वर्ग को 'युवा वर्ग' समझा जाता है।\nभारत में 40 से 64 आयु वर्ग को 'प्रौढ़ वर्ग' समझा जाता है।\nIndia is counted as a country with 'demographic dividend' as it has the highest percentage of population in the age group of 15 to 64 years.\nThere are two types of adult age groups in India - '15 to 39 years' and '40 to 64 years'.\nIn India, the age group of 15 to 39 is considered as 'Youth Group'.\nIn India, the age group of 40 to 64 is considered as 'Adult Group'.", "solution_video": ""}, {"id": "29735", "question": "2011 की जनगणना के अनुसार भारत में छह वर्ष से कम आयु के बच्चों की कुल संख्या के मामले में शीर्ष तीन राज्यों का चयन करें।\nI. उत्तर प्रदेश\nII. बिहार\nIII. महाराष्ट्र\nIV. मध्य प्रदेश\nV. राजस्थान\nSelect the top three states in terms of the total number of children under the age of six in India as per the Census of 2011.\nI. Uttar Pradesh\nII. Bihar\nIII. Maharashtra\nIV. Madhya Pradesh\nV. Rajasthan", "option_1": "I, II और III\nI, II and III", "option_2": "II, III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "I, III और V\nI, III and V", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना के अनुसार भारत में छह वर्ष से कम आयु के बच्चों की कुल संख्या में राज्यों की स्थिति\nपहला - उत्तर प्रदेश (3 करोड़, 7 लाख)\nदूसरा - बिहार (1 करोड़, 91 लाख)\nतीसरा - महाराष्ट्र (1 करोड़, 33 लाख)\nचौथा - मध्य प्रदेश (1 करोड़, 8 लाख)\nपांचवां - राजस्थान (1 करोड़, 6 लाख)\nAccording to the 2011 census, the position of the states in the total number of children under the age of six in India\nFirst - Uttar Pradesh (3 crore, 7 lakh)\nSecond - Bihar (1 crore 91 lakh)\nThird - Maharashtra (1 crore. 33 lakh)\nFourth - Madhya Pradesh (1 crore, 8 lakh)\nFifth - Rajasthan (1 crore, 6 lakh)", "solution_video": ""}, {"id": "29736", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. प्रति वर्ग किलोमीटर क्षेत्र में रहने वाले लोगों की जनसंख्या के औसत को 'जनसंख्या घनत्व' कहते हैं।\nII. लिंग अनुपात को प्रति हजार पुरुषों पर महिलाओं की संख्या के रूप में जाना जाता है।\nIII. किसी क्षेत्र या शहर की जनसंख्या, आकार, संरचना और कार्मिक क्षेत्र में गतिशील परिवर्तन को शहरीकरण कहा जाता है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nConsider the following Statements given below\nI. The average of the population of people living per square kilometer area is called 'population density'.\nII. Sex ratio is referred to as the number of females per thousand males.\nIII. The dynamic change in the Population, Size, Structure and Personnel Sector of an Area or City is called Urbanization.\nSelect the correct Option by using the codes given below", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रति वर्ग किलोमीटर क्षेत्र में रहने वाले लोगों की जनसंख्या के औसत को 'जनसंख्या घनत्व' कहते हैं।\nलिंग अनुपात को प्रति हजार पुरुषों पर महिलाओं की संख्या के रूप में जाना जाता है।\nकिसी क्षेत्र या शहर की जनसंख्या, आकार, संरचना और कार्मिक क्षेत्र में गतिशील परिवर्तन को शहरीकरण कहा जाता है।\nThe average of the population of people living per square kilometer area is called 'population density'.\nSex ratio is referred to as the number of females per thousand males.\nThe dynamic change in the population, size, structure and personnel sector of an area or city is called urbanization.", "solution_video": ""}, {"id": "29737", "question": "'जनसांख्यिकीय संक्रमण सिद्धांत' के संबंध में सही विकल्प का चयन करें\nI. इस सिद्धांत के अनुसार जब किसी समाज की प्रारंभिक अवस्था में वह ग्रामीण, खेतिहर और अशिक्षित होता है, तो उस समाज की जन्म दर एवं मृत्यु दर दोनों कम हो जाती हैं।\nII. इस सिद्धांत के अनुसार जब किसी समाज की प्रारंभिक अवस्था में वह नगरीय, औद्योगिक और शिक्षित होता है, तो उस समाज की जन्म दर एवं मृत्यु दर दोनों बढ़ जाती हैं।\nकूट\nSelect the Correct Option regarding the 'Demographic Transition Theory'\nI. According to this principle, when a society is Rural, Agricultural and Uneducated in its initial stage, both the Birth Rate and Death Rate of that society decrease.\nII. According to this principle, when a society becomes Urban, Industrial and Educated in its initial stage, both the Birth Rate and Death Rate of that society increases.\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनसांख्यिकीय संक्रमण सिद्धांत\nइस सिद्धांत के अनुसार जब किसी समाज की प्रारंभिक अवस्था में वह ग्रामीण, खेतिहर और अशिक्षित होता है, तो उस समाज की जन्म दर एवं मृत्यु दर दोनों बढ़ जाती हैं।\nइस सिद्धांत के अनुसार जब किसी समाज की प्रारंभिक अवस्था में वह नगरीय, औद्योगिक और शिक्षित होता है, तो उस समाज की जन्म दर एवं मृत्यु दर दोनों कम हो जाती हैं।\nDemographic Transition Theory\nAccording to this principle, when a society is Rural, Agricultural and Uneducated in its initial stage, both the Birth Rate and Death Rate of that society increases.\nAccording to this principle, when a society becomes Urban, Industrial and Educated in its initial stage, both the Birth Rate and Death Rate of that society decrease.", "solution_video": ""}, {"id": "29738", "question": "\"एक नगर को 'जनगणना नगर' बनने के लिए निम्नलिखित शर्तों को पूरा करना होता है\" के संदर्भ में सही विकल्प का चयन करें\nI. उस नगर की कम से कम जनसंख्या 5000 होनी चाहिए।\nII. उस नगर में पुरुषों की कुल कामकाजी जनसंख्या का कम से कम 75 प्रतिशत गैर कृषि कार्यों में संलग्न होना चाहिए।\nIII. उस नगर का जनसंख्या घनत्व कम से कम 1000 व्यक्ति प्रति वर्ग किलोमीटर होना चाहिए।\nSelect the Correct Option in context with, \"A city has to fulfill the following conditions to be a 'Census City'.\"\nI. The minimum population of that town should be 5000.\nII. At least 75 percent of the total working population of males in that town should be engaged in non-agricultural activities.\nIII. The population density of that city should be at least 1000 persons per square kilometer.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "एक नगर को 'जनगणना नगर' बनने के लिए निम्नलिखित शर्तों को पूरा करना होता है\nउस नगर की कम से कम जनसंख्या 5000 होनी चाहिए।\nउस नगर में पुरुषों की कुल कामकाजी जनसंख्या का कम से कम 75 प्रतिशत गैर कृषि कार्यों में संलग्न होना चाहिए।\nउस नगर का जनसंख्या घनत्व कम से कम 400 व्यक्ति प्रति वर्ग किलोमीटर होना चाहिए।\nA city has to fulfill the following conditions to be a 'Census City'\nThe minimum population of that town should be 5000.\nAt least 75 percent of the total working population of males in that town should be engaged in non-agricultural activities.\nThe population density of that city should be at least 400 persons per square kilometer.", "solution_video": ""}, {"id": "29739", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (2011 की जनगणना के अनुसार)\nI. 7 वर्ष तथा उससे अधिक की आयु वाले ऐसे सभी व्यक्ति जो किसी भी भाषा को पढ़ने या लिखने में सक्षम होते हैं उन्हें 'साक्षरों' के रूप में संदर्भित किया जाता है।\nII. वे सभी व्यक्ति जो पढ़ तो सकते हैं लेकिन लिख नहीं सकते उन्हें 'साक्षरों' के रूप में संदर्भित नहीं किया जाता है।\nIII. 1981 से पहले 9 वर्ष तथा उससे अधिक की आयु वाले ऐसे सभी व्यक्ति जो किसी भी भाषा को पढ़ने या लिखने में सक्षम होते थे उन्हें साक्षरों के रूप में संदर्भित किया जाता था।\nSelect the Correct Option from the following: (As per the Census of '2011')\nI. All persons of the age of 7 years and above who are able to read or write in any language are referred to as 'Literates'.\nII. All those persons who can read but cannot write are not referred to as 'Literates'.\nIII. Prior to 1981, All persons of the age of 9 years and above who were able to read or write in any language are used to referr to as 'Literates'.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना के अनुसार\n7 वर्ष तथा उससे अधिक की आयु वाले ऐसे सभी व्यक्ति जो किसी भी भाषा को पढ़ने या लिखने में सक्षम होते हैं उन्हें 'साक्षरों' के रूप में संदर्भित किया जाता है।\nवे सभी व्यक्ति जो पढ़ तो सकते हैं लेकिन लिख नहीं सकते उन्हें 'साक्षरों' के रूप में संदर्भित नहीं किया जाता है।\n1981 से पहले 5 वर्ष तथा उससे अधिक की आयु वाले ऐसे सभी व्यक्ति जो किसी भी भाषा को पढ़ने या लिखने में सक्षम होते थे उन्हें साक्षरों के रूप में संदर्भित किया जाता था।\nAs per the Census of '2011'\nAll persons of the age of 7 years and above who are able to read or write in any language are referred to as 'Literates'.\nAll those persons who can read but cannot write are not referred to as 'Literates'.\nPrior to 1981, All persons of the age of 5 years and above who were able to read or write in any language are used to refer to as 'Literates'.", "solution_video": ""}, {"id": "29740", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. प्रति हजार जीवित जन्मे शिशुओं में से 1 वर्ष या उससे भी कम आयु के शिशुओं की मृत्यु की संख्या को 'शिशु मृत्यु दर' कहा जाता है।\nII. प्रति हजार जीवित जन्मे बच्चों में से 6 वर्ष तक की आयु के बच्चों की मृत्यु की संख्या को 'बाल मृत्यु दर' कहा जाता है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. The number of deaths of infants of the age of 1 year or less per thousand live births is called 'Infant Mortality Rate'.\nII. The number of deaths of children up to the age of 6 out of every thousand live births is called 'Child Mortality Rate'.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रति हजार जीवित जन्मे शिशुओं में से 1 वर्ष या उससे भी कम आयु के शिशुओं की मृत्यु की संख्या को 'शिशु मृत्यु दर' कहा जाता है।\nप्रति हजार जीवित जन्मे बच्चों में से 5 वर्ष तक की आयु के बच्चों की मृत्यु की संख्या को 'बाल मृत्यु दर' कहा जाता है।\nThe number of deaths of infants of the age of 1 year or less per thousand live births is called 'Infant Mortality Rate'.\nThe number of deaths of children up to the age of 5 out of every thousand live births is called 'Child Mortality Rate'.", "solution_video": ""}, {"id": "29741", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. प्रति एक लाख जीवित जन्मों पर माताओं की मृत्यु की संख्या को 'कुल प्रजनन दर' के रूप में जाना जाता है।\nII. प्रति महिला द्वारा जन्म दिए गए बच्चों की संख्या के औसत को 'मातृ मृत्यु दर' के रूप में जाना जाता है।\nनीचे दिए गए कूट का प्रयोग कर गलत विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. The number of deaths of mothers per one lakh live births is known as 'Total Fertility Rate'.\nII. The average of the number of children born per woman is known as the 'Maternal Mortality Rate'.\nSelect the Incorrect Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रति एक लाख जीवित जन्मों पर माताओं की मृत्यु की संख्या को 'मातृ मृत्यु दर' के रूप में जाना जाता है।\nप्रति महिला द्वारा जन्म दिए गए बच्चों की संख्या के औसत को 'कुल प्रजनन दर' के रूप में जाना जाता है।\nThe number of deaths of mothers per one lakh live births is known as 'Maternal Mortality Rate'.\nThe average of the number of children born per woman is known as the 'Total Fertility Rate'.", "solution_video": ""}, {"id": "29742", "question": "निम्नलिखित में से सही विकल्प का चयन करें: [2019, अक्टूबर, 2021 और मार्च, 2022 में जारी नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट के आंकड़ों के अनुसार]\nI. ग्रामीण शिशु मृत्यु दर - 30\nII. शहरी शिशु मृत्यु दर - 34\nIII. कुल शिशु मृत्यु दर - 20\nSelect the Correct Option from the following: [As per recently released data of Sample Registration System Statistical Report - 2019, October 2021 and March 2022)\nI. Rural Infant Mortality Rate - 30\nII. Urban Infant Mortality Rate - 34\nIII. Total Infant Mortality Rate - 20", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट के हाल ही में जारी किये गए आंकड़ों के अनुसार - (2019, अक्टूबर 2021 तथा मार्च 2022 एसआरएस बुलेटिन के नवीनतम आंकड़ों का संकलन)\nग्रामीण शिशु मृत्यु दर - 30\nशहरी शिशु मृत्यु दर - 34\nकुल शिशु मृत्यु दर - 20\nAs per recently released data of Sample Registration System Statistical Report - (2019, October 2021 and March 2022 compilation of latest data of SRS Bulletin)\nRural Infant Mortality Rate - 30\nUrban Infant Mortality Rate - 34\nTotal Infant Mortality Rate - 20", "solution_video": ""}, {"id": "29743", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: [नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट (2019, अक्टूबर, 2021 और मार्च, 2022 एसआरएस बुलेटिन के नवीनतम आंकड़ों का संकलन) के हाल ही में जारी आंकड़ों के अनुसार]\nI. प्राकृतिक संवृद्धि दर की दृष्टि से उत्तर प्रदेश का प्रथम स्थान है।\nII. जन्म दर की दृष्टि से का बिहार का प्रथम स्थान है।\nIII. मृत्यु दर की दृष्टि से छत्तीसगढ़ का प्रथम स्थान है।\nSelect the Incorrect Option from the following: [As per recently released data of Sample Registration System Statistical Report - (2019, October, 2021 and March, 2022) compilation of latest data of SRS Bulletin)]\nI. Uttar Pradesh ranks first in terms of the Natural Growth Rate.\nII. Bihar ranks first in terms of Birth Rate.\nIII. Chhattisgarh ranks first in terms of Death Rate.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट के हाल ही में जारी किये गए आंकड़ों के अनुसार - (2019, अक्टूबर 2021 तथा मार्च 2022 एसआरएस बुलेटिन के नवीनतम आंकड़ों का संकलन)\nप्राकृतिक संवृद्धि दर की दृष्टि से बिहार (20.2) का प्रथम स्थान है। [न्यूनतम - गोवा (6.4)]\nजन्म दर की दृष्टि से का बिहार (25.8) का प्रथम स्थान है। [न्यूनतम - केरल (13.5)]\nमृत्यु दर की दृष्टि से छत्तीसगढ़ (7.3) का प्रथम स्थान है। [न्यूनतम - दिल्ली (3.2)]\nAs per recently released data of Sample Registration System Statistical Report - (2019, October 2021 and March 2022 compilation of latest data of SRS Bulletin)\nBihar (20.2) ranks first in terms of the Natural Growth Rate. [Minimum – Goa (6.4)]\nBihar (25.8) ranks first in terms of Birth Rate. [Minimum - Kerala (13.5)]\nChhattisgarh (7.3) ranks first in terms of Death Rate. [Minimum - Delhi (3.2)]", "solution_video": ""}, {"id": "29744", "question": "नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट के हाल ही में जारी आंकड़ों के अनुसार सही विकल्प का चयन करें\nI. जन्म के समय कुल लिंगानुपात - 904\nII. जन्म के समय ग्रामीण लिंगानुपात - 904\nIII. जन्म के समय शहरी लिंगानुपात - 906\nIV. जन्म के समय सबसे अधिक लिंगानुपात - 968\nV. जन्म के समय सबसे कम लिंगानुपात - 848\nSelect the Correct Option as per the recently released data of Sample Registration System Statistical Report\nI. Total Sex Ratio at Birth - 904\nII. Rural Sex Ratio at Birth - 904\nIII. Urban Sex Ratio at Birth - 906\nIV. Highest Sex Ratio at Birth - 968\nV. Lowest Sex Ratio at Birth - 848", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट के हाल ही में जारी किये गए आंकड़ों के अनुसार - (2019, अक्टूबर 2021 तथा मार्च 2022 एसआरएस बुलेटिन के नवीनतम आंकड़ों का संकलन)\nजन्म के समय कुल लिंगानुपात - 904\nजन्म के समय ग्रामीण लिंगानुपात - 904\nजन्म के समय शहरी लिंगानुपात - 906\nजन्म के समय सबसे अधिक लिंगानुपात - 968\nजन्म के समय सबसे कम लिंगानुपात - 848\nAs per recently released data of Sample Registration System Statistical Report - (2019, October 2021 and March 2022 compilation of latest data of SRS Bulletin)\nTotal Sex Ratio at Birth - 904\nRural Sex Ratio at Birth - 904\nUrban Sex Ratio at Birth - 906\nHighest Sex Ratio at Birth - 968\nLowest Sex Ratio at Birth – 848", "solution_video": ""}, {"id": "29745", "question": "नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट (2019, अक्टूबर 2021 और मार्च 2022) के हाल ही में जारी आंकड़ों के अनुसार गलत विकल्प का चयन करें\nI. कुल प्रजनन दर - 2.1\nII. उच्चतम कुल प्रजनन दर - बिहार\nIII. न्यूनतम कुल प्रजनन दर - आंध्र प्रदेश\nSelect the Incorrect Option as per recently released data of Sample Registration System Statistical Report - (2019, October 2021 and March 2022)\nI. Total Fertility Rate - 2.1\nII. Highest Total Fertility Rate - Bihar\nIII. Lowest Total Fertility Rate - Andhra Pradesh", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नमूना पंजीकरण प्रणाली सांख्यिकीय रिपोर्ट के हाल ही में जारी किये गए आंकड़ों के अनुसार - (2019, अक्टूबर 2021 तथा मार्च 2022 एसआरएस बुलेटिन के नवीनतम आंकड़ों का संकलन)\nउत्तर प्रदेश की कुल मृत्यु दर - 6.5\nउत्तर प्रदेश की ग्रामीण मृत्यु दर - 6.9\nउत्तर प्रदेश की शहरी मृत्यु दर - 5.3\nकुल प्रजनन दर - [कुल, ग्रामीण और शहरी - 2.1, 2.3, 1.7]\nउच्चतम कुल प्रजनन दर - बिहार (3.1)\nन्यूनतम कुल प्रजनन दर - आंध्र प्रदेश, दिल्ली, जम्मू और कश्मीर, पंजाब, तमिलनाडु, पश्चिम बंगाल (1.5)\nAs per recently released data of Sample Registration System Statistical Report - (2019, October, 2021 and March, 2022 compilation of latest data of SRS Bulletin)\nTotal Death rate of Uttar Pradesh - 6.5\nRural Death rate of Uttar Pradesh - 6.9\nUrban Death rate of Uttar Pradesh - 5.3\nTotal Fertility Rate - [Total, Rural and Urban - 2.1, 2.3, 1.7]\nHighest Total Fertility Rate - Bihar (3.1)\nLowest Total Fertility Rate - Andhra Pradesh, Delhi, Jammu and Kashmir, Punjab, Tamil Nadu, West Bengal (1.5)", "solution_video": ""}, {"id": "29746", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (2011 की जनगणना के आंकड़ों के अनुसार)\nI. मिजोरम के 'सेरछिप' जिले में देश की सबसे अधिक साक्षरता दर दर्ज की गई थी।\nII. महाराष्ट्र के 'अलीराजपुर' जिले में देश की सबसे कम साक्षरता दर दर्ज की गई थी।\nIII. अरुणाचल प्रदेश के 'कुरूंग कुमे' जिले में देश की सबसे अधिक जनसंख्या वृद्धि दर दर्ज की गई थी।\nSelect the Correct Option from the following: (As per the data of Census of 2011)\nI. The country's highest literacy rate was recorded in 'Serchhip' district of Mizoram.\nII. The lowest literacy rate of the country was recorded in 'Alirajpur' district of Maharashtra.\nIII. The highest population growth rate in the country was recorded in 'Kurung Kumey' district of Arunachal Pradesh.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना\nमिजोरम के 'सेरछिप' जिले में देश की सबसे अधिक साक्षरता दर दर्ज की गई थी।\nमध्यप्रदेश के 'अलीराजपुर' जिले में देश की सबसे कम साक्षरता दर दर्ज की गई थी।\nअरुणाचल प्रदेश के 'कुरूंग कुमे' जिले में देश की सबसे अधिक जनसंख्या वृद्धि दर दर्ज की गई थी।\nCensus of 2011\nThe country's highest literacy rate was recorded in 'Serchhip' district of Mizoram.\nThe lowest literacy rate of the country was recorded in 'Alirajpur' district of Madhya Pradesh.\nThe highest population growth rate in the country was recorded in 'Kurung Kumey' district of Arunachal Pradesh.", "solution_video": ""}, {"id": "29747", "question": "2011 की जनगणना के अंतिम आँकड़ों के अनुसार निम्न में से किन राज्यों/संघ राज्य क्षेत्रों में अनुसूचित जाति के निवास नहीं हैं?\nI. अरुणाचल प्रदेश\nII. नागालैंड\nIII. पुदुचेरी\nIV. लक्षद्वीप\nThere are no Scheduled Caste residence in which of the following States/Union Territories as per the final data of the census of 2011?\nI. Arunachal Pradesh\nII. Nagaland\nIII. Puducherry\nIV. Lakshadweep", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल I, II और IV\nOnly I, II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना के अनुसार अरुणाचल प्रदेश, नागालैंड, अंडमान एवं निकोबार द्वीप समूह तथा लक्षद्वीप में किसी भी अनुसूचित जाति का निवास नहीं है।\nAccording to the census of 2011, there is no Scheduled Caste residence in Arunachal Pradesh, Nagaland, Andaman and Nicobar Islands and Lakshadweep.", "solution_video": ""}, {"id": "29748", "question": "'2011 की जनगणना' के अंतिम आंकड़ों के संबंध में निम्नलिखित में से कौन सा विकल्प गलत है?\nI. 'दक्षिण पूर्वी दिल्ली' देश का सबसे अधिक जनसंख्या घनत्व वाला क्षेत्र है।\nII. दमन एवं दीव का 'दमन जिला' देश का सबसे कम लिंगानुपात वाला जिला है।\nIII. अरुणाचल प्रदेश की दिबांग घाटी देश का सबसे कम जनसंख्या घनत्व वाला क्षेत्र है।\nWhich of the following option regarding the final data of the 'Census of 2011' is incorrect?\nI. 'South East Delhi' is the region with the highest population density in the country.\nII. 'Daman District' of Daman and Diu is the district with the lowest sex ratio in the country.\nIII. The Dibang Valley of Arunachal Pradesh is the region with the lowest population density in the country.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना के अंतिम आँकड़ों के अनुसार\n'उत्तर पूर्वी दिल्ली' देश का सबसे अधिक जनसंख्या घनत्व वाला क्षेत्र है, यहां 37346 व्यक्ति प्रति वर्ग किलोमीटर में निवास करते हैं।\nदमन एवं दीव का 'दमन जिला' (533) देश का सबसे कम लिंगानुपात वाला जिला है।\nअरुणाचल प्रदेश की दिबांग घाटी देश का सबसे कम जनसंख्या घनत्व वाला क्षेत्र है यहां एक व्यक्ति प्रति वर्ग किलोमीटर में निवास करता है।\nAs per the final data of the Census of 2011\n'North East Delhi' is the region with the highest population density in the country, where 37346 people live per square kilometer.\n'Daman District' (533) of Daman and Diu is the district with the lowest sex ratio in the country.\nThe Dibang Valley of Arunachal Pradesh is the region with the lowest population density in the country, where one person resides per square kilometer.", "solution_video": ""}, {"id": "29749", "question": "गलत विकल्प का चयन करें: (जनगणना, 2011 के अंतिम आंकड़ों के अनुसार)\nSelect the Incorrect Option: (As per the final figures of Census, 2011)", "option_1": "सबसे अधिक जनसंख्या (राज्य) - उत्तर प्रदेश\nHighest Population (State) - Uttar Pradesh", "option_2": "सबसे कम जनसंख्या (राज्य) - सिक्किम\nLowest Population (State) - Sikkim", "option_3": "सबसे अधिक जनसंख्या (केंद्र शासित प्रदेश) - दिल्ली\nHighest Population (Union Territory) - Delhi", "option_4": "सबसे कम जनसंख्या (केंद्र शासित प्रदेश) - पुदुचेरी\nLowest Population (Union Territory) - Puducherry", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011 के अंतिम आकड़ों के अनुसार\nसबसे अधिक जनसंख्या वाले शीर्ष तीन राज्य - उत्तर प्रदेश>महाराष्ट्र>बिहार\nसबसे कम जनसंख्या वाले शीर्ष तीन राज्य - सिक्किम<मिजोरम<अरुणाचल प्रदेश\nसबसे अधिक जनसंख्या वाले शीर्ष तीन केंद्र शासित प्रदेश - दिल्ली>पुदुचेरी>चंडीगढ़\nसबसे कम जनसंख्या वाले शीर्ष तीन केंद्र शासित प्रदेश - लक्षद्वीप<दमन एवं दीव< दादरा एवं नगर हवेली\nAs per the final figures of Census, 2011\nTop three states with highest population – Uttar Pradesh>Maharashtra>Bihar\nTop three states with least population – Sikkim<Mizoram<Arunachal Pradesh\nTop three Union Territories with highest population - Delhi>Puducherry>Chandigarh Top three Union Territories with lowest population - Lakshadweep<Daman and Diu< Dadra and Nagar Haveli", "solution_video": ""}, {"id": "29750", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "सबसे अधिक शहरी जनसंख्या वाला राज्य - महाराष्ट्र\nState with highest urban population - Maharashtra", "option_2": "सबसे कम शहरी जनसंख्या वाला राज्य - सिक्किम\nState with the least urban population - Sikkim", "option_3": "सबसे अधिक शहरी जनसंख्या प्रतिशत वाला राज्य - गोवा\nState with highest percentage of urban population - Goa", "option_4": "सबसे कम शहरी जनसंख्या प्रतिशत वाला राज्य - बिहार\nState with lowest percentage of urban population - Bihar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011 के अंतिम आकड़ों के अनुसार\nसबसे अधिक शहरी जनसंख्या वाले शीर्ष तीन राज्य - महाराष्ट्र>उत्तर प्रदेश>तमिल नाडु\nसबसे कम शहरी जनसंख्या वाले शीर्ष तीन राज्य - सिक्किम<अरुणाचल प्रदेश< नागालैंड\nसबसे अधिक शहरी जनसंख्या के प्रतिशत वाले शीर्ष तीन राज्य - गोवा>मिजोरम> तमिलनाडु\nसबसे कम शहरी जनसंख्या के प्रतिशत वाले शीर्ष तीन राज्य - हिमाचल प्रदेश<बिहार<असम\nAs per the final figures of Census, 2011\nTop three states with highest urban population - Maharashtra>Uttar Pradesh>Tamil Nadu\nTop three states with lowest urban population – Sikkim< Arunachal Pradesh< Nagaland\nTop three states with highest percentage of urban population – Goa>Mizoram>Tamil Nadu\nTop three states with lowest percentage of urban population – Himachal Pradesh<Bihar<Assam", "solution_video": ""}, {"id": "29751", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें: [जनगणना, 2011 के अंतिम आकड़ों के अनुसार]\nI. तीन केन्द्र शासित प्रदेशों - पुडुचेरी, दिल्ली तथा चंडीगढ़ में कोई भी अनुसूचित जनजाति निवास नहीं करती है।\nII. दो राज्यों - पंजाब तथा हरियाणा में कोई भी अनुसूचित जनजाति निवास नहीं करती है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below: [As per the final figures of Census, 2011]\nI. No Scheduled Tribe resides in the three Union Territories - Puducherry, Delhi and Chandigarh.\nII. No Scheduled Tribe resides in the two states - Punjab and Haryana.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011 के अंतिम आकड़ों के अनुसार\nतीन केन्द्र शासित प्रदेशों - पुडुचेरी, दिल्ली तथा चंडीगढ़ में कोई भी अनुसूचित जनजाति निवास नहीं करती है।\nदो राज्यों - पंजाब तथा हरियाणा में कोई भी अनुसूचित जनजाति निवास नहीं करती है।\nAs per the final figures of Census, 2011\nNo Scheduled Tribe resides in the three Union Territories - Puducherry, Delhi and Chandigarh.\nNo Scheduled Tribe resides in the two states - Punjab and Haryana.", "solution_video": ""}, {"id": "29752", "question": "उत्तर प्रदेश राज्य का निम्न में से कौन सा जिला 10 लाख या उससे अधिक (दस लाख से अधिक) जनसंख्या वाले शहरों के अंतर्गत नहीं आता है?\nWhich of the following district of the state of Uttar Pradesh does not come under the cities with a population of 10 lakh or more (one million plus)?", "option_1": "आगरा\nAgra", "option_2": "महोबा\nMahoba", "option_3": "वाराणसी\nVaranasi", "option_4": "मेरठ\nMeerut", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 की जनगणना के अनुसार उत्तर प्रदेश के 10 लाख या अधिक (वन मिलियन प्लस) जनसंख्या वाले नगर\nउत्तर प्रदेश के 7 जिले - कानपुर, लखनऊ, आगरा, गाजियाबाद, वाराणसी, मेरठ तथा प्रयागराज\nAccording to the 2011 census, cities of Uttar Pradesh with a population of 10 lakh or more (one million plus)\n7 districts of Uttar Pradesh - Kanpur, Lucknow, Agra, Ghaziabad, Varanasi, Meerut and Prayagraj", "solution_video": ""}, {"id": "29753", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. गाजियाबाद और वाराणसी सबसे अधिक जनसंख्या घनत्व वाले उत्तर प्रदेश के शीर्ष दो जिले हैं।\nII. ललितपुर और सोनभद्र सबसे कम जनसंख्या घनत्व वाले उत्तर प्रदेश के शीर्ष दो जिले हैं।\nकूट\nSelect the Incorrect Option from the following\nI. Ghaziabad and Varanasi are the top two districts of Uttar Pradesh with the highest population density.\nII. Lalitpur and Sonbhadra are the top two districts of Uttar Pradesh with the lowest population density.\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011\nउत्तर प्रदेश के सबसे अधिक जनसंख्या घनत्व वाले शीर्ष 5 जिले\nगाजियाबाद > वाराणसी > लखनऊ > भदोही > कानपुर नगर\nउत्तर प्रदेश के सबसे कम जनसंख्या घनत्व वाले शीर्ष पांच जिले\nललितपुर < सोनभद्र < हमीरपुर < महोबा < चित्रकूट\nCensus, 2011\nTop 5 districts of Uttar Pradesh with the highest population density\nGhaziabad>Varanasi>Lucknow>Bhadohi>Kanpur Nagar\nTop five districts of Uttar Pradesh with lowest population density\nLalitpur<Sonbhadra<Hamirpur<Mahoba<Chitrakoot", "solution_video": ""}, {"id": "29754", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. जनगणना 2011 के अंतिम आंकड़ों के अनुसार उत्तर प्रदेश की दशकीय जनसंख्या वृद्धि दर 20.22 थी।\nII. जनगणना 2011 के अंतिम आँकड़ों के अनुसार गौतमबुद्धनगर सबसे अधिक दशकीय जनसंख्या वृद्धि दर वाला जिला है।\nIII. जनगणना 2011 के अंतिम आंकड़ों के अनुसार हमीरपुर सबसे कम दशकीय जनसंख्या वृद्धि दर वाला जिला है।\nSelect the Correct Option from the following\nI. According to the final figures of Census 2011, the decadal population growth rate of Uttar Pradesh was 20.22.\nII. Gautam Budh Nagar is the district with the highest decadal population growth rate as per the final figures of Census 2011.\nIII. Hamirpur is the district with the lowest decadal population growth rate as per the final figures of Census 2011.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना 2011 के अंतिम आंकड़ों के अनुसार उत्तर प्रदेश की दशकीय जनसंख्या वृद्धि दर 20.22 थी।\nजनगणना 2011 के अंतिम आंकड़ों के अनुसार सबसे अधिक दशकीय जनसंख्या वृद्धि दर वाले शीर्ष पांच जिले\nगौतमबुद्धनगर>गाजियाबाद>श्रावस्ती>बहराइच>बलरामपुर\nजनगणना 2011 के अंतिम आंकड़ों के अनुसार सबसे कम दशकीय जनसंख्या वृद्धि दर वाले शीर्ष पांच जिले - कानपुर नगर<हमीरपुर<बागपत<फतेहपुर<देवरिया\nAccording to the final figures of Census 2011, the decadal population growth rate of Uttar Pradesh was 20.22.\nTop five districts with the highest decadal population growth rate as per the final figures of Census 2011\nGautam Budh Nagar > Ghaziabad > Shrawasti > Bahraich > Balrampur\nTop five districts with the lowest decadal population growth rate as per final data of Census 2011 - Kanpur Nagar<Hamirpur<Baghpat<Fatehpur<Deoria", "solution_video": ""}, {"id": "29755", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. उत्तर प्रदेश राज्य में साक्षरता दर के मामले में गौतमबुद्धनगर का पहला स्थान है।\nII. उत्तर प्रदेश राज्य में साक्षरता दर के मामले में बहराइच का अंतिम स्थान है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. Gautam Buddha Nagar has the first place in terms of the literacy rate in the state of Uttar Pradesh.\nII. Bahraich has the last place in terms of the literacy rate in the state of Uttar Pradesh.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश के सबसे अधिक साक्षरता दर वाले शीर्ष पांच जिले\nगौतमबुद्धनगर >कानपुरनगर>औरैया>इटावा>गाजियाबाद\nउत्तर प्रदेश के सबसे कम साक्षरता दर वाले शीर्ष पांच जिले\nश्रावस्ती<बहराइच<बलरामपुर<बदायूं<रामपुर\nउत्तर प्रदेश की कुल साक्षरता दर - 67.7 प्रतिशत\nउत्तर प्रदेश की पुरुष साक्षरता दर - 77.3 प्रतिशत\nउत्तर प्रदेश की महिला साक्षरता दर - 57.2 प्रतिशत\nTop five districts of Uttar Pradesh with highest literacy rate\nGautam Buddha Nagar > Kanpur Nagar > Auraiya > Etawah > Ghaziabad\nTop five districts of Uttar Pradesh with lowest literacy rate\nShravasti<Bahraich<Balrampur<Badaun<Rampur\nTotal literacy rate of Uttar Pradesh - 67.7 percent\nMale literacy rate of Uttar Pradesh - 77.3 percent\nFemale literacy rate of Uttar Pradesh - 57.2 percent", "solution_video": ""}, {"id": "29756", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. उत्तर प्रदेश में ग्रामीण शिशु लिंगानुपात - 906\nII. उत्तर प्रदेश में सबसे कम शिशु लिंगानुपात वाला जिला - बागपत\nIII. उत्तर प्रदेश में नगरीय शिशु लिंगानुपात - 885\nIV. उत्तर प्रदेश में सबसे अधिक शिशु लिंगानुपात वाला जिला - बलरामपुर\nSelect the Correct Option from the following\nI. Rural Child Sex Ratio in Uttar Pradesh - 906\nII. District with lowest child sex ratio in Uttar Pradesh - Baghpat\nIII. Urban child sex ratio in Uttar Pradesh - 885\nIV. District with the highest child sex ratio in Uttar Pradesh - Balrampur", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल I और III\nOnly I and III", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश में ग्रामीण शिशु लिंगानुपात - 906\nबलरामपुर, उत्तर प्रदेश में सबसे अधिक शिशु लिंगानुपात वाला जिला है।\nबलरामपुर (951), उत्तर प्रदेश में सबसे अधिक ग्रामीण शिशु लिंगानुपात वाला जिला है।\nमऊ (954), उत्तर प्रदेश में सबसे अधिक नगरीय शिशु लिंगानुपात वाला जिला है।\nउत्तर प्रदेश में नगरीय शिशु लिंगानुपात - 885\nबागपत, उत्तर प्रदेश में सबसे कम शिशु लिंगानुपात वाला जिला है।\nगौतम बुद्ध नगर (826), उत्तर प्रदेश में सबसे कम ग्रामीण शिशु लिंगानुपात वाला जिला है।\nगाजियाबाद (848), उत्तर प्रदेश में सबसे कम नगरीय शिशु लिंगानुपात वाला जिला है।\nऔरैया (77.5 प्रतिशत), उत्तर प्रदेश में सबसे अधिक ग्रामीण साक्षरता दर वाला जिला है।\nऔरैया (85.7 प्रतिशत), उत्तर प्रदेश में सबसे अधिक नगरीय साक्षरता दर वाला जिला है।\nRural Child Sex Ratio in Uttar Pradesh - 906\nBalrampur is the district with the highest child sex ratio in Uttar Pradesh.\nBalrampur (951) is the district with the highest rural child sex ratio in Uttar Pradesh.\nMau (954) is the district with the highest urban child sex ratio in Uttar Pradesh.\nUrban Child Sex Ratio in Uttar Pradesh - 885\nBaghpat is the district with the lowest child sex ratio in Uttar Pradesh.\nGautam Buddha Nagar (826) is the district with the lowest rural child sex ratio in Uttar Pradesh.\nGhaziabad (848) is the district with the lowest urban child sex ratio in Uttar Pradesh.\nAuraiya (77.5 percent) is the district with the highest rural literacy rate in Uttar Pradesh.\nAuraiya (85.7 percent) is the district with the highest urban literacy rate in Uttar Pradesh.", "solution_video": ""}, {"id": "29757", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (उत्तर प्रदेश राज्य के संदर्भ में)\nSelect the Incorrect Option from the following: (With reference to the state of Uttar Pradesh)", "option_1": "सर्वाधिक ग्रामीण जनसंख्या वाला जिला - मेरठ\nDistrict with highest rural population - Meerut", "option_2": "सबसे कम ग्रामीण जनसंख्या वाला जिला - गौतमबुद्ध नगर\nDistrict with lowest rural population - Gautam Buddha Nagar", "option_3": "सर्वाधिक नगरीय जनसंख्या वाला जिला - गाजियाबाद\nDistrict with highest urban population - Ghaziabad", "option_4": "सबसे कम नगरीय जनसंख्या वाला जिला - श्रावस्ती\nDistrict with lowest urban population - Shravasti", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश राज्य के सन्दर्भ में\nसबसे अधिक ग्रामीण जनसंख्या वाला जिला -प्रयागराज\nसबसे कम ग्रामीण जनसंख्या वाला जिला - गौतमबुद्ध नगर\nसबसे अधिक ग्रामीण जनसंख्या प्रतिशत वाला जिला - श्रावस्ती (96.5 प्रतिशत)\nसबसे कम ग्रामीण जनसंख्या प्रतिशत वाला जिला - गाजियाबाद (32.4 प्रतिशत)\nसबसे अधिक नगरीय जनसंख्या वाला जिला - गाजियाबाद\nसबसे कम नगरीय जनसंख्या वाला जिला - श्रावस्ती\nसबसे अधिक नगरीय जनसंख्या प्रतिशत वाला जिला - गाजियाबाद (67.6 प्रतिशत)\nसबसे कम नगरीय जनसंख्या प्रतिशत वाला जिला - श्रावस्ती (3.5 प्रतिशत)\nWith reference to the state of Uttar Pradesh\nDistrict with highest rural population - Prayagraj\nDistrict with lowest rural population - Gautam Buddha Nagar\nDistrict with highest percentage of rural population - Shravasti (96.5 percent)\nDistrict with lowest percentage of rural population - Ghaziabad (32.4 percent)\nDistrict with highest urban population - Ghaziabad\nDistrict with lowest urban population - Shravasti\nDistrict with highest percentage of urban population - Ghaziabad (67.6 percent)\nDistrict with lowest percentage of urban population - Shravasti (3.5 percent)", "solution_video": ""}, {"id": "29758", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. सूरत को 'स्वच्छ सर्वेक्षण पुरस्कार, 2022' के अनुसार एक लाख से अधिक जनसंख्या की श्रेणी में दूसरे सबसे स्वच्छ शहर के रूप में चुना गया है।\nII. स्वच्छ सर्वेक्षण पुरस्कार, 2022 के अनुसार एक लाख से कम की आबादी की श्रेणी में पाटन, छत्तीसगढ़ को दूसरे सबसे स्वच्छ शहर के रूप में चुना गया है।\nSelect the Incorrect Option from the following\nI. Surat has been selected as the second cleanest city in the category of population more than one lakh as per the 'Swachh Survekshan Award, 2022'.\nII. Patan, Chhattisgarh has been selected as the second cleanest city in the category of population less than one lakh as per the 'Swachh Survekshan Award, 2022'.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्वच्छ सर्वेक्षण पुरस्कार, 2022\nएक लाख से अधिक आबादी की श्रेणी\nइंदौर को सबसे स्वच्छ शहर के रूप में चुना गया है।\nसूरत को दूसरा सबसे स्वच्छ शहर के रूप में चुना गया है।\nनवी मुंबई को तीसरा सबसे स्वच्छ शहर के रूप में चुना गया है।\nएक लाख से कम की आबादी की श्रेणी\nपंचगनी, महाराष्ट्र को सबसे स्वच्छ शहर के रूप में चुना गया है।\nपाटन, छत्तीसगढ़ को दूसरा सबसे स्वच्छ शहर के रूप में चुना गया है।\nकराड, महाराष्ट्र को तीसरा सबसे स्वच्छ शहर के रूप में चुना गया है।\nSwachh Survekshan Award, 2022\nCategory of population more than one lakh\nIndore has been selected as the cleanest city.\nSurat has been selected as the second cleanest city.\nNavi Mumbai has been selected as the third cleanest city.\nCategory of population less than one lakh\nPanchgani, Maharashtra has been adjudged as the cleanest city.\nPatan, Chhattisgarh has been selected as the second cleanest city.\nKarad, Maharashtra has been selected as the third cleanest city.", "solution_video": ""}, {"id": "29759", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. स्वच्छ सर्वेक्षण पुरस्कार, 2022 में आंध्र प्रदेश के तिरुपति शहर को सफाई मित्र सुरक्षा की श्रेणी में सर्वश्रेष्ठ शहर का पुरस्कार प्रदान किया गया है।\nII. स्वच्छ सर्वेक्षण पुरस्कार, 2022 में कर्नाटक के शिवमोग्गा शहर को फास्ट मूवर सिटी का पुरस्कार प्रदान किया गया है।\nIII. स्वच्छ सर्वेक्षण पुरस्कार, 2022 के अन्तर्गत महाराष्ट्र के देवलाली शहर को देश के सबसे स्वच्छ छावनी बोर्ड के रूप में चुना गया है।\nSelect the Incorrect Option from the following\nI. In the Swachh Survekshan Awards, 2022, Tirupati city of Andhra Pradesh has been awarded the Best City Award in the category of Safai Mitra Suraksha.\nII. In the Swachh Survekshan Awards, 2022, Shivamogga city of Karnataka has been awarded the Fast Mover City award.\nIII. Deolali city of Maharashtra has been selected as the cleanest cantonment board in the country under the Swachh Survekshan Award, 2022.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्वच्छ सर्वेक्षण पुरस्कार, 2022 में आंध्र प्रदेश के तिरुपति शहर को सफाई मित्र सुरक्षा की श्रेणी में सर्वश्रेष्ठ शहर का पुरस्कार प्रदान किया गया है।\nस्वच्छ सर्वेक्षण पुरस्कार, 2022 में कर्नाटक के शिवमोग्गा शहर को फास्ट मूवर सिटी का पुरस्कार प्रदान किया गया है।\nस्वच्छ सर्वेक्षण पुरस्कार, 2022 के अन्तर्गत महाराष्ट्र के देवलाली शहर को देश के सबसे स्वच्छ छावनी बोर्ड के रूप में चुना गया है।\nIn the Swachh Survekshan Awards, 2022, Tirupati city of Andhra Pradesh has been awarded the Best City Award in the category of Safai Mitra Suraksha.\nIn the Swachh Survekshan Awards, 2022, Shivamogga city of Karnataka has been awarded the Fast Mover City award.\nDeolali city of Maharashtra has been selected as the cleanest cantonment board in the country under the Swachh Survekshan Award, 2022.", "solution_video": ""}, {"id": "29760", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. स्वच्छ सर्वेक्षण पुरस्कार, 2022 के अंतर्गत उत्तर प्रदेश को समग्र रैंकिंग में दसवां स्थान प्रदान किया गया है।\nII. स्वच्छ सर्वेक्षण पुरस्कार, 2022 के अंतर्गत 'बेस्ट सिटी फॉर इनोवेशन एंड बेस्ट प्रैक्टिसेज की श्रेणी में लखनऊ छावनी परिषद को चुना गया है।\nIII. स्वच्छ सर्वेक्षण पुरस्कार, 2022 के अंतर्गत उत्तर प्रदेश को कुल 17 पुरस्कार प्रदान किए गए हैं।\nSelect the Correct Option from the following\nI. Under the Swachh Survekshan Award 2022, Uttar Pradesh has been given the tenth position in the overall ranking.\nII. Under the Swachh Survekshan Award 2022, Lucknow Cantonment Board has been selected in the category of 'Best City for Innovation and Best Practices'.\nIII. A total of 17 awards have been given to Uttar Pradesh under the Swachh Survekshan Award, 2022.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्वच्छ सर्वेक्षण पुरस्कार 2022 के अंतर्गत उत्तर प्रदेश को समग्र रैंकिंग में दसवां स्थान प्रदान किया गया है।\nस्वच्छ सर्वेक्षण पुरस्कार 2022 के अंतर्गत 'बेस्ट सिटी फॉर इनोवेशन एंड बेस्ट प्रैक्टिसेज की श्रेणी में लखनऊ छावनी परिषद को चुना गया है।\nस्वच्छ सर्वेक्षण पुरस्कार 2022 के अंतर्गत उत्तर प्रदेश को कुल 13 पुरस्कार प्रदान किए गए हैं।\nUnder the Swachh Survekshan Award 2022, Uttar Pradesh has been given the tenth position in the overall ranking.\nUnder the Swachh Survekshan Award 2022, Lucknow Cantonment Board has been selected in the category of 'Best City for Innovation and Best Practices'.\nA total of 13 awards have been given to Uttar Pradesh under the Swachh Survekshan Award, 2022.", "solution_video": ""}, {"id": "29761", "question": "2011 की प्रशासनिक सांख्यिकी के संबंध में गलत विकल्प का चयन करें\nI. देश में कुल जिलों की संख्या 640 थी।\nII. देश में उप-जिलों की कुल संख्या 5924 थी।\nIII. देश में शहरों की कुल संख्या 7933 थी।\nSelect the Incorrect Option regarding the Administrative Statistics of the 2011\nI. The total number of Districts in the country was 640.\nII. The total number of Sub-districts in the country was 5924.\nIII. The total number of Cities in the country was 7933.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 के प्रशासनिक आंकड़ों के अनुसार\nदेश में जिलों की कुल संख्या 640 थी। [वर्ष 2021 में जारी किए गए आंकड़ों के अनुसार देश में कुल जिलों की संख्या 718 हो गई है।]\nउप जिलों की कुल संख्या - 5924\nनगरों की कुल संख्या - 7933\nAccording to Administrative Statistics of the 2011\nThe total number of Districts in the country was 640. [According to the data released in the year 2021, the total number of districts in the country has increased to 718.]\nTotal Number of Sub-districts - 5924\nTotal Number of Cities – 7933", "solution_video": ""}, {"id": "29762", "question": "'2011 की प्रशासनिक सांख्यिकी' के संबंध में निम्नलिखित में से कौन सा विकल्प सही है?\nI. वैधानिक नगरों की कुल संख्या - 4041\nII. जनगणना नगरों की कुल संख्या - 3892\nIII. ग्रामों की कुल संख्या - 6.41 लाख\nWhich of the following option regarding the 'Administrative Statistics of the 2011' is correct?\nI. Total number of Statutory Towns - 4041\nII. Total number of Census Towns - 3892\nIII. Total number of Villages - 6.41 lakh", "option_1": "उपरोक्त सभी\nAll of the Above", "option_2": "केवल I और II\nOnly I and II", "option_3": "केवल II और III\nOnly II and III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2011 के प्रशासनिक आंकड़ों के अनुसार\nवैधानिक नगरों की कुल संख्या - 4041\nजनगणना नगरों की कुल संख्या - 3892\nग्रामों की कुल संख्या - 6.41 लाख\nAccording to Administrative Statistics of the 2011\nTotal number of Statutory Towns - 4041\nTotal number of Census Towns - 3892\nTotal number of Villages - 6.41 lakh", "solution_video": ""}, {"id": "29763", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. भारत का सबसे उत्तरी रामसर स्थल - वुलर झील\nII. भारत का सबसे पूर्वी रामसर स्थल - दीपोर बील\nIII. भारत का सबसे पश्चिमी रामसर स्थल - नल सरोवर पक्षी अभ्यारण्य\nIV. भारत की सबसे दक्षिणी रामसर स्थल - अष्टमुडी झील\nSelect the Correct Option from the following\nI. Northernmost Ramsar Site of India - Wular Lake\nII. Easternmost Ramsar Site of India- Deepor Beel\nIII. Westernmost Ramsar Site of India - Nal Sarovar Bird Sanctuary\nIV. Southernmost Ramsar Site of India - Ashtamudi Lake", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल I, III और IV\nOnly I, III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत का सबसे उत्तरी रामसर स्थल - वुलर झील\nभारत का सबसे पूर्वी रामसर स्थल - लोकटक झील\nभारत का सबसे पश्चिमी रामसर स्थल - नल सरोवर पक्षी अभ्यारण्य\nभारत की सबसे दक्षिणी रामसर स्थल - अष्टमुडी झील\nNorthernmost Ramsar Site of India - Wular Lake\nEasternmost Ramsar Site of India- Loktak Lake\nWesternmost Ramsar Site of India - Nal Sarovar Bird Sanctuary\nSouthernmost Ramsar Site of India - Ashtamudi Lake", "solution_video": ""}, {"id": "29764", "question": "निम्नलिखित में से किस स्थल को वर्ष 2021 में भारत के रामसर स्थल के रूप में चिन्हित किया गया था?\nWhich of the following Site has been identified as Ramsar site of India in the year 2021?", "option_1": "अंसुपा झील\nAnsupa Lake", "option_2": "वाधवाना वेटलैंड\nWadhwana Wetland", "option_3": "पाला आर्द्रभूमि\nPala Wetland", "option_4": "नंदा झील\nNanda Lake", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "13 सितम्बर, 2022\nहाइगम वेटलैंड कंजर्वेशन रिजर्व - जम्मू और कश्मीर (8.01 वर्ग किलोमीटर)\nअंसुपा झील - ओडिशा (8.22 वर्ग किलोमीटर)\nयशवंत सागर झील - मध्य प्रदेश (2.60 वर्ग किलोमीटर)\n26 जुलाई, 2022\nपाला आर्द्रभूमि - मिजोरम (18.5 वर्ग किलोमीटर)\n3 अगस्त, 2022\nनंदा झील - गोवा (0.4201 वर्ग किलोमीटर)\nसिरपुर आर्द्रभूमि - मध्य प्रदेश (1.61 वर्ग किलोमीटर)\nअगस्त, 2021\nवाधवाना आर्द्रभूमि - गुजरात (6.30 वर्ग किलोमीटर)\nSeptember 13, 2022\nHygam Wetland Conservation Reserve - Jammu and Kashmir (8.01 sq km)\nAnsupa Lake - Odisha (8.22 sq km)\nYashwant Sagar Lake - Madhya Pradesh (2.60 sq km)\nJuly 26, 2022\nPala Wetland - Mizoram (18.5 sq km)\nAugust 3, 2022\nNanda Lake - Goa (0.4201 sq km)\nSirpur Wetland - Madhya Pradesh (1.61 sq km)\nAugust, 2021\nWadhwana Wetland - Gujarat (6.30 sq km)", "solution_video": ""}, {"id": "29765", "question": "भारत के रामसर स्थलों के रूप में घोषणा के वर्ष के आधार पर उत्तर प्रदेश के निम्नलिखित स्थलों को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. बखिरा पक्षी अभयारण्य\nII. सूर सरोवर पक्षी विहार\nIII. हैदरपुर आर्द्रभूमि\nIV. सरसई नावर झील\nArrange the following Sites of Uttar Pradesh in chronological order on th basis of their year of declaration as the Ramsar Sites of India\nI. Bakhira Bird Sanctuary\nII. Sur Sarovar Bird Sanctuary\nIII. Haiderpur Wetland\nIV. Sarsai Nawar Lake", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "IV, II, III और I\nIV, II, III and I", "option_3": "II, III, I और IV\nII, III, I and IV", "option_4": "II, IV, I और III\nII, IV, I and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2 फरवरी, 2022\nबखिरा पक्षी अभयारण्य - संत कबीर नगर (29 वर्ग किलोमीटर)\n21 अगस्त, 2020\nसूर सरोवर पक्षी विहार - आगरा (4.31 वर्ग किलोमीटर)\n8 दिसम्बर, 2021\nहैदरपुर आर्द्रभूमि - बिजनौर से करीब 10 किमी दूर स्थित (69.08 वर्ग किलोमीटर)\n19 सितम्बर, 2019\nसरसई नावर झील - इटावा (16.13 वर्ग किलोमीटर)\nFebruary 2, 2022\nBakhira Bird Sanctuary - Sant Kabir Nagar (29 Sq. Km.)\nAugust 21, 2020\nSur Sarovar Bird Sanctuary - Agra (4.31 sq km)\nDecember 8, 2021\nHaiderpur Wetland - located about 10 km from Bijnor (69.08 sq km)\nSeptember 19, 2019\nSarsai Nawar Lake - Etawah (16.13 Sq. Km.)", "solution_video": ""}, {"id": "29766", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. मध्य प्रदेश सरकार द्वारा जुलाई, 2022 में पन्ना बाघ अभयारण्य के सीमावर्ती क्षेत्र को शामिल कर एक नया अभ्यारण्य बनाया गया है।\nII. इस नए बने अभ्यारण्य को 'कर्माझिरी अभ्यारण्य' नाम दिया गया है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. A new sanctuary has been created by the Government of Madhya Pradesh in July, 2022 by including the border area of Panna Tiger Reserve.\nII. This newly created sanctuary has been named 'Karmajhiri Sanctuary'.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मध्य प्रदेश सरकार द्वारा जुलाई, 2022 में पेंच बाघ अभयारण्य के सीमावर्ती क्षेत्र को शामिल कर एक नया अभ्यारण्य बनाया गया है, जिसे 'कर्माझिरी अभ्यारण्य' नाम दिया गया है।\nIn July, 2022, a new sanctuary has been created by the Government of Madhya Pradesh by including the border area of Pench Tiger Reserve, which has been named as 'Karmajhiri Sanctuary'.", "solution_video": ""}, {"id": "29767", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. तमिलनाडु की राज्य सरकार ने हाल ही में कृष्णागिरी और धर्मपुरी जिलों के तहत 68,640 हेक्टेयर आरक्षित वन क्षेत्र को एक नए वन्यजीव अभयारण्य में परिवर्तित कर दिया है।\nII. यह तमिलनाडु राज्य का 17वां वन्यजीव अभयारण्य है।\nIII. इसे 'कावेरी दक्षिण वन्यजीव अभयारण्य' का नाम दिया गया है।\nनीचे दिए गए कूट का प्रयोग कर गलत विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. The state government of Tamil Nadu has recently converted 68,640 hectares of reserve forest area under Krishnagiri and Dharmapuri districts into a new Wildlife Sanctuary.\nII. It is the 17th Wildlife Sanctuary of the state of Tamil Nadu.\nIII. It has been given the name of 'Kaveri South Wildlife Sanctuary'.\nSelect the Incorrect Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "तमिलनाडु की राज्य सरकार ने हाल ही में कृष्णागिरी और धर्मपुरी जिलों के तहत आरक्षित वन क्षेत्र के 68,640 हेक्टेयर को 17वें वन्यजीव अभयारण्य में परिवर्तित कर दिया है, जिसे 'कावेरी दक्षिण वन्यजीव अभयारण्य' के रूप में जाना जाएगा।\nThe state government of Tamil Nadu has recently converted 68,640 hectares of reserve forest area under Krishnagiri and Dharmapuri districts into the 17th Wildlife Sanctuary, which will be known as 'Kaveri South Wildlife Sanctuary'.", "solution_video": ""}, {"id": "29768", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. भारत सरकार के 'विज्ञान और प्रौद्योगिकी विभाग' ने हाल ही में लद्दाख में देश का पहला 'नाइट स्काई सैंक्चुअरी' स्थापित करने की घोषणा की थी।\nII. चांगथांग वन्यजीव अभयारण्य के हिस्से के रूप में 'नाइट स्काई सैंक्चुअरी' लद्दाख के कारगिल जिले में स्थित होगा।\nनीचे दिए गए कूट का प्रयोग कर गलत विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. The 'Department of Science and Technology' of the government of India had recently announced setting up of the country's first 'Night Sky Sanctuary' in Ladakh.\nII. The 'Night Sky Sanctuary' will be located in the Kargil district of Ladakh as part of the Changthang Wildlife Sanctuary.\nSelect the Incorrect Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत सरकार के 'विज्ञान और प्रौद्योगिकी विभाग' ने हाल ही में लद्दाख में देश का पहला 'नाइट स्काई सैंक्चुअरी' स्थापित करने की घोषणा की थी।\nचांगथांग वन्यजीव अभयारण्य के हिस्से के रूप में 'नाइट स्काई सैंक्चुअरी' लद्दाख के हानले में स्थित होगा।\nThe 'Department of Science and Technology' of the government of India had recently announced setting up of the country's first 'Night Sky Sanctuary' in Ladakh.\nThe 'Night Sky Sanctuary' will be located in Ladakh's Hanle as part of the Changthang Wildlife Sanctuary.", "solution_video": ""}, {"id": "29769", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. अक्टूबर 2022 को, मध्य प्रदेश वन्यजीव बोर्ड ने राज्य में 'दुर्गावती' नामक एक नया बाघ अभयारण्य बनाने की मंजूरी दी है।\nII. 'दुर्गावती बाघ अभयारण्य' मध्य प्रदेश के नरसिंहपुर, दमोह और सागर जिलों को कवर करते हुए 2,339 वर्ग किलोमीटर के क्षेत्र में फैला होगा।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. In October 2022, the Madhya Pradesh Wildlife Board has approved the creation of a new tiger reserve named 'Durgavati' in the state.\nII. The 'Durgavati Tiger Reserve' will be spread over an area of 2,339 square kilometers covering Narsinghpur, Damoh and Sagar districts of Madhya Pradesh.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अक्टूबर 2022 में, मध्य प्रदेश वन्यजीव बोर्ड ने राज्य में 'दुर्गावती' नामक एक नया बाघ अभयारण्य बनाने की मंजूरी दी है।\n'दुर्गावती बाघ अभयारण्य' मध्य प्रदेश के नरसिंहपुर, दमोह और सागर जिलों को कवर करते हुए 2,339 वर्ग किलोमीटर के क्षेत्र में फैला होगा।\nIn October 2022, the Madhya Pradesh Wildlife Board has approved the creation of a new tiger reserve named 'Durgavati' in the state.\nThe 'Durgavati Tiger Reserve' will be spread over an area of 2,339 square kilometers covering Narsinghpur, Damoh and Sagar districts of Madhya Pradesh.", "solution_video": ""}, {"id": "29770", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. तमिलनाडु सरकार द्वारा हाल ही में लुप्तप्राय हो रही प्रजाति ‘स्लेंडर लोरिस’ के लिए भारत का पहला अभयारण्य अधिसूचित किया गया था।\nII. यह अभयारण्य राज्य के करूर और डिंडीगुल जिलों में लगभग 11,806 हेक्टेयर भूमि के क्षेत्र में फैला हुआ होगा।\nIII. तमिलनाडु की राज्य सरकार ने वन्यजीव (संरक्षण) अधिनियम, 1972 के अन्तर्गत 'कडुवुर स्लेंडर लोरिस अभयारण्य' की स्थापना को अधिसूचित किया था।\nनीचे दिए गए कूट का प्रयोग कर गलत विकल्प का चयन करें\nConsider the following Statements given below\nI. India's first sanctuary for the endangered species 'Slender Loris' has recently been notified by the Government of Tamil Nadu.\nII. This sanctuary will be spread over an area of about 11,806 hectares of land in Karur and Dindigul districts of the state.\nIII. The State Government of Tamil Nadu had notified the establishment of 'Kaduvur Slender Loris Sanctuary' under the Wildlife (Protection) Act, 1972.\nSelect the Incorrect Option by using the codes given below", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "12 अक्टूबर, 2022 को तमिलनाडु सरकार द्वारा लुप्तप्राय हो रही प्रजाति ‘स्लेंडर लोरिस’ के लिए भारत का पहला अभयारण्य अधिसूचित किया गया था।\nयह अभयारण्य राज्य के करूर और डिंडीगुल जिलों में लगभग 11,806 हेक्टेयर भूमि के क्षेत्र में फैला हुआ होगा।\nतमिलनाडु की राज्य सरकार ने वन्यजीव (संरक्षण) अधिनियम, 1972 के अन्तर्गत 'कडुवुर स्लेंडर लोरिस अभयारण्य' की स्थापना को अधिसूचित किया था।\nOn 12 October 2022, India's first sanctuary for the endangered species 'Slender Loris' had been notified by the Government of Tamil Nadu.\nThis sanctuary will be spread over an area of about 11,806 hectares of land in Karur and Dindigul districts of the state.\nThe State Government of Tamil Nadu had notified the establishment of 'Kaduvur Slender Loris Sanctuary' under the Wildlife (Protection) Act, 1972.", "solution_video": ""}, {"id": "29771", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "'लाल पांडा परियोजना' को वर्ष 1992 में शुरू किया गया था।\nThe 'Red Panda Project' was started in the year 1992.", "option_2": "'थामिन मृग परियोजना' को वर्ष 1977 में शुरू किया गया था।\nThe 'Thamin Deer Project' was started in the year 1977.", "option_3": "'बाघ परियोजना' को वर्ष 1973 में शुरू किया गया था।\n'Project Tiger' was started in the year 1973.", "option_4": "'गैंडा परियोजना' को वर्ष 1987 में शुरू किया गया था।\n'Project Rhinoceros' was started in the year 1987.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'लाल पांडा परियोजना' को वर्ष 1996 में शुरू किया गया था। लाल पांडा भारत के पूर्वी हिमालय क्षेत्र में सिक्किम, अरुणाचल प्रदेश तथा दार्जिलिंग के जंगलों में पाए जाते हैं।\n'थामिन मृग परियोजना' को वर्ष 1977 में शुरू किया गया था। थामिन मृग मुख्य रूप से मणिपुर में पाए जाते हैं।\n'बाघ परियोजना' को वर्ष 1973 में शुरू किया गया था। बाघों की संख्या में कमी को रोकने और उनकी संख्या बढ़ाने के उद्देश्य से इस परियोजना की शुरुआत की गई थी।\n'गैंडा परियोजना' को वर्ष 1987 में शुरू किया गया था। एक सींग वाला गैंडा सिर्फ भारत में ही पाया जाता है। भारत में, गैंडे मुख्य रूप से असम के मानस वन्यजीव अभयारण्य और काजीरंगा राष्ट्रीय उद्यान और पश्चिम बंगाल के जलदापारा वन्यजीव अभयारण्य में पाए जाते हैं।\nThe 'Red Panda Project' was started in the year 1996. Red pandas are found in the forests of Sikkim, Arunachal Pradesh and Darjeeling in the Eastern Himalayan region of India.\nThe 'Thamin Deer Project' was started in the year 1977. Thamin antelope are mainly found in Manipur.\n'Project Tiger' was started in the year 1973. This project was started with the aim of preventing the decrease in the number of tigers and increasing their number.\n'Project Rhinoceros' was started in the year 1987. The one horned rhinoceros is found only in India. In India, rhinos are mainly found in Manas Wildlife Sanctuary and Kaziranga National Park in Assam and Jaldapara Wildlife Sanctuary in West Bengal.", "solution_video": ""}, {"id": "29772", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "श्रीविल्लिपुथुर मेगामलाई बाघ अभयारण्य - तमिलनाडु\nSrivilliputhur Megamalai Tiger Reserve - Tamil Nadu", "option_2": "मुकंदरा हिल्स बाघ अभयारण्य - राजस्थान\nMukandra Hills Tiger Reserve - Rajasthan", "option_3": "रानीपुर बाघ अभयारण्य - महाराष्ट्र\nRanipur Tiger Reserve - Maharashtra", "option_4": "संजय-दुबरी बाघ अभयारण्य - मध्य प्रदेश\nSanjay-Dubri Tiger Reserve - Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "टाइगर रिजर्व - राज्य - घोषणा वर्ष\nश्रीविल्लिपुथुर मेगामलाई बाघ अभयारण्य - तमिलनाडु - 2021\nमुकंदरा हिल्स बाघ अभयारण्य - राजस्थान - 2013\nसह्याद्री बाघ अभयारण्य - महाराष्ट्र - 2012\nसंजय-दुबरी बाघ अभयारण्य - मध्य प्रदेश - 2011\nरानीपुर बाघ अभयारण्य - उत्तर प्रदेश - 2022\nTiger Reserve - State - Year of Declaration\nSrivilliputhur Megamalai Tiger Reserve - Tamil Nadu - 2021\nMukandra Hills Tiger Reserve - Rajasthan - 2013\nSahyadri Tiger Reserve - Maharashtra - 2012\nSanjay-Dubri Tiger Reserve - Madhya Pradesh - 2011\nRanipur Tiger Reserve - Uttar Pradesh – 2022", "solution_video": ""}, {"id": "29773", "question": "निम्नलिखित राष्ट्रीय उद्यानों को पूर्व से पश्चिम की ओर व्यवस्थित करें\nI. नमदाफा राष्ट्रीय उद्यान\nII. नमेरी राष्ट्रीय उद्यान\nIII. मानस राष्ट्रीय उद्यान\nIV. रायमोना राष्ट्रीय उद्यान\nArrange the following National Parks from East to West\nI. Namdapha National Park\nII. Nameri National Park\nIII. Manas National Park\nIV. Raimona National Park", "option_1": "I, III, II और IV\nI, III, II and IV", "option_2": "II, IV, I और III\nII, IV, I and III", "option_3": "I, II, III और IV\nI, II, III and IV", "option_4": "IV, III, II और I\nIV, III, II and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पूर्व से पश्चिम की ओर का सही क्रम\nनामदाफा राष्ट्रीयउद्यान→नामेरी राष्ट्रीय उद्यान→मानस राष्ट्रीय उद्यान→रायमोना राष्ट्रीय उद्यान\nअरुणाचल प्रदेश → असम → असम → असम\nCorrect order from East to West\nNamdapha National Park → Nameri National Park → Manas National Park → Raimona National Park\nArunachal Pradesh→Assam→Assam→Assam", "solution_video": ""}, {"id": "29774", "question": "निम्नलिखित में से किसे हाल ही में 'हाथी अभ्यारण्य' का दर्जा दिया गया है?\nWhich among the following has recently been given the status of 'Elephant Reserve'?", "option_1": "अगस्त्यमलाई हाथी अभ्यारण्य\nAgsthyamalai Elephant Reserve", "option_2": "सिंगफन हाथी अभ्यारण्य\nSingphan Elephant Reserve", "option_3": "डंडेली हाथी अभ्यारण्य\nDandeli Elephant Reserve", "option_4": "बादलखोल-तमोरपिंगला हाथी अभ्यारण्य\nBadalkhol-Tamorpingla Elephant Reserve", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अगस्त्यमलाई हाथी अभ्यारण्य - तमिलनाडु - 12 अगस्त, 2022\nसिंगफन हाथी अभ्यारण्य - नागालैंड - 16 अगस्त, 2018\nडंडेली हाथी अभ्यारण्य - कर्नाटक - 26 मार्च, 2015\nबादलखोल-तमोरपिंगला हाथी अभ्यारण्य - छत्तीसगढ़ - 15 सितंबर, 2011\nAgsthyamalai Elephant Reserve - Tamil Nadu - 12 August, 2022\nSingphan Elephant Reserve - Nagaland - 16 August, 2018\nDandeli Elephant Reserve - Karnataka - 26 March, 2015\nBadalkhol-Tamorpingla Elephant Reserve - Chhattisgarh - 15 September, 2011", "solution_video": ""}, {"id": "29775", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "लोथियन द्वीप पश्चिम बंगाल राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nLothian Island is a Marine Protected Area located in the state of West Bengal.", "option_2": "गहिरमाथा अभयारण्य ओडिशा राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nGahirmatha Sanctuary is a Marine Protected Area located in the state of Odisha.", "option_3": "मालवन मरीन महाराष्ट्र राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nMalvan Marine is a Marine Protected Area located in the state of Maharashtra.", "option_4": "कदलुंडी वल्लीकुन्नू समुदाय रिजर्व तमिलनाडु राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nKadalundi Vallikunnu community reserve is a Marine Protected Area located in the state of Tamil Nadu.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "लोथियन द्वीप पश्चिम बंगाल राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nसजनेखाली अभयारण्य पश्चिम बंगाल राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nगहिरमाथा अभयारण्य ओडिशा राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nमालवन मरीन महाराष्ट्र राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nकदलुंडी वल्लीकुन्नू समुदाय रिजर्व केरल राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nखिजाड़िया अभयारण्य गुजरात राज्य में स्थित एक समुद्री संरक्षित क्षेत्र है।\nफुडम अभयारण्य दमन और दीव के केंद्र शासित प्रदेश में स्थित एक समुद्री संरक्षित क्षेत्र है।\nLothian Island is a Marine Protected Area located in the state of West Bengal.\nSajnakhali Sanctuary is a Marine Protected Area located in the state of West Bengal.\nGahirmatha Sanctuary is a Marine Protected Area located in the state of Odisha.\nMalvan Marine is a Marine Protected Area located in the state of Maharashtra.\nKadalundi Vallikunnu community reserve is a Marine Protected Area located in the state of Kerala.\nKhijadia Sanctuary is a Marine Protected Area located in the state of Gujarat.\nFudam Sanctuary is a Marine Protected Area located in the union territory of Daman and Diu.", "solution_video": ""}, {"id": "29776", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?", "option_1": "चिन्नार वन्यजीव अभयारण्य - कर्नाटक\nChinnar Wildlife Sanctuary - Karnataka", "option_2": "गोविंद वन्यजीव अभ्यारण्य - उत्तराखंड\nGovind Wildlife Sanctuary - Uttarakhand", "option_3": "मदुमलाई वन्यजीव अभयारण्य - तमिलनाडु\nMadumalai Wildlife Sanctuary - Tamil Nadu", "option_4": "पेरियार वन्यजीव अभयारण्य - केरल\nPeriyar Wildlife Sanctuary - Kerala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चिन्नार वन्यजीव अभयारण्य - केरल\nगोविंद वन्यजीव अभ्यारण्य - उत्तराखंड\nमदुमलाई वन्यजीव अभयारण्य - तमिलनाडु\nपेरियार वन्यजीव अभयारण्य - केरल\nChinnar Wildlife Sanctuary - Kerala\nGovind Wildlife Sanctuary - Uttarakhand\nMadumalai Wildlife Sanctuary - Tamil Nadu\nPeriyar Wildlife Sanctuary – Kerala", "solution_video": ""}, {"id": "29777", "question": "निम्नलिखित में से विषम विकल्प का चयन करें\nSelect the Odd one out from the following", "option_1": "राष्ट्रीय सौर मिशन - 2010\nNational Solar Mission - 2010", "option_2": "राष्ट्रीय संवर्द्धित ऊर्जा दक्षता मिशन - 2010\nNational Mission for Enhanced Energy Efficiency - 2010", "option_3": "राष्ट्रीय सतत पर्यावास मिशन - 2010\nNational Mission for Sustainable Habitat - 2010", "option_4": "राष्ट्रीय हरित भारत मिशन - 2010\nNational Mission for Green India - 2010", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राष्ट्रीय सौर मिशन (2010) - नवीन एवं नवीकरणीय ऊर्जा मंत्रालय\nराष्ट्रीय संवर्द्धित ऊर्जा दक्षता मिशन (2010) - ऊर्जा मंत्रालय\nराष्ट्रीय सतत पर्यावास मिशन (2010) - ग्रामीण विकास मंत्रालय\nराष्ट्रीय हरित भारत मिशन (2014) - पर्यापरण, वन व जलवायु परिवर्तन मंत्रालय\nNational Solar Mission (2010) - Ministry of New and Renewable Energy\nNational Mission for Enhanced Energy Efficiency (2010) - Ministry of Power\nNational Mission for Sustainable Habitat (2010) - Ministry of Rural Development\nNational Mission for Green India (2014) - Ministry of Environment, Forest and Climate Change", "solution_video": ""}, {"id": "29778", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. संयुक्त राष्ट्र पर्यावरण कार्यक्रम - नौरोबी\nII. ग्रीनपीस - एम्सटर्डम\nIII. वेटलैंड्स इण्टरनेशनल - ग्लाण्ड\nIV. विश्व वन्यजीव कोष - वैगनिंगन\nSelect the correct option from the following\nI. United Nations Environment Programme - Nairobi\nII. Greenpeace - Amsterdam\nIII. Wetlands International - Gland\nIV. World Wildlife Fund - Wageningen", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संयुक्त राष्ट्र पर्यावरण कार्यक्रम - 1972 - नौरोबी, केन्या\nग्रीनपीस - 1971 - एम्सटर्डम, नीदरलैड्स\nवेटलैंड्स इण्टरनेशनल - 1995 - वैगनिंगन, नीदरलैंड्स\nविश्व वन्यजीव कोष - 1961 - ग्लाण्ड, स्विट्जरलैण्ड\nUnited Nations Environment Programme- 1972 - Nairobi, Kenya\nGreenpeace - 1971 - Amsterdam, Netherlands\nWetlands International - 1995 - Wageningen, The Netherlands\nWorld Wildlife Fund - 1961 - Gland, Switzerland", "solution_video": ""}, {"id": "29779", "question": "निम्नलिखित विकल्पों को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. पर्यावरण (संरक्षण) अधिनियम\nII. जैव विविधता अधिनियम\nIII. खाद्य सुरक्षा और मानक अधिनियम\nIV. राष्ट्रीय हरित अधिकरण अधिनियम\nArrange the following option in chronological order\nI. Environment (Protection) Act\nII. Biodiversity Act\nIII. Food Safety and Standards Act\nIV. National Green Tribunal Act", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "IV, II, III और I\nIV, II, III and I", "option_3": "II, III, I और IV\nII, III, I and IV", "option_4": "II, IV, I और III\nII, IV, I and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पर्यावरण (संरक्षण) अधिनियम, 1986\nजैव विविधता अधिनियम, 2002\nखाद्य सुरक्षा और मानक अधिनियम, 2006\nराष्ट्रीय हरित अधिकरण अधिनियम, 2010\nEnvironment (Protection) Act, 1986\nBiodiversity Act, 2002\nFood Safety and Standards Act, 2006\nNational Green Tribunal Act, 2010", "solution_video": ""}, {"id": "29780", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: ('भारत वन स्थिति रिपोर्ट, 2021' के आंकड़ों के अनुसार)\nSelect the Incorrect Option from the following: (As per the data of the 'India State of Forest Report, 2021')", "option_1": "वनावरण के क्षेत्रफल की दृष्टि से मध्य प्रदेश का पहला स्थान है।\nMadhya Pradesh ranks first in terms of area of forest cover.", "option_2": "वनावरण में सबसे अधिक वृद्धि तेलंगाना में दर्ज की गई है।\nThe highest increase in forest cover has been recorded in Telangana.", "option_3": "वृक्ष आवरण के क्षेत्रफल की दृष्टि से महाराष्ट्र का प्रथम स्थान है।\nMaharashtra ranks first in terms of area under Tree Cover.", "option_4": "झाड़ियों के क्षेत्रफल की दृष्टि से आंध्र प्रदेश का प्रथम स्थान है।\nAndhra Pradesh ranks first in terms of area of shrubs.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत वन स्थिति रिपोर्ट, 2021\nवनावरण के क्षेत्रफल की दृष्टि से मध्य प्रदेश का पहला स्थान है। मध्य प्रदेश में 77493 वर्ग किलोमीटर वन आवरण विस्तृत है।\nवनावरण में सबसे अधिक वृद्धि आंध्र प्रदेश में दर्ज की गई है। आंध्र प्रदेश में 647 वर्ग किलोमीटर की वृद्धि दर्ज की गई है।\nवृक्ष आवरण के क्षेत्रफल की दृष्टि से महाराष्ट्र का प्रथम स्थान है। महाराष्ट्र में वृक्ष आवरण का क्षेत्रफल 12108 वर्ग किलोमीटर में विस्तृत है।\nझाड़ियों के क्षेत्रफल की दृष्टि से आंध्र प्रदेश का प्रथम स्थान है। आंध्र प्रदेश में झाड़ियां 8276 वर्ग किलोमीटर के क्षेत्रफल में फैली हुई है।\nIndia State of Forest Report, 2021\nMadhya Pradesh ranks first in terms of area of forest cover. Madhya Pradesh has 77493 square kilometers of forest cover.\nThe highest increase in forest cover has been recorded in Andhra Pradesh. Andhra Pradesh has registered an increase of 647 square kilometers.\nMaharashtra ranks first in terms of area under tree cover. The area of tree cover in Maharashtra is spread over 12108 square kilometers.\nAndhra Pradesh ranks first in terms of area of shrubs. In Andhra Pradesh, the bushes are spread over an area of 8276 square kilometers.", "solution_video": ""}, {"id": "29781", "question": "'भारत वन स्थिति रिपोर्ट, 2021' के संबंध में निम्नलिखित में से कौन सा विकल्प गलत है?\nWhich among the following option regarding the 'India State of Forest Report, 2021' is incorrect?", "option_1": "कार्बन स्टॉक की दृष्टि से अरुणाचल प्रदेश का प्रथम स्थान है।\nArunachal Pradesh ranks first in terms of carbon stock.", "option_2": "बांस आच्छादित क्षेत्रफल की दृष्टि से मध्य प्रदेश का प्रथम स्थान है।\nMadhya Pradesh ranks first in terms of the Bamboo Bearing Area.", "option_3": "कर्नाटक राज्य में मैंग्रोव आवरण में सबसे अधिक वृद्धि दर्ज की गई है।\nThe highest increase in mangrove cover has been recorded in the state of Karnataka.", "option_4": "केवल गुजरात राज्य में मैंग्रोवआवरण में कमी दर्ज की गई है।\nDecrease in Mangrove Cover has been recorded only in the state of Gujarat.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत वन स्थिति रिपोर्ट, 2021\nकॉर्बन स्टॉक (शीर्ष 3 राज्य) = अरुणाचल प्रदेश>मध्य प्रदेश>छत्तीसगढ़\nबांस आच्छादित क्षेत्रफल (शीर्ष 3 राज्य) = मध्य प्रदेश > अरुणाचल प्रदेश > महाराष्ट्र\nमैंग्रोव आवरण में वृद्धि = ओडिशा (8 वर्ग किमी) > महाराष्ट्र (4 वर्ग किमी) > कर्नाटक (3 वर्ग किमी) ।\nकेवल गुजरात राज्य में मैंग्रोवआवरण में कमी दर्ज की गई है।\nIndia State of Forest Report, 2021\nCarbon Stock (Top 3 States) = Arunachal Pradesh > Madhya Pradesh > Chhattisgarh\nBamboo Bearing Area (Top 3 States) = Madhya Pradesh > Arunachal Pradesh > Maharashtra\nIncrease in Mangrove Cover = Odisha (8 sq km) > Maharashtra (4 sq km) > Karnataka (3 sq km).\nDecrease in Mangrove Cover has been recorded only in the state of Gujarat.", "solution_video": ""}, {"id": "29782", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. 2 फरवरी - विश्व आर्द्रभूमि दिवस\nII. 3 मार्च - विश्व वन्यजीव दिवस\nIII. 22 अप्रैल - विश्व पृथ्वी दिवस\nIV. 5 जून - विश्व पर्यावरण दिवस\nV. 26 जुलाई - विश्व मैंग्रोव दिवस\nSelect the Correct Option from the following\nI. 2 February - World Wetlands Day\nII. 3 March - World Wildlife Day\nIII. 22 April - World Earth Day\nIV. 5 June - World Environment Day\nV. 26 July - World Mangrove Day", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2 फरवरी - विश्व आर्द्रभूमि दिवस\n3 मार्च - विश्व वन्यजीव दिवस\n22 अप्रैल - विश्व पृथ्वी दिवस\n22 मई - विश्व जैव विविधता दिवस\n5 जून - विश्व पर्यावरण दिवस\n26 जुलाई - विश्व मैंग्रोव दिवस\n16 सितंबर - विश्व ओजोन दिवस\n2 February - World Wetlands Day\n3 March - World Wildlife Day\n22 April - World Earth Day\n22 May - World Biodiversity Day\n5 June - World Environment Day\n26 July - World Mangrove Day\n16 September - World Ozone Day", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Sectional Test 9 - General Intellectual and Reasoning Ability";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "36522", "question": "नीचे दी गई श्रंखला में प्रश्न चिन्ह (?) के स्थान पर कौन-सी संख्या आएगी?\n13, 16, 21, 28,?, 48, 61\nWhat number will come in place of the question mark (?) in the following series?\n13, 16, 21, 28,?, 48, 61", "option_1": "36", "option_2": "37", "option_3": "38", "option_4": "39", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36523", "question": "निम्नलिखित प्रश्न में उस शब्द को ज्ञात कीजिये जो शब्दकोश की व्यवस्था के अनुसार पहले स्थान पर आयेगा)\nIn the following question, find the word which will come first according to the arrangement of the dictionary.", "option_1": "abase", "option_2": "abate", "option_3": "aback", "option_4": "abbey", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36524", "question": "निम्नलिखित आकृति श्रृंखला में आने वाली अगली आकृति का चयन कीजिये।\nSelect the next figure in the following figure series.", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36525", "question": "निम्नलिखित आकृति को बनाने के लिए कम से कम कितनी सीधी रेखाओं की आवश्यकता होगी?\nWhat is the minimum number of straight lines required to make the following figure?", "option_1": "12", "option_2": "13", "option_3": "17", "option_4": "18", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36526", "question": "दी गयी श्रेणियों के बीच सर्वश्रेष्ठ संबंध को दर्शाने वाले वेन आरेख का चयन कीजिये?\nचाचा, रिश्तेदार, धनी\nSelect the Venn diagram that shows the best relationship among the given categories.\nUncle, Relative, Wealthy", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36527", "question": "यदि एक ही पासे की दो भिन्न स्थितियों को दर्शाया गया है। यदि संख्या 6 निचले फलक पर है तो ऊपरी फलक पर कौन- सी संख्या होगी?\nIf two different positions of the same dice are shown in the below figure. If the number 6 is on the lower face, then which number will be on the upper face?", "option_1": "2", "option_2": "3", "option_3": "4", "option_4": "5", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36528", "question": "नीचे कुछ कथन दिये गये हैं, उसके बाद निष्कर्ष 1,2 तथा 3 दिये गये हैं। आपको कथन को सत्य मानते हुए, चाहे वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों, आपको यह निर्णय करना है कि दिये गये कथनों में से कौन सा निष्कर्ष तर्क संगत रूप से सही निकलता है।\nकथन\nकुछ तितली मुर्गियां हैं।\nकुछ मुर्गी बिल्लियां हैं।\nकोई भी बिल्ली शेर नहीं है।\nनिष्कर्ष\n1. कोई भी शेर मुर्गी नहीं है\n2. कोई भी बिल्ली तितली नहीं है\n3. कुछ मुर्गियां तितलियां है।\nBelow are given some statements, followed by conclusions 1, 2 and 3. You have to decide which of the given conclusions logically follows from the given statements, taking the statements to be true even if they seem to be at variance from commonly known facts.\nStatement\nSome butterflies are chickens.\nSome chickens are cats.\nNo cat is lion.\nConclusion\n1. No lion is hen\n2. No cat is butterfly\n3. Some chickens are butterflies.", "option_1": "केवल निष्कर्ष 1 निकलता है\nOnly conclusion 1 follows", "option_2": "केवल निष्कर्ष 3 निकलता है\nOnly conclusion 3 follows", "option_3": "केवल निष्कर्ष 1 और 2 निकलता है\nOnly conclusions 1 and 2 follow", "option_4": "केवल निष्कर्ष 1,2 और 3 निकलता है\nOnly conclusions 1, 2 and 3 follow", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36529", "question": "नीचे कुछ कथन दिये गये हैं, उसके बाद निष्कर्ष 1,2 तथा 3 दिये गये हैं। आपको कथन को सत्य मानते हुए, चाहे वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों, आपको यह निर्णय करना है कि दिये गये कथनों में से कौन सा निष्कर्ष तर्क संगत रूप से सही निकलता है।\nकथन\nकोई भी घास फूल नहीं है।\nसभी फूल पेड़ हैं।\nनिष्कर्ष\n1. कुछ पेड़ फूल हैं\n2. कुछ पेड़ घास हैं\n3. कोई भी पेड़ घास नहीं है।\nBelow are given some statements, followed by conclusions 1, 2 and 3. You have to decide which of the given conclusions logically follows from the given statements, taking the statements to be true even if they seem to be at variance from commonly known facts.\nStatement\nNo grass is flower.\nAll flowers are trees.\nConclusion\n1. Some trees are flowers\n2. Some trees are grass\n3. No tree is grass.", "option_1": "केवल निष्कर्ष 1 निकलता है\nOnly conclusion 1 follows", "option_2": "या तो निष्कर्ष 2 या 3, और 1 निकलता है।\nEither conclusion 2 or 3, and 1 follows.", "option_3": "केवल निष्कर्ष 3 निकलता है\nOnly conclusion 3 follows", "option_4": "या तो निष्कर्ष 2 या 3 निकलता है।\nEither conclusion 2 or 3 follows", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36530", "question": "एक फोटो में एक स्त्री की ओर इंगित करते हुए एक आदमी कहता है, यह मेरी पत्नी के इकलौते बेटे के पिता की माता है। फोटो वाली स्त्री का उस आदमी से क्या संबंध है?\nPointing to a woman in a photograph, a man says, this is the mother of the father of the only son of my wife. How is the woman in the photo related to the man?", "option_1": "मां\nMother", "option_2": "पत्नी\nWife", "option_3": "बहू\nDaughter-in-law", "option_4": "दामाद\nSon-in-law", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36531", "question": "P, Q के पिता हैं और R के दादा हैं। R, S का भाई है। S की माता T, का विवाह V से हुआ है। T, Q की बहन हैं। V का P से क्या संबंध है?\nP is father of Q and grandfather of R. R is the brother of S. S's mother T is married to V. T is sister of Q. How is V related to P?", "option_1": "साला\nBrother-in-law", "option_2": "पुत्र\nSon", "option_3": "दामाद\nSon-in-law", "option_4": "भतीजा\nNephew", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36532", "question": "उस विकल्प का चयन कीजिये जिसमें दी गयी आकृति अंतर्निहित है। (घुमाने की अनुमति नहीं है)\nSelect the option in which the given figure is embedded. (Rotation of the figure is not allowed)", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36533", "question": "विवेक 10 किमी उत्तर की ओर जाता है, वहां से फिर 6 किमी. दक्षिण की ओर जाता है, फिर वह 3 किमी पूरब की ओर जाता है बतायें कि वह अपने प्रारंभिक स्थान से किस दिशा में हैं?\nVivek walks 10 km towards North, from there again walks 6 km. towards South, then he walks 3 km towards East. In which direction is he from his starting point?", "option_1": "उत्तर-पश्चिम\nNorth-West", "option_2": "उत्तर-पश्चिम\nNorth-West", "option_3": "दक्षिण-पूर्व\nSouth-East", "option_4": "दक्षिण-पश्चिम\nSouth-West", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36534", "question": "दिये गये विकल्पों में से उस शब्द युग्म का चयन कीजिये जिसके दोनों शब्द आपस में उसी प्रकार संबंधित है जिस प्रकार नीचे लिखे गये शब्द युग्म के शब्द आपस में संबंधित है।\nपुस्तक - ज्ञानकोश\nFrom the given alternatives, select the word pair whose two words are related to each other in the same way as the words of the word pair given below are related.\nBook - Encyclopedia", "option_1": "वृक्ष – वन\nTree-forest", "option_2": "टेनिस – बाल\nTennis – Ball", "option_3": "सरीसृप – अजगर\nReptile – Python", "option_4": "फर्नीचर – लकड़ी\nFurniture – Wood", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36535", "question": "निम्नलिखित प्रश्न में एक शब्द दिया गया है। उसके बाद दिये गये वैकल्पिक शब्दों में से उस शब्द को चुनिये, जो दिये गये मूल शब्द के अक्षरों से नहीं बनाया जा सकता है।\nProcrastination\nIn the following question one word is given. Then from the given alternative words, select the word which cannot be formed from the letters of the given root word.\nProcrastination", "option_1": "Train", "option_2": "Nation", "option_3": "Notion", "option_4": "Protocol", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36536", "question": "यदि निश्चित कोड भाषा में, Fruit को GRFIU लिखा जाता है तो banana को उसी भाषा में क्या लिखा जायेगा?\nIf in a certain code language, Fruit is coded as GRFIU, then how will banana be coded in that language?", "option_1": "Zmzmzy", "option_2": "Zmmzzy", "option_3": "Zmzmzy", "option_4": "Mzzmzy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36537", "question": "यदि DIG को 25 के रूप में और CUT को 49 के रूप में कूटबद्ध किया जाता है तो KICK को किस रूप में कूटबद्ध किया जाएगा?\nIf DIG is coded as 25 and CUT is coded as 49 then KICK will be coded as", "option_1": "41", "option_2": "43", "option_3": "39", "option_4": "34", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36538", "question": "विद्यार्थियों की एक कतार में 'ऋतु' बाएँ से 11 वें तथा दाएँ से 19 वें स्थान पर है। यदि 'मीनू' उसी कतार में दाएँ से 13 वें स्थान पर हो, तो बताएं कि इस कतार में 'मीनू' का बाएँ से स्थान क्या होगा?\nRitu is 11th from the left and 19th from the right in a row of students. If 'Meenu' is 13th from the right in the same row, then what will be the position of 'Meenu' from the left in this row?", "option_1": "17", "option_2": "16", "option_3": "18", "option_4": "20", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36539", "question": "बच्चों की किसी कतार में 'दीपा´ बाएँ से 9 वें स्थान पर है। 'विजय' दाएँ से 13 व स्थान पर है। जब ये दोनों आपस में अपना स्थान अदल-बदल कर लेते हैं, तो 'दीपा' बाएँ से 17 वें स्थान पर आ जाती है। बताएँ कि दाएँ से 'विजय' किस स्थान पर होगा?\nDeepa is 9th from the left in a row of children. 'Vijay' is 13th from the right. When these two interchange their positions, 'Deepa' moves to the 17th position from the left. Tell where will 'Vijay' be from the right?", "option_1": "9", "option_2": "20", "option_3": "21", "option_4": "7", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36540", "question": "छः विद्यार्थी एक कतार में बैठे हैं। 'P’, E और I के बीच में बैठा है। 'E', N के बगल में बैठा है। 'N', Y के बगल में बैठा है, जो कि एकदम बाईं ओर है और 'J', I के बगल में बैठा है। बताएँ कि 'E' के बगल में कौन बैठा है?\nSix students are sitting in a row. 'P' sits between E and I. 'E' is sitting next to N. 'N' is sitting next to Y, who is on the immediate left and 'J' is sitting next to I. Tell who is sitting next to 'E'?", "option_1": "I और J\nI and J", "option_2": "Y और N\nY and N", "option_3": "J और P\nJ and P", "option_4": "N और P\nN and P", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36541", "question": "यदि 15 अगस्त के बाद का 10वाँ दिन गुरुवार हो तो इस महीने के पहले वाले महीने का अन्तिम दिन कौन-सा होगा?\nIf the 10th day after 15th August is Thursday, then what will be the last day of the month preceding this month?", "option_1": "बुधवार\nWednesday", "option_2": "रविवार\nSunday", "option_3": "शुक्रवार\nFriday", "option_4": "गुरुवार\nThursday", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36542", "question": "वर्तमान में एक मां की आयु उसकी पुत्री की आयु की तीन गुनी है। 5 वर्ष पहले, उसकी आयु, उसकी पुत्री की आयु से चार गुनी थी। पुत्री की वर्तमान आयु ज्ञात कीजिये?\nAt present the age of a mother is three times that of her daughter. 5 years ago, his age was four times that of his daughter. Find the present age of the daughter?", "option_1": "12 वर्ष\n12 years", "option_2": "16 वर्ष\n16 years", "option_3": "15 वर्ष\n15 years", "option_4": "20 वर्ष\n20 years", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36543", "question": "विमल और कमल पियानो और गिटार में अच्छे हैं। रीमा और सीमा हाकी और गिटार में अच्छे हैं। रीमा, कोमल और रीना हाकी और शतरंज में अच्छी हैं। रीना और रीमा पियानो और बैडमिंटन में अच्छे हैं। कोमल और शोभा शतरंज और पियानों में अच्छे हैं।\nकौन हाकी, शतरंज और बैडमिंटन में अच्छा है लेकिन गिटार में अच्छा नहीं है?\nVimal and Kamal are good at piano and guitar. Reema and Seema are good at hockey and guitar. Reema, Komal and Reena are good at Hockey and Chess. Reena and Reema are good at piano and badminton. Komal and Shobha are good at chess and piano.\nWho is good at Hockey, Chess and Badminton but not good at Guitar?", "option_1": "कोमल\nKomal", "option_2": "सीमा\nSeema", "option_3": "रीना\nReena", "option_4": "रीमा\nReema", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36544", "question": "यदि 'x' का अर्थ '+' ‘-’ का अर्थ का 'x' / का अर्थ '+' और '+' का अर्थ ‘-’ हो, तो (3-18/11) × 13/6 =?\nIf 'x' means '+', '-' means 'x' / means '+' and '+' means '-', then (3-18/11) × 13/6 =?", "option_1": "18", "option_2": "13", "option_3": "11", "option_4": "1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36545", "question": "नीचे दी गई श्रंखला में प्रश्न चिन्ह (?) के स्थान पर कौन-सी संख्या आएगी?\n5, 25, 125, 625,?, 15625\nWhat number will come in place of the question mark (?) in the following series?\n5, 25, 125, 625,?, 15625", "option_1": "3115", "option_2": "3125", "option_3": "3135", "option_4": "3145", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36546", "question": "उस समुच्चय का चयन कीजिये जिसमें संख्यायें उसी तरह आपस में संबंधित है जिस प्रकार से संख्यायें नीचे दिये गये समुच्चय में आपस में सम्बन्धित हैं\n(27, 12, 64)\nSelect the set in which the numbers are related in the same way as the numbers are related in the set given below\n(27, 12, 64)", "option_1": "216, 35, 125", "option_2": "64, 20, 125", "option_3": "81, 15, 64", "option_4": "169, 125, 144", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36547", "question": "निम्नलिखित आकृति श्रृंखला में आने वाली अगली आकृति का चयन कीजिये।\nSelect the next figure in the following figure series.", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36548", "question": "नीचे दिये गये शब्दों को एक तार्किक एवं अर्थपूर्ण क्रम में व्यवस्थित कीजिये?\n1. खरीदना\n2. भोजन\n3. बाजार\n4. सब्जियां\n5. पकाना\nArrange the words given below in a logical and meaningful order?\n1. Buy\n2. Food\n3. Market\n4. Vegetables\n5. Cook", "option_1": "34152", "option_2": "34521", "option_3": "32514", "option_4": "32145", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36549", "question": "नीचे कुछ कथन दिये गये हैं, उसके बाद निष्कर्ष 1,2 तथा 3 दिये गये हैं। आपको कथन को सत्य मानते हुए, चाहे वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों, आपको यह निर्णय करना है कि दिये गये कथनों में से कौन सा निष्कर्ष तर्क संगत रूप से सही निकलता है।\nकथन\nसभी उल्लू, तोते हैं।\nकुछ तोते, कौए हैं।\nनिष्कर्ष\n1. कोई भी उल्लू, कौआ नहीं है\n2. सभी तोते, उल्लू हैं\n3. कुछ उल्लू, कौए हैं।\nBelow are given some statements, followed by conclusions 1, 2 and 3. You have to decide which of the given conclusions logically follows from the given statements, taking the statements to be true even if they seem to be at variance from commonly known facts.\nStatement\nAll owls are parrots.\nSome parrots are crows.\nConclusion\n1. No owl is crow\n2. All parrots are owls\n3. Some owls are crows.", "option_1": "सभी निष्कर्ष निकलते हैं।\nAll conclusions follow.", "option_2": "निष्कर्ष 1 अथवा निष्कर्ष 2 निकलता है।\nConclusion 1 or Conclusion 2 follows", "option_3": "निष्कर्ष 1 अथवा निष्कर्ष 3 निकलता है।\nConclusion 1 or Conclusion 3 follows.", "option_4": "केवल निष्कर्ष 2 औऱ 3 निकलते हैं।\nOnly conclusions 2 and 3 follow.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36550", "question": "एक स्त्री का परिचय देते हुए एक पुरुष ने कहा, इसका पिता मेरी मां का इकलौता पुत्र है। बतायें की वह स्त्री उस पुरुष से कैसे संबंधित है।\nIntroducing a woman, a man said, her father is the only son of my mother. Tell how the woman is related to the man.", "option_1": "बहन\nSister", "option_2": "मां\nMother", "option_3": "पुत्री\nDaughter", "option_4": "बहू\nDaughter-in-law", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36551", "question": "उस विकल्प का चयन कीजिये जिसमें दी गयी आकृति छिपी हुई है? (परिक्रमण की अनुमति नहीं है)\nSelect the option in which the given figure is hidden? (Rotation not allowed)", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36552", "question": "एक व्यक्ति ने अपने कार्यालय से पार्टी हाल की ओर चलना शुरु किया । वह पूर्व की ओर 30 मीटर चला। वह दाईं ओर 90 अंश घूमा तथा 15 मीटर चला। फिर वह फिर दाईं ओर 90 अंश घूमा फिर 20 मीटर चला। तब वह बाईं ओर 90 अंश घूमकर 25 मीटर चला। वह दाई ओर 90 अंश घूमकर तथा 10 मीटर चलकर पार्टी हाल पहुंच गया। उसके कार्यालय से पार्टी हाल किस दिशा में तथा कितनी दूर है?\nA man started walking from his office towards the party hall. He walked 30 meters towards East. He turned 90 degrees to the right and walked 15 metres. Then he again turned 90 degrees to the right and walked 20 metres. Then he turns 90 degrees to the left and walks 25 metres. He reached the party hall by turning 90 degrees to the right and walking 10 meters. In which direction and how far is the party hall from his office?", "option_1": "40 m in west direction\n40 मीटर, पश्चिम दिशा में", "option_2": "40 मीटर, दक्षिण की ओर\n40 m towards South", "option_3": "45 मीटर, दक्षिण की ओर\n45 m towards South", "option_4": "45 मीटर, उत्तर की ओर\n45 m towards North", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36553", "question": "दिये गये विकल्पों में से उस शब्द युग्म का चयन कीजिये जिसके दोनों शब्द आपस में उसी प्रकार संबंधित है जिस प्रकार नीचे लिखे गये शब्द युग्म के शब्द आपस में संबंधित है।\nलेखक – पुस्तक\nFrom the given alternatives, select the word pair whose two words are related to each other in the same way as the words of the word pair given below are related to each other.\nAuthor - Book", "option_1": "सरीसृप – रेंगना\nReptiles – Creeping", "option_2": "मां – पुत्र\nMother – Son", "option_3": "मकड़ी – जाल\nSpider – Web", "option_4": "डाक्टर – दवाई\nDoctor – Medicine", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36554", "question": "किसी सांकेतिक भाषा में 'RAIPUR' का कोड 'SEJTVV' है, तो उसी कोड में 'PATAN' को कैसा लिखा जाएगा?\nIn a code language 'RAIPUR' is coded as 'SEJTVV', then how will 'PATAN' be written in that code?", "option_1": "QEVEM", "option_2": "QEUEE", "option_3": "QEUEO", "option_4": "QEUEM", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36555", "question": "लड़कियों की एक कतार में, यदि सीता जो कि बाईं ओर से 10 वें स्थान पर है और गीता जो कि दाईं ओर से 9 वें स्थान पर है, आपस में अपना स्थान अदल-बदल कर लेती हैं तो सीता बाईं ओर से 15 वें स्थान पर हो जाती है। बताएँ कि इस कतार में कुल कितनी लड़कियाँ हैं?\nIn a row of girls, if Sita who is 10th from the left and Geeta who is 9th from the right interchange their positions, then Sita become 15th from the left. Find how many girls are there in this row?", "option_1": "23", "option_2": "19", "option_3": "18", "option_4": "16", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36556", "question": "छ: लड़कियाँ वृत्त के केन्द्र की ओर मुँह करके एक गोलाकार में बैठी हुई हैं। उनके नाम प्रिया, नेहा, रश्मि, सोनाली, टीना और वीरा हैं। टीना, नेहा और सोनाली के बीच में नहीं परन्तु किसी और के बीच में बैठी है। प्रिया, वीरा के ठीक बाएँ है। रश्मि, प्रिया के दाएँ से चौथी है। वीरा और रश्मि के बीच केवल दो लड़कियाँ बैठी हैं। नेहा, प्रिया की एक निकटतम पड़ोसी नहीं है। इसके अनुसार निम्नलिखित में कौन सा कथन सत्य नहीं है?\nSix girls are sitting in a circle facing the center of the circle. Their names are Priya, Neha, Rashmi, Sonali, Tina and Veera. Tina is not sitting between Neha and Sonali but between someone else. Priya is immediate left of Veera. Rashmi is fourth to the right of Priya. Only two girls sit between Veera and Rashmi. Neha is not an immediate neighbor of Priya. According to this which of the following statement is not true?", "option_1": "टीना, वीरा के ठीक दायें है।\nTina is to the immediate right of Veera.", "option_2": "रश्मि, टीना के बायें से दूसरी है।\nRashmi is second to the left of Tina.", "option_3": "सोनाली, रश्मि के ठीक दायें है।\nSonali is to the immediate right of Rashmi.", "option_4": "प्रिया, रश्मि के दायें से दूसरी है।\nPriya is second to the right of Rashmi.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36557", "question": "किसी महीने का प्रत्येक रविवार चौथी, ग्यारहवीं, अठारहवीं या पच्चीसवीं तारीख को पड़ता है तो महीने की अन्तिम तारीख को कौन-सा दिन पड़ेगा? [यदि महीने का प्रारम्भ बृहस्पतिवार से हो]\nIf every Sunday of a month falls on the fourth, eleventh, eighteenth or twenty-fifth, then which day will fall on the last day of the month? [If the month starts from Thursday]", "option_1": "शनिवार\nSaturday", "option_2": "मंगलवार\nTuesday", "option_3": "बृहस्पतिवार\nThursday", "option_4": "आंकड़े अधूरे हैं।\nThe figures are incomplete.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36558", "question": "यदि A<B<C>D<E>A है, तो निम्नलिखित में से कौन सा निष्कर्ष निकाला जा सकता है।\nIf A<B<C>D<E>A, then which of the following conclusions can be drawn.", "option_1": "A<D<B", "option_2": "C>A<E", "option_3": "B>A>E", "option_4": "E>C>D", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36559", "question": "एक राष्ट्रीय राजमार्ग पर एक पंक्ति में 35 स्ट्रीट लैंप लगे हैं। एक को छोड़कर सभी लैंप जलते हैं। दोषपूर्ण स्ट्रीट लैंप दाहिने छोर से 15 वें स्थान पर है। बायें छोर से दोषपूर्ण स्ट्रीट लैंप की स्थिति क्या है?\nThere are 35 street lamps in a row on a national highway. All the lamps are lit except one. Defective street lamp is at 15th position from the right end. What is the position of the faulty street lamp from the left end?", "option_1": "21", "option_2": "22", "option_3": "20", "option_4": "23", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36560", "question": "नीचे एक कथन और उसके बाद दो तर्क दिये गये हैं। बतायें कि इनमें से कौन से तर्क, कथन के संबंध में पुष्ट हैं।\nकथन - सौरभ ने चाक से ब्लैक बोर्ड पर समीकरण हल नहीं किया।\nधारणा\n1. समीकरण एक कागज पर हल किया गया था\n2. सौरभ द्वारा समीकरण को ब्लैक बोर्ड पर मार्कर से हल किया गया था।\nBelow is a statement followed by two arguments. State which of the following arguments are strong with respect to the statement.\nStatement - Saurabh did not solve the equation on the black board with chalk.\nAssumption\n1. equation was solved on a paper\n2. The equation was solved by Saurabh with a marker on the black board.", "option_1": "धारणा एक निहित है\nAssumption is an implicit", "option_2": "धारणा 2 निहित है\nAssumption 2 is implicit", "option_3": "दोनों में से कोई भी धारणा निहित नहीं है\nNeither of the assumptions is implicit", "option_4": "दोनों धारणायें निहित हैं।\nBoth the assumptions are implicit", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36561", "question": "नीचे दिये गये प्रत्येक प्रश्न में चार में से तीन अक्षर समूह वर्णमाला के क्रम में अपनी स्थिति के आधार पर किसी प्रकार से एक जैसे हैं। और इस प्रकार से ये अपना एक समूह का निर्माण करते हैं। बतायें कि इनमें से कौन सा अक्षर समूह ऐसा है, जो अन्य तीन से भिन्न है?\nIn each of the following questions, three out of four letter groups are alike in a certain way based on their positions in the alphabetical order. And in this way, they form a group of their own. Indicate which of these letter sets is such that it is different from the other three?", "option_1": "STR", "option_2": "LKM", "option_3": "IHJ", "option_4": "ONP", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36562", "question": "नीचे दिये गये चार में से तीन किसी प्रकार से एक जैसे हैं औऱ इस प्रकार से ये अपना एक समूह का निर्माण करते है। बतायें कि इनमें से कौन सा एक ऐसा है, जो अन्य तीन से भिन्न है?\nThree of the four given below are alike in a certain way and thus form a group. State which one of these is different from the other three?", "option_1": "2", "option_2": "4", "option_3": "6", "option_4": "9", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36563", "question": "निम्नलिखित में से गलत विकल्प का चयन करें?\nSelect the wrong option from the following?", "option_1": "हिन्दू – मन्दिर\nHindu – Temple", "option_2": "सिक्ख – गुरुद्वारा\nSikh – Gurdwara", "option_3": "यहूदी – विहार\nJewish – Monastery", "option_4": "जैन – मन्दिर\nJain – Temple", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36564", "question": "नीचे दी गई श्रंखला में प्रश्न चिन्ह (?) के स्थान पर कौन-सी संख्या आएगी?\n4, 68, 580,?, 4096\nWhat number will come in place of the question mark (?) in the following series?\n4, 68, 580,?, 4096", "option_1": "1724", "option_2": "1726", "option_3": "1728", "option_4": "1730", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36565", "question": "निम्नलिखित आकृति श्रृंखला में आने वाली अगली आकृति का चयन कीजिये।\nSelect the next figure in the following figure series.", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36566", "question": "निम्नलिखित आकृति में त्रिभुजों की संख्या ज्ञात कीजिये?\nFind the number of triangles in the following figure?", "option_1": "19", "option_2": "17", "option_3": "20", "option_4": "18", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36567", "question": "निम्नलिखित शब्दों को एक तार्किक एवं अर्थपूर्ण क्रम में व्यवस्थित कीजिये?\n1. विद्यार्थी\n2. नौकरी\n3. साक्षात्कार\n4. शिक्षा\n5. सेवानिवृत्ति\n6. उपाधि\nArrange the following words in a logical and meaningful order?\n1. Student\n2. Job\n3. Interview\n4. Education\n5. Retirement\n6. Degree", "option_1": "354612", "option_2": "153642", "option_3": "532146", "option_4": "146325", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36568", "question": "निम्न तालिका का अध्ययन कीजिये और दिये गये प्रश्न का उत्तर दीजिये। निम्न तालिका में एक परीक्षा में 5 विषयों में 5 छात्रों द्वारा प्राप्त किये गये अंकों को दर्शाती है।\nStudy the following table and answer the given question. The following table shows the marks obtained by 5 students in 5 subjects in an examination.\nजीवा के द्वारा प्राप्त अंको का औसत कितना है?\nWhat is the average of marks obtained by Jeeva?", "option_1": "76.6", "option_2": "77.6", "option_3": "73.8", "option_4": "73.9", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36569", "question": "नीचे कुछ कथन दिये गये हैं, उसके बाद निष्कर्ष दिये गये हैं। आपको कथन को सत्य मानते हुए, चाहे वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों, आपको यह निर्णय करना है कि दिये गये कथनों में से कौन सा निष्कर्ष तर्क संगत रूप से सही निकलता है।\nकथन\nकुछ चतुर्भुज वर्ग हैं।\nसभी वर्ग समचतुर्भुज हैं।\nनिष्कर्ष\n1. कोई भी चतुर्भुज समचतुर्भुज नहीं है।\n2. सभी समचतुर्भुज वर्ग हैं।\n3. कुछ चतुर्भुज समचतुर्भुज हैं।\nBelow are given some statements, followed by conclusions. You have to decide which of the given conclusions logically follows from the given statements, taking the statements to be true even if they seem to be at variance from commonly known facts.\nStatement\nSome quadrilaterals are squares.\nAll squares are rhombus.\nConclusion\n1. No quadrilateral is a rhombus.\n2. All rhombus is square.\n3. Some quadrilaterals are rhombus.", "option_1": "निष्कर्ष 1 निकलता है\nConclusion 1 follows", "option_2": "केवल निष्कर्ष 3 निकलता है।\nOnly conclusion 3 follows.", "option_3": "केवल निष्कर्ष 2 निकलता है।\nOnly conclusion 2 follows.", "option_4": "इनमें से कोई निष्कर्ष नहीं निकलता है।\nNone of these conclusions follows.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36570", "question": "नीचे दी गयी आकृति के दायें ओर दर्पण रखा जाये तो बनने वाले सही दर्पण प्रतिबिंब का चयन कीजिये?\nIf a mirror is placed on the right side of the figure given below, choose the correct mirror image formed?", "option_1": "", "option_2": "", "option_3": "", "option_4": "", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}, {"id": "36571", "question": "दिये गये विकल्पों में से उस शब्द युग्म का चयन कीजिये जिसके दोनों शब्द आपस में उसी प्रकार संबंधित है जिस प्रकार नीचे लिखे गये शब्द युग्म के शब्द आपस में संबंधित है।\nपीतल – तांबा\nFrom the given alternatives, select the word pair whose two words are related to each other in the same way as the words of the given word pair are related to each other.\nBrass – Copper", "option_1": "कांस्य – सोना\nBronze – Gold", "option_2": "क्रोमियम – चांदी\nChromium – Silver", "option_3": "टांका – टिन\nStitch – Tin", "option_4": "निकेल – लोहा\nNickel – Iron", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

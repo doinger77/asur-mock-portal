@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Sectional Test 2 - History of India";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "28983", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "शाह आलम द्वितीय ने 12 अगस्त, 1765 के अपने फरमान द्वारा बंगाल, बिहार और उड़ीसा की दीवानी स्थायी रूप से ब्रिटिश ईस्ट इंडिया कंपनी को दे दी थी।\nShah Alam II had given the Diwani of Bengal, Bihar and Orissa permanently to the British East India Company by his decree of August 12, 1765.", "option_2": "इलाहाबाद की दूसरी संधि अवध के नवाब शुजाउद्दौला और लार्ड क्लाइव के बीच हुई थी।\nThe second treaty of Allahabad took place between Nawab Shujauddaulah of Awadh and Lord Clive.", "option_3": "इलाहाबाद की दूसरी संधि के अनुसार बंगाल के बाद अवध में भी अंग्रेजों को कर-मुक्त व्यापार की सुविधा प्रदान की गई थी।\nAccording to the second treaty of Allahabad, after Bengal, the facility of tax-free trade was provided to the British in Awadh as well.", "option_4": "'ब्लैक होल दुर्घटना' शुजाउद्दौला के शासनकाल में घटित हुई थी।\nThe 'Black Hole Accident' had taken place during the reign of Shujauddaulah.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "शाह आलम द्वितीय ने 12 अगस्त, 1765 के अपने फरमान द्वारा बंगाल, बिहार और उड़ीसा की दीवानी स्थायी रूप से ब्रिटिश ईस्ट इंडिया कंपनी को दे दी थी।\nइस समय गवर्नर लार्ड क्लाइव था।\nइलाहाबाद की दूसरी संधि (16 अगस्त, 1765) अवध के नवाब शुजाउद्दौला और लार्ड क्लाइव के बीच हुई थी।\nइस संधि के अनुसार बंगाल के बाद अवध में भी अंग्रेजों को कर-मुक्त व्यापार की सुविधा प्रदान की गई थी।\n'ब्लैक होल दुर्घटना' सिराजुद्दौला के शासनकाल में घटित हुई थी।\nShah Alam II had given the Diwani of Bengal, Bihar and Orissa permanently to the British East India Company by his decree of August 12, 1765.\nAt that time the governor was Lord Clive.\nThe second treaty of Allahabad (August 16, 1765) took place between Nawab Shujauddaulah of Awadh and Lord Clive. According to this treaty, after Bengal, the British were also provided the facility of tax-free trade in Awadh.\nThe 'Black Hole Accident' had taken place during the reign of Sirajuddaulah.", "solution_video": ""}, {"id": "28984", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "प्लासी का युद्ध वह युद्ध था जिसने भारत में ब्रिटिश प्रभुत्व की शुरुआत को चिह्नित किया था।\nThe Battle of Plassey was the battle that marked the beginning of British dominance in India.", "option_2": "प्लासी का युद्ध 23 जून, 1757 को भागीरथी नदी के तट पर, मुर्शिदाबाद के दक्षिण में, सिराज-उद-दौला, बंगाल के नवाब और रॉबर्ट क्लाइव के बीच लड़ा गया था।\nThe Battle of Plassey was fought on June 23, 1757, on the banks of the Bhagirathi River, south of Murshidabad, between Siraj-ud-daulah, the Nawab of Bengal, and Robert Clive.", "option_3": "बक्सर के युद्ध को सबसे अधिक निर्णायक युद्ध माना जाता है क्योंकि इस युद्ध ने अंग्रेजों का भारत में प्रभुत्व संस्थापित कर दिया था।\nThe Battle of Buxar is considered to be the most decisive battle because this battle established British supremacy in India.", "option_4": "भारत की ओर रूसी विस्तार का भय 19वीं शताब्दी में आंग्ल-बर्मा संबंधों का आधार था।\nThe fear of Russian expansion towards India was the basis of Anglo-Burma relations in the 19th century.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्लासी का युद्ध वह युद्ध था जिसने भारत में ब्रिटिश प्रभुत्व की शुरुआत को चिह्नित किया था।\nप्लासी का युद्ध 23 जून, 1757 को भागीरथी नदी के तट पर, मुर्शिदाबाद के दक्षिण में, सिराज-उद-दौला, बंगाल के नवाब और रॉबर्ट क्लाइव के बीच लड़ा गया था।\nबक्सर के युद्ध को सबसे अधिक निर्णायक युद्ध माना जाता है क्योंकि इस युद्ध ने अंग्रेजों का भारत में प्रभुत्व संस्थापित कर दिया था।\nभारत की ओर रूसी विस्तार का भय 19वीं शताब्दी में आंग्ल-अफगान संबंधों का आधार था।\nThe Battle of Plassey was the battle that marked the beginning of British dominance in India.\nThe Battle of Plassey was fought on June 23, 1757, on the banks of the Bhagirathi River, south of Murshidabad, between Siraj-ud-daulah, the Nawab of Bengal, and Robert Clive.\nThe Battle of Buxar is considered to be the most decisive battle because this battle established British supremacy in India.\nThe fear of Russian expansion towards India was the basis of Anglo-Afghan relations in the 19th century.", "solution_video": ""}, {"id": "28985", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "वांडीवाश का युद्ध अंग्रेजों और फ्रांसीसियों के बीच वर्ष 1760 में लड़ा गया था।\nThe Battle of Wandiwash was fought between the British and the French in the year 1760.", "option_2": "पुर्तगालियों ने भारत में अपना पहला कारखाना वर्ष 1503 में कोचीन में स्थापित किया था।\nThe Portuguese established their first factory in India in the year 1503 at Cochin.", "option_3": "बंगाल की खाड़ी में समुद्री डकैती के लिए फ्रांसीसी हुगली का उपयोग करते थे।\nThe French used to make use of Hooghly for marine piracy in the Bay of Bengal.", "option_4": "डच ईस्ट इंडिया कंपनी ने 1632 में पटना में अपना कारखाना स्थापित किया था।\nThe Dutch East India Company had established its factory in Patna in the year 1632.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वांडीवाश का युद्ध अंग्रेजों और फ्रांसीसियों के बीच वर्ष 1760 में लड़ा गया था. इस युद्ध में फ्रांसीसियों की हार हुई थी, जिसके कारण उन्हें पांडिचेरी को अंग्रेजों को सौंपना पड़ा था।\nपुर्तगालियों ने भारत में अपना पहला कारखाना वर्ष 1503 में कोचीन में स्थापित किया था।\nबंगाल की खाड़ी में समुद्री डकैती के लिए पुर्तगाली हुगली का उपयोग करते थे।\nडच ईस्ट इंडिया कंपनी ने 1632 में पटना में अपना कारखाना स्थापित किया था।\nThe Battle of Wandiwash was fought between the British and the French in the year 1760. The French were defeated in this war, due to which they had to hand over Pondicherry to the British.\nThe Portuguese established their first factory in India in the year 1503 at Cochin.\nThe Portuguese used to make use of Hooghly for marine piracy in the Bay of Bengal.\nThe Dutch East India Company had established its factory in Patna in the year 1632.", "solution_video": ""}, {"id": "28986", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "मुगल सम्राट अकबर द्वितीय ने 1828 ई. में ब्रिटिश सम्राट विलियम चतुर्थ के दरबार में राजा राम मोहन राय को अपना दूत बनाकर लंदन भेजा था।\nMughal Emperor Akbar II had sent Raja Ram Mohan Roy as his envoy to London in the court of British Emperor William IV in 1828 AD.", "option_2": "मुगल सम्राट अकबर द्वितीय ने राम मोहन राय को 'राजा' की उपाधि से विभूषित किया था।\nMughal Emperor Akbar II had adorned Ram Mohan Roy with the title of 'Raja'.", "option_3": "सतीश चंद्र मुगल साम्राज्य के पतन के लिए 'जागीर संकट' के सिद्धांत को प्रतिपादित करने वाले पहले इतिहासकार थे।\nSatish Chandra was the first historian to propound the theory of 'Jagir crisis' for the decline of the Mughal Empire.", "option_4": "पुर्तगाली नाविक वास्को डी गामा 17 मई, 1498 को भारत के कालीकट बंदरगाह पर पहुँचा था.\nVasco da Gama, a Portuguese sailor, had reached the Calicut port of India on May 17, 1498.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मुगल सम्राट अकबर द्वितीय/अकबर शाह ने 1830 ई. में ब्रिटिश सम्राट विलियम चतुर्थ के दरबार में राजा राम मोहन राय को अपना दूत बनाकर लंदन भेजा था।\nमुगल सम्राट अकबर द्वितीय ने राम मोहन राय को 'राजा' की उपाधि से विभूषित किया था।\nसतीश चंद्र मुगल साम्राज्य के पतन के लिए 'जागीर संकट' के सिद्धांत को प्रतिपादित करने वाले पहले इतिहासकार थे।\nपुर्तगाली नाविक वास्को डी गामा 17 मई, 1498 को भारत के कालीकट बंदरगाह पर पहुँचा था। उस समय कालीकट का शासक ज़मोरिन था।\nMughal Emperor Akbar II/Akbar Shah had sent Raja Ram Mohan Roy as his envoy to London in the court of British Emperor William IV in 1830 AD.\nMughal Emperor Akbar II had adorned Ram Mohan Roy with the title of 'Raja'.\nSatish Chandra was the first historian to propound the theory of 'Jagir crisis' for the decline of the Mughal Empire.\nVasco da Gama, a Portuguese sailor, had reached the Calicut port of India on May 17, 1498. At that time the Zamorin was the ruler of Calicut.", "solution_video": ""}, {"id": "28987", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पुर्तगालियों ने भारत के साथ सबसे पहले व्यापारिक संबंध स्थापित किए थे।\nThe Portuguese were the first to establish trade relations with India.", "option_2": "1506 ई. में भारत में पुर्तगालियों का वायसराय बनाए गए अल्फोंसो डी अल्बुकर्क को ही पुर्तगाली सत्ता का वास्तविक संस्थापक माना जाता है।\nAlfonso de Albuquerque, who was made the Viceroy of the Portuguese in India in 1506 AD, is considered the real founder of the Portuguese power.", "option_3": "जहाँगीर के फरमान से अंग्रेजों ने 1613 ई. में सूरत में अपना पहला व्यापारिक केंद्र स्थापित किया था।\nThe British had established their first trading center in Surat in 1613 AD by a decree of Jahangir.", "option_4": "ब्रिटिश ईस्ट इंडिया कंपनी की स्थापना के समय इंग्लैंड की शासक एलिजाबेथ प्रथम थीं।\nAt the time of the formation of the British East India Company, the ruler of England was Elizabeth I.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पुर्तगालियों ने भारत के साथ सबसे पहले व्यापारिक संबंध स्थापित किए थे।\n1509 ई. में भारत में पुर्तगालियों का वायसराय बनाए गए अल्फोंसो डी अल्बुकर्क को ही पुर्तगाली सत्ता का वास्तविक संस्थापक माना जाता है।\nजहाँगीर के फरमान से अंग्रेजों ने 1613 ई. में सूरत में अपना पहला व्यापारिक केंद्र स्थापित किया था।\nब्रिटिश ईस्ट इंडिया कंपनी की स्थापना के समय इंग्लैंड की शासक एलिजाबेथ प्रथम थीं।\nThe Portuguese were the first to establish trade relations with India.\nAlfonso de Albuquerque, who was made the Viceroy of the Portuguese in India in 1509 AD, is considered the real founder of the Portuguese power.\nThe British had established their first trading center in Surat in 1613 AD by a decree of Jahangir.\nAt the time of the formation of the British East India Company, the ruler of England was Elizabeth I.", "solution_video": ""}, {"id": "28988", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भारत में प्रिंटिंग प्रेस लाने वाली पहली यूरोपीय शक्ति 'पुर्तगाली' थी।\nThe first European power to bring printing press to India was 'Portuguese'.", "option_2": "वर्ष 1593 ई. में 'लीवेण्ट कंपनी', भारत में व्यापार करने का पहला अधिकार पत्र प्राप्त करने वाली पहली ब्रिटिश कंपनी थी।\nIn the year 1593 AD, 'Levant Company' was the first British company to get the first charter to do business in India.", "option_3": "मुगल सम्राट अकबर के शासन काल के दौरान लंदन में ब्रिटिश ईस्ट इंडिया कंपनी का गठन किया गया था।\nThe British East India Company was formed in London during the reign of Mughal Emperor Akbar.", "option_4": "थॉमस बेस्ट, एक अंग्रेज अधिकारी, ने पुर्तगालियों को 'सौली' (पटना) नामक स्थान पर 1612 ई. में पराजित किया था।\nThomas Best, an English officer, defeated the Portuguese at a place called 'Sauli' (Patna) in 1612 AD.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत में प्रिंटिंग प्रेस लाने वाली पहली यूरोपीय शक्ति 'पुर्तगाली' थी।\nवर्ष 1593 ई. में 'लीवेण्ट कंपनी', भारत में व्यापार करने का पहला अधिकार पत्र प्राप्त करने वाली पहली ब्रिटिश कंपनी थी।\nमुगल सम्राट अकबर के शासन काल के दौरान लंदन में ब्रिटिश ईस्ट इंडिया कंपनी का गठन किया गया था।\nथॉमस बेस्ट, एक अंग्रेज अधिकारी, ने पुर्तगालियों को 'सौली' (सूरत) नामक स्थान पर 1612 ई. में पराजित किया था।\nThe first European power to bring printing press to India was 'Portuguese'.\nIn the year 1593 AD, 'Levant Company' was the first British company to get the first charter to do business in India.\nThe British East India Company was formed in London during the reign of Mughal Emperor Akbar.\nThomas Best, an English officer, defeated the Portuguese at a place called 'Sauli' (Surat) in 1612 AD.", "solution_video": ""}, {"id": "28989", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "सुतानाती, कालिकाता तथा गोविंदपुर इन तीन ग्रामों की जमीनों के भूक्षेत्र पर जॉब चारनॉक ने 1690 ई. 'कोलकाता' नगर की नींव डाली थी।\nJob Charnock had laid the foundation of 'Kolkata' city in 1690 AD on the land area of these three villages Sutanati, Kalikata and Govindpur.", "option_2": "महाराजा रणजीत सिंह का राज्य चार प्रांतों में विभाजित था, जिन्हें 'सूबे' कहा जाता था।\nThe kingdom of Maharaja Ranjit Singh was divided into four provinces, which were called 'Subas'.", "option_3": "लॉर्ड कॉर्नवालिस ने टीपू सुल्तान के साथ 1786 ई. में 'श्रीरंगपट्टनम की संधि' पर हस्ताक्षर किए थे।\nLord Cornwallis signed the 'Treaty of Srirangapatnam' with Tipu Sultan in 1786 AD.", "option_4": "ब्रिटिश जनरल सर आयर कूट हैदर अली को पोर्टोनोवा के युद्ध में नवंबर 1781 में पराजित किया था।\nBritish General Sir Eyre Coot defeated Hyder Ali in the Battle of Portonova in November 1781.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सुतानाती, कालिकाता तथा गोविंदपुर इन तीन ग्रामों की जमीनों के भूक्षेत्र पर जॉब चारनॉक ने 1690 ई. 'कोलकाता' नगर की नींव डाली थी।\nमहाराजा रणजीत सिंह का राज्य चार प्रांतों - कश्मीर, मुल्तान, पेशावर और लाहौर में विभाजित था, जिन्हें 'सूबे' कहा जाता था।\nलॉर्ड कॉर्नवालिस ने टीपू सुल्तान के साथ 1792 ई. में 'श्रीरंगपट्टनम की संधि' पर हस्ताक्षर किए थे।\nब्रिटिश जनरल सर आयर कूट हैदर अली को पोर्टोनोवा के युद्ध में नवंबर 1781 में पराजित किया था।\nJob Charnock had laid the foundation of 'Kolkata' city in 1690 AD on the land area of these three villages Sutanati, Kalikata and Govindpur.\nThe kingdom of Maharaja Ranjit Singh was divided into four provinces - Kashmir, Multan, Peshawar and Lahore, which were called 'Subas'.\nLord Cornwallis signed the 'Treaty of Srirangapatnam' with Tipu Sultan in 1792 AD.\nBritish General Sir Eyre Coot defeated Hyder Ali in the Battle of Portonova in November 1781.", "solution_video": ""}, {"id": "28990", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "लॉर्ड डलहौजी के शासनकाल में सिक्किम का भारत में विलय किया गया था।\nSikkim was merged with India during the reign of Lord Dalhousie.", "option_2": "लार्ड डलहौजी की सहायक संधि को स्वीकार करने वाला प्रथम भारतीय शासक हैदराबाद का निजाम था।\nThe first Indian ruler to accept the Subsidiary Alliance of Lord Dalhousie was the Nizam of Hyderabad.", "option_3": "राघोजी भोंसले लॉर्ड डलहौजी की सहायक संधि को स्वीकार करने वाले पहले मराठा सरदार थे।\nRaghoji Bhonsle was the first Maratha Sardar to accept the Subsidiary Treaty of Lord Dalhousie.", "option_4": "लॉर्ड डलहौजी के शासनकाल में कुशासन के आधार पर अवध का विलय किया गया था।\nDuring the reign of Lord Dalhousie, Awadh was annexed on the basis of misrule.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "लॉर्ड डलहौजी के शासनकाल में सिक्किम का भारत में विलय किया गया था।\nलार्ड डलहौजी की सहायक संधि को स्वीकार करने वाला प्रथम भारतीय शासक हैदराबाद का निजाम था।\nपेशवा बाजीराव द्वितीय लॉर्ड डलहौजी की सहायक संधि को स्वीकार करने वाले पहले मराठा सरदार थे।\nलॉर्ड डलहौजी के शासनकाल में कुशासन के आधार पर अवध का विलय किया गया था।\nSikkim was merged with India during the reign of Lord Dalhousie.\nThe first Indian ruler to accept the Subsidiary Alliance of Lord Dalhousie was the Nizam of Hyderabad.\nPeshwa Bajirao II was the first Maratha Sardar to accept the Subsidiary Treaty of Lord Dalhousie.\nDuring the reign of Lord Dalhousie, Awadh was annexed on the basis of misrule.", "solution_video": ""}, {"id": "28991", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "थॉमस मुनरो तथा कैप्टन रीड को रैयतवाड़ी व्यवस्था के जन्मदाता के रूप में जाना जाता है।\nThomas Munro and Captain Reid are known as the fathers of the Ryotwari system.", "option_2": "रैयतवाड़ी व्यवस्था को सबसे पहले 1793 ई. में मद्रास की बारामहल जिले में लागू किया गया था।\nThe Ryotwari system was first implemented in 1793 AD in the Baramahal district of Madras.", "option_3": "रैयतवारी व्यवस्था के अन्तर्गत ब्रिटिश भारत के कुल भूमि क्षेत्र का 51 प्रतिशत सम्मिलित था।\nUnder the Ryotwari system, 51 percent of the total land area of British India was included.", "option_4": "रैयतवारी व्यवस्था में किसान भूस्वामी होता था जिसे भूमि की कुल उपज का 33 प्रतिशत से 55 प्रतिशत हिस्सा ब्रिटिश ईस्ट इंडिया कंपनी को लगान के रूप में देना पड़ता था।\nIn the Ryotwari system, the farmer was the landowner who had to pay 33 percent to 55 percent of the total produce of the land as rent to the British East India Company.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "बम्बई और मद्रास प्रेसीडेंसी में ब्रिटिश सरकार द्वारा रैयतवारी व्यवस्था लागू की गई थी।\nथॉमस मुनरो तथा कैप्टन रीड को रैयतवाड़ी व्यवस्था के जन्मदाता के रूप में जाना जाता है।\nरैयतवाड़ी व्यवस्था को सबसे पहले 1792 ई. में मद्रास की बारामहल जिले में लागू किया गया था।\nरैयतवारी व्यवस्था के अन्तर्गत ब्रिटिश भारत के कुल भूमि क्षेत्र का 51 प्रतिशत सम्मिलित था।\nरैयतवारी व्यवस्था में किसान भूस्वामी होता था जिसे भूमि की कुल उपज का 33 प्रतिशत से 55 प्रतिशत हिस्सा ब्रिटिश ईस्ट इंडिया कंपनी को लगान के रूप में देना पड़ता था।\nThe Ryotwari system was implemented by the British Government in Bombay and Madras Presidency.\nThomas Munro and Captain Reid are known as the fathers of the Ryotwari system.\nThe Ryotwari system was first implemented in 1792 AD in the Baramahal district of Madras.\nUnder the Ryotwari system, 51 percent of the total land area of British India was included.\nIn the Ryotwari system, the farmer was the landowner who had to pay 33 percent to 55 percent of the total produce of the land as rent to the British East India Company.", "solution_video": ""}, {"id": "28992", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "'स्थायी बंदोबस्त' प्रणाली की स्थापना 22 मार्च, 1793 ई. को बंगाल के गवर्नर जनरल लॉर्ड कार्नवालिस के शासनकाल में की गई थी।\nThe 'Permanent Settlement' system was established on March 22, 1793 AD during the reign of Lord Cornwallis, the Governor General of Bengal.", "option_2": "क्रिमिनल ट्राइब्स एक्ट भारत में सर्वप्रथम ब्रिटिश सरकार द्वारा 12 अक्टूबर, 1873 ई. को अधिनियमित किया गया था।\nThe Criminal Tribes Act was first enacted in India by the British Government on October 12, 1873 AD.", "option_3": "वारेन हेस्टिंग्स ने 1772 ई. में पंचवर्षीय बंदोबस्त भू-राजस्व प्रणाली की शुरुआत की थी।\nWarren Hastings started the five-year settlement land revenue system in 1772 AD.", "option_4": "लॉर्ड कॉर्नवालिस ने भारत में न्यायिक संगठन की स्थापना की थी।\nLord Cornwallis had established judicial organization in India.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'स्थायी बंदोबस्त' प्रणाली की स्थापना 22 मार्च, 1793 ई. को बंगाल के गवर्नर जनरल लॉर्ड कार्नवालिस के शासनकाल में की गई थी।\nक्रिमिनल ट्राइब्स एक्ट भारत में सर्वप्रथम ब्रिटिश सरकार द्वारा 12 अक्टूबर, 1871 ई. को अधिनियमित किया गया था। इसे 1876 ई. में बंगाल प्रेसीडेंसी में और 1911 में मद्रास प्रेसीडेंसी में लागू किया गया था।\nवारेन हेस्टिंग्स ने 1772 ई. में पंचवर्षीय बंदोबस्त भू-राजस्व प्रणाली की शुरुआत की थी।\nलॉर्ड कॉर्नवालिस ने भारत में न्यायिक संगठन की स्थापना की थी।\nThe 'Permanent Settlement' system was established on March 22, 1793 AD during the reign of Lord Cornwallis, the Governor General of Bengal.\nThe Criminal Tribes Act was first enacted in India by the British Government on October 12, 1871 AD. It was implemented in 1876 AD in Bengal Presidency and in 1911 in Madras Presidency.\nWarren Hastings started the five-year settlement land revenue system in 1772 AD.\nLord Cornwallis had established judicial organization in India.", "solution_video": ""}, {"id": "28993", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. चौरी चौरा नामक स्थान गोरखपुर जिले में स्थित है। चौरी चोरा की घटना 4 फरवरी, 1922 को हुई थी।\nII. 'काशी हिंदू विश्वविद्यालय' की स्थापना 1916 ई. में मदन मोहन मालवीय द्वारा बनारस में की गई थी।\nIII. 1920-21 के दौरान चलाए गए 'असहयोग आंदोलन' में महात्मा गांधी ने 'एक वर्ष के भीतर स्वराज्य प्राप्त करने' का लक्ष्य रखा था।\nSelect the Correct Option from the following\nI. The place named Chauri Chaura is situated in Gorakhpur district. The Chauri Chora incident had taken place on 4 February, 1922.\nII. 'Kashi Hindu University' was established in 1916 AD by Madan Mohan Malviya in Banaras.\nIII. In the 'Non-Cooperation Movement' launched during 1920-21, Mahatma Gandhi had set the target of 'obtaining Swarajya within one year'.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चौरी चौरा नामक स्थान गोरखपुर जिले में स्थित है. चौरी चोरा की घटना 4 फरवरी, 1922 को हुई थी।\n'काशी हिंदू विश्वविद्यालय' की स्थापना 1916 ई. में मदन मोहन मालवीय द्वारा बनारस में की गई थी।\n1920-21 के दौरान चलाए गए 'असहयोग आंदोलन' में महात्मा गांधी ने 'एक वर्ष के भीतर स्वराज्य प्राप्त करने' का लक्ष्य रखा था।\nThe place named Chauri Chaura is situated in Gorakhpur district. The Chauri Chora incident had taken place on 4 February 1922.\n'Kashi Hindu University' was established in 1916 AD by Madan Mohan Malviya in Banaras.\nIn the 'Non-Cooperation Movement' launched during 1920-21, Mahatma Gandhi had set the target of 'obtaining Swarajya within one year'.", "solution_video": ""}, {"id": "28994", "question": "असहयोग आंदोलन (1920-22) के दौरान निम्नलिखित में से कौन से स्कूल और कॉलेज स्थापित किए गए थे?\nI. काशी विद्यापीठ\nII. गुजरात विद्यापीठ\nIII. बिहार विद्यापीठ\nIV. तिलक विद्यापीठ\nWhich of the following schools and colleges were established during the Non-Cooperation Movement (1920-22)?\nI. Kashi Vidyapeeth\nII. Gujarat Vidyapeeth\nIII. Bihar Vidyapeeth\nIV. Tilak Vidyapeeth", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, II और IV\nOnly I, II and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "असहयोग आंदोलन (1920-22) के दौरान पर्याप्त संख्या में राष्ट्रीय विद्यालयों और महाविद्यालयों की स्थापना की गई थी।\nअलीगढ़ में जामिया मिल्लिया इस्लामिया\nकाशी विद्यापीठ (बनारस)\nगुजरात विद्यापीठ\nबिहार विद्यापीठ\nतिलक विद्यापीठ\n[442 शैक्षणिक संस्था - बंगाल और उड़ीसा; 189 शैक्षणिक संस्था - बम्बई; 139 शैक्षणिक संस्था - संयुक्त प्रांत]\nDuring the Non-Cooperation Movement (1920-22), a sufficient number of national schools and colleges were established.\nJamia Millia Islamia in Aligarh\nKashi Vidyapeeth (Banaras)\nGujarat Vidyapeeth\nBihar Vidyapeeth\nTilak Vidyapeeth\n[442 Educational institutions - Bengal and Orissa; 189 Educational Institutions - Bombay; 139 Educational Institution - United Provinces]", "solution_video": ""}, {"id": "28995", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. सी आर दास ने नागपुर में भारतीय राष्ट्रीय कांग्रेस के 1920 के अधिवेशन में असहयोग का प्रस्ताव पारित किया था।\nII. महात्मा गांधी ने 'कैसर-ए-हिन्द' की उपाधि को भारत छोड़ो आंदोलन के दौरान वापस कर दिया था।\nIII. फरैजी आंदोलन की शुरुआत 'हाजी शरीयत उल्लाह' ने बंगाल में की थी।\nSelect the Correct Option from the following\nI. C R Das had passed the resolution of non-cooperation in the 1920 session of the Indian National Congress at Nagpur.\nII. Mahatma Gandhi had returned the title of 'Kaiser-i-Hind' during the Quit India Movement.\nIII. The Faraizi movement was started by Haji Shariat Ullah in Bengal.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सी आर दास ने नागपुर में भारतीय राष्ट्रीय कांग्रेस के 1920 के अधिवेशन में असहयोग का प्रस्ताव पारित किया था।\nब्रिटिश सरकार ने महात्मा गांधी को प्रथम विश्व युद्ध के दौरान उनकी सेवाओं के लिए 'कैसर-ए-हिन्द' की उपाधि दी थी जिसे महात्मा गांधी ने असहयोग आंदोलन में वापस कर दिया था।\nफरैजी आंदोलन की शुरुआत 'हाजी शरीयत उल्लाह' ने बंगाल में की थी।\nCR Das had passed the resolution of non-cooperation in the 1920 session of the Indian National Congress at Nagpur.\nThe British government had given Mahatma Gandhi the title of 'Kaiser-i-Hind' for his services during the First World War, which was returned by Mahatma Gandhi in the non-cooperation movement.\nThe Faraizi movement was started by Haji Shariat Ullah in Bengal.", "solution_video": ""}, {"id": "28996", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. 1946 में शुरू किये गए 'तेभागा आंदोलन' का संबंध मजदूरों से था।\nIII. गौरी शंकर मिश्र, इंद्र नारायण द्विवेदी तथा मदन मोहन मालवीय के प्रयासों से फरवरी, 1918 में उत्तर प्रदेश किसान सभा का गठन किया गया था।\nIII. स्वामी सहजानंद सरस्वती ने 1936 में लखनऊ में 'अखिल भारतीय किसान कांग्रेस’, जिसे बाद में 'अखिल भारतीय किसान सभा' के रूप में जाना गया, की स्थापना की थी।\nSelect the Correct Option from the following\nI. The 'Tebhaga Movement' started in 1946 was related to the Labourers.\nII. Uttar Pradesh Kisan Sabha was formed in February, 1918 with the efforts of Gauri Shankar Mishra, Indra Narayan Dwivedi and Madan Mohan Malviya.\nIII. Swami Sahajanand Saraswati had founded the 'All India Kisan Congress' in Lucknow in 1936 which later became known as the 'All India Kisan Sabha'. Its general secretary was NG Ranga.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "1946 में शुरू किये गए 'तेभागा आंदोलन' का संबंध किसानों से था।\nगौरी शंकर मिश्र, इंद्र नारायण द्विवेदी तथा मदन मोहन मालवीय के प्रयासों से फरवरी 1918 में उत्तर प्रदेश किसान सभा का गठन किया गया था।\nस्वामी सहजानंद सरस्वती ने 1936 में लखनऊ में 'अखिल भारतीय किसान कांग्रेस' की स्थापना की थी जिसे बाद में 'अखिल भारतीय किसान सभा' के रूप में जाना गया। इसके महासचिव एन जी रंगा थे।\nThe 'Tebhaga Movement' started in 1946 was related to the farmers.\nUttar Pradesh Kisan Sabha was formed in February, 1918 with the efforts of Gauri Shankar Mishra, Indra Narayan Dwivedi and Madan Mohan Malviya.\nSwami Sahajanand Saraswati had founded the 'All India Kisan Congress' in Lucknow in 1936 which later became known as the 'All India Kisan Sabha'. Its general secretary was NG Ranga.", "solution_video": ""}, {"id": "28997", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. राजस्व में वृद्धि के खिलाफ गुजरात के सूरत जिले में स्थित बारदोली में 1922 में साराबंदी अभियान शुरू किया गया था, जिसका नेतृत्व वल्लभभाई पटेल ने किया था।\nII. 1928 में सूरत जिले में बारदोली तालुका में बढ़ाए गए लगान के विरुद्ध किसानों ने एक आंदोलन शुरू किया जिसका नेतृत्व कुंवर जी मेहता, केशव जी मेहता तथा बल्लभ भाई पटेल जैसे नेताओं ने किया था।\nIII. अखिल भारतीय किसान सभा के पहले सम्मेलन में कांग्रेसी नेता जवाहरलाल नेहरू ने भाग लिया था।\nSelect the Correct Option from the following\nI. Sarabandi campaign was started in 1922 in Bardoli, located in Surat district of Gujarat, against the increase in revenue, which was led by Vallabhbhai Patel.\nII. In 1928, in Bardoli taluka of Surat district, farmers started a movement against the increased rent, which was led by leaders like Kunwarji Mehta, Keshavji Mehta and Ballabhbhai Patel.\nIII. Congress leader Jawaharlal Nehru participated in the first conference of the All-India Kisan Sabha.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राजस्व में वृद्धि के खिलाफ गुजरात के सूरत जिले में स्थित बारदोली में 1922 में साराबंदी (कोई कर नहीं) अभियान शुरू किया गया था, जिसका नेतृत्व वल्लभभाई पटेल ने किया था।\n1928 में सूरत जिले में बारदोली तालुका में बढ़ाए गए लगान के विरुद्ध किसानों ने एक आंदोलन शुरू किया जिसका नेतृत्व कुंवर जी मेहता, केशव जी मेहता तथा बल्लभ भाई पटेल जैसे नेताओं ने किया था। इस आंदोलन में ही वल्लभ भाई पटेल को सरदार की उपाधि प्रदान की गई थी।\nअखिल भारतीय किसान सभा के पहले सम्मेलन में कांग्रेसी नेता जवाहरलाल नेहरू ने भाग लिया था।\nSarabandi (no tax) campaign was started in 1922 in Bardoli, located in Surat district of Gujarat, against the increase in revenue, which was led by Vallabhbhai Patel.\nIn 1928, in Bardoli taluka of Surat district, farmers started a movement against the increased rent, which was led by leaders like Kunwarji Mehta, Keshavji Mehta and Ballabhbhai Patel. Vallabhbhai Patel was given the title of Sardar in this movement itself.\nCongress leader Jawaharlal Nehru participated in the first conference of the All-India Kisan Sabha.", "solution_video": ""}, {"id": "28998", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. वर्ष 1904 में अभिनव भारत समिति की स्थापना विनायक दामोदर सावरकर, गणेश दामोदर सावरकर तथा नारायण दामोदर सावरकर ने मिलकर की थी।\nII. इंडिया हाउस की स्थापना लंदन में वर्ष 1905 में श्यामजी कृष्ण वर्मा ने की थी।\nIII. गदर पार्टी की स्थापना 1913 ई. में अमेरिका के सैन फ्रांसिस्को नगर में मुख्य रूप से लाला हरदयाल, सोहन सिंह भकना, तारक नाथ दास के द्वारा की गई थी।\nSelect the Correct Option from the following\nI. Abhinav Bharat Samiti was founded in the year 1904 by Vinayak Damodar Savarkar, Ganesh Damodar Savarkar and Narayan Damodar Savarkar together.\nII. India House was established in London in the year 1905 by Shyamji Krishna Varma.\nIII. Ghadar Party was founded in 1913 AD in San Francisco city of America mainly by Lala Hardayal, Sohan Singh Bhakna, Tarak Nath Das.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वर्ष 1904 में अभिनव भारत समिति की स्थापना विनायक दामोदर सावरकर, गणेश दामोदर सावरकर तथा नारायण दामोदर सावरकर ने मिलकर की थी।\nइंडिया हाउस की स्थापना लंदन में वर्ष 1905 में श्यामजी कृष्ण वर्मा ने की थी।\nगदर पार्टी की स्थापना 1913 ई. में अमेरिका के सैन फ्रांसिस्को नगर में मुख्य रूप से लाला हरदयाल, सोहन सिंह भकना, तारक नाथ दास के द्वारा की गई थी। इसके संस्थापक लाला हरदयाल थे इसके अध्यक्ष सोहन सिंह भकना थे।\nAbhinav Bharat Samiti was founded in the year 1904 by Vinayak Damodar Savarkar, Ganesh Damodar Savarkar and Narayan Damodar Savarkar together.\nIndia House was established in London in the year 1905 by Shyamji Krishna Varma.\nGhadar Party was founded in 1913 AD in San Francisco city of America mainly by Lala Hardayal, Sohan Singh Bhakna, Tarak Nath Das. Its founder was Lala Hardayal, its president was Sohan Singh Bhakna.", "solution_video": ""}, {"id": "28999", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?\nसमाचार पत्र - प्रकाशन का स्थान\nNewspaper - Place of Publication", "option_1": "इंडियन सोसिओलॉजिस्ट समाचार पत्र - लंदन\nIndian Sociologist Newspaper - London", "option_2": "बंदे मातरम् समाचार पत्र - पेरिस\nBande Mataram Newspaper - Paris", "option_3": "तलवार समाचार पत्र - सैन फ्रांसिस्को\nTalvar Newspaper - San Francisco", "option_4": "फ्री हिंदुस्तान समाचार पत्र - वैंकूवर\nFree Hindustan Newspaper - Vancouver", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "समाचार पत्र - प्रकाशन का स्थान - संपादक\nइंडियन सोसिओलॉजिस्ट समाचार पत्र - लंदन - श्यामजी कृष्णवर्मा\nबंदे मातरम समाचार पत्र - पेरिस - मैडम भीकाजी कामा\nतलवार समाचार पत्र - बर्लिन - वीरेंद्रनाथ चट्टोपाध्याय\nफ्री हिंदुस्तान समाचार पत्र - वैंकूवर - तारकनाथ दास\nNewspaper - Place of Publication - Editor\nIndian Sociologist Newspaper - London - Shyamji Krishnavarma\nBande Mataram Newspaper - Paris - Madam Bhikaji Cama\nTalvar Newspaper - Berlin - Virendranath Chattopadhyay\nFree Hindustan Newspaper - Vancouver - Taraknath Das", "solution_video": ""}, {"id": "29000", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nएका आंदोलन 1921-22 के दौरान पासी और अहीर जातियों के सदस्यों द्वारा शुरू किया गया था।\nहरदोई, बाराबंकी और सीतापुर 'एका आंदोलन' से प्रभावित जिले थे।\nकोड\nSelect the Correct Option from the following\nEka Movement was started by members of Pasi and Ahir castes during 1921-22.\nHardoi, Barabanki and Sitapur were the affected districts from the 'Eka Movement'.\nCode", "option_1": "केवल 1\nOnly 1", "option_2": "केवल 2\nOnly 2", "option_3": "1 और 2 दोनों\nBoth 1 and 2", "option_4": "न तो 1 ना ही 2\nNeither 1 nor 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "एका आंदोलन 1921-22 के दौरान पासी और अहीर जातियों के सदस्यों द्वारा शुरू किया गया था।\nप्रभावित जिले - हरदोई, बाराबंकी और सीतापुर\nEka Movement was started by members of Pasi and Ahir castes during 1921-22.\nAffected Districts - Hardoi, Barabanki and Sitapur", "solution_video": ""}, {"id": "29001", "question": "निम्न में से गलत विकल्प का चयन करें\nI. पबना कृषि विद्रोह का नेतृत्व शाह चंद्र रॉय, शंभू पाल और खुदी मोल्ला ने किया था।\nII. पबना कृषि विद्रोह को बी. सी. चटर्जी और आर. सी. दत्त का समर्थन प्राप्त था।\nIII. पबना कृषि विद्रोह 1873 ई. में पूर्वी बंगाल के पबना जिले में शुरू हुआ था।\nSelect the Incorrect Option from the following\nI. Pabna Agrarian Uprising was led by Shah Chandra Roy, Shambhu Pal and Khoodi Mollah.\nII. Pabna Agrarian Uprising had been supported by B C Chatterjee and R C Dutt.\nIII. The Pabna Agrarian Uprising was started in 1873 AD in the Pabna district of East Bengal.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पबना कृषि विद्रोह का नेतृत्व शाह चंद्र रॉय, शंभू पाल और खुदी मोल्ला ने किया था।\nपबना कृषि विद्रोह को बी. सी. चटर्जी और आर. सी. दत्त का समर्थन प्राप्त था।\nपबना कृषि विद्रोह 1873 ई. में पूर्वी बंगाल के पबना जिले (अब बांग्लादेश में) में शुरू हुआ था।\nPabna Agrarian Uprising was led by Shah Chandra Roy, Shambhu Pal and Khoodi Mollah.\nPabna Agrarian Uprising had been supported by B C Chatterjee and R C Dutt.\nThe Pabna Agrarian Uprising was started in 1873 AD in the Pabna district of East Bengal (now in Bangladesh).", "solution_video": ""}, {"id": "29002", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. जाति निर्धारिणी सभा\nII. माहिष्य समिति\nIII. नादर महाजन संगम\nIV. समाज समता संघ\nArrange the following in Chronological Order\nI. Jati Nirdharani Sabha\nII. Mahishya Samiti\nIII. Nadar Mahajan Sangam\nIV. Samaj Samta Sangh", "option_1": "I, III, IV और II\nI, III, IV and II", "option_2": "I, II, III और IV\nI, II, III and IV", "option_3": "III, II, IV और I\nIII, II, IV and I", "option_4": "IV, III, II और I\nIV, III, II and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जाति निर्धारिणी सभा - 1897\nमाहिष्य समिति - 1901\nनादर महाजन संगम - 1910\nसमाज समता संघ - 1927\nJati Nirdharani Sabha - 1897\nMahishya Samiti - 1901\nNadar Mahajan Sangam - 1910\nSamaj Samta Sangh – 1927", "solution_video": ""}, {"id": "29003", "question": "निम्नलिखित में से किस राजवंश ने सबसे कम समय तक शासन किया था?\nWhich of the following Dynasty had ruled for the shortest period of time?", "option_1": "हर्यंक वंश\nHaryanka Dynasty", "option_2": "नंद वंश\nNanda Dynasty", "option_3": "मौर्य वंश\nMauryan Dynasty", "option_4": "शुंग वंश\nShunga Dynasty", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "हर्यंक वंश - 544 ई.पू. से 412 ई.पू.\nनंद वंश - 344 ई.पू. से 323 ई.पू.\nमौर्य वंश - 323 ई.पू. से 184 ई.पू.\nशुंग वंश - 184 ई.पू. से 75 ई.पू.\nHaryanka Dynasty - 544 BC to 412 BC\nNanda Dynasty - 344 BC to 323 BC\nMauryan Dynasty - 323 BC to 184 BC\nShunga Dynasty - 184 BC to 75 BC", "solution_video": ""}, {"id": "29004", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. गौतम बुद्ध का जन्म\nII. महावीर का जन्म\nIII. जैन परंपरा के अनुसार चन्द्रगुप्त का राज्याभिषेक\nIV. विक्रम संवत का आरम्भ\nArrange the following in Chronological Order\nI. Birth of Gautam Buddha\nII. Birth of Mahavira\nIII. According to Jain tradition, the coronation of Chandragupta\nIV. Beginning of Vikram Samvat", "option_1": "I, III, IV और II\nI, III, IV and II", "option_2": "I, II, III और IV\nI, II, III and IV", "option_3": "III, II, IV और I\nIII, II, IV and I", "option_4": "IV, III, II और I\nIV, III, II and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "गौतम बुद्ध का जन्म - 563 ई.पू.\nमहावीर का जन्म - 540 ई.पू.\nजैन परंपरा के अनुसार चन्द्रगुप्त का राज्याभिषेक - 313 ई.पू.\nविक्रम संवत का आरम्भ - 58 ई.पू.\nBirth of Gautam Buddha - 563 BC\nBirth of Mahavira - 540 BC\nAccording to Jain tradition, the coronation of Chandragupta - 313 B.C.\nBeginning of Vikram Samvat - 58 BC", "solution_video": ""}, {"id": "29005", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "सिंध पर पहला अरब आक्रमण - 712 ई.\nFirst Arab invasion of Sindh - 712 AD.", "option_2": "चोल शासक राजाराज का राज्याभिषेक - 985 ई.\nCoronation of Chola ruler Rajaraja - 985 AD.", "option_3": "शक संवत का आरम्भ - 78 ई.\nBeginning of Saka Era - 78 AD.", "option_4": "उपर्युक्त में से कोई नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सिंध पर पहला अरब आक्रमण - 712 ई.\nचोल शासक राजाराज का राज्याभिषेक - 985 ई.\nशक संवत का आरम्भ - 78 ई.\nवल्लभी में आयोजित दूसरी जैन परिषद में 512 ई. (लगभग) में जैन धार्मिक ग्रन्थ का प्रथम संकलन किया गया था।\nFirst Arab invasion of Sindh - 712 AD.\nCoronation of Chola ruler Rajaraja - 985 AD.\nBeginning of Saka Era - 78 AD.\nThe first compilation of Jain religious texts was done in 512AD (approx.) in the second Jain council held at Vallabhi.", "solution_video": ""}, {"id": "29006", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following\nपुरातात्विक स्थल - उत्खननकर्ता\nArchaeological Sites - Excavator", "option_1": "कोटदीजी - फजल अहमद\nKotdiji - Fazal Ahmed", "option_2": "रोपड़ - यज्ञदत शर्मा\nRopar - Yagya Dat Sharma", "option_3": "लोथल - ऑरेल स्टीन\nLothal - Aurel Stein", "option_4": "आलमगीरपुर - यज्ञदत्त शर्मा\nAlamgirpur - Yagya Dutt Sharma", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कोटदीजी - फजल अहमद (1953)\nरंगपुर - रंगनाथ राव (1953-54)\nरोपड़ - यज्ञदत शर्मा (1953-56)\nलोथल - रंगनाथ राव (1954)\nसुत्कांगेडोर - ऑरेल स्टीन (1927)\nआलमगीरपुर - यज्ञदत्त शर्मा (1958)\nKotdiji - Fazal Ahmed (1953)\nRangpur - Ranganatha Rao (1953-54)\nRopar - Yagya Dat Sharma (1953-56)\nLothal - Ranganatha Rao (1954)\nSutkangedor - Aurel Stein (1927)\nAlamgirpur - Yagya Dutt Sharma (1958)", "solution_video": ""}, {"id": "29007", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?\nराजवंश - संस्थापक\nDynasties - Founders", "option_1": "वाकाटक राजवंश - विन्ध्यशक्ति\nVakataka Dynasty - Vindhyashakti", "option_2": "कदम्ब राजवंश - मयूर शर्मन\nKadamba Dynasty - Mayura Sharman", "option_3": "कार्कोट राजवंश - दुर्लभ वर्धन\nKarkota Dynasty - Durlabha Vardhana", "option_4": "चौहान राजवंश - अवन्ति वर्मन\nChauhan Dynasty - Avanti Varman", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राजवंश - संस्थापक\nवाकाटक राजवंश - विन्ध्यशक्ति\nकदम्ब राजवंश - मयूर शर्मन\nकार्कोट राजवंश - दुर्लभ वर्धन\nउत्पल राजवंश - अवन्ति वर्मन\nचौहान राजवंश - वासुदेव\nसोलंकी राजवंश - मूलराज\nDynasties - Founders\nVakataka Dynasty - Vindhyashakti\nKadamba Dynasty - Mayura Sharman\nKarkota Dynasty - Durlabha Vardhana\nUtpala Dynasty - Avanti Varman\nChauhan Dynasty - Vasudeva\nSolanki Dynasty – Mularaja", "solution_video": ""}, {"id": "29008", "question": "निम्नलिखित में से कौन सा विकल्प सही है? (राजवंश - राजधानियाँ)\nI. पल्लव राजवंश - कांचीपुरम\nII. राष्ट्रकूट राजवंश - मान्यखेत\nIII. यादव राजवंश - देवगिरि\nIV. सेन राजवंश - लखनौती\nWhich of the following Option is Correct? (Dynasties - Capitals)\nI. Pallava Dynasty - Kanchipuram\nII. Rashtrakuta Dynasty - Manyakheta\nIII. Yadava Dynasty - Devagiri\nIV. Sena Dynasty - Lakhnauti", "option_1": "केवल I और II\nOnly I, and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राजवंश - राजधानियाँ\nपल्लव राजवंश - कांचीपुरम\nराष्ट्रकूट राजवंश - मान्यखेत\nयादव राजवंश - देवगिरि\nसेन राजवंश - लखनौती\nDynasties - Capitals\nPallava Dynasty - Kanchipuram\nRashtrakuta Dynasty - Manyakheta\nYadava Dynasty - Devagiri\nSena Dynasty – Lakhnauti", "solution_video": ""}, {"id": "29009", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "मुगल सम्राट, अकबर के शासनकाल के दौरान मुजफ्फर खां को वजीर के रूप में नियुक्त किया गया था।\nMuzaffar Khan was appointed as Wazir during the reign of Mughal Emperor, Akbar.", "option_2": "मुगल सम्राट, बाबर के शासनकाल के दौरान निजामुद्दीन मुहम्मद खलीफा को वजीर के रूप में नियुक्त किया गया था।\nNizamuddin Muhammad Khalifa was appointed as Wazir during the reign of Mughal Emperor, Babur.", "option_3": "मुगल सम्राट, जहांगीर के शासनकाल में आसफ खां को वजीर के रूप में नियुक्त किया गया था।\nAsaf Khan was appointed as Wazir during the reign of the Mughal Emperor, Jahangir.", "option_4": "मुगल सम्राट, औरंगजेब के शासनकाल में असद खां को वजीर के रूप में नियुक्त किया गया था।\nAsad Khan was appointed as Wazir during the reign of Mughal Emperor, Aurangzeb.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मुगल सम्राट, अकबर के शासनकाल के दौरान मुजफ्फर खां को वजीर के रूप में नियुक्त किया गया था।\nमुगल सम्राट, बाबर के शासनकाल के दौरान निजामुद्दीन मुहम्मद खलीफा को वजीर के रूप में नियुक्त किया गया था।\nमुगल सम्राट, शाहजहां के शासनकाल में आसफ खां को वजीर के रूप में नियुक्त किया गया था।\nमुगल सम्राट, औरंगजेब के शासनकाल में असद खां को वजीर के रूप में नियुक्त किया गया था।\nMuzaffar Khan was appointed as Wazir during the reign of Mughal Emperor, Akbar.\nNizamuddin Muhammad Khalifa was appointed as Wazir during the reign of Mughal Emperor, Babur.\nAsaf Khan was appointed as Wazir during the reign of the Mughal Emperor, Shah Jahan.\nAsad Khan was appointed as Wazir during the reign of Mughal Emperor, Aurangzeb.", "solution_video": ""}, {"id": "29010", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?\nशासक - राज्य\nRulers - States", "option_1": "राणा हम्मीर सिंह - मेवाड़\nRana Hammir Singh - Mewar", "option_2": "राणा चुंडा - मालवा\nRana Chunda - Malwa", "option_3": "मलिक राजा फारुकी - खानदेश\nMalik Raja Farooqi - Khandesh", "option_4": "मलिक सरवर - जौनपुर\nMalik Sarwar - Jaunpur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "शासक - राज्य\nराणा हम्मीर सिंह - मेवाड़\nराणा चुंडा - मारवाड़\nमलिक राजा फारुकी - खानदेश\nमलिक सरवर (ख्वाजा जहाँ) - जौनपुर\nबाज बहादुर - मालवा\nसुल्तान मुजफ्फर शाह - गुजरात\nRulers - States\nRana Hammir Singh - Mewar\nRana Chunda - Marwar\nMalik Raja Farooqi - Khandesh\nMalik Sarwar (Khwaja Jahan) - Jaunpur\nBaz Bahadur - Malwa\nSultan Muzaffar Shah – Gujarat", "solution_video": ""}, {"id": "29011", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (मध्य पाषाणकालीन स्थल - वर्तमान अवस्थिति)\nI. बीरभानपुर - पश्चिम बंगाल\nII. लोटेश्वर - गुजरात\nIII. पैसरा - बिहार\nIV. सराय नाहर राय - मध्य प्रदेश\nSelect the correct Option from the following: (Mesolithic Sites - Present Location)\nI. Birbhanpur - West Bengal\nII. Loteshwar - Gujarat\nIII. Paisra - Bihar\nIV. Sarai Nahar Rai - Madhya Pradesh", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मध्य पाषाणकालीन स्थल - वर्तमान अवस्थिति\nबीरभानपुर - पश्चिम बंगाल\nलोटेश्वर - गुजरात\nपैसरा - बिहार\nसराय नाहर राय - उत्तर प्रदेश\nMesolithic Sites - Present Location\nBirbhanpur - West Bengal\nLoteshwar - Gujarat\nPaisra - Bihar\nSarai Nahar Rai - Uttar Pradesh", "solution_video": ""}, {"id": "29012", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (तीर्थंकर - जन्म स्थान)\nI. ऋषभनाथ - अयोध्या\nII. पद्मप्रभा - श्रावस्ती\nIII. सम्भवनाथ - कौशाम्बी\nIV. पार्श्वनाथ - वाराणसी\nSelect the Incorrect Option from the following: (Tirthankara - Place of Birth)\nI. Rishabhanatha - Ayodhya\nII. Padmaprabha - Shravasti\nIII. Sambhavanatha - Kaushambi\nIV. Parshvanatha - Varanasi", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और IV\nOnly I and IV", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "तीर्थंकर - जन्म स्थान\nऋषभनाथ – अयोध्या\nपद्मप्रभा - कौशाम्बी\nसम्भवनाथ – श्रावस्ती\nपार्श्वनाथ - वाराणसी\nTirthankara - Place of Birth\nRishabhanatha - Ayodhya\nPadmaprabha - Kaushambi\nSambhavanatha - Shravasti\nParshvanatha - Varanasi", "solution_video": ""}, {"id": "29013", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following\nराज्य - संस्थापक\nState - Founder", "option_1": "बीजापुर - कुतुबशाह\nBijapur - Qutubshah", "option_2": "अहमदनगर - मलिक अहमद\nAhmednagar - Malik Ahmed", "option_3": "बरार - युसूफ आदिलशाह\nBerar - Yusuf Adilshah", "option_4": "गोलकुंडा - फतह उल्लाह इमादशाह\nGolconda - Fath Ullah Imadshah", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - संस्थापक - स्थापना का वर्ष - वंश\nबीजापुर - युसूफ आदिलशाह - 1489 - आदिलशाही\nअहमदनगर - मलिक अहमद - 1490 - निजामशाही\nबरार - फतह उल्लाह इमदशाह - 1490 - इमदशाही\nगोलकुण्डा - कुतुबशाह - 1518 - कुतुबशाही\nState - Founder - Year of Establishment - Dynasty\nBijapur - Yusuf Adilshah - 1489 - Adilshahi\nAhmednagar - Malik Ahmed - 1490 - Nizamshahi\nBerar - Fath Ullah Imadshah - 1490 - Imadshahi\nGolconda - Qutubshah - 1518 – Qutubshahi", "solution_video": ""}, {"id": "29014", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "मेगस्थनीज - यह भारत आने वाला पहला विदेशी यात्री है।\nMegasthenes - He is the first foreign traveler to come to India.", "option_2": "मार्को पोलो - इसे मध्यकालीन यात्रियों का राजकुमार कहा जाता है।\nMarco Polo - He is called the prince of medieval travelers.", "option_3": "इत्सिंग - यह भारत आने वाला पहला चीनी यात्री था।\nI-tsing - He was the first Chinese traveler to come to India.", "option_4": "सुलेमान - इसने पाल साम्राज्य को 'रूहमा' कहा था।\nSuleman - He had called Pala Empire the 'Ruhma'.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "यात्री का नाम - देश - समय - विशेष\nमेगस्थनीज - यूनान - चन्द्रगुप्त मौर्य के समय - यह भारत आने वाला पहला विदेशी यात्री है।\nमार्को पोलो - इटली - 13वीं शताब्दी - इसे मध्यकालीन यात्रियों का राजकुमार कहा जाता है।\nफाह्यान - चीन - चन्द्रगुप्त द्वितीय (विक्रमादित्य) के समय - यह भारत आने वाला पहला चीनी यात्री था।\nसुलेमान - अरब - 9वीं शताब्दी - उसने पाल साम्राज्य को 'रूहमा' कहा था।\nTraveller's Name - Country - Time - Special\nMegasthenes - Greece - during the time of Chandragupta Maurya - He is the first foreign traveler to come to India.\nMarco Polo - Italy - 13th century – He is called the prince of medieval travelers.\nFa-Hien- China - During the time of Chandragupta II (Vikramaditya) – He was the first Chinese traveler to come to India.\nSuleman - Arab - 9th century - He had called Pala Empire the 'Ruhma'.", "solution_video": ""}, {"id": "29015", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "'बदायूँ के जामा मस्जिद' का निर्माण इल्तुतमिश ने करवाया था।\nThe Jama Masjid of Budaun was built by Iltutmish.", "option_2": "'अढ़ाई दिन का झोपड़ा' का निर्माण कुतुबुद्दीन ऐबक ने 1199 ई. में करवाया था।\n'Adhai Din Ka Jhopra' was built by Qutbuddin Aibak in 1199 AD.", "option_3": "'लाल महल' का निर्माण गयासुद्दीन तुगलक ने 1630 ई. में करवाया था।\n'Lal Mahal' was built by Ghiyasuddin Tughlaq in 1630 AD.", "option_4": "'जहांपनाह शहर' का निर्माण मुहम्मद बिन तुगलक ने 1326-1327 की अवधि में करवाया था।\n'Jahanpanah City' was built by Muhammad bin Tughlaq within the period of 1326-1327.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'बदायूँ के जामा मस्जिद' का निर्माण इल्तुतमिश ने करवाया था।\n'अढ़ाई दिन का झोपड़ा' का निर्माण कुतुबुद्दीन ऐबक ने 1199 ई. में करवाया था।\n'लाल महल' का निर्माण शाहजी भोसले ने 1630 ई. में करवाया था।\n'जहांपनाह शहर' का निर्माण मुहम्मद बिन तुगलक ने 1326-1327 की अवधि में करवाया था।\nThe Jama Masjid of Budaun was built by Iltutmish.\n'Adhai Din Ka Jhopra' was built by Qutbuddin Aibak in 1199 AD.\n'Lal Mahal' was built by Shahaji Bhonsle in 1630 AD.\n'Jahanpanah City' was built by Muhammad bin Tughlaq within the period of 1326-1327.", "solution_video": ""}, {"id": "29016", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. खानवा का युद्ध - बाबर ने राणा सांगा को हराया\nII. चन्देरी का युद्ध - बाबर ने मेदिनी राय को हराया\nIII. घाघरा का युद्ध - बाबर ने अफगानों को हराया\nIV. चौसा का युद्ध - बाबर ने शेरशाह को हराया\nSelect the Correct Option from the following\nI. Battle of Khanwa - Babur defeated Rana Sanga\nII. Battle of Chanderi - Babur defeated Medini Rai\nIII. Battle of Ghaghra - Babur defeated the Afghans\nIV. Battle of Chausa - Babur defeated Sher Shah", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, II और IV\nOnly I, II and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "खानवा का युद्ध - 1527 ई. - बाबर ने राणा सांगा को हराया\nचन्देरी का युद्ध - 1528 ई. - बाबर ने मेदिनी राय को हराया\nघाघरा का युद्ध - 1529 ई. - बाबर ने अफगानों को हराया\nचौसा का युद्ध - 1539 ई.- शेरशाह ने हुमायूँ को हराया\nBattle of Khanwa - 1527 AD - Babur defeated Rana Sanga\nBattle of Chanderi - 1528 AD - Babur defeated Medini Rai\nBattle of Ghaghra - 1529 AD - Babur defeated the Afghans\nBattle of Chausa - 1539 AD - Sher Shah defeated Humayun", "solution_video": ""}, {"id": "29017", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पृथ्वीराज चौहान ने तराइन का प्रथम युद्ध जीता था।\nPrithviraj Chauhan had won the First Battle of Tarain.", "option_2": "मुहम्मद गोरी ने तराइन की दूसरी लड़ाई जीती थी।\nMuhammad Ghori had won the Second Battle of Tarain.", "option_3": "मुहम्मद गोरी ने चंदावर का युद्ध जीता था।\nMuhammad Ghori had won the Battle of Chandawar.", "option_4": "अकबर ने पानीपत का प्रथम युद्ध जीता था।\nAkbar had won the First Battle of Panipat.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "तराइन का प्रथम युद्ध - 1191 ई. - पृथ्वीराज चौहान ने मुहम्मद गोरी को हराया\nतराइन का द्वितीय युद्ध - 1192 ई. - मुहम्मद गोरी ने पृथ्वीराज चौहान तृतीय को हराया\nचन्दावर का युद्ध - 1194 ई.- मुहम्मद गोरी ने जयचन्द को हराया\nपानीपत की पहली लड़ाई - 1526 ई. - बाबर ने इब्राहिम लोदी को हराया\nपानीपत की दूसरी लड़ाई - 1556 ई.- अकबर ने हेमू को हराया\nFirst Battle of Tarain - 1191 AD - Prithviraj Chauhan defeated Muhammad Ghori\nSecond Battle of Tarain - 1192 AD - Muhammad Ghori defeated Prithviraj Chauhan\nBattle of Chandawar - 1194 AD - Muhammad Ghori defeated Jaichand\nFirst Battle of Panipat - 1526 AD - Babur defeated Ibrahim Lodi\nSecond Battle of Panipat - 1556 AD - Akbar defeated Hemu", "solution_video": ""}, {"id": "29018", "question": "अलाउद्दीन खिलजी के सेनापतियों से संबंधित विवरण के संबंध में सही विकल्प का चयन करें\nI. अलमास बेग को 'उलूग खाँ' की उपाधि प्रदान की गई थी\nII. मलिक हिजाबुद्दीन को 'अल्प खाँ' की उपाधि प्रदान की गई थी।\nIII. मलिक संजर को 'जफर खाँ' की उपाधि प्रदान की गई थी।\nIV. मलिक जलेसरी को 'नुसरत खाँ' की उपाधि प्रदान की गई थी।\nSelect the Correct Option regarding the details related to the generals of Alauddin Khilji\nI. Almas Beg was given the title of 'Ulugh Khan'.\nII. Malik Hijabuddin was given the title of 'Alp Khan'.\nIII. Malik Sanjar was given the title of 'Zafar Khan'.\nIV. Malik Jalesari was given the title of 'Nusrat Khan'.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और IV\nOnly I and IV", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अलाउद्दीन खिलजी के सेनापतियों से सम्बंधित विवरण\nअलमास बेग को 'उलूग खाँ' की उपाधि प्रदान की गई थी।\nमलिक हिजाबुद्दीन को 'जफर खाँ' की उपाधि प्रदान की गई थी।\nमलिक संजर को 'अल्प खाँ' की उपाधि प्रदान की गई थी।\nमलिक जलेसरी को 'नुसरत खाँ' की उपाधि प्रदान की गई थी।\nDetails related to the generals of Alauddin Khilji\nAlmas Beg was given the title of 'Ulugh Khan'.\nMalik Hijabuddin was given the title of 'Zafar Khan'.\nMalik Sanjar was given the title of 'Alp Khan'.\nMalik Jalesari was given the title of 'Nusrat Khan'.", "solution_video": ""}, {"id": "29019", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "दीवान-ए-इश्तियाक - मुहम्मद बिन तुगलक\nDiwan-i-Ishtiaq - Muhammad bin Tughlaq", "option_2": "दीवान-ए-अर्ज - बलबन\nDiwan-i-Arz - Balban", "option_3": "दीवान-ए-मुस्तखराज - फिरोजशाह तुगलक\nDiwan-i-Mustakhraj - Firoz Shah Tughlaq", "option_4": "दीवान-ए-कोही - अलाउद्दीन खिलजी\nDiwan-i-Kohi - Alauddin Khilji", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "दीवान-ए-इश्तियाक - फिरोजशाह तुगलक\nदीवान-ए-अर्ज (सैन्य विभाग) - बलबन\nदीवान-ए-मुस्तखराज (वित्त विभाग) - अलाउद्दीन खिलजी\nदीवान-ए-कोही (कृषि विभाग) - मुहम्मद बिन तुगलक\nDiwan-i-Ishtiaq (Pension Department) - Firoz Shah Tughlaq\nDiwan-i-Arz (Military Department) - Balban\nDiwan-i-Mustakhraj (Finance Department) - Alauddin Khilji\nDiwan-i-Kohi (Agriculture Department) - Muhammad bin Tughlaq", "solution_video": ""}, {"id": "29020", "question": "निम्नलिखित को उनके जन्म के वर्ष के आधार पर कालक्रमानुसार व्यवस्थित करें\nI. गुरु घासीदास का जन्म\nII. गुरुनानक का जन्म\nIII. नामदेव का जन्म\nIV. संत तुकाराम का जन्म\nArrange the following in chronological order on the basis of their year of Birth\nI. Birth of Guru Ghasidas\nII. Birth of Guru Nanak\nIII. Birth of Namdev\nIV. Birth of Saint Tukaram", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, II, IV और I\nIII, II, IV and I", "option_4": "II, III, I और IV\nII, III, I and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मलूकदास का जन्म - 1574 ई.\nगुरु घासीदास का जन्म - 1756 ई.\nगुरुनानक का जन्म - 1469 ई.\nमीराबाई का जन्म - 1498 ई.\nनामदेव का जन्म - 1270 ई.\nसंत तुकाराम का जन्म - 1608 ई.\nBirth of Malukdas - 1574 AD.\nBirth of Guru Ghasidas - 1756 AD.\nBirth of Guru Nanak - 1469 AD.\nBirth of Meerabai - 1498 AD.\nBirth of Namdev - 1270 AD.\nBirth of Saint Tukaram - 1608 AD.", "solution_video": ""}, {"id": "29021", "question": "निम्नलिखित विकल्पों को कालानुक्रम में व्यवस्थित करें\nI. हल्दीघाटी का युद्ध\nII. चंदेरी का युद्ध\nIII. देवरा का युद्ध\nIV. कन्नौज का युद्ध\nArrange the following Option in chronological order\nI. Battle of Haldighati\nII. Battle of Chanderi\nIII. Battle of Devra\nIV. Battle of Kannauj", "option_1": "II, III, IV और I\nII, III, IV and I", "option_2": "II, I, III और IV\nII, I, III and IV", "option_3": "II, IV, I और III\nII, IV, I and III", "option_4": "II, III, I और IV\nII, III, I and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "हल्दीघाटी का युद्ध - 1576 ई.\nचंदेरी का युद्ध - 1528 ई.\nदेवरा का युद्ध - 1532 ई.\nकन्नौज का युद्ध - 1540 ई.\nBattle of Haldighati - 1576 AD\nBattle of Chanderi - 1528 AD\nBattle of Devra - 1532 AD\nBattle of Kannauj - 1540 AD", "solution_video": ""}, {"id": "29022", "question": "निम्न में से किस शासक ने सबसे कम समय तक शासन किया था?\nWhich of the following ruler had ruled for the shortest period of time?", "option_1": "अलाउद्दीन खिलजी\nAlauddin Khilji", "option_2": "अकबर\nAkbar", "option_3": "मोहम्मद बिन तुगलक\nMohammad bin Tughlaq", "option_4": "जहांगीर\nJahangir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अलाउद्दीन खिलजी का शासनकाल - 1296 ई. -1316 ई.\nअकबर का शासनकाल - 1556 ई. -1605 ई.\nमोहम्मद बिन तुगलक का शासनकाल - 1325 ई. -1351 ई.\nजहांगीर का शासनकाल - 1605 ई. -1628 ई.\nReign of Alauddin Khilji - 1296 AD -1316 AD\nReign of Akbar - 1556 AD - 1605 AD\nReign of Mohammad bin Tughlaq - 1325 AD -1351 AD\nReign of Jahangir - 1605 AD - 1628 AD", "solution_video": ""}, {"id": "29023", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पीतल की बुद्ध की मूर्ति - हिमाचल प्रदेश\nBrass Buddha Statue - Himachal Pradesh", "option_2": "कांसे की बुद्ध की मूर्ति - मध्य प्रदेश\nBronze Buddha Statue - Madhya Pradesh", "option_3": "बैठे हुए बुद्ध की मूर्ति - उत्तर प्रदेश\nSeated Buddha Statue - Uttar Pradesh", "option_4": "पार्श्वनाथ की मूर्ति - बिहार\nParshvanath Statue - Bihar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पीतल की बुद्ध की मूर्ति - कांगड़ा, हिमाचल प्रदेश\nकांसे की बुद्ध की मूर्ति - सुल्तानगंज, बिहार\nबैठे हुए बुद्ध की मूर्ति - मानकुँअर, प्रयागराज जिला, उत्तर प्रदेश\nपार्श्वनाथ की मूर्ति - भोजपुर, बिहार\nBrass Buddha Statue - Kangra, Himachal Pradesh\nBronze Buddha Statue - Sultanganj, Bihar\nSeated Buddha Statue - Mankuar, Prayagraj District, Uttar Pradesh\nParshvanath Statue - Bhojpur, Bihar", "solution_video": ""}, {"id": "29024", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following\nजैन ग्रंथ - रचनाकार\nJain Texts - Author", "option_1": "कल्प सूत्र - भद्रबाहु\nKalpa Sutra - Bhadrabahu", "option_2": "परिशिष्ट पर्वन - आचार्य हेमचन्द्र\nParishishtaparvan - Acharya Hemchandra", "option_3": "स्यादवाद मंजरी - सिद्धसेन दिवाकर\nSyadvada Manjari - Siddhasen Diwakar", "option_4": "द्रव्य संग्रह - आचार्य नेमीचंद\nDravya Sangrah - Acharya Nemichand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जैन ग्रंथ - रचनाकार\nकल्प सूत्र - भद्रबाहु\nपरिशिष्ट पर्वन - आचार्य हेमचन्द्र\nस्यादवाद मंजरी - श्री मल्लिसेन\nद्रव्य संग्रह - आचार्य नेमीचंद\nन्यायावतार - सिद्धसेन दिवाकर\nJain Texts - Author\nKalpa Sutra - Bhadrabahu\nParishishtaparvan - Acharya Hemchandra\nSyadvada Manjari - Shri Mallisena\nDravya Sangrah - Acharya Nemichand\nNyayavatara - Siddhasen Diwakar", "solution_video": ""}, {"id": "29025", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following\nदक्षिण के राज्य - शासक\nStates of the South - Rulers", "option_1": "पलक्कड़ - नीलराजा\nPalakkad - Nilaraja", "option_2": "पिष्टपुर - महेन्द्रगिरी\nPishtpur - Mahendragiri", "option_3": "कोट्टूर - स्वामीदत्त\nKottura - Swami Dutt", "option_4": "कुस्थलपुरा - धनन्जय\nKusthalapura - Dhananjaya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "दक्षिण के राज्य - शासक\nअवमुक्त - नीलराज\nपलक्कड़ - उग्रसेन\nपिष्टपुर - महेन्द्रगिरी\nकोट्टूर - स्वामीदत्त\nकुस्थलपुरा - धनन्जय\nStates of the South - Rulers\nAvamukta - Nilaraja\nPalakkad - Ugrasena\nPishtpur - Mahendragiri\nKottura - Swami Dutt\nKusthalapura – Dhananjaya", "solution_video": ""}, {"id": "29026", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following\nशासक - पत्नियाँ\nRulers - Wives", "option_1": "चन्द्रगुप्त प्रथम - यशोमति\nChandragupta I - Yashomati", "option_2": "समुद्रगुप्त - कुमारदेवी\nSamudragupta - Kumaradevi", "option_3": "हरिवर्मा - जयस्वामिनी\nHarivarma - Jayaswamini", "option_4": "प्रभाकरवर्धन - दत्तादेवी\nPrabhakarvardhan - Dattadevi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "शासक - पत्नियाँ\nचन्द्रगुप्त प्रथम - कुमारदेवी\nसमुद्रगुप्त - दत्तादेवी\nहरिवर्मा - जयस्वामिनी\nप्रभाकरवर्धन - यशोमति\nRulers - Wives\nChandragupta I - Kumaradevi\nSamudragupta - Dattadevi\nHarivarma - Jayaswamini\nPrabhakarvardhan – Yashomati", "solution_video": ""}, {"id": "29027", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित है?\nWhich of the following option is correctly matched?\nप्रमुख पुरातात्विक स्थल - उत्खननकर्ता\nMajor Archaeological Site - Excavators", "option_1": "हुलास - काशीनाथ नारायण दीक्षित\nHulas - Kashinath Narayan Dikshit", "option_2": "गुफकराल - विष्णुधर वाकणकर\nGufkral - Vishnudhar Wakankar", "option_3": "भीमबेटका - गोवर्धन राय शर्मा\nBhimbetka - Govardhan Rai Sharma", "option_4": "कोल्डिहवा - अरुण कुमार शर्मा\nKoldihwa - Arun Kumar Sharma", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रमुख पुरातात्विक स्थल - उत्खननकर्ता\nहुलास - काशीनाथ नारायण दीक्षित\nभीमबेटका - विष्णुधर वाकणकर\nकोल्डिहवा - गोवर्धन राय शर्मा\nगुफकराल - अरुण कुमार शर्मा\nMajor Archaeological Site - Excavators\nHulas - Kashinath Narayan Dikshit\nBhimbetka - Vishnudhar Wakankar\nKoldihwa - Govardhan Rai Sharma\nGufkral - Arun Kumar Sharma", "solution_video": ""}, {"id": "29028", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. प्रथम बौद्ध संगीति का आयोजन राजगृह में हुआ था।\nII. द्वितीय बौद्ध संगीति का आयोजन वैशाली में हुआ था।\nIII. तृतीय बौद्ध संगीति का आयोजन पाटलिपुत्र में हुआ था।\nIV. चतुर्थ बौद्ध संगीति का आयोजन कश्मीर के कुण्डलवन में हुआ था।\nSelect the Correct Option from the following\nI. First Buddhist Council was held in Rajagriha.\nII. Second Buddhist Council was held in Vaishali.\nIII. Third Buddhist Council was held in Pataliputra.\nIV. Fourth Buddhist Council was held in Kundalvana in Kashmir.", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, II और IV\nOnly I, II and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रथम बौद्ध संगीति का आयोजन राजगृह में हुआ था।\nद्वितीय बौद्ध संगीति का आयोजन वैशाली में हुआ था।\nतृतीय बौद्ध संगीति का आयोजन पाटलिपुत्र में हुआ था।\nचतुर्थ बौद्ध संगीति का आयोजन कश्मीर के कुण्डलवन में हुआ था।\nFirst Buddhist Council was held in Rajagriha.\nSecond Buddhist Council was held in Vaishali.\nThird Buddhist Council was held in Pataliputra.\nFourth Buddhist Council was held in Kundalvana in Kashmir.", "solution_video": ""}, {"id": "29029", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the followin\nनगर - संस्थापक\nTown - Founder", "option_1": "मान्यखेत - उदायिन\nManyakhet - Udayin", "option_2": "परिहासपुर - ललितादित्य\nParihaspura - Lalitaditya", "option_3": "वातापी - पुलकेशिन प्रथम\nVatapi - Pulakeshin I", "option_4": "राजगृह - बिम्बिसार\nRajgriha - Bimbisara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नगर - संस्थापक\nमान्यखेत - अमोघवर्ष\nपरिहासपुर - ललितादित्य\nवातापी - पुलकेशिन प्रथम\nराजगृह - बिम्बिसार\nपाटलिपुत्र - उदायिन\nTown - Founder\nManyakhet - Amoghavarsha\nParihaspura - Lalitaditya\nVatapi - Pulakeshin I\nRajgriha - Bimbisara\nPataliputra – Udayin", "solution_video": ""}, {"id": "29030", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "दीवान-ए-अर्ज - सैन्य विभाग\nDiwan-i-Arz - Military Department", "option_2": "दीवान-ए-इंशा - पत्राचार विभाग\nDiwan-i-Insha - Correspondence Department", "option_3": "दीवान-ए-रिसालत - न्याय विभाग\nDiwan-i-Risalat - Justice Department", "option_4": "दीवान-ए-खैरात - दान विभाग\nDiwan-i-Khairat - Charity Department", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "दीवान-ए-अर्ज - सैन्य विभाग\nदीवान-ए-इंशा - पत्राचार विभाग\nदीवान-ए-कजा-ए-ममालिक - न्याय विभाग\nदीवान-ए-खैरात - दान विभाग\nदीवान-ए-रिसालत - अपील विभाग\nDiwan-i-Arz - Military Department\nDiwan-i-Insha - Correspondence Department\nDiwan-i-Qaza-i-Mamalik - Justice Department\nDiwan-i-Khairat - Charity Department\nDiwan-i-Risalat - Appeals Department", "solution_video": ""}, {"id": "29031", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. रंगपुर - चावल का साक्ष्य\nII. दैमाबाद - कांस्य भैंस का साक्ष्य\nIII. चन्हुदड़ो - चूड़ी कारखाने का साक्ष्य\nIV. लोथल - तांबे के कुत्ते का साक्ष्य\nV. कालीबंगन - लकड़ी के हल का साक्ष्य\nSelect the Correct Option from the following\nI. Rangpur - Evidence of Rice\nII. Daimabad - Evidence of Bronze Buffalo\nIII. Chanhudaro - Evidence of Bangle Factory\nIV. Lothal - Evidence of Copper Dog\nV. Kalibangan - Evidence of Wooden Plough", "option_1": "I, II, III, IV और V\nI, II, III, IV and V", "option_2": "II, III और IV\nII, III and IV", "option_3": "I, II, III और IV\nI, II, III, and IV", "option_4": "II, III, IV और V\nII, III, IV and V", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "रंगपुर - चावल का साक्ष्य\nदैमाबाद - कांस्य भैंस का साक्ष्य\nचन्हुदड़ो - चूड़ी कारखाने का साक्ष्य\nलोथल - तांबे के कुत्ते का साक्ष्य\nकालीबंगन - लकड़ी के हल का साक्ष्य\nहड़प्पा - किले के बाहर अन्न भंडार का साक्ष्य\nRangpur - Evidence of Rice\nDaimabad - Evidence of Bronze Buffalo\nChanhudaro - Evidence of Bangle Factory\nLothal - Evidence of Copper Dog\nKalibangan - Evidence of Wooden Plough\nHarappa - Evidence of Granary outside the Fort", "solution_video": ""}, {"id": "29032", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. इत्सिंग ने पूर्व मध्यकाल से सम्बंधित विवरण दिया है।\nII. तारानाथ ने शुंग काल से सम्बंधित विवरण दिया है।\nIII. ह्वेन त्सांग ने गुप्त काल से सम्बंधित विवरण दिया था।\nIV. फाहि-यान ने पुष्यभूति काल से सम्बंधित विवरण दिया था।\nSelect the Correct Option from the following\nI. Itsing had given details related to the Early Medieval Period.\nII. Taranath had given details related to Shunga Period.\nIII. Hiuen Tsang had given details related to Gupta Period.\nIV. Fa-Hien had given details related to Pushyabhuti Period.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "इत्सिंग ने पूर्व मध्यकाल से सम्बंधित विवरण दिया है।\nतारानाथ ने शुंग काल से सम्बंधित विवरण दिया है।\nफा-हियान ने गुप्त काल से सम्बंधित विवरण दिया था।\nह्वेन त्सांग ने वर्धन/पुष्यभूति काल से सम्बंधित विवरण दिया था।\nItsing had given details related to the Early Medieval Period.\nTaranath had given details related to Shunga Period.\nFa-Hien had given details related to Gupta Period.\nHiuen Tsang had given details related to Vardhana/Pushyabhuti Period.", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

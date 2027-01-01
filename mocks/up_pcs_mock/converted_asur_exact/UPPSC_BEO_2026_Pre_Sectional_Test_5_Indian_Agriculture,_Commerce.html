@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Sectional Test 5 - Indian Agriculture, Commerce and Trade";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "29683", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. देश में प्रथम कृषि विश्वविद्यालय की स्थापना 17 नवंबर, 1960 को 'उत्तर प्रदेश कृषि विश्वविद्यालय' के रूप में घेरे उत्तर प्रदेश के पंतनगर में की गई थी।\nII. एक फसल वर्ष के अंतर्गत एक ही भूमि पर सिर्फ दो फसलों को उगाना कृषि में 'युग्म फसल' कहलाता है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. The first agricultural university in the country was established on November 17, 1960 as 'Uttar Pradesh Agricultural University' at Pantnagar in the then Uttar Pradesh.\nII. Growing only two crops on the same land under the one crop year is called 'Double Cropping' in Agriculture.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "देश में प्रथम कृषि विश्वविद्यालय की स्थापना 17 नवंबर, 1960 को 'उत्तर प्रदेश कृषि विश्वविद्यालय' के रूप में घेरे उत्तर प्रदेश के (वर्तमान में उत्तराखंड के उधमसिंहनगर जिले में स्थित) पंतनगर में की गई थी। बाद में इसका नाम 'गोविंद बल्लभ पंत कृषि एवं प्रौद्योगिकी विश्वविद्यालय' कर दिया गया था।\nएक फसल वर्ष के अंतर्गत एक ही भूमि पर दो या दो से अधिक फसलों को उगाना कृषि में 'युग्म फसल' कहलाता है।\nThe first agricultural university in the country was established on November 17, 1960 as 'Uttar Pradesh Agricultural University' at Pantnagar in the then Uttar Pradesh (presently located in Udhamsinghnagar district of Uttarakhand). Later its name was changed to 'Govind Ballabh Pant University of Agriculture and Technology'.\nGrowing two or more crops on the same land under the one crop year is called 'Double Cropping' in Agriculture.", "solution_video": ""}, {"id": "29684", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. भारत के नीति आयोग द्वारा अब तक कुल 15 कृषि-जलवायु क्षेत्रों की पहचान की गई है।\nII. देश में कुल 20 प्रमुख कृषि-पारिस्थितिक क्षेत्रों को जलवायु, मिट्टी और भूमि उपयोग के आधार पर वर्गीकृत किया गया है।\nIII. देश में कुल 40 प्रमुख कृषि-पारिस्थितिक उपक्षेत्रों को जलवायु, मिट्टी और भूमि उपयोग के आधार पर वर्गीकृत किया गया है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nConsider the following Statements given below\nI. A total of 15 Agro-climatic Zones have been identified by the NITI Aayog of India so far.\nII. A total of 20 major Agro-ecological zones in the country have been classified in terms of climate, soil and land use.\nIII. The country has been classified into a total of 40 major agro-ecological subregions in terms of climate, soil and land use.\nSelect the Correct Option by using the codes given below", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत के नीति आयोग द्वारा अब तक कुल 15 कृषि-जलवायु क्षेत्रों की पहचान की गई है।\nदेश में कुल 20 प्रमुख कृषि-पारिस्थितिक क्षेत्रों को जलवायु, मिट्टी और भूमि उपयोग के आधार पर वर्गीकृत किया गया है।\nदेश में कुल 60 प्रमुख कृषि-पारिस्थितिक उपक्षेत्रों को जलवायु, मिट्टी और भूमि उपयोग के आधार पर वर्गीकृत किया गया है।\nA total of 15 Agro-climatic Zones have been identified by the NITI Aayog of India so far.\nA total of 20 major Agro-ecological zones in the country have been classified in terms of climate, soil and land use.\nThe country has been classified into a total of 60 major agro-ecological subregions in terms of climate, soil and land use.", "solution_video": ""}, {"id": "29685", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (कृषि जनगणना 2015-16 के अनुसार)\nI. सीमांत कृषि- भूमि जोत - 1 हेक्टेयर से कम\nII. छोटी जोत - 1 से 2 हेक्टेयर\nIII. अर्ध-मध्यम जोत - 2 से 5 हेक्टेयर\nIV. मध्यम जोत - 5 से 10 हेक्टेयर\nSelect the Correct Option from the following: (According to Agriculture Census 2015-16)\nI. Marginal Agriculture - Land holding - less than 1 hectare\nII. Small holding - 1 to 2 hectares\nIII. Semi-medium holding - 2 to 5 hectares\nIV. Medium holding - 5 to 10 hectares", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कृषि गणना 2015-16 के अनुसार\nसीमांत कृषि- भूमि जोत - 1 हेक्टेयर से कम\nछोटी जोत - 1 से 2 हेक्टेयर\nअर्ध-मध्यम जोत - 2 से 4 हेक्टेयर\nमध्यम जोत - 4 से 10 हेक्टेयर\nबड़ी जोत - 10 हेक्टेयर से अधिक\nAccording to Agriculture Census 2015-16\nMarginal Agriculture - Land holding - less than 1 hectare\nSmall holding - 1 to 2 hectares\nSemi-medium holding - 2 to 4 hectares\nMedium holding - 4 to 10 hectares\nLarge holdings - more than 10 hectares", "solution_video": ""}, {"id": "29686", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. कई तरह की फसलें उगाना तथा पशु पालन भी करना मिश्रित कृषि की श्रेणी में सम्मिलित किया जाता है।\nII. गेहूँ और सरसों संयुक्त रूप से 'समानान्तर फसल' के उदाहरण हैं।\nIII. आवश्यकता से अधिक कृषि कार्य में लगे लोग, जोत का छोटा आकार और उत्पादन की पिछड़ी तकनीक, ये सभी भारतीय कृषि में कम उत्पादकता के कारण हैं।\nSelect the Incorrect Option from the following\nI. Growing many types of crops and animal rearing are also included in the category of Mixed Agriculture.\nII. Wheat and Mustard jointly are examples of 'Parallel Crops'.\nIII. People engaged in agricultural work more than necessary, small size of holding and backward technology of production, all these are the reasons for low productivity in Indian agriculture.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कई तरह की फसलें उगाना तथा पशु पालन भी करना मिश्रित कृषि की श्रेणी में सम्मिलित किया जाता है।\nगेहूँ और सरसों संयुक्त रूप से 'समानान्तर फसल' के उदाहरण हैं।\nआवश्यकता से अधिक कृषि कार्य में लगे लोग, जोत का छोटा आकार और उत्पादन की पिछड़ी तकनीक, ये सभी भारतीय कृषि में कम उत्पादकता के कारण हैं।\nGrowing many types of crops and animal rearing are also included in the category of Mixed Agriculture.\nWheat and Mustard jointly are examples of 'parallel crops'.\nPeople engaged in agricultural work more than necessary, small size of holding and backward technology of production, all these are the reasons for low productivity in Indian agriculture.", "solution_video": ""}, {"id": "29687", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "मैक्सिको के 'नॉर्मन अर्नेस्ट बोरलॉग' को हरित क्रांति का जनक माना जाता है।\nNorman Ernest Borlaug of Mexico is considered the father of the Green Revolution.", "option_2": "हरित क्रांति के दौरान मुख्य रूप से मेक्सिकन किस्म के गेहूं का इस्तेमाल किया गया था।\nWheat of Mexican variety was mainly used during the Green Revolution.", "option_3": "भारत में हरित क्रांति का जनक एम. एस. स्वामीनाथन को माना जाता है।\nM.S. Swaminathan is considered the father of Green Revolution in India.", "option_4": "भारत में हरित क्रांति के/की उत्पादन एवं उत्पादकता दोनों की दृष्टि से गेहूँ की फसल को सबसे अधिक लाभ हुआ है।\nWheat crop has benefited the most from the point of view of both production and productivity of Green Revolution in India.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संयुक्त राज्य अमेरिका के 'नॉर्मन अर्नेस्ट बोरलॉग' को हरित क्रांति का जनक माना जाता है।\nहरित क्रांति के दौरान मुख्य रूप से मेक्सिकन किस्म के गेहूं का इस्तेमाल किया गया था।\nहरित क्रांति खाद्यान (मुख्य रूप से गेहूं) उत्पादन से संबंधित थी।\nभारत में हरित क्रांति का जनक एम. एस. स्वामीनाथन को माना जाता है।\nभारत में हरित क्रांति के/की उत्पादन एवं उत्पादकता दोनों की दृष्टि से गेहूँ की फसल को सबसे अधिक लाभ हुआ है।\nNorman Ernest Borlaug of the United States is considered the father of the Green Revolution.\nWheat of Mexican variety was mainly used during the Green Revolution.\nThe Green Revolution was related to the production of food grains (mainly wheat).\nMS Swaminathan is considered the father of Green Revolution in India.\nWheat crop has benefited the most from the point of view of both production and productivity of Green Revolution in India.", "solution_video": ""}, {"id": "29688", "question": "निम्न में से कौन सा विकल्प सही है?\nI. रबी की फसलें - गेहूं, जौ और चावल\nII. खरीफ की फसलें - ज्वार, बाजरा और सरसों\nIII. जायद की फसलें - ककड़ी, भिंडी और मटर\nWhich of the following Option is correct?\nI. Rabi Crops - Wheat, Barley and Rice\nII. Kharif Crops - Jowar, Bajra and Mustard\nIII. Zaid Crops - Cucumber, Okra and Peas", "option_1": "इनमें से कोई नहीं\nNone of these", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "रबी फसलें - गेहूं, जौ, चना, मटर, सरसों, मसूर तथा आलू इत्यादि।\nखरीफ फसलें - चावल, ज्वार, बाजरा, मक्का, तिल, मूंगफली इत्यादि।\nजायद फसलें - तरबूज, खरबूजा, ककड़ी, खीरा, भिंडी इत्यादि।\nRabi Crops - Wheat, Barley, Gram, Peas, Mustard, Lentils and Potatoes etc.\nKharif Crops - Rice, Jowar, Bajra, Maize, Sesame, Groundnut etc.\nZaid Crops - Watermelon, Melon, Cucumber, Cucumber, Okra etc.", "solution_video": ""}, {"id": "29689", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "'नोरिन-10' गेहूँ की एक बौनी किस्म है।\n'Norin-10' is a dwarf variety of wheat.", "option_2": "'माही सुगंधा' गेहूँ की एक प्रमुख किस्म है।\n'Mahi Sugandha' is a major variety of wheat.", "option_3": "ट्रिटिकेल गेहूं और राई से बनी एक संकर किस्म है।\nTriticale is a hybrid variety made of Wheat and Rye.", "option_4": "'ट्रिटिकम ड्यूरम' मैकरोनी गेहूं का वानस्पतिक नाम है।\n'Triticum Durum' is the botanical name for Macaroni Wheat.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "धान की प्रमुख किस्म - माही सुगंधा, जया, पदमा\nगेहूं की एक बौनी प्रजाति - नोरिन-10\nगेहूं की प्रमुख किस्म - राज-3077, पूसा सिंधु गंगा, यूपी-308, कल्याण सोना, सोनालिका, अर्जुन\nट्रिटिकेल, गेहूं एवं राई से बनी संकर प्रजाति है।\n'ट्रिटिकम ड्यूरम', मैक्रोनी गेहूं का वानस्पतिक नाम है।\nMain varieties of Paddy - Mahi Sugandha, Jaya, Padma\nA dwarf variety of wheat - Norin-10\nMajor varieties of wheat - Raj-3077, Pusa Sindhu Ganga, UP-308, Kalyan Sona, Sonalika, Arjun\nTriticale is a hybrid variety made of Wheat and Rye.\n'Triticum Durum' is the botanical name for Macaroni Wheat.", "solution_video": ""}, {"id": "29690", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. पश्चिम बंगाल में प्रत्येक वर्ष धान की तीन किस्मों ओस, अमन और बोरो का उत्पादन किया जाता है।\nII. असम में प्रत्येक वर्ष धान की तीन किस्मों अहू, सली और बोरो का उत्पादन किया जाता है।\nIII. ओडिशा में प्रत्येक वर्ष धान की तीन किस्मों भदई, अगहनी और गरमा का उत्पादन किया जाता है।\nSelect the Correct Option from the following\nI. In West Bengal three varieties of paddy Aus, Aman and Boro are produced every year.\nII. In Assam three varieties of Ahu, Sali, Aman and Boro are produced every year.\nIII. In Odisha three varieties of paddy Bhadai, Aghani and Garma are produced every year.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पश्चिम बंगाल में प्रत्येक वर्ष धान की तीन किस्मों ओस, अमन और बोरो का उत्पादन किया जाता है।\nअसम में प्रत्येक वर्ष धान की तीन किस्मों अहू, सली और बोरो का उत्पादन किया जाता है।\nबिहार में प्रत्येक वर्ष धान की तीन किस्मों भदई, अगहनी और गरमा का उत्पादन किया जाता है।\nIn West Bengal three varieties of paddy Aus, Aman and Boro are produced every year.\nIn Assam three varieties of Ahu, Sali, and Boro are produced every year.\nIn Bihar three varieties of paddy Bhadai, Aghani and Garma are produced every year.", "solution_video": ""}, {"id": "29691", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "गोल्डन धान की किस्म में सबसे अधिक मात्रा में विटामिन ए पाया जाता है।\nThe highest amount of Vitamin A is found in the variety of Golden Paddy.", "option_2": "भारतीय दलहन अनुसंधान संस्थान उत्तर प्रदेश के लखनऊ जिले में अवस्थित है।\nIndian Institute of Pulses Research is located in Lucknow district of Uttar Pradesh.", "option_3": "भारत ने वर्ष 2018 को राष्ट्रीय बाजरा वर्ष के रूप में मनाया था।\nIndia celebrated the year 2000 as the National Millet Year.", "option_4": "केले को कृत्रिम रूप से पकाने के लिए कार्बाइड एवं ईथ्रेल का उपयोग किया जाता है।\nCarbide and Ethrel are used for artificial ripening of bananas.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "गोल्डन धान की किस्म में सबसे अधिक मात्रा में विटामिन ए पाया जाता है।\nभारतीय दलहन अनुसंधान संस्थान उत्तर प्रदेश के कानपुर जिले में अवस्थित है।\nभारत ने वर्ष 2018 को राष्ट्रीय बाजरा वर्ष के रूप में मनाया था।\nकेले को कृत्रिम रूप से पकाने के लिए कार्बाइड एवं ईथ्रेल का उपयोग किया जाता है।\nThe highest amount of Vitamin A is found in the variety of Golden Paddy.\nIndian Institute of Pulses Research is located in Kanpur district of Uttar Pradesh.\nIndia celebrated the year 2000 as the National Millet Year.\nCarbide and Ethrel are used for artificial ripening of bananas.", "solution_video": ""}, {"id": "29692", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nस्थानान्तरित कृषि - सम्बंधित क्षेत्र\nSelect the Incorrect Option from the following\nShifting Cultivation - Related Field", "option_1": "बेवर एवं डहिया - बुन्देलखण्ड सम्भाग (मध्य प्रदेश)\nBewar and Dahiya - Bundelkhand Division (Madhya Pradesh)", "option_2": "जारा एवं एरका - दक्षिण भारतीय राज्य\nJara and Erka - South Indian states", "option_3": "पोडू/पेंडा - आंध्र प्रदेश\nPodu/Penda - Andhra Pradesh", "option_4": "कुरुवा - ओडिशा\nKuruwa - Odisha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्थानान्तरित कृषि - सम्बंधित क्षेत्र\nबेवर एवं डहिया - बुन्देलखण्ड सम्भाग (म.प्र.)\nजारा एवं एरका - दक्षिण भारतीय राज्य\nपोडू/पेंडा - आंध्र प्रदेश\nपामा डाबी/कोमन/ब्रिंगा - ओडिशा\nकुरुवा - झारखण्ड\nझूम - उत्तरी-पूर्वी भारत\nदीपा - बस्तर जिला (छत्तीसगढ़)\nShifting Cultivation - Related Field\nBewar and Dahiya - Bundelkhand Division (M.P.)\nJara and Erka - South Indian states\nPodu/Penda - Andhra Pradesh\nPama Dabi/Koman/Bringa - Odisha\nKuruwa - Jharkhand\nJhum - North-East India\nDeepa - Bastar District (Chhattisgarh)", "solution_video": ""}, {"id": "29693", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. जड़ों, तनों और पत्तियों की वृद्धि और विकास के लिए नाइट्रोजन आवश्यक होता है।\nII. फास्फोरस पौधों के बीजों, फूलों और फलों के विकास के लिए आवश्यक होता है।\nIII. कैल्शियम पौधों की प्रतिकूल परिस्थितियों के प्रति सहनशीलता को बढ़ाता है।\nIV. पोटैशियम, पौधों की पत्तियों को गिरने से रोकने में सहायक होता है।\nSelect the Incorrect Option from the following\nI. Nitrogen is essential for the growth and development of roots, stems and leaves.\nII. Phosphorus is essential for the development of seeds, flowers and fruits of plants.\nIII. Calcium increases the tolerance of plants to adverse conditions.\nIV. Potassium is helpful in preventing the falling of the leaves.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जड़ों, तनों और पत्तियों की वृद्धि और विकास के लिए नाइट्रोजन आवश्यक होता है।\nफास्फोरस पौधों के बीजों, फूलों और फलों के विकास के लिए आवश्यक होता है।\nपोटैशियम पौधों की प्रतिकूल परिस्थितियों के प्रति सहनशीलता को बढ़ाता है।\nकैल्शियम, पौधों की पत्तियों को गिरने से रोकने में सहायक होता है।\nNitrogen is essential for the growth and development of roots, stems and leaves.\nPhosphorus is essential for the development of seeds, flowers and fruits of plants.\nPotassium increases the tolerance of plants to adverse conditions.\nCalcium is helpful in preventing the falling of the leaves.", "solution_video": ""}, {"id": "29694", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. गेहूँ का करनाल बंट रोग टिललेटिया इंडिका नामक कवक के कारण होता है।\nII. गेहूँ का अनावृत्त कंड रोग ओस्टिलगो सीगटम नामक कवक के कारण होता है।\nIII. गेहूँ का सेहूँ रोग एंगुइना ट्रिटिसी नामक कवक के कारण होता है।\nSelect the Incorrect Option from the following\nI. Karnal Bunt disease of wheat is caused by a fungus called Tilletia Indica.\nII. The Loose Smut disease of wheat is caused by a fungus called Ustilago Segetum.\nIII. The Ear Cock disease of wheat is caused by a fungus called Anguina Tritici.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "गेहूँ का करनाल बंट रोग टिललेटिया इंडिका नामक कवक के कारण होता है।\nगेहूँ का अनावृत्त कंड रोग ओस्टिलगो सीगटम नामक कवक के कारण होता है।\nगेहूँ का सेहूँ रोग एंगुइना ट्रिटिसी नामक सूत्रकृमि के कारण होता है।\nKarnal Bunt disease of wheat is caused by a fungus called Tilletia Indica.\nThe Loose Smut disease of wheat is caused by a fungus called Ustilago Segetum.\nThe Ear Cock disease of wheat is caused by a nematode called Anguina Tritici.", "solution_video": ""}, {"id": "29695", "question": "निम्नलिखित में से C4 पौधों का चयन करें\nI. मक्का\nII. जौ\nIII. गन्ना\nIV. ज्वार\nSelect the C4 plants from the following\nI. Maize\nII. Barley\nIII. Sugarcane\nIV. Jowar", "option_1": "I, II और III\nI, II and III", "option_2": "I, III और IV\nI, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मक्का, गन्ना, ज्वार, अनन्नास- ये सभी पौधे C4 पौधों की श्रेणी में आते हैं।\nचावल, गेहूँ, जौ, आलू - ये सभी पौधे C3 पौधों की श्रेणी में आते हैं।\nMaize, sugarcane, jowar, pineapple - all these plants come under the category of C4 plants.\nRice, Wheat, Barley, Potato - all these plants come under the category of C3 plants.", "solution_video": ""}, {"id": "29696", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. मैग्नीशियम, पौधों में विभिन्न एंजाइमों की क्रियाशीलता में वृद्धि करता है।\nII. मैग्नीशियम पौधों में फास्फोरस के अवशोषण को बढ़ाता है।\nIII. मैग्नीशियम, हार्मोन्स, न्यूक्लिक अम्लों एवं प्रोटीन के संश्लेषण में सहायक होता है।\nIV. मैग्नीशियम पौधों द्वारा फास्फोरस और नाइट्रोजन के उपयोग में मदद करता है।\nSelect the Correct Option from the following\nI. Magnesium increases the activity of various enzymes in plants.\nII. Magnesium increases the absorption of phosphorus in plants.\nIII. Magnesium is helpful in the synthesis of hormones, nucleic acids and proteins.\nIV. Magnesium helps in the utilization of phosphorus and nitrogen by the plants.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मैग्नीशियम, पौधों में विभिन्न एंजाइमों की क्रियाशीलता में वृद्धि करता है।\nमैग्नीशियम पौधों में फास्फोरस के अवशोषण को बढ़ाता है।\nजस्ता, हार्मोन्स, न्यूक्लिक अम्लों एवं प्रोटीन के संश्लेषण में सहायक होता है।\nजिंक पौधों द्वारा फास्फोरस और नाइट्रोजन के उपयोग में मदद करता है।\nMagnesium increases the activity of various enzymes in plants.\nMagnesium increases the absorption of phosphorus in plants.\nZinc is helpful in the synthesis of hormones, nucleic acids and proteins.\nZinc helps in the utilization of phosphorus and nitrogen by the plants.", "solution_video": ""}, {"id": "29697", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nस्थानान्तरित कृषि - सम्बंधित क्षेत्र\nWhich of the following option is not correctly matched?\nShifting Cultivation - Related Field", "option_1": "रोका - ब्राजील\nRoca - Brazil", "option_2": "कोनूको - फिलीपींस\nKonuko - Philippines", "option_3": "चेना - श्रीलंका\nChena - Sri Lanka", "option_4": "लोगन - पश्चिमी अफ्रीका\nLogan - West Africa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्थानान्तरित कृषि - सम्बंधित क्षेत्र\nरोका - ब्राजील\nकैंगिन - फिलीपींस\nचेना - श्रीलंका\nलोगन - पश्चिमी अफ्रीका\nकोनूको - वेनेजुएला\nतुंग्या - म्यांमार (बर्मा)\nहुमा - जावा और इंडोनेशिया\nलेदांग - इंडोनेशिया\nShifting Cultivation - Related Field\nRoca - Brazil\nKaingin - Philippines\nChena - Sri Lanka\nLogan - West Africa\nKonuko - Venezuela\nTaungya - Myanmar (Burma)\nHumah - Java and Indonesia\nLadang – Indonesia", "solution_video": ""}, {"id": "29698", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भारतीय कृषि अनुसंधान परिषद - लखनऊ\nIndian Council of Agricultural Research - Lucknow", "option_2": "भारतीय कृषि अनुसंधान संस्थान - नई दिल्ली\nIndian Agricultural Research Institute - New Delhi", "option_3": "भारतीय गन्ना अनुसंधान संस्थान - लखनऊ\nIndian Institute of Sugarcane Research - Lucknow", "option_4": "केंद्रीय तंबाकू अनुसंधान संस्थान - राजमुंदरी\nCentral Tobacco Research Institute - Rajahmundry", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय कृषि अनुसंधान परिषद - नई दिल्ली\nभारतीय कृषि अनुसंधान संस्थान - नई दिल्ली\nभारतीय गन्ना अनुसंधान संस्थान - लखनऊ, उत्तर प्रदेश\nकेंद्रीय तंबाकू अनुसंधान संस्थान - राजमुंदरी, आंध्र प्रदेश\nIndian Council of Agricultural Research - New Delhi\nIndian Agricultural Research Institute - New Delhi\nIndian Institute of Sugarcane Research - Lucknow, Uttar Pradesh\nCentral Tobacco Research Institute - Rajahmundry, Andhra Pradesh", "solution_video": ""}, {"id": "29699", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. भारतीय कॉफी बोर्ड - बंगलुरु\nII. भारतीय रबर बोर्ड - कोट्टायम\nIII. भारतीय चाय बोर्ड - कोलकाता\nIV. भारतीय तंबाकू बोर्ड - कोच्चि\nV. भारतीय मसाला बोर्ड - गुंटुर\nSelect the Correct Option from the following\nI. Coffee Board of India - Bangalore\nII. Rubber Board of India - Kottayam\nIII. Tea Board of India - Kolkata\nIV. Tobacco Board of India - Kochi\nV. Spices Board of India - Guntur", "option_1": "I, II और III\nI, II and III", "option_2": "I, II, III और IV\nI, II, III and IV", "option_3": "II, III, IV और V\nII, III, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय कॉफी बोर्ड - बंगलुरु, कर्नाटक\nभारतीय रबर बोर्ड - कोट्टायम, केरल\nभारतीय चाय बोर्ड - कोलकाता, पश्चिम बंगाल\nभारतीय तंबाकू बोर्ड - गुंटुर, आंध्र प्रदेश\nभारतीय मसाला बोर्ड - कोच्चि, केरल\nCoffee Board of India - Bangalore, Karnataka\nRubber Board of India - Kottayam, Kerala\nTea Board of India - Kolkata, West Bengal\nTobacco Board of India - Guntur, Andhra Pradesh\nSpices Board of India - Kochi, Kerala", "solution_video": ""}, {"id": "29700", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?", "option_1": "केंद्रीय भेड़ प्रजनन फार्म - हरियाणा\nCentral Sheep Breeding Farm - Haryana", "option_2": "केंद्रीय आलू अनुसंधान संस्थान - हिमाचल प्रदेश\nCentral Potato Research Institute - Himachal Pradesh", "option_3": "चौधरी चरण सिंह राष्ट्रीय कृषि विपणन संस्थान - उत्तर प्रदेश\nChaudhary Charan Singh National Institute of Agricultural Marketing - Uttar Pradesh", "option_4": "केंद्रीय चारा बीज उत्पादन फार्म - कर्नाटक\nCentral Fodder Seed Production Farm - Karnataka", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय भेड़ प्रजनन फार्म - हिसार, हरियाणा\nकेंद्रीय आलू अनुसंधान संस्थान - शिमला, हिमाचल प्रदेश\nभारतीय चारागाह एवं चारा अनुसंधान संस्थान - झांसी, उत्तर प्रदेश\nकेंद्रीय चारा बीज उत्पादन फार्म - हैसरघट्टा, बेंगलुरु, कर्नाटक\nचौधरी चरण सिंह राष्ट्रीय कृषि विपणन संस्थान - जयपुर, राजस्थान\nCentral Sheep Breeding Farm - Hisar, Haryana\nCentral Potato Research Institute - Shimla, Himachal Pradesh\nIndian Grassland and Fodder Research Institute - Jhansi, Uttar Pradesh\nCentral Fodder Seed Production Farm - Hesserghatta, Bengaluru, Karnataka\nChaudhary Charan Singh National Institute of Agricultural Marketing - Jaipur, Rajasthan", "solution_video": ""}, {"id": "29701", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "वर्मीकल्चर - कृषि उत्पादन बढ़ाने के लिए केंचुए की खेती\nVermiculture - Earthworm farming to increase agricultural production", "option_2": "मोरीकल्चर - रेशमकीट के लिए शहतूत की खेती\nMoriculture - Cultivation of Mulberry for Silkworm", "option_3": "एरोपोनिक्स - दलदली क्षेत्रों में पौधों को उगाना\nAeroponics - Growing Plants in the Marshy Fields", "option_4": "एपीकल्चर - शहद उत्पादन के लिए मधुमक्खी पालन\nApiculture - Beekeeping for the production of Honey", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वर्मीकल्चर - कृषि उत्पादन बढ़ाने के लिए केंचुए की खेती\nमोरीकल्चर - रेशमकीट के लिए शहतूत की खेती\nएरोपोनिक्स - पौधों को हवा में उगाना\nएपीकल्चर - शहद उत्पादन के लिए मधुमक्खी पालन\nVermiculture - Earthworm farming to increase agricultural production\nMoriculture - Cultivation of Mulberry for Silkworm\nAeroponics - Growing Plants in the Air\nApiculture - Beekeeping for the production of Honey", "solution_video": ""}, {"id": "29702", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "विटीकल्चर - अंगूर का उत्पादन\nViticulture - Production of Grapes", "option_2": "सिल्वीकल्चर - रेशम का उत्पादन\nSilviculture - Production of Silk", "option_3": "ओलिवीकल्चर - जैतून की कृषि\nOliviculture - Cultivation of Olives", "option_4": "फ्लोरीकल्चर - फूलों की कृषि\nFloriculture - Agriculture of Flowers", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "विटीकल्चर - अंगूर का उत्पादन\nसेरीकल्चर - रेशम का उत्पादन\nओलिवीकल्चर - जैतून की कृषि\nफ्लोरीकल्चर - फूलों की कृषि\nसिल्वीकल्चर - वनों के संरक्षण एवं संवर्धन से संबंधित क्रियाएं\nपोमोलॉजी - फल विज्ञान\nViticulture - Production of Grapes\nSericulture - Production of Silk\nOliviculture - Cultivation of Olives\nFloriculture - Agriculture of Flowers\nSilviculture - Activities related to Conservation and Promotion of the Forests\nPomology - Fruit Science", "solution_video": ""}, {"id": "29703", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "सिल्वर फाइबर क्रांति - मोटे अनाज के उत्पादन में वृद्धि\nSilver Fiber Revolution - Increase in Coarse Cereal Production", "option_2": "ग्रे क्रांति - उर्वरकों के उपयोग को बढ़ावा देना\nGray Revolution - Promoting the use of Fertilizers", "option_3": "मूक क्रांति - जूट के उत्पादन में वृद्धि\nSilent Revolution - Increase in the production of Jute", "option_4": "गोल्डन फाइबर क्रांति - कपास के उत्पादन में वृद्धि\nGolden Fiber Revolution - Increase in the production of Cotton", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मूक क्रांति - मोटे अनाज के उत्पादन में वृद्धि\nग्रे क्रांति - उर्वरकों के उपयोग को बढ़ावा देना\nगोल्डन फाइबर क्रांति - जूट के उत्पादन में वृद्धि\nसिल्वर फाइबर क्रांति - कपास के उत्पादन में वृद्धि\nSilent Revolution - Increase in Coarse Cereal Production\nGray Revolution - promoting the use of Fertilizers\nGolden Fiber Revolution - Increase in the production of Jute\nSilver Fiber Revolution - Increase in the production of Cotton", "solution_video": ""}, {"id": "29704", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "सेब का लाल रंग एलिसिन के कारण होता है।\nThe red colour of apple is due to Allicin.", "option_2": "सूरजमुखी का तेल हृदय रोगियों के लिए लाभकारी होता है।\nSunflower oil is beneficial for Heart patients.", "option_3": "उत्तर प्रदेश में सबसे अधिक 'ऊसर मृदा' का क्षेत्रफल है।\nUttar Pradesh has the maximum area of 'Barren Soil'.", "option_4": "मणिपुर के लोकतक झील में 'फुमडी' नामक तैरती हुई भूमि पाई जाती है।\nFloating land called 'Phumdi' is found in Loktak lake of Manipur.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सेब का लाल रंग एंथोसाइएनिन के कारण होता है।\nसूरजमुखी का तेल ह्रदय रोगियों के लिए लाभकारी होता है।\nउत्तर प्रदेश में सबसे अधिक 'ऊसर मृदा' का क्षेत्रफल है।\nमणिपुर के लोकतक झील में 'फुमडी' नामक तैरती हुई भूमि पाई जाती है।\nThe red colour of apple is due to anthocyanin.\nSunflower oil is beneficial for heart patients.\nUttar Pradesh has the maximum area of 'Barren Soil'.\nFloating land called 'Phumdi' is found in Loktak lake of Manipur.", "solution_video": ""}, {"id": "29705", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पोंकनी रोग - जीवाणु के कारण\nPokani Disease - Caused by Bacteria", "option_2": "थनैला रोग - जीवाणु के कारण\nMastifis Disease - Caused by Bacteria", "option_3": "गिल्टी रोग - जीवाणु के कारण\nAnthrax Disease - Caused by Bacteria", "option_4": "लंगड़ा बुखार - जीवाणु के कारण\nBlack Quarter Disease - Caused by Bacteria", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "खुरपका एवं मुँहपका रोग - वारयस के कारण\nपोंकनी रोग - वायरस के कारण\nथनैला रोग - जीवाणु के कारण\nगिल्टी रोग - जीवाणु के कारण\nलंगड़ा बुखार - जीवाणु के कारण\nFoot and Mouth Disease - Caused by Virus\nPokani Disease - Caused by Virus\nMastifis Disease - Caused by Bacteria\nAnthrax Disease - Caused by Bacteria\nBlack Quarter - Caused by Bacteria", "solution_video": ""}, {"id": "29706", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "सेप्रोलेग्रीया और गिलराट रोग भेड़ों में होने वाले कवक जनित रोग है।\nSaprolegnia and Gill-rot disease are fungal diseases caused by Sheeps.", "option_2": "जुगाली करने वाले पशुओं में दूषित आहार के सेवन से 'अफारा रोग' हो जाता है।\nConsumption of contaminated diet in ruminant animals causes 'Tympany Disease'.", "option_3": "कैल्शियम की कमी के कारण गायों में 'मिल्क फीवर' नामक रोग हो जाता है।\nDue to the deficiency of Calcium, a disease called 'Milk Fever' occurs in Cows.", "option_4": "'गलघोंटू' रोग गायों तथा भैंसों में होने वाला एक जीवाणु जनित रोग है।\n'Hemorrhagic Septicemia' disease is a bacterial disease occurring in Cows and Buffaloes.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सेप्रोलेग्रीया और गिलराट रोग मछलियों में होने वाले कवक जनित रोग है।\nजुगाली करने वाले पशुओं में दूषित आहार के सेवन से 'अफारा रोग' हो जाता है।\nकैल्शियम की कमी के कारण गायों में 'मिल्क फीवर' नामक रोग हो जाता है।\n'गलघोंटू' रोग गायों तथा भैंसों में होने वाला एक जीवाणु जनित रोग है।\nSaprolegnia and Gill-rot disease are fungal diseases caused by fishes.\nConsumption of contaminated diet in ruminant animals causes 'Tympany Disease'.\nDue to the deficiency of Calcium, a disease called 'Milk Fever' occurs in Cows.\n'Hemorrhagic Septicemia' disease is a bacterial disease occurring in Cows and Buffaloes.", "solution_video": ""}, {"id": "29707", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "धान - खैरा रोग\nPaddy - Khaira Disease", "option_2": "बाजरा - अरगट रोग\nMillet - Ergot Disease", "option_3": "मूँगफली - टिक्का रोग\nGroundnut - Tikka Disease", "option_4": "अरहर - फाइलोडी रोग\nPigeon Pea - Phyllody Disease", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "धान - खैरा रोग\nबाजरा - अरगट रोग\nमूँगफली - टिक्का/पर्णचित्ती रोग\nतिल - फाइलोडी रोग\nअरहर - उकटा रोग (कवक जनित)\nमूँग - पीला मोजेक रोग\nPaddy - Khaira Disease\nMillet - Ergot Disease\nGroundnut - Tikka/Leaf Spots Disease\nSesame - Phyllody Disease\nPigeon Pea - Wilt Disease (Fungal)\nMoong - Yellow Mosaic Disease", "solution_video": ""}, {"id": "29708", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. खाद्यान्नों के भण्डारण के लिए खाद्यान्न में नमी की मात्रा 14 प्रतिशत से कम नहीं होनी चाहिए।\nII. फलों को सुरक्षित रखने के लिए फलों में नमी की मात्रा 20 से 24 प्रतिशत से अधिक नहीं होनी चाहिए।\nIII. सूक्ष्मजीवों की ताप प्रतिरोधकता 7.0 पीएच मान पर सबसे अधिक होती है।\nSelect the Incorrect Option from the following\nI. For storage of Food Grains, the moisture content of the food should not be less than 14 percent.\nII. To keep the fruits safe, the moisture content in the fruits should not be more than 20 to 24 percent.\nIII. The heat resistivity of the microorganisms is highest at 7.0 pH value.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "खाद्यान्नों के भण्डारण के लिए खाद्यान्न में नमी की मात्रा 14 प्रतिशत से कम नहीं होनी चाहिए।\nफलों को सुरक्षित रखने के लिए फलों में नमी की मात्रा 20 से 24 प्रतिशत से अधिक नहीं होनी चाहिए।\nसूक्ष्मजीवों की ताप प्रतिरोधकता 7.0 पीएच मान पर सबसे अधिक होती है।\nFor storage of Food Grains, the moisture content of the food should not be less than 14 percent.\nTo keep the fruits safe, the moisture content in the fruits should not be more than 20 to 24 percent.\nThe heat resistivity of the microorganisms is highest at 7.0 pH value.", "solution_video": ""}, {"id": "29709", "question": "'10वीं कृषि जनगणना 2015-16' के संबंध में गलत विकल्प का चयन करें\nSelect the Incorrect Option regarding the '10th Agriculture Census 2015-16'", "option_1": "देश में भूमि जोत का औसत आकार 1.08 हेक्टेयर था।\nThe average size of land holding in the country was 1.08 hectares.", "option_2": "देश में खेती जोत की कुल संख्या बढ़कर 14.6 करोड़ हो गई, जिसमें 5.33 प्रतिशत की वृद्धि हुई है।\nThe total number of agricultural holdings in the country has increased to 14.6 crore, in which there has been an increase of 5.33 percent.", "option_3": "खेती-बाड़ी का कुल रकबा 15 करोड़ 71.4 लाख हेक्टेयर है।\nThe total area under agriculture is 15 crore 71.4 lakh hectares.", "option_4": "भारत की कुल जोत भूमि का लगभग 86.08 % भाग सीमांत और अर्ध-मध्यम जोतों के अंतर्गत आता है।\nAbout 86.08 % of the total holding land of India comes under marginal and semi-medium holdings.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "10वीं कृषि संगणना 2015-16\nदेश में भूमि जोत का औसत आकार 1.08 हेक्टेयर था।\nदेश में खेती जोत की कुल संख्या बढ़कर 14.6 करोड़ हो गई, जिसमें 5.33 प्रतिशत की वृद्धि हुई है। (बढ़ा है)\nखेती-बाड़ी का कुल रकबा 15 करोड़ 71.4 लाख हेक्टेयर है। (घटा है)\nभारत की कुल जोत भूमि का लगभग 86.08% भाग लघु और सीमांत जोतों के अंतर्गत आता है।\nवर्तमान में कुल कृषि क्षेत्र में छोटे और सीमांत किसानों के स्वामित्व वाली भूमि का हिस्सा 47.34 प्रतिशत है।\n10th Agriculture Census 2015-16\nThe average size of land holding in the country was 1.08 hectares.\nThe total number of agricultural holdings in the country has increased to 14.6 crore, in which there has been an increase of 5.33 percent. (Increased)\nThe total area under agriculture is 15 crore 71.4 lakh hectares. (decreased)\nAbout 86.08% of the total holding land of India comes under small and marginal holdings.\nThe share of land owned by small and marginal farmers in the total agricultural area is 47.34 percent at present.", "solution_video": ""}, {"id": "29710", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (10वीं कृषि जनगणना 2015-16)\nI. जोतों की संख्या में सर्वाधिक वृद्धि मध्यप्रदेश में दर्ज की गई है।\nII. जोत की संख्या में सबसे ज्यादा गिरावट गोवा में दर्ज की गई है।\nकूट\nSelect the Incorrect Option from the following: (10th Agriculture Census 2015-16)\nI. The highest increase in the number of holdings has been recorded in Madhya Pradesh.\nII. The highest decline in the number of holdings has been recorded in Goa.\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "10वीं कृषि जनगणना 2015-16\nजोतों की संख्या में सर्वाधिक वृद्धि मध्यप्रदेश में दर्ज की गई है। (12.74 प्रतिशत)\nजोत की संख्या में सबसे ज्यादा गिरावट गोवा में दर्ज की गई है। (28.17 प्रतिशत)\n10th Agriculture Census 2015-16\nThe highest increase in the number of holdings has been recorded in Madhya Pradesh. (12.74 percent)\nThe highest decline in the number of holdings has been recorded in Goa. (28.17 percent)", "solution_video": ""}, {"id": "29711", "question": "निम्नलिखित में से कौन सा राज्य '10वीं कृषि जनगणना, 2015-16' के अनुसार देश भर में सबसे अधिक भूमि धारकों वाले शीर्ष तीन राज्यों में नहीं आता है?\nWhich among the following state does not come under the top three states with the highest number of land holders across the country as per the '10th agriculture census, 2015-16'?", "option_1": "उत्तर प्रदेश\nUttar Pradesh", "option_2": "बिहार\nBihar", "option_3": "मध्य प्रदेश\nMadhya Pradesh", "option_4": "महाराष्ट्र\nMaharashtra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "10वीं कृषि गणना, 2015-16\nदेश भर में कुल 14.6 करोड़ जोत में से 2 करोड़ 38.2 लाख भूमि धारकों के साथ उत्तर प्रदेश पहले स्थान पर था।\nबिहार (1 करोड़ 64.1 लाख) [दूसरा]\nमहाराष्ट्र (1 करोड़ 47.1 लाख) [तीसरा]\nमध्य प्रदेश (1 करोड़) [चौथा]\n10th agriculture census, 2015-16\nUttar Pradesh was at the first position with the number of 2 crore 38.2 lakh land holders out of the total 14.6 crore holdings across the country.\nBihar (1 crore 64.1 lakh) [Second]\nMaharashtra (1 crore 47.1 lakh) [Third]\nMadhya Pradesh (1 crore) [Fourth]", "solution_video": ""}, {"id": "29712", "question": "'दसवीं कृषि जनगणना, 2015-16' के अनुसार निम्नलिखित में से किस राज्य में कुल कृषि क्षेत्र सबसे अधिक था?\nWhich of the following State had the highest total agricultural area as per the '10th agriculture census, 2015-16'?", "option_1": "मध्य प्रदेश\nMadhya Pradesh", "option_2": "राजस्थान\nRajasthan", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "उत्तर प्रदेश\nUttar Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "10वीं कृषि गणना, 2015-16\nकुल कृषि क्षेत्र में राजस्थान का हिस्सा 2 करोड़ 8.7 लाख हेक्टेयर था।\nमहाराष्ट्र (दूसरा) - 1 करोड़ 98 लाख हेक्टेयर\nउत्तर प्रदेश (तीसरा) - 1 करोड़ 74.5 लाख हेक्टेयर\nमध्य प्रदेश (चौथा) - 1 करोड़ 56.7 लाख हेक्टेयर\n10th agriculture census, 2015-16\nThe share of Rajasthan in the total agricultural area was 2 crore 8.7 lakh hectares.\nMaharashtra (2nd) - 1 crore 98 lakh hectares\nUttar Pradesh (3rd) - 1 crore 74.5 lakh hectares\nMadhya Pradesh (4th) - 1crore 56.7 lakh hectares", "solution_video": ""}, {"id": "29713", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. 48,000 करोड़ रुपये के आवंटन के साथ वित्तीय वर्ष 2022-23 में ग्रामीण और शहरी, दोनों ही क्षेत्रों में प्रधानमंत्री आवास योजना के चिन्हित एवं पात्र लाभार्थियों के लिए 80 लाख मकानों को बनाया जाना प्रस्तावित था।\nII. 60,000 करोड़ रुपये के आवंटन के साथ वित्तीय वर्ष 2022-23 में 'हर घर, नल से जल' कार्यक्रम के अन्तर्गत 3.8 करोड़ परिवारों को शामिल किया जाना प्रस्तावित था।\nIII. गेहूं और धान की खरीद के लिए 1.63 करोड़ किसानों को 2.37 लाख करोड़ रुपए का सीधा भुगतान किया जाना प्रस्तावित था।\nSelect the Incorrect Option from the following\nI. With an allocation of Rs 48,000 crore, it was proposed to construct 80 lakh houses for the identified and eligible beneficiaries of the Pradhan Mantri Awas Yojana in both rural and urban areas in the financial year 2022-23.\nII. With an allocation of Rs 60,000 crore, it was proposed to cover 3.8 crore families under the 'Har Ghar, Nal se Jal' programme in the financial year 2022-23.\nIII. It was proposed to make direct payment of Rs 2.37 lakh crore to 1.63 crore farmers for the purchase of wheat and paddy.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "48,000 करोड़ रुपये के आवंटन के साथ वित्तीय वर्ष 2022-23 में ग्रामीण और शहरी, दोनों ही क्षेत्रों में प्रधानमंत्री आवास योजना के चिन्हित एवं पात्र लाभार्थियों के लिए 80 लाख मकानों को बनाया जाना प्रस्तावित था।\n60,000 करोड़ रुपये के आवंटन के साथ वित्तीय वर्ष 2022-23 में 'हर घर, नल से जल' कार्यक्रम के अन्तर्गत 3.8 करोड़ परिवारों को शामिल किया जाना प्रस्तावित था।\nगेहूं और धान की खरीद के लिए 1.63 करोड़ किसानों को 2.37 लाख करोड़ रुपए का सीधा भुगतान किया जाना प्रस्तावित था।\nWith an allocation of Rs 48,000 crore, it was proposed to construct 80 lakh houses for the identified and eligible beneficiaries of the Pradhan Mantri Awas Yojana in both rural and urban areas in the financial year 2022-23.\nWith an allocation of Rs 60,000 crore, it was proposed to cover 3.8 crore families under the 'Har Ghar, Nal se Jal' programme in the financial year 2022-23.\nIt was proposed to make direct payment of Rs 2.37 lakh crore to 1.63 crore farmers for the purchase of wheat and paddy.", "solution_video": ""}, {"id": "29714", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. नेपाल भारत की यूपीआई प्रणाली को अपनाने वाला पहला देश बन गया है।\nII. 44 भारतीय स्टार्टअप ने वित्तीय वर्ष 2021 में यूनिकॉर्न का दर्जा हासिल किया है।\nIII. अमेरिका और चीन के बाद भारत विश्व का तीसरा सबसे बड़ा स्टार्टअप इकोसिस्टम बन गया है।\nSelect the Correct Option from the following\nI. Nepal has become the first country to adopt India's UPI system.\nII. 44 Indian startups have achieved unicorn status in financial year 2021.\nIII. India has become the third largest startup ecosystem in the world after America and China.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नेपाल भारत की यूपीआई प्रणाली को अपनाने वाला पहला देश बन गया है।\n44 भारतीय स्टार्टअप ने वित्तीय वर्ष 2021 में यूनिकॉर्न का दर्जा हासिल किया है।\nवित्त वर्ष 2021-22 में भारत में स्टार्टअप्स की संख्या बढ़कर 14000 से अधिक हो गई है। अमेरिका और चीन के बाद भारत विश्व का तीसरा सबसे बड़ा स्टार्टअप इकोसिस्टम बन गया है।\nNepal has become the first country to adopt India's UPI system.\n44 Indian startups have achieved unicorn status in financial year 2021.\nThe number of startups in India has increased to more than 14000 in the financial year 2021-22. India has become the third largest startup ecosystem in the world after America and China.", "solution_video": ""}, {"id": "29715", "question": "'आर्थिक सर्वेक्षण, 2021-22' के संबंध में गलत विकल्प का चयन करें\nSelect the Incorrect Option regarding the 'Economic Survey, 2021-22'", "option_1": "चीन सबसे अधिक विदेशी मुद्रा भंडार वाला देश था।\nChina was the country with the highest foreign exchange reserves.", "option_2": "जापान दूसरा सबसे अधिक विदेशी मुद्रा भंडार वाला देश था।\nJapan was the country with the second highest foreign exchange reserves.", "option_3": "यूएसए तीसरा अधिक बड़ा विदेशी मुद्रा भंडार वाला देश था।\nUSA was the country with the third highest foreign exchange reserves.", "option_4": "भारत चौथा सबसे अधिक विदेशी मुद्रा भंडार वाला देश था।\nIndia was the country with the fourth highest foreign exchange reserves.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आर्थिक सर्वेक्षण, 2021-22\nचीन सबसे अधिक विदेशी मुद्रा भंडार वाला देश था।\nजापान दूसरा सबसे अधिक विदेशी मुद्रा भंडार वाला देश था।\nस्विट्जरलैंड तीसरा अधिक बड़ा विदेशी मुद्रा भंडार वाला देश था।\nभारत चौथा सबसे अधिक विदेशी मुद्रा भंडार वाला देश था।\nEconomic Survey, 2021-22\nChina was the country with the highest foreign exchange reserves.\nJapan was the country with the second highest foreign exchange reserves.\nSwitzerland was the country with the third highest foreign exchange reserves.\nIndia was the country with the fourth highest foreign exchange reserves.", "solution_video": ""}, {"id": "29716", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: ('आर्थिक सर्वेक्षण 2021-22' के संदर्भ में)\nSelect the Incorrect Option from the following: (In context with the 'Economic Survey 2021-22')", "option_1": "भारत वैश्विक वाणिज्यिक सेवाओं के निर्यात का 7वां सबसे बड़ा निर्यातक बन गया है।\nIndia has become the 7th largest exporter of global commercial services exports.", "option_2": "भारत का विदेशी मुद्रा भण्डार 634 बिलियन डॉलर था।\nIndia's foreign exchange reserves were 634 billion dollars.", "option_3": "86 आईपीओ के जरिए 89066 करोड़ रुपए जुटाए गए हैं, जो पिछले एक दशक में किसी भी साल के मुकाबले काफी ज्यादा है।\n89066 crore rupees has been raised through 86 IPOs, which is much higher than any year in the last decade.", "option_4": "समुद्री उत्पाद शीर्ष कृषि निर्यात उत्पाद था।\nMarine Products was the top Agricultural Export Product.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आर्थिक सर्वेक्षण 2021-22\nवैश्विक वाणिज्यिक सेवाओं के निर्यात में भारत की हिस्सेदारी 2020 में बढ़कर 4.1 प्रतिशत हो गई है, जिससे भारत 2020 में वाणिज्यिक सेवाओं का 7वां सबसे बड़ा निर्यातक बन गया है।\nभारत का विदेशी मुद्रा भण्डार 634 बिलियन डॉलर था।\n75 आईपीओ के जरिए 89066 करोड़ रुपए जुटाए गए हैं, जो पिछले एक दशक में किसी भी साल के मुकाबले काफी ज्यादा है।\nशीर्ष 3 कृषि निर्यात उत्पाद = 1. समुद्री उत्पाद 2. चावल (बासमती के अलावा) 3. मसाले\nEconomic Survey 2021-22\nIndia's share in global commercial services exports has increased to 4.1 per cent in 2020, making India the 7th largest exporter of commercial services in 2020.\nIndia's foreign exchange reserves were 634 billion dollars.\n89066 crore rupees has been raised through 75 IPOs, which is much higher than any year in the last decade.\nTop 3 Agricultural Export Products = 1. Marine Products 2. Rice (other than Basmati) 3. Spices", "solution_video": ""}, {"id": "29717", "question": "'एमएसएमई की नई परिभाषा' के संबंध में सही विकल्प का चयन करें\nI. सूक्ष्म उद्यमों का निवेश 1 करोड़ रुपये से अधिक नहीं होना चाहिए और टर्नओवर 5 करोड़ रुपये से अधिक नहीं होना चाहिए।\nII. लघु उद्यमों का निवेश 10 करोड़ रुपये से अधिक नहीं होना चाहिए और टर्नओवर 50 करोड़ रुपये से अधिक नहीं होना चाहिए।\nIII. मध्यम उद्यमों का निवेश 50 करोड़ रुपये से अधिक नहीं होना चाहिए और टर्नओवर 500 करोड़ रुपये से अधिक नहीं होना चाहिए।\nSelect the Correct Option regarding the 'New definition of MSME'\nI. The investment of Micro Enterprises should not exceed Rs 1 crore and turnover does not exceed Rs 5 crore.\nII. The investment of Small Enterprises should not exceed Rs 10 crore and turnover does not exceed Rs 50 crore.\nIII. The investment of Medium Enterprises should not exceed Rs 50 crore and turnover does not exceed Rs 500 crore.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "एमएसएमई की नई परिभाषा के अनुसार\nसूक्ष्म उद्यमों का निवेश 1 करोड़ रुपये से अधिक नहीं होना चाहिए और टर्नओवर 5 करोड़ रुपये से अधिक नहीं होना चाहिए।\nलघु उद्यमों का निवेश 10 करोड़ रुपये से अधिक नहीं होना चाहिए और टर्नओवर 50 करोड़ रुपये से अधिक नहीं होना चाहिए।\nमध्यम उद्यमों का निवेश 50 करोड़ रुपये से अधिक नहीं होना चाहिए और टर्नओवर 250 करोड़ रुपये से अधिक नहीं होना चाहिए।\nAs per the New definition of MSME\nThe investment of Micro Enterprises should not exceed Rs 1 crore and turnover does not exceed Rs 5 crore.\nThe investment of Small Enterprises should not exceed Rs 10 crore and turnover does not exceed Rs 50 crore.\nThe investment of Medium Enterprises should not exceed Rs 50 crore and turnover does not exceed Rs 250 crore.", "solution_video": ""}, {"id": "29718", "question": "'आर्थिक सर्वेक्षण, 2021-22' के अनुसार निम्नलिखित में से कौन सी वस्तु शीर्ष तीन निर्यात वस्तुओं में से नहीं है?\nWhich among the following commodity is not among the top three Export Commodities as per the 'Economic Survey, 2021-22'?", "option_1": "पेट्रोलियम उत्पाद\nPetroleum Products", "option_2": "मोती, अर्ध कीमती पत्थर\nPearl, Semi Precious Stones", "option_3": "सोना\nGold", "option_4": "लोहा और इस्पात\nIron and Steel", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आर्थिक सर्वेक्षण, 2021-22\nशीर्ष 5 निर्यात वस्तुएं - 1. पेट्रोलियम उत्पाद 2. मोती, अर्ध कीमती पत्थर 3. लोहा और इस्पात 4. ड्रग फॉर्म्युलेशन, बायोलॉजिकल 5. सोने और अन्य कीमती धातु के आभूषण\nशीर्ष 5 आयात वस्तुएं - 1. पेट्रोलियमःकच्चा 2. सोना 3. पेट्रोलियम उत्पाद 4. मोती, कीमती, अर्द्धकीमती पत्थर 5. कोयला, कोक और ब्रिकेट\nEconomic Survey, 2021-22\nTop 5 Export Commodities - 1. Petroleum Products 2. Pearl, Semi Precious Stones 3. Iron and Steel 4. Drug Formulations, Biologicals 5. Gold and other precious metal jewellery\nTop 5 Imports Commodities - 1. Petroleum: Crude 2. Gold 3. Petroleum Products 4. Pearl, Precious, Semiprecious Stones 5. Coal, Coke and Briquittes", "solution_video": ""}, {"id": "29719", "question": "निम्नलिखित में से कौन सा देश आर्थिक सर्वेक्षण, 2021-22 के अनुसार भारत के शीर्ष 3 निर्यात स्रोतों में नहीं रहा है?\nWhich among the following country has not been under the Top 3 Export Sources of India as per the Economic Survey, 2021-22?", "option_1": "चीन\nChina", "option_2": "सिंगापुर\nSingapore", "option_3": "संयुक्त अरब अमीरात\nUnited Arab Emirates", "option_4": "संयुक्त राज्य अमेरिका\nUnited States", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "शीर्ष 3 निर्यात गंतव्य के देश = संयुक्त राज्य अमेरिका > संयुक्त अरब अमीरात>चीन\nशीर्ष 3 आयात स्रोत = चीन > संयुक्त अरब अमीरात > संयुक्त राज्य अमेरिका\nTop 3 Export Destination Countries = United States of America > UAE > China\nTop 3 Export Sources = China > United Arab Emirates > United States", "solution_video": ""}, {"id": "29720", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. वित्तीय वर्ष 2021-22 में 'खाद्य क्षेत्र' को सबसे अधिक सब्सिडी दी गई है।\nII. वित्तीय वर्ष 2021-22 में सकल घरेलू उत्पाद में सेवा क्षेत्र का सबसे अधिक योगदान रहा है।\nIII. वित्तीय वर्ष 2021-22 में सबसे ज्यादा योगदान रोजगार उद्योग क्षेत्र ने दिया है।\nSelect the Correct Option from the following\nI. Highest Subsidy has been given to the 'Food Sector' in the fiscal year 2021-22.\nII. Services Sector has contributed the most to the Gross Domestic Product in the fiscal year 2021-22.\nIII. Industry Sector has given the highest employment in the fiscal year 2021-22.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आर्थिक सर्वेक्षण, 2021-22\nसब्सिडी = खाद्य>उर्वरक>पेट्रोलियम\n2021-22 में सकल घरेलू उत्‍पाद (जीडीपी) क्षेत्रवार योगदान = सेवा>उद्योग>कृषि\n2021-22 में रोजगार में योगदान = कृषि>सेवा>उद्योग\nEconomic Survey, 2021-22\nSubsidy - Food>Fertilizers>Petroleum\nSector wise contribution to Gross Domestic Product in 2021-22 = Services>Industry>Agriculture\nContribution to employment in 2021-22 = Agriculture>Services> Industry", "solution_video": ""}, {"id": "29721", "question": "अटल पेंशन योजना (12 अक्टूबर 2021 तक) के तहत खोले गए खातों की संख्या के मामले में शीर्ष 3 राज्यों का चयन करें?\nI. उत्तर प्रदेश\nII. बिहार\nIII. तमिलनाडु\nIV. पश्चिम बंगाल\nV. राजस्थान\nSelect the Top 3 states in terms of number of accounts opened under Atal Pension Yojana (as on 12 October 2021)?\nI. Uttar Pradesh\nII. Bihar\nIII. Tamil Nadu\nIV. West Bengal\nV. Rajasthan", "option_1": "I, II और III\nI, II and III", "option_2": "II, III और IV\nII, III and IV", "option_3": "I, II और IV\nI, II and IV", "option_4": "II, IV और V\nII, IV and V", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अटल पेंशन योजना के अंतर्गत खोले गए खातों की संख्या के मामले में शीर्ष 3 राज्य (12 अक्टूबर 2021 तक) – 1. उत्तर प्रदेश>2. बिहार>3. पश्चिम बंगाल\nTop 3 states in terms of number of accounts opened under Atal Pension Yojana (as on 12 October 2021) – 1. Uttar Pradesh>2. Bihar>3. West Bengal", "solution_video": ""}, {"id": "29722", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "उत्तर प्रदेश भारत का सबसे बड़ा दुग्ध उत्पादक राज्य है।\nUttar Pradesh is the largest milk producing state of India.", "option_2": "पंजाब में भारत में प्रति व्यक्ति दूध की उपलब्धता सबसे अधिक है।\nPunjab has the highest per capita Milk availability in India.", "option_3": "भारत दुग्ध उत्पादन में प्रथम स्थान पर है, जो विश्व के कुल दुग्ध उत्पादन में लगभग 23 प्रतिशत का योगदान करता है।\nIndia ranks first in milk production, which contributes about 23 percent of the world's total milk production.", "option_4": "वर्ष 2020-21 (अनंतिम) में अखिल भारतीय प्रति व्यक्ति दूध की उपलब्धता 527 ग्राम प्रतिदिन थी।\nThe all-India per capita availability of milk in the year 2020-21 (provisional) was 527 grams per day.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "दुग्ध उत्पादन में शीर्ष 3 राज्य = उत्तर प्रदेश>राजस्थान>मध्य प्रदेश\nप्रति व्यक्ति दुग्ध उपलब्धता में शीर्ष 3 राज्य = पंजाब>हरियाणा>राजस्थान\n'डेयरी' राष्ट्रीय अर्थव्यवस्था में 5 प्रतिशत का योगदान करने वाली सबसे बड़ी कृषि वस्तु है।\nभारत दुग्ध उत्पादन में प्रथम स्थान पर है, जो विश्व के कुल दुग्ध उत्पादन में लगभग 23 प्रतिशत का योगदान करता है।\nवर्ष 2020-21 (अनंतिम) में दूध की अखिल भारतीय प्रति व्यक्ति उपलब्धता 427 ग्राम प्रति दिन थी।\nTop 3 states in Milk Production = Uttar Pradesh>Rajasthan>Madhya Pradesh\nTop 3 states in per capita Milk availability = Punjab>Haryana>Rajasthan\n'Dairy' is the biggest agricultural item contributing 5 percent to the national economy.\nIndia ranks first in milk production, which contributes about 23 percent of the world's total milk production.\nThe all-India per capita availability of milk in the year 2020-21 (provisional) was 427 grams per day.", "solution_video": ""}, {"id": "29723", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भारत विश्व में अण्डों के उत्पादन में तीसरे स्थान पर है।\nIndia ranks third in the production of eggs in the world.", "option_2": "भारत विश्व में मांस के उत्पादन में छठे स्थान पर है।\nIndia ranks sixth in the production of meat in the world.", "option_3": "भारत विश्व का दूसरा सबसे बड़ा मछली उत्पादक देश है।\nIndia is the second largest fish producing country in the world.", "option_4": "भारतीय ट्रैक्टर उद्योग दुनिया में सबसे बड़ा है, जो विश्व के कुल ट्रैक्टर उत्पादन में लगभग एक तिहाई हिस्से का योगदान करता है।\nThe Indian tractor industry is the largest in the world, contributing to about one-third of the world's total tractor production.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आर्थिक सर्वेक्षण - 2021-22\nभारत विश्व में अण्डों के उत्पादन में तीसरे स्थान पर है।\nभारत विश्व में मांस के उत्पादन में आठवें स्थान पर है।\nभारत विश्व का दूसरा सबसे बड़ा मछली उत्पादक देश है, भारत विश्व के कुल मछली उत्पादन में 7.56 प्रतिशत का योगदान करता है।\nभारतीय ट्रैक्टर उद्योग दुनिया में सबसे बड़ा है, जो विश्व के कुल ट्रैक्टर उत्पादन में लगभग एक तिहाई हिस्से का योगदान करता है।\nEconomic Survey - 2021-22\nIndia ranks third in the production of eggs in the world.\nIndia ranks eighth in the production of meat in the world.\nIndia is the second largest fish producing country in the world, India contributes 7.56 percent to the total fish production of the world.\nThe Indian tractor industry is the largest in the world, contributing to about one-third of the world's total tractor production.", "solution_video": ""}, {"id": "29724", "question": "18 जनवरी 2022 तक ई-श्रम पोर्टल पर 22.85 करोड़ से अधिक श्रमिकों का पंजीकरण किया जा चुका है। निम्नलिखित में से कौन से दो राज्य पंजीकरण की संख्या के मामले में अग्रणी राज्य हैं?\nI. उत्तर प्रदेश\nII. झारखण्ड\nIII. पश्चिम बंगाल\nIV. ओड़िशा\nAs on 18 January 2022, more than 22.85 crore workers have been registered on the e-SHRAM Portal. Which of the following Two states are the leading states in terms of number of registrations from among the following?\nI. Uttar Pradesh\nII. Jharkhand\nIII. West Bengal\nIV. Odisha", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल I और III\nOnly I and III", "option_3": "केवल II और III\nOnly II and III", "option_4": "केवल II और IV\nOnly II and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "18 जनवरी 2022 तक 22.85 करोड़ से अधिक श्रमिकों को ई-श्रम पोर्टल पर पंजीकृत किया गया है।\nपंजीकरण की संख्या के मामले में अग्रणी राज्य - उत्तर प्रदेश (34.9%), पश्चिम बंगाल (10.7%), बिहार (10.7%), ओड़िशा (5.7%), मध्य प्रदेश (3.5%) और झारखंड (3.5%) हैं।\nAs on 18 January 2022, more than 22.85 crore workers have been registered on the e-SHRAM Portal.\nThe leading states in terms of number of registrations are Uttar Pradesh (34.9%), West Bengal (10.7%), Bihar (10.7%), Odisha (5.7%), Madhya Pradesh (3.5%) and Jharkhand (3.5%).", "solution_video": ""}, {"id": "29725", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nफसलें - उत्पादन में प्रथम\nSelect the Incorrect Option from the following\nCrops - First in Production", "option_1": "शहद - कर्नाटक\nHoney - Karnataka", "option_2": "कपास - महाराष्ट्र\nCotton - Maharashtra", "option_3": "चना - मध्य प्रदेश\nChickpea - Madhya Pradesh", "option_4": "मूंगफली - गुजरात\nGroundnut - Gujarat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम कृषि डेटा, 2022\nकॉफी - कर्नाटक>केरल>तमिलनाडु\nकपास - महाराष्ट्र>गुजरात>तेलंगाना\nचना - मध्य प्रदेश>महाराष्ट्र>राजस्थान\nमूंगफली - गुजरात > राजस्थान > तमिलनाडु\nशहद - उत्तर प्रदेश\nLatest Agriculture Data, 2022\nCoffee - Karnataka>Kerala>Tamil Nadu\nCotton - Maharashtra>Gujarat>Telangana\nChickpea - Madhya Pradesh > Maharashtra > Rajasthan\nGroundnut - Gujarat > Rajasthan > Tamil Nadu\nHoney - Uttar Pradesh", "solution_video": ""}, {"id": "29726", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?", "option_1": "भारत में 'ज्वार' का सबसे बड़ा उत्पादक - महाराष्ट्र\nLargest Producer of 'Jowar' in India - Maharashtra", "option_2": "भारत में 'जूट और मेस्टा' का सबसे बड़ा उत्पादक - पश्चिम बंगाल\nLargest Producer of 'Jute and Mesta' in India - West Bengal", "option_3": "भारत में 'मक्का' का सबसे बड़ा उत्पादक - आंध्र प्रदेश\nLargest Producer of 'Maize' in India - Andhra Pradesh", "option_4": "भारत में 'जौ' का सबसे बड़ा उत्पादक - राजस्थान\nLargest Producer of 'Barley' in India - Rajasthan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम कृषि डेटा, 2022\nज्वार - महाराष्ट्र > कर्नाटक > तमिलनाडु\nजूट और मेस्टा - पश्चिम बंगाल > बिहार > असम\nमक्का - कर्नाटक > मध्य प्रदेश > महाराष्ट्र\nजौ - राजस्थान > उत्तर प्रदेश > मध्य प्रदेश\nकोको बीन्स - आंध्र प्रदेश > केरल > कर्नाटक\nLatest Agriculture Data, 2022\nJowar - Maharashtra > Karnataka > Tamil Nadu\nJute and Mesta - West Bengal > Bihar > Assam\nMaize - Karnataka > Madhya Pradesh > Maharashtra\nBarley - Rajasthan > Uttar Pradesh > Madhya Pradesh\nCocoa Beans - Andhra Pradesh > Kerala > Karnataka", "solution_video": ""}, {"id": "29727", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. कर्नाटक 'सुपारी' के उत्पादन में पहले स्थान पर है।\nII. अरहर के उत्पादन में महाराष्ट्र का प्रथम स्थान है।\nIII. बाजरा के उत्पादन में राजस्थान का प्रथम स्थान है।\nIV. केरल 'नारियल' के उत्पादन में प्रथम स्थान पर है।\nV. आंध्र प्रदेश का काजू के उत्पादन में प्रथम स्थान है।\nSelect the Correct Option from the following\nI. Karnataka ranks first in the production of 'Betel Nut'.\nII. Maharashtra ranks first in the production of 'Arhar'.\nIII. Rajasthan ranks first in the production of 'Millet'.\nIV. Kerala ranks first in the production of 'Coconut'.\nV. Andhra Pradesh ranks first in the production of 'Cashewnut'.", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "I, II, III और IV\nI, II, III and IV", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम कृषि डेटा, 2022\nसुपारी – कर्नाटक > केरल > असम\nअरहर (तूर) - महाराष्ट्र > कर्नाटक > तेलंगाना\nबाजरा - राजस्थान > उत्तर प्रदेश > हरियाणा\nनारियल - केरल > तमिलनाडु > कर्नाटक\nसर्वाधिक उत्पादकता = महाराष्ट्र\nकाजू - महाराष्ट्र > आंध्र प्रदेश > ओड़िशा\nLatest Agriculture Data, 2022\nBetel Nut – Karnataka > Kerala > Assam\nArhar (Tur) - Maharashtra > Karnataka > Telangana\nMillet - Rajasthan > Uttar Pradesh > Haryana\nCoconut - Kerala > Tamil Nadu > Karnataka [Highest productivity = Maharashtra]\nCashewnut - Maharashtra > Andhra Pradesh > Odisha", "solution_video": ""}, {"id": "29728", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. भारतीय राष्ट्रीय भुगतान निगम और सेंट्रल बैंक ऑफ ओमान ने हाल ही में ओमान में 'RuPay डेबिट कार्ड' लॉन्च करने के लिए एक ऐतिहासिक समझौता ज्ञापन पर हस्ताक्षर किए हैं।\nII. सैमसंग ने हाल ही में आर्टिफिशियल इंटेलिजेंस, इंटरनेट ऑफ थिंग्स, बिग डेटा और कोडिंग एवं प्रोग्रामिंग जैसे भविष्य के प्रौद्योगिकी क्षेत्रों में युवाओं की मदद करने के उद्देश्य से भारत में अपना कॉर्पोरेट सोशल रिस्पॉन्सिबिलिटी कार्यक्रम 'डिजिटल इनोवेशन कैंपस' लॉन्च किया है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. National Payments Corporation of India and Central Bank of Oman have recently signed a historic MoU to launch RuPay Debit Card in Oman.\nII. Samsung has recently launched its Corporate Social Responsibility programme 'Digital Innovation Campus' in India with the aim of helping youth in future technology fields such as Artificial Intelligence, Internet of Things, Big Data and coding and programming.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय राष्ट्रीय भुगतान निगम और सेंट्रल बैंक ऑफ ओमान ने हाल ही में ओमान में 'RuPay डेबिट कार्ड' लॉन्च करने के लिए एक ऐतिहासिक समझौता ज्ञापन पर हस्ताक्षर किए हैं।\nसैमसंग ने हाल ही में आर्टिफिशियल इंटेलिजेंस, इंटरनेट ऑफ थिंग्स, बिग डेटा और कोडिंग एवं प्रोग्रामिंग जैसे भविष्य के प्रौद्योगिकी क्षेत्रों में युवाओं की मदद करने के उद्देश्य से भारत में अपना कॉर्पोरेट सोशल रिस्पॉन्सिबिलिटी कार्यक्रम 'सैमसंग इनोवेशन कैंपस' लॉन्च किया है।\nNational Payments Corporation of India and Central Bank of Oman have recently signed a historic MoU to launch RuPay Debit Card in Oman.\nSamsung has recently launched its Corporate Social Responsibility programme 'Samsung Innovation Campus' in India with the aim of helping youth in future technology fields such as Artificial Intelligence, Internet of Things, Big Data and coding and programming.", "solution_video": ""}, {"id": "29729", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. हाल ही में, भारतीय नौसेना ने समुद्री क्षेत्रों में अधिक पारदर्शिता को बढ़ावा देने के उद्देश्य से \"व्हाइट शिपिंग इंफॉर्मेशन एक्सचेंज\" के अन्तर्गत न्यूजीलैंड की रॉयल नेवी के साथ एक समझौते पर हस्ताक्षर किए हैं।\nII. असम राज्य सरकार ने हाल ही में डिजिटल शिक्षा और विकास को बढ़ावा देने के उद्देश्य से 'Google' के साथ एक समझौता ज्ञापन पर हस्ताक्षर किए हैं।\nनीचे दिए गए कूट का प्रयोग कर गलत विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. Recently, the Indian Navy has signed an agreement with the Royal Navy of New Zealand under the \"White Shipping Information Exchange\" with the aim of promoting greater transparency in maritime areas.\nII. Assam state government has recently signed an MoU with 'Google' with the aim of promoting digital education and development.\nSelect the Incorrect Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "हाल ही में, भारतीय नौसेना ने समुद्री क्षेत्रों में अधिक पारदर्शिता को बढ़ावा देने के उद्देश्य से \"व्हाइट शिपिंग इंफॉर्मेशन एक्सचेंज\" के अन्तर्गत न्यूजीलैंड की रॉयल नेवी के साथ एक समझौते पर हस्ताक्षर किए हैं।\nअसम राज्य सरकार ने हाल ही में डिजिटल शिक्षा और विकास को बढ़ावा देने के उद्देश्य से 'Google' के साथ एक समझौता ज्ञापन पर हस्ताक्षर किए हैं।\nRecently, the Indian Navy has signed an agreement with the Royal Navy of New Zealand under the \"White Shipping Information Exchange\" with the aim of promoting greater transparency in maritime areas.\nAssam state government has recently signed an MoU with 'Google' with the aim of promoting digital education and development.", "solution_video": ""}, {"id": "29730", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. 'भारतीय उद्योग परिसंघ-सीआईआई, आयुष कॉन्क्लेव 2022' के अनुसार आयुष बाजार 3 अरब अमेरिकी डॉलर से बढ़कर 18 अरब अमेरिकी डॉलर हो गया है।\nII. महिला आईपीएल के अन्तर्गत 'अडानी स्पोर्ट्स लाइन प्राइवेट लिमिटेड' द्वारा हाल ही में 1829 करोड़ रुपये में 'अहमदाबाद फ्रेंचाइजी' खरीदी गई है।\nIII. भारतीय स्टेट बैंक ने हाल ही में बताया है कि वित्तीय वर्ष 2023 के लिए भारत सरकार का राजकोषीय घाटा लगभग 17.5 लाख करोड़ रुपये रहेगा।\nSelect the Correct Option from the following\nI. According to 'Confederation of Indian Industry-CII, AYUSH Conclave 2022' the AYUSH market has grown from US$ 3 billion to US$ 18 billion.\nII. Under the Women's IPL, 'Adani Sports Line Pvt Ltd' has recently bought 'Ahmedabad Franchise' for Rs 1829 crore.\nIII. State Bank of India has recently reported that the fiscal deficit of the Government of India for the financial year 2023 will be around Rs 17.5 lakh crore.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय आयुष मंत्री सर्बानंद सोनोवाल ने हाल ही में नई दिल्ली में आयोजित छठे 'भारतीय उद्योग परिसंघ-सीआईआई, आयुष कॉन्क्लेव 2022' में बताया कि आयुष बाजार 3 अरब अमेरिकी डॉलर से बढ़कर 18 अरब अमेरिकी डॉलर हो गया है।\nमहिला आईपीएल के अन्तर्गत 'अडानी स्पोर्ट्स लाइन प्राइवेट लिमिटेड' द्वारा हाल ही में 1289 करोड़ रुपये में 'अहमदाबाद फ्रेंचाइजी' खरीदी गई है।\nभारतीय स्टेट बैंक ने हाल ही में बताया है कि वित्तीय वर्ष 2023 के लिए भारत सरकार का राजकोषीय घाटा लगभग 17.5 लाख करोड़ रुपये रहेगा।\nUnion AYUSH Minister Sarbananda Sonowal has recently told in the 6th 'Confederation of Indian Industry-CII, AYUSH Conclave 2022' in New Delhi that the AYUSH market has increased from US$ 3 billion to US$ 18 billion.\nUnder the Women's IPL, 'Adani Sports Line Pvt Ltd' has recently bought 'Ahmedabad Franchise' for Rs 1289 crore.\nState Bank of India has recently reported that the fiscal deficit of the Government of India for the financial year 2023 will be around Rs 17.5 lakh crore.", "solution_video": ""}, {"id": "29731", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. केंद्रीय मंत्रिमंडल ने हाल ही में 'रुपे डेबिट कार्ड' तथा कम राशि के भीम-यूपीआई लेनदेन को बढ़ावा देने के उद्देश्य से 5,000 करोड़ रुपये की प्रोत्साहन योजना को मंजूरी दी है।\nII. भारतीय रिजर्व बैंक ने हाल ही में घोषणा की थी की पहला सॉवरेन ग्रीन बॉन्ड '25 जनवरी' और दूसरा सॉवरेन ग्रीन बॉन्ड '9 फरवरी' को जारी करेगा। इनमे से प्रत्येक बॉन्ड की कीमत 8000 करोड़ रुपये होगी।\nकूट\nSelect the Incorrect Option from the following\nI. The Union Cabinet has recently approved an incentive scheme of Rs 5,000 crore with an aim to promote 'Rupay Debit Card' and low amount BHIM-UPI transactions.\nII. The Reserve Bank of India had recently announced that it will issue the first Sovereign Green Bond on '25 January' and the second Sovereign Green Bond on '9 February'. The value of each of these bonds will be Rs 8000 crore.\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय मंत्रिमंडल ने हाल ही में 'रुपे डेबिट कार्ड' तथा कम राशि के भीम-यूपीआई लेनदेन को बढ़ावा देने के उद्देश्य से 2,600 करोड़ रुपये की प्रोत्साहन योजना को मंजूरी दी है।\nभारतीय रिजर्व बैंक ने हाल ही में घोषणा की थी की पहला सॉवरेन ग्रीन बॉन्ड '25 जनवरी' और दूसरा सॉवरेन ग्रीन बॉन्ड '9 फरवरी' को जारी करेगा। इनमे से प्रत्येक बॉन्ड की कीमत 8000 करोड़ रुपये होगी।\nThe Union Cabinet has recently approved an incentive scheme of Rs 2,600 crore with an aim to promote 'Rupay Debit Card' and low amount BHIM-UPI transactions.\nThe Reserve Bank of India recently announced that it will issue the first Sovereign Green Bond on 'January 25' and the second Sovereign Green Bond on 'February 9'. The value of each of these bonds will be Rs 8000 crore.", "solution_video": ""}, {"id": "29732", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. भारत और ऑस्ट्रेलिया के बीच अंतरिम मुक्त व्यापार समझौता हाल ही में लागू हुआ है।\nII. कृषि मंत्रालय द्वारा हाल ही में उपलब्ध कराए गए आंकड़ों के अनुसार प्रति कृषक परिवार औसत मासिक आय के मामले में वर्तमान में मेघालय प्रथम राज्य है।\nकूट\nSelect the Incorrect Option from the following\nI. The Interim Free Trade Agreement between India and Australia has recently come into force.\nII. According to the recent data provided by the Ministry of Agriculture, at present, Meghalaya is the First state in terms of average monthly income per agricultural household.\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत और ऑस्ट्रेलिया के बीच अंतरिम मुक्त व्यापार समझौता 29 दिसंबर से लागू हो गया है। इसके लागू होने के बाद भारत के छह हजार से अधिक उत्पादों के निर्यात पर ऑस्ट्रेलिया में कोई शुल्क नहीं लगेगा।\nहाल ही में कृषि मंत्रालय द्वारा उपलब्ध कराए गए आंकड़ों के अनुसार\nप्रति कृषक परिवार औसत मासिक आय की दृष्टि से प्रथम राज्य - मेघालय (29,348 रुपये)\nप्रति कृषक परिवार औसत मासिक आय की दृष्टि से द्वितीय राज्य - पंजाब (26,701 रुपये)\nप्रति कृषक परिवार औसत मासिक आय की दृष्टि से तृतीय राज्य - हरियाणा (22,841 रुपये)\nप्रति कृषक परिवार औसत मासिक आय की दृष्टि से चतुर्थ राज्य - अरुणाचल प्रदेश (19,225 रुपये)\nThe Interim Free Trade Agreement between India and Australia has come into force from 29 December. After its implementation, there will be no duty in Australia on the export of more than six thousand products of India.\nAccording to the recent data provided by the Ministry of Agriculture\nFirst state in terms of average monthly income per agricultural household - Meghalaya (Rs 29,348)\nSecond state in terms of average monthly income per agricultural household - Punjab (Rs 26,701)\nThird state in terms of average monthly income per agricultural family - Haryana (Rs 22,841)\nFourth state in terms of average monthly income per agricultural household - Arunachal Pradesh (Rs 19,225)", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

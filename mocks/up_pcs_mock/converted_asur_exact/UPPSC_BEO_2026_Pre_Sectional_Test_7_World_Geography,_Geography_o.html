@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Sectional Test 7 - World Geography, Geography of India and Natural Resources";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "33762", "question": "भारतीय मानक भूमध्य रेखा निम्नलिखित में से किन राज्यों से होकर नहीं गुजरती है?\nI. मणिपुर\nII. छत्तीसगढ़\nIII. मिजोरम\nIV. ओडिशा\nThe India Standard Meridian does not pass through which of the following states?\nI. Manipur\nII. Chhattisgarh\nIII. Mizoram\nIV. Odisha", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "केवल II और IV\nOnly II and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय मानक देशान्तर रेखा उत्तर प्रदेश, मध्य प्रदेश, छत्तीसगढ़, ओडिशा और आंध्र प्रदेश से होकर गुजरती है।\nThe India Standard Meridian passes through the Uttar Pradesh, Madhya Pradesh, Chhattisgarh, Odisha and Andhra Pradesh.", "solution_video": ""}, {"id": "33763", "question": "भारत के निम्नलिखित में से कौन से राज्य बांग्लादेश की सीमा को स्पर्श नहीं करते हैं?\nI. असम\nII. मिजोरम\nIII. मणिपुर\nIV. सिक्किम\nWhich of the following states of India do not touch the border of Bangladesh?\nI. Assam\nII. Mizoram\nIII. Manipur\nIV. Sikkim", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "केवल I, II और III\nOnly I, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पांच भारतीय राज्य हैं जो बांग्लादेश के साथ अपनी सीमा साझा करते हैं।\nअसम, पश्चिम बंगाल, मिजोरम, मेघालय और त्रिपुरा\nThere are Five Indian States that share their borders with Bangladesh.\nAssam, West Bengal, Mizoram, Meghalaya, and Tripura", "solution_video": ""}, {"id": "33764", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है?\nनदियाँ - सहायक नदियाँ\nWhich among the following option is not correctly matched?\nRivers - Tributaries", "option_1": "चंबल नदी - बनास नदी\nChambal River - Banas River", "option_2": "सोन नदी - गोपद नदी\nSon River - Gopad River", "option_3": "नर्मदा नदी - ओंग नदी\nNarmada River - Ong River", "option_4": "ब्रह्मपुत्र नदी - मानस नदी\nBrahmaputra River - Manas River", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चंबल नदी - बनास नदी, बेतवा नदी और केन नदी\nसोन नदी - गोपद नदी, रिहंद नदी और कन्हार नदी\nनर्मदा नदी - भूखी/भुखी नदी, तवा नदी और बांगेर नदी\nब्रह्मपुत्र नदी - कामेंग नदी, मानस नदी और तिस्ता नदी\nमहानदी नदी - इब नदी, ओंग नदी और तेल नदी\nChambal River - Banas River, Betwa River and Ken River\nSon River - Gopad River, Rihand River and Kanhar River\nNarmada River - Bhukhi River, Tawa River and Banger River\nBrahmaputra River - Kameng River, Manas River and Tista River\nMahanadi River - Ib River, Ong River and Tel River", "solution_video": ""}, {"id": "33765", "question": "भूमध्य रेखा निम्नलिखित में से किस ओशिनिया देश से होकर गुजरती है?\nThe Equator passes through from which of the following Oceania Country?", "option_1": "समोआ\nSamoa", "option_2": "किरिबाती\nKiribati", "option_3": "फिजी\nFiji", "option_4": "पलाऊ\nPalau", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भूमध्य रेखा दुनिया के 13 देशों से होकर गुजरती है।\nएशिया के देश - मालदीव, इंडोनेशिया और किरिबाती (ओशिनिया)\nअफ्रीका के देश - गैबॉन, कांगो, कांगो लोकतांत्रिक गणराज्य, युगांडा, केन्या, साओ टोम और प्रिंसिपे और सोमालिया\nदक्षिण अमेरिका के देश - इक्वाडोर, कोलंबिया और ब्राजील\nEquator passes through the 13 countries in the world.\nCountries in Asia - Maldives, Indonesia and Kiribati (Oceania)\nCountries in Africa - Gabon, Congo, Democratic Republic of Congo, Uganda, Kenya, Sao Tome and Principe and Somalia\nCountries in South America - Ecuador, Colombia and Brazil", "solution_video": ""}, {"id": "33766", "question": "प्रधान मध्याह्न रेखा निम्नलिखित में से किस देश से होकर नहीं गुजरती है?\nThe Prime Meridian does not pass through which of the following country?", "option_1": "अल्जीरिया\nAlgeria", "option_2": "बुर्किना फासो\nBurkina Faso", "option_3": "टोगो\nTogo", "option_4": "इटली\nItaly", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रधान मध्याह्न रेखा विश्व के आठ देशों से होकर गुजरती है।\nअंटार्कटिका - अंटार्कटिका\nअफ्रीकी देश - अल्जीरिया, माली, बुर्किना फासो, घाना और टोगो\nयूरोपीय देश - यूनाइटेड किंगडम, फ्रांस और स्पेन\nThe Prime Meridian passes through the Eight Countries in the World.\nAntarctica - Antarctica\nAfrican Countries - Algeria, Mali, Burkina Faso, Ghana and Togo\nEuropean Countries - United Kingdom, France and Spain", "solution_video": ""}, {"id": "33767", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "चचाई जलप्रपात - शिमोगा\nChachai Falls - Shimoga", "option_2": "शिवानासमुद्र जलप्रपात - चामराजनगर\nShivanasamudra Falls - Chamarajanagar", "option_3": "बरेहीपानी जलप्रपात - रीवा\nBarehipani Falls - Rewa", "option_4": "कुंचिकल जलप्रपात - मयूरभंज\nKunchikal Falls - Mayurbhanj", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चचाई जलप्रपात - रीवा जिला, मध्य प्रदेश\nशिवानासमुद्र जलप्रपात - चामराजनगर जिला, कर्नाटक\nबरेहीपानी जलप्रपात - मयूरभंज जिला, ओडिशा\nदूधसागर जलप्रपात - कर्नाटक और गोवा\nकुंचिकल जलप्रपात - शिमोगा जिला, कर्नाटक\nनोहकलिकाई जलप्रपात - पूर्वी खासी हिल्स जिला, मेघालय\nवजराई जलप्रपात - सतारा जिला, महाराष्ट्र\nजोग जलप्रपात (गरसोप्पा जलप्रपात) - शिमोगा जिला, कर्नाटक\nChachai Falls - Rewa District, Madhya Pradesh\nShivanasamudra Falls - Chamarajanagar District, Karnataka\nBarehipani Falls - Mayurbhanj District, Odisha\nDudhsagar Falls - Karnataka and Goa\nKunchikal Falls - Shimoga District, Karnataka\nNohkalikai Falls - East Khasi Hills District, Meghalaya\nVajrai Falls - Satara District, Maharashtra\nJog Falls (Gersoppa Falls) - Shimoga District, Karnataka", "solution_video": ""}, {"id": "33768", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. व्यास तथा सतलुज नदियों के बीच स्थित भूमि को 'रचना दोआब' के नाम से जाना जाता है।\nII. व्यास तथा रावी नदियों के बीच स्थित भूमि को 'बारी दोआब' के नाम से जाना जाता है।\nIII. रावी तथा चेनाब नदियों के बीच स्थित भूमि को 'बिस्त दोआब' के नाम से जाना जाता है।\nIV. चेनाब तथा झेलम नदियों के बीच स्थित भूमि को 'चज दोआब' के नाम से जाना जाता है।\nSelect the Correct Option from the following\nI. The land situated between the Beas and Sutlej rivers is known as 'Rachna Doab'.\nII. The land situated between the Beas and Ravi rivers is known as 'Bari Doab'.\nIII. The land situated between Ravi and Chenab rivers is known as 'Bist Doab'.\nIV. The land situated between Chenab and Jhelum rivers is known as 'Chaj Doab'.", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "व्यास तथा सतलुज नदियों के बीच स्थित भूमि को 'बिस्त दोआब' के नाम से जाना जाता है।\nव्यास तथा रावी नदियों के बीच स्थित भूमि को 'बारी दोआब' के नाम से जाना जाता है।\nरावी तथा चेनाब नदियों के बीच स्थित भूमि को 'रचना दोआब' के नाम से जाना जाता है।\nचेनाब तथा झेलम नदियों के बीच स्थित भूमि को 'चज दोआब' के नाम से जाना जाता है।\nThe land situated between the Beas and Sutlej rivers is known as 'Bist Doab'.\nThe land situated between the Beas and Ravi rivers is known as 'Bari Doab'.\nThe land situated between Ravi and Chenab rivers is known as 'Rachna Doab'.\nThe land situated between Chenab and Jhelum rivers is known as 'Chaj Doab'.", "solution_video": ""}, {"id": "33769", "question": "निम्नलिखित दर्रों का पश्चिम से पूर्व की ओर सही क्रम का चयन करें।\nI. बुर्जिल दर्रा\nII. पेन्सी ला दर्रा\nIII. इमिस ला दर्रा\nIV. जेलेप ला दर्रा\nSelect the correct order of the following passes from West to East.\nI. Burzil Pass\nII. Pensi La Pass\nIII. Imis La Pass\nIV. Jelep La Pass", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, II, IV और I\nIII, II, IV and I", "option_4": "IV, III, II और I\nIV, III, II and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पश्चिम से पूर्व का सही क्रम\nबुर्जिल दर्रा (जम्मू और कश्मीर) → पेन्सी ला दर्रा (लद्दाख) → इमिस ला दर्रा (जम्मू और कश्मीर) → जेलेप ला दर्रा (सिक्किम)\nCorrect order from West to East\nBurzil Pass (Jammu and Kashmir) → Pensi La Pass (Ladakh) → Imis La Pass (Jammu and Kashmir) → Jelep La Pass (Sikkim)", "solution_video": ""}, {"id": "33770", "question": "निम्नलिखित में से भारत में किस नदी की द्रोणी सबसे छोटी है?\nWhich among the following River has the shortest River Basin in India?", "option_1": "गोदावरी नदी\nGodavari River", "option_2": "महानदी नदी\nMahanadi River", "option_3": "कृष्णा नदी\nKrishna River", "option_4": "सिंधु नदी\nIndus River", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत की प्रमुख नदी द्रोणियों का घटता हुआ क्रम\nमहानदी < ब्रह्मपुत्र नदी < कृष्णा नदी < गोदावरी नदी < सिंधु नदी < गंगा नदी\nIncreasing Order of the Major River Basins of India\nMahanadi < Brahmaputra River < Krishna River < Godavari River < Indus River < Ganges River", "solution_video": ""}, {"id": "33771", "question": "निम्नलिखित में से कौन सा विकल्प सही है?\nI. झेलम नदी पर तुलबुल परियोजना - जम्मू एवं कश्मीर\nII. रावी नदी पर चमेरा परियोजना - ओडिशा\nIII. चंबल नदी पर जवाहर सागर परियोजना - मध्य प्रदेश\nIV. बेतवा नदी पर माताटीला परियोजना - उत्तर प्रदेश\nWhich of the following option is correct?\nI. Tulbul Project on Jhelum River - Jammu and Kashmir\nII. Chamera Project on Ravi River - Odisha\nIII. Jawahar Sagar Project on Chambal River - Madhya Pradesh\nIV. Matatila Project on Betwa River - Uttar Pradesh", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और IV\nOnly I and IV", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "झेलम नदी पर तुलबुल परियोजना - जम्मू एवं कश्मीर\nरावी नदी पर चमेरा परियोजना - हिमाचल प्रदेश\nचंबल नदी पर जवाहर सागर परियोजना - राजस्थान\nबेतवा नदी पर माताटीला परियोजना - मध्य प्रदेश एवं उत्तर प्रदेश\nTulbul Project on Jhelum River - Jammu and Kashmir\nChamera Project on Ravi River - Himachal Pradesh\nJawahar Sagar Project on Chambal River - Rajasthan\nMatatila Project on Betwa River - Madhya Pradesh and Uttar Pradesh", "solution_video": ""}, {"id": "33772", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पश्चिम बंगाल राज्य में 'जंगल महल' कहलाने वाले क्षेत्र अवस्थित है।\nThe area called 'Jungle Mahal' is located in the state of West Bengal.", "option_2": "भारत के पहले परमाणु रिएक्टर 'अप्सरा' का संचालन अगस्त, 1956 में शुरू किया गया था।\nThe operation of India's first nuclear reactor 'Apsara' was started in August, 1956.", "option_3": "डॉ. एम. एस. स्वामीनाथन का सम्बन्ध 'कृषि विज्ञान' से है।\nDr. M.S. Swaminathan is related to 'Agriculture Science'.", "option_4": "छत्तीसगढ़ का 'कोल्हान क्षेत्र' खनिज उत्पादन के लिए प्रसिद्ध है।\nThe 'Kolhan Region' of Chhattisgarh is famous for mineral production.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पश्चिम बंगाल राज्य में 'जंगल महल' कहलाने वाले क्षेत्र अवस्थित है।\nभारत के पहले परमाणु रिएक्टर 'अप्सरा' का संचालन अगस्त, 1956 में शुरू किया गया था।\nडॉ. एम. एस. स्वामीनाथन का सम्बन्ध 'कृषि विज्ञान' से है।\nझारखण्ड का 'कोल्हान क्षेत्र' खनिज उत्पादन के लिए प्रसिद्ध है।\nThe area called 'Jungle Mahal' is located in the state of West Bengal.\nThe operation of India's first nuclear reactor 'Apsara' was started in August, 1956.\nDr. M.S. Swaminathan is related to 'Agriculture Science'.\nThe 'Kolhan Region' of Jharkhand is famous for mineral production.", "solution_video": ""}, {"id": "33773", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?", "option_1": "चकराता - उधमसिंह नगर\nChakrata - Udham Singh Nagar", "option_2": "कालिम्पोंग - दार्जिलिंग\nKalimpong - Darjeeling", "option_3": "प्वाइंट कैलीमर - नागपट्टिनम\nPoint Calimere - Nagapattinam", "option_4": "कसौली - सोलन\nKasauli - Solan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चकराता - देहरादून जिला, उत्तराखंड\nहाफलोंग - उत्तरी काचर हिल जिला, असम\nकालिम्पोंग - दार्जिलिंग जिला, पश्चिम बंगाल\nकुफरी - शिमला जिला, हिमाचल प्रदेश\nप्वाइंट कैलीमर - नागपट्टनम जिला, तमिलनाडु\nगुलमर्ग - बारामुला जिला, जम्मू एवं कश्मीर\nकसौली - सोलन जिला, हिमाचल प्रदेश\nChakrata - Dehradun district, Uttarakhand\nHaflong - North Cachar Hill District, Assam\nKalimpong - Darjeeling District, West Bengal\nKufri - Shimla district, Himachal Pradesh\nPoint Calimere - Nagapattinam District, Tamil Nadu\nGulmarg - Baramulla district, Jammu and Kashmir\nKasauli - Solan District, Himachal Pradesh", "solution_video": ""}, {"id": "33774", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. त्योहारों का शहर - मदुरै, तमिलनाडु\nII. इस्पात नगरी - जमशेदपुर, झारखंड\nIII. भारत का मैनचेस्टर - अहमदाबाद, गुजरात\nIV. भारत का मसालों का बगीचा - कर्नाटक\nV. बिहार का शोक - दामोदर नदी\nSelect the Correct Option from the following\nI. City of Festivals - Madurai, Tamil Nadu\nII. Steel City - Jamshedpur, Jharkhand\nIII. Manchester of India - Ahmedabad, Gujarat\nIV. Spice Garden of India - Karnataka\nV. Sorrow of Bihar - Damodar River", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "त्योहारों का शहर - मदुरै, तमिलनाडु\nइस्पात नगरी - जमशेदपुर, झारखंड\nभारत का मैनचेस्टर - अहमदाबाद, गुजरात\nभारत का मसालों का बगीचा - केरल\nबंगाल का शोक - दामोदर नदी\nबिहार का शोक - कोसी नदी\nCity of Festivals - Madurai, Tamil Nadu\nSteel City - Jamshedpur, Jharkhand\nManchester of India - Ahmedabad, Gujarat\nSpice Garden of India - Kerala\nSorrow of Bengal - Damodar River\nSorrow of Bihar - Kosi River", "solution_video": ""}, {"id": "33775", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "राजीव गांधी अंतर्राष्ट्रीय हवाई अड्डा - हैदराबाद, आंध्र प्रदेश\nRajiv Gandhi International Airport - Hyderabad, Andhra Pradesh", "option_2": "लोकप्रिय गोपीनाथ बारदोलाई अंतरराष्ट्रीय हवाई अड्डा - गुवाहाटी, असम\nLokpriya Gopinath Bardolai International Airport - Guwahati, Assam", "option_3": "डॉ. बाबासाहेब अम्बेडकर अंतर्राष्ट्रीय हवाई अड्डा - नागपुर, महाराष्ट्र\nDr. Babasaheb Ambedkar International Airport - Nagpur, Maharashtra", "option_4": "देवी अहिल्या बाई होल्कर अंतर्राष्ट्रीय हवाई अड्डा - इंदौर, मध्य प्रदेश\nDevi Ahilya Bai Holkar International Airport - Indore, Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केम्पेगौड़ा अंतरराष्ट्रीय हवाई अड्डा - बंगलुरू, कर्नाटक\nराजीव गांधी अंतरराष्ट्रीय हवाई अड्डा - हैदराबाद, तेलंगाना\nनेताजी सुभाष चंद्र बोस अंतरराष्ट्रीय हवाई अड्डा - कोलकाता, पश्चिम बंगाल\nचौधरी चरण सिंह अंतरराष्ट्रीय हवाई अड्डा - लखनऊ, उत्तर प्रदेश\nलोकप्रिय गोपीनाथ बारदोलई अंतरराष्ट्रीय हवाई अड्डा - गुवाहाटी, असम\nडॉ. बाबा साहब अंबेडकर अंतरराष्ट्रीय हवाई अड्डा - नागपुर, महाराष्ट्र\nदेवी अहिल्या बाई होल्कर अंतरराष्ट्रीय हवाई अड्डा - इंदौर, मध्य प्रदेश\nजय प्रकाश नारायण अंतरराष्ट्रीय हवाई अड्डा - पटना, बिहार\nKempegowda International Airport - Bangalore, Karnataka\nRajiv Gandhi International Airport - Hyderabad, Telangana\nNetaji Subhash Chandra Bose International Airport - Kolkata, West Bengal\nChaudhary Charan Singh International Airport - Lucknow, Uttar Pradesh\nLokpriya Gopinath Bardolai International Airport - Guwahati, Assam\nDr. Babasaheb Ambedkar International Airport - Nagpur, Maharashtra\nDevi Ahilya Bai Holkar International Airport - Indore, Madhya Pradesh\nJai Prakash Narayan International Airport - Patna, Bihar", "solution_video": ""}, {"id": "33776", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "चित्तरंजन लोकोमोटिव वर्क्स - पश्चिम बंगाल\nChittaranjan Locomotive Works - West Bengal", "option_2": "डीजल लोकोमोटिव फैक्ट्री - उत्तर प्रदेश\nDiesel Locomotive Factory - Uttar Pradesh", "option_3": "इंटीग्रल कोच फैक्ट्री - तमिलनाडु\nIntegral Coach Factory - Tamil Nadu", "option_4": "रेल कोच फैक्ट्री - बिहार\nRail Coach Factory - Bihar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चित्तरंजन लोकोमोटिव कारखाना - चित्तरंजन, पश्चिम बंगाल (1947)\nडीजल लोकोमोटिव कारखाना - वाराणसी, उत्तर प्रदेश (1961)\nइंटीग्रल कोच फैक्ट्री - पेराम्बूर, चेन्नई, तमिलनाडु (1952)\nरेल कोच फैक्ट्री - कपूरथला, पंजाब (1986)\nरेल पहिया कारखाना - बेला, सारण, बिहार (2008)\nChittaranjan Locomotive Works - Chittaranjan, West Bengal (1947)\nDiesel Locomotive Factory - Varanasi, Uttar Pradesh (1961)\nIntegral Coach Factory - Perambur, Chennai, Tamil Nadu (1952)\nRail Coach Factory - Kapurthala, Punjab (1986)\nRail Wheel Factory - Bela, Saran, Bihar (2008)", "solution_video": ""}, {"id": "33777", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "केंद्रीय धान अनुसंधान केंद्र - कटक, ओडिशा\nCentral Rice Research Station - Cuttack, Odisha", "option_2": "भारतीय मृदा विज्ञान संस्थान - हैदराबाद, आंध्र प्रदेश\nIndian Institute of Soil Science - Hyderabad, Andhra Pradesh", "option_3": "भारतीय गन्ना अनुसंधान संस्थान - लखनऊ, उत्तर प्रदेश\nIndian Institute of Sugarcane Research - Lucknow, Uttar Pradesh", "option_4": "भारतीय सब्जी अनुसंधान संस्थान - वाराणसी, उत्तर प्रदेश\nIndian Institute of Vegetable Research - Varanasi, Uttar Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय धान अनुसंधान केंद्र - कटक, ओडिशा\nभारतीय मृदा विज्ञान संस्थान - भोपाल, मध्य प्रदेश\nभारतीय गन्ना अनुसंधान संस्थान - लखनऊ, उत्तर प्रदेश\nभारतीय सब्जी अनुसंधान संस्थान - वाराणसी, उत्तर प्रदेश\nCentral Rice Research Station - Cuttack, Odisha\nIndian Institute of Soil Science - Bhopal, Madhya Pradesh\nIndian Institute of Sugarcane Research - Lucknow, Uttar Pradesh\nIndian Institute of Vegetable Research - Varanasi, Uttar Pradesh", "solution_video": ""}, {"id": "33778", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "राष्ट्रीय ऊंट अनुसंधान केंद्र - हिसार, हरियाणा\nNational Research Centre on Camel - Hisar, Haryana", "option_2": "राष्ट्रीय मांस अनुसंधान केंद्र - हैदराबाद, तेलंगाना\nNational Research Center on Meat - Hyderabad, Telangana", "option_3": "राष्ट्रीय बीजीय मसाला अनुसंधान केंद्र - अजमेर, राजस्थान\nNational Research Center on Seed Spices - Ajmer, Rajasthan", "option_4": "खरपतवार अनुसंधान निदेशालय - जबलपुर, मध्य प्रदेश\nDirectorate of Weed Research - Jabalpur, Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राष्ट्रीय ऊंट अनुसंधान केंद्र - बीकानेर, राजस्थान\nराष्ट्रीय मांस अनुसंधान केंद्र - हैदराबाद, तेलंगाना\nराष्ट्रीय बीजीय मसाला अनुसंधान केंद्र - अजमेर, राजस्थान\nखरपतवार अनुसंधान निदेशालय - जबलपुर, मध्य प्रदेश\nNational Research Centre on Camel - Bikaner, Rajasthan\nNational Research Center on Meat - Hyderabad, Telangana\nNational Research Center on Seed Spices - Ajmer, Rajasthan\nDirectorate of Weed Research - Jabalpur, Madhya Pradesh", "solution_video": ""}, {"id": "33779", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "उर्वरक उद्योग - सिंदरी, धनबाद\nFertilizer Industries - Sindri, Dhanbad", "option_2": "बायो-डीजल संयंत्र - काकीनाडा\nBio-Diesel Plant - Kakinada", "option_3": "रबर उद्योग - मोदीनगर, गौतम बुद्ध नगर\nRubber Industry - Modinagar, Gautam Buddh Nagar", "option_4": "सीमेंट उत्पादन - डालमिया नगर, रोहतास\nCement Production - Dalmia Nagar, Rohtas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उर्वरक उद्योग - सिंदरी, धनबाद, झारखण्ड\nबायो-डीजल संयंत्र - काकीनाडा, आंध्र प्रदेश\nरबर उद्योग - मोदीनगर, गाजियाबाद, उत्तर प्रदेश\nसीमेंट उत्पादन - डालमिया नगर, रोहतास, बिहार\nFertilizer Industries - Sindri, Dhanbad, Jharkhand\nBio-Diesel Plant - Kakinada, Andhra Pradesh\nRubber Industry - Modinagar, Ghaziabad, Uttar Pradesh\nCement Production - Dalmia Nagar, Rohtas, Bihar", "solution_video": ""}, {"id": "33780", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (नवीनतम खनिज डेटा, 2022)\nI. ओडिशा भारत में कोयले के उत्पादन में पहले स्थान पर है।\nII. बॉक्साइट के उत्पादन में उड़ीसा का भारत में प्रथम स्थान है।\nII. भारत में नमक के उत्पादन में गुजरात का प्रथम स्थान है।\nSelect the Correct Option from the following: (Latest Mineral Data, 2022)\nI. Odisha ranks first in the production of Coal in India.\nII. Odisha ranks first in the production of Bauxite in India.\nIII. Gujarat ranks first in the production of Common Salt in India.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम खनिज डेटा, 2022\nकोयला - छत्तीसगढ़>ओडिशा>झारखंड>मध्यप्रदेश\nबॉक्साइट - ओडिशा (76.3%)>गुजरात>झारखंड\nसाधारण नमक - गुजरात>राजस्थान>तमिलनाडु\nLatest Mineral Data, 2022\nCoal - Chhattisgarh>Odisha>Jharkhand>Madhya Pradesh\nBauxite - Odisha (76.3%)>Gujarat>Jharkhand\nCommon Salt - Gujarat>Rajasthan>Tamil Nadu", "solution_video": ""}, {"id": "33781", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (नवीनतम कृषि डेटा, 2022)\nSelect the Incorrect Option from the following: (Latest Agriculture Data, 2022)", "option_1": "कुल खाद्यान्न - उत्तर प्रदेश (उत्पादन में प्रथम)\nTotal Food Grains - Uttar Pradesh (1st in Production)", "option_2": "कुल फल - महाराष्ट्र (उत्पादन में प्रथम)\nTotal Fruits - Maharashtra (1st in Production)", "option_3": "कुल तिलहन - राजस्थान (उत्पादन में प्रथम)\nTotal Oilseeds - Rajasthan (1st in Production)", "option_4": "कुल दलहन - मध्य प्रदेश (उत्पादन में प्रथम)\nTotal Pulses - Madhya Pradesh (1st in Production)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम कृषि डेटा, 2022\nकुल खाद्यान्न - उत्तर प्रदेश> मध्य प्रदेश > पंजाब\nकुल फल - आंध्र प्रदेश > महाराष्ट्र >उत्तर प्रदेश\nकुल तिलहन - राजस्थान>महाराष्ट्र>मध्य प्रदेश\nकुल दलहन- मध्य प्रदेश > राजस्थान>महाराष्ट्र\nकुल सब्जियाँ - उत्तर प्रदेश > पश्चिम बंगाल > मध्य प्रदेश\nLatest Agriculture Data, 2022\nTotal Food Grains - Uttar Pradesh > Madhya Pradesh > Punjab\nTotal Fruits - Andhra Pradesh > Maharashtra >Uttar Pradesh\nTotal Oilseeds - Rajasthan>Maharashtra>Madhya Pradesh\nTotal Pulses - Madhya Pradesh > Rajasthan > Maharashtra\nTotal Vegetables - Uttar Pradesh > West Bengal > Madhya Pradesh", "solution_video": ""}, {"id": "33782", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (जनगणना, 2011 के अनुसार)\nI. भारत का जनसंख्या घनत्व - 384\nII. भारत का लिंग अनुपात - 934\nIII. भारत का शिशु लिंग अनुपात (0से 6 वर्ष) - 919\nIV. भारत की साक्षरता दर - 73 प्रतिशत\nSelect the Incorrect Option from the following: (As per the Census, 2011)\nI. Population Density of India - 384\nII. India's Sex Ratio - 934\nIII. India's Child Sex Ratio (0 to 6 years) - 919\nIV. India's Literacy Rate - 73 percent", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल I और II\nOnly I and II", "option_3": "केवल II और III\nOnly II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011\nभारत का जनसंख्या घनत्व - 382\nभारत का लिंग अनुपात - 943\nभारत का शिशु लिंग अनुपात (0से 6 वर्ष) - 919\nभारत की साक्षरता दर - 73 प्रतिशत\nCensus, 2011\nPopulation Density of India - 382\nIndia's Sex Ratio - 943\nIndia's Child Sex Ratio (0 to 6 years) - 919\nIndia's Literacy Rate - 73 percent", "solution_video": ""}, {"id": "33783", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. पर्वतीय मृदा में पोटाश, चूना तथा फास्फोरस की कमी होती है।\nII. मरुस्थलीय मृदा में लवण तथा फास्फोरस प्रचुर मात्रा में पाए जाते हैं।\nIII. लैटेराइट मृदा में नाइट्रोजन, फास्फोरस, एलुमिनियम तथा चूने की कमी पाई जाती है।\nSelect the Correct Option from the following\nI. There is deficiency of Potash, Lime and Phosphorus in Mountainous Soil.\nII. Abundance of Salts and Phosphorus is found in Desert Soil.\nIII.Nitrogen, Phosphorus, Aluminum and lime deficiency is found in Laterite Soil.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पर्वतीय मृदा में पोटाश, चूना तथा फास्फोरस की कमी होती है।\nमरुस्थलीय मृदा में लवण तथा फास्फोरस प्रचुर मात्रा में पाए जाते हैं।\nमरुस्थलीय मृदा में कार्बनिक पदार्थ और नाइट्रोजन की कमी होती है।\nलैटेराइट मृदा देश के लगभग 3.7 प्रतिशत भूमि क्षेत्र में फैली हुई है। लैटेराइट मृदा में लोहा तथा एलुमिनियम प्रचुर मात्रा में पाए जाते हैं। लैटेराइट मृदा में नाइट्रोजन, फास्फोरस, पोटाश तथा चूने की कमी पाई जाती है।\nThere is deficiency of potash, lime and phosphorus in Mountainous Soil.\nAbundance of salts and phosphorus is found in Desert Doil.\nThere is a lack of organic matter and nitrogen in Desert Soil.\nLaterite Soil is spread over about 3.7 percent of the land area of the country. Iron and aluminum are found in abundance in Laterite Soil. Nitrogen,\nphosphorus, potash and lime deficiency is found in Laterite Soil.", "solution_video": ""}, {"id": "33784", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. जलोढ़ मृदा में पोटाश तथा चूने की प्रचुरता पाई जाती है।\nII. लाल मृदा में लोहे की प्रचुरता पाई जाती है।\nIII. काली मृदा में पोटाश, चूना, मैग्नीशियम तथा एलुमिनियम की प्रचुरता पाई जाती है।\nSelect the Incorrect Option from the following\nI. Abundance of Potash and Lime is found in Alluvial Soil.\nII. Abundance of Iron is found in Red Soil.\nIII. Abundance of Potash, Lime, Magnesium and Aluminum is found in Black Soil.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जलोढ़ मृदा की मुख्य फसलें - धान, गेहूं, गन्ना, आलू, तिलहनी तथा दलहनी फसलें\nजलोढ़ मृदा में पोटाश तथा चूने की प्रचुरता पाई जाती है।\nजलोढ़ मृदा में नाइट्रोजन, फास्फोरस तथा कार्बनिक पदार्थों की कमी पाई जाती है।\nलाल मृदा की मुख्य फसलें - मूंगफली, केला, तंबाकू, रागी, ज्वार, कपास गेहूं, मक्का इत्यादि\nलाल मृदा में लोहे की प्रचुरता पाई जाती है।\nलाल मृदा में नाइट्रोजन, फास्फोरस तथा कार्बनिक पदार्थों की कमी पाई जाती है।\nकाली मृदा की मुख्य फसलें - कपास, सोयाबीन, चना, ज्वार गेहूँ आदि।\nकाली मृदा में पोटाश, चूना, मैग्नीशियम तथा एलुमिनियम की प्रचुरता पाई जाती है।\nकाली मृदा में नाइट्रोजन, फास्फोरस तथा कार्बनिक पदार्थों की कमी पाई जाती है।\nMain crops of Alluvial Soil - Paddy, Wheat, Sugarcane, Potato, Oilseeds and Pulse Crops\nAbundance of Potash and Lime is found in Alluvial Soil.\nThere is deficiency of Nitrogen, Phosphorus and Organic Matter in Alluvial Soil.\nMain crops of Red Soil - Groundnut, Banana, Tobacco, Finger Millet, Jowar, Cotton Wheat, Maize etc.\nAbundance of Iron is found in Red Soil.\nRed Soil is deficient in Nitrogen, Phosphorus and Organic Matter.\nThe main crops of Black Soil are Cotton, Soybean, Chickpea, Jowar, Wheat etc.\nAbundance of Potash, Lime, Magnesium and Aluminum is found in Black Soil.\nBlack Soil is deficient in Nitrogen, Phosphorus and Organic Matter.", "solution_video": ""}, {"id": "33785", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. फास्फोरस पौधों की जड़ों के विकास, ऊर्जा भंडारण और फलों के जल्दी पकने में मदद करता है।\nII. पोटेशियम पौधों की वृद्धि और प्रोटीन उत्पादन में सहायक होता है।\nIII. नाइट्रोजन पौधों की रोग प्रतिरोधक क्षमता बढ़ाने और पानी के उचित अवशोषण में मदद करता है।\nSelect the Correct Option from the following\nI. Phosphorus helps in the development of plant roots, energy storage and early ripening of fruits.\nII. Potassium is helpful in plant growth and protein production.\nIII. Nitrogen helps in increasing the immunity of plants and proper absorption of water.", "option_1": "केवल I\nOnly I", "option_2": "केवल III\nOnly III", "option_3": "केवल I और II\nOnly I and II", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "फास्फोरस पौधों की जड़ों के विकास, ऊर्जा भंडारण और फलों के जल्दी पकने में मदद करता है।\nनाइट्रोजन पौधों की वृद्धि और प्रोटीन उत्पादन में सहायक होता है।\nपोटेशियम पौधों की रोग प्रतिरोधक क्षमता बढ़ाने और पानी के उचित अवशोषण में मदद करता है।\nPhosphorus helps in the development of plant roots, energy storage and early ripening of fruits.\nNitrogen is helpful in plant growth and protein production.\nPotassium helps in increasing the immunity of plants and proper absorption of water.", "solution_video": ""}, {"id": "33786", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (जनगणना, 2011)\nSelect the incorrect option from the following: (Census, 2011)", "option_1": "मेघालय सबसे अधिक दशकीय वृद्धि दर वाला राज्य है।\nMeghalaya is the state with the highest decadal growth rate.", "option_2": "सिक्किम सबसे कम दशकीय वृद्धि दर वाला राज्य है।\nSikkim is the state with the lowest decadal growth rate.", "option_3": "दादरा एवं नगर हवेली सबसे अधिक दशकीय वृद्धि दर वाला केंद्र शासित प्रदेश है।\nDadra and Nagar Haveli is the union territory with the highest decadal growth rate.", "option_4": "लक्षद्वीप सबसे कम दशकीय वृद्धि दर वाला केंद्र शासित प्रदेश है।\nLakshadweep is the union territory with the lowest decadal growth rate.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011\nमेघालय (27.95 प्रतिशत), सबसे अधिक दशकीय वृद्धि दर वाला राज्य है।\nनागालैंड (-0.6 प्रतिशत), सबसे कम दशकीय वृद्धि दर वाला राज्य है।\nदादरा एवं नगर हवेली (55.9 प्रतिशत), सबसे अधिक दशकीय वृद्धि दर वाला केंद्र शासित प्रदेश है।\nलक्षद्वीप (6.3 प्रतिशत), सबसे कम दशकीय वृद्धि दर वाला केंद्र शासित प्रदेश है।\nCensus, 2011\nMeghalaya (27.95 per cent) is the state with the highest decadal growth rate.\nNagaland (-0.6 percent), is the state with the lowest decadal growth rate.\nDadra and Nagar Haveli (55.9 percent), is the union territory with the highest decadal growth rate.\nLakshadweep (6.3 per cent), is the union territory with the lowest decadal growth rate.", "solution_video": ""}, {"id": "33787", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (जनगणना, 2011)\nSelect the Incorrect Option from the following: (Census, 2011)", "option_1": "सबसे कम अनुसूचित जाति की जनसंख्या वाला राज्य मिजोरम है।\nMizoram is the state with the lowest population of Scheduled Castes.", "option_2": "सबसे अधिक शहरी जनसंख्या वाला राज्य महाराष्ट्र है।\nMaharashtra is the state with the highest urban population.", "option_3": "सबसे कम शहरी जनसंख्या वाला राज्य नागालैंड है।\nNagaland is the state with the least urban population.", "option_4": "सबसे अधिक ग्रामीण जनसंख्या वाला राज्य उत्तर प्रदेश है।\nUttar Pradesh is the state with the highest rural population.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011\nसबसे अधिक अनुसूचित जाति की जनसंख्या वाला राज्य उत्तर प्रदेश है।\nसबसे कम अनुसूचित जाति की जनसंख्या वाला राज्य मिजोरम (1218) है।\nसबसे अधिक शहरी जनसंख्या वाला राज्य महाराष्ट्र है।\nसबसे कम शहरी जनसंख्या वाला राज्य सिक्किम है।\nसबसे अधिक ग्रामीण जनसंख्या वाला राज्य उत्तर प्रदेश है।\nसबसे कम ग्रामीण जनसंख्या वाला राज्य सिक्किम है।\nCensus, 2011\nUttar Pradesh is the state with the largest population of Scheduled Castes.\nMizoram (1218) is the state with the lowest population of Scheduled Castes.\nMaharashtra is the state with the highest urban population.\nSikkim is the state with the least urban population.\nUttar Pradesh is the state with the highest rural population.\nSikkim is the state with the least rural population.", "solution_video": ""}, {"id": "33788", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (जनगणना, 2011)\nI. सबसे कम जनसंख्या (केंद्र शासित प्रदेशों में) - लक्षद्वीप\nII. सबसे कम जनसंख्या घनत्व (राज्यों में) - अरुणाचल प्रदेश\nIII. उच्चतम लिंग अनुपात (केंद्र शासित प्रदेशों में) - लक्षद्वीप\nSelect the Correct Option from the following: (Census, 2011)\nI. Lowest Population (In Union Territories) - Lakshadweep\nII. Lowest Population Density (In States) - Arunachal Pradesh\nIII. Highest Sex Ratio (In Union Territories) - Lakshadweep", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनसंख्या\nराज्य - [सबसे अधिक - उत्तर प्रदेश] [सबसे कम - सिक्किम]\nकेंद्र शासित प्रदेश - [सबसे अधिक - दिल्ली] [सबसे कम - लक्षद्वीप]\nजनसंख्या घनत्व\nराज्य - [सबसे अधिक - बिहार (1106)] [सबसे कम - अरुणाचल प्रदेश (17)]\nकेंद्र शासित प्रदेश - [सबसे अधिक - दिल्ली] [सबसे कम - अंडमान एवं निकोबार द्वीप समूह]\nलिंगानुपात\nराज्य - [सबसे अधिक- केरल (1084)] [सबसे कम - हरियाणा (879)]\nकेंद्र शासित प्रदेश - [सबसे अधिक - पुडुचेरी (1037)] [सबसे कम - दमन एवं दीव (618)]\nPopulation\nState - [Highest - Uttar Pradesh] [Lowest - Sikkim]\nUnion Territories - [Highest - Delhi] [Lowest - Lakshadweep]\nPopulation Density\nState - [Highest - Bihar (1106)] [Lowest - Arunachal Pradesh (17)]\nUnion Territories - [Highest - Delhi] [Lowest - Andaman & Nicobar Islands]\nSex Ratio\nState - [Highest - Kerala (1084)] [Lowest - Haryana (879)]\nUnion Territories - [Highest - Puducherry (1037)] [Lowest - Daman and Diu (618)]", "solution_video": ""}, {"id": "33789", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. आयरन पौधों में श्वसन और क्लोरोफिल के उत्पादन के लिए आवश्यक होता है।\nII. मोलिब्डेनम दलहनी फसलों में नाइट्रोजन स्थिरीकरण में सहायक होता है।\nIII. सल्फर पौधों में प्रोटीन और तेल के निर्माण में सहायक होता है।\nIV. मैग्नीशियम पौधों में विटामिन बी12 के निर्माण में सहायक होता है।\nSelect the Correct Option from the following\nI. Iron is essential for respiration and production of chlorophyll in plants.\nII. Molybdenum is helpful for nitrogen fixation in pulse crops.\nIII. Sulfur is helpful in the formation of proteins and oils in plants.\nIV. Magnesium is helpful in the manufacture of Vitamin B12 in plants.", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आयरन पौधों में श्वसन और क्लोरोफिल के उत्पादन के लिए आवश्यक होता है।\nमोलिब्डेनम दलहनी फसलों में नाइट्रोजन स्थिरीकरण में सहायक होता है।\nसल्फर पौधों में प्रोटीन और तेल के निर्माण में सहायक होता है।\nमैग्नीशियम पौधों में आयरन के अवशोषण में मदद करता है और क्लोरोफिल का एक प्रमुख घटक है।\nकोबाल्ट पौधों में विटामिन बी12 के निर्माण में सहायक होता है।\nIron is essential for respiration and production of chlorophyll in plants.\nMolybdenum is helpful for nitrogen fixation in pulse crops.\nSulfur is helpful in the formation of proteins and oils in plants.\nMagnesium helps in the absorption of iron in plants and is a major component of chlorophyll.\nCobalt is helpful in the manufacture of Vitamin B12 in plants.", "solution_video": ""}, {"id": "33790", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. उष्णकटिबंधीय सदाबहार वनस्पति में उगने वाले मुख्य पौधे आबनूस और महोगनी हैं।\nII. अर्द्ध-सदाबहार वनस्पति में उगने वाले मुख्य पौधे साइडर और कैल हैं।\nIII. उष्णकटिबंधीय आर्द्र पर्णपाती वनस्पति में उगने वाले मुख्य पौधे सागौन और होलॉक हैं।\nSelect the Incorrect Option from the following\nI. The main plants growing in Tropical Evergreen Vegetation are Ebony and Mahogany.\nII. Main plants growing in Semi-evergreen Vegetation are Ceder and Kail.\nIII. The main plants growing in Tropical Moist Deciduous Vegetation are Teak and Hollock.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उष्णकटिबंधीय सदाबहार वनस्पति में उगने वाले मुख्य पौधे - आबनूस, महोगनी, शीशम तथा सिनकोना इत्यादि।\nअर्द्ध सदाबहार वनस्पति में उगने वाले मुख्य पौधे - सीडर, होलॉक तथा कैल इत्यादि।\nउष्णकटिबंधीय आर्द्र पर्णपाती वनस्पति में उगने वाले मुख्य पौधे - सागौन तथा साल इत्यादि।\nThe main plants growing in Tropical Evergreen Vegetation are Ebony, Mahogany, Rosewood and Cinchona etc.\nMain plants growing in Semi-evergreen Vegetation - Ceder, Hollock and Kail etc.\nThe main plants growing in Tropical Moist Deciduous Vegetation are Teak and Sal etc.", "solution_video": ""}, {"id": "33791", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nराज्य - कच्छ वनस्पति स्थल\nSelect the Incorrect Option from the following\nState - Mangrove Forest", "option_1": "आंध्र प्रदेश - कोरिंगा\nAndhra Pradesh - Coringa", "option_2": "तमिलनाडु - पिचावरम\nTamil Nadu - Pichavaram", "option_3": "केरल - पूर्वी गोदावरी\nKerala - East Godavari", "option_4": "कर्नाटक - कुंडापुर\nKarnataka - Kundapur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य/ केंद्र शासित प्रदेश - कच्छ वनस्पति स्थल/मैंग्रोव वन\nआंध्र प्रदेश - कोरिंगा, कृष्णा तथा पूर्वी गोदावरी\nतमिलनाडु - पिचावरम, मुथुपेट, रामनाद\nकेरल - वेंबनाड तथा कन्नूर\nकर्नाटक - कुंडापुर तथा कारवार\nपुदुचेरी - यनम\nState / Union Territory - Mangrove Forest\nAndhra Pradesh - Coringa, Krishna and East Godavari\nTamil Nadu - Pichavaram, Muthupet, Ramnad\nKerala - Vembanad and Kannur\nKarnataka - Kundapur and Karwar\nPuducherry – Yanam", "solution_video": ""}, {"id": "33792", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "मध्य रेलवे का मुख्यालय - भोपाल\nHeadquarters of Central Railway - Bhopal", "option_2": "पूर्वी रेलवे का मुख्यालय - कोलकाता\nHeadquarters of Eastern Railway - Kolkata", "option_3": "उत्तरी रेलवे का मुख्यालय - नई दिल्ली\nHeadquarters of Northern Railway - New Delhi", "option_4": "दक्षिणी रेलवे का मुख्यालय - चेन्नई\nHeadquarters of Southern Railway – Chennai", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मध्य रेलवे का मुख्यालय - मुम्बई\nपूर्वी रेलवे का मुख्यालय - कोलकाता\nउत्तरी रेलवे का मुख्यालय - नई दिल्ली\nदक्षिणी रेलवे का मुख्यालय - चेन्नई\nपश्चिमी रेलवे का मुख्यालय - मुम्बई\nHeadquarters of Central Railway - Mumbai\nHeadquarters of Eastern Railway - Kolkata\nHeadquarters of Northern Railway - New Delhi\nHeadquarters of Southern Railway – Chennai\nHeadquarters of Western Railway – Mumbai", "solution_video": ""}, {"id": "33793", "question": "'भारत वन स्थिति रिपोर्ट, 2021' के संदर्भ में निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option in context with the 'India State of Forest Report, 2021' from the following", "option_1": "सबसे अधिक वन आवरण के कुल क्षेत्र वाला राज्य मध्य प्रदेश है।\nThe state with the highest total area of forest cover is Madhya Pradesh.", "option_2": "वनावरण में सबसे अधिक वृद्धि ओडिशा में दर्ज की गई है।\nThe highest increase in forest cover has been recorded in Odisha.", "option_3": "पिछले आकलन, 2019 की तुलना में वन आवरण में 1540 वर्ग किलोमीटर की वृद्धि दर्ज की गई है।\nCompared to the previous assessment, 2019, an increase of 1540 square kilometers has been registered in the forest cover.", "option_4": "वनावरण में सबसे अधिक कमी अरुणाचल प्रदेश में दर्ज की गई है।\nThe maximum decrease in forest cover has been recorded in Arunachal Pradesh.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत वन स्थिति रिपोर्ट, 2021\nसबसे अधिक वन आवरण के कुल क्षेत्र वाला राज्य मध्य प्रदेश है।\nवनावरण में सबसे अधिक वृद्धि आंध्र प्रदेश (647 वर्ग किलोमीटर) में दर्ज की गई है।\nपिछले आकलन, 2019 की तुलना में वन आवरण में 1540 वर्ग किलोमीटर की वृद्धि दर्ज की गई है।\nवनावरण में सबसे अधिक कमी अरुणाचल प्रदेश [(-257) वर्ग किलोमीटर] में दर्ज की गई है।\nIndia State of Forest Report, 2021\nThe state with the highest total area of forest cover is Madhya Pradesh.\nThe highest increase in forest cover has been recorded in Andhra Pradesh (647 sq km).\nCompared to the previous assessment, 2019, an increase of 1540 square kilometers has been registered in the forest cover.\nThe maximum decrease in forest cover has been recorded in Arunachal Pradesh [(-257) square kilometer].", "solution_video": ""}, {"id": "33794", "question": "निम्नलिखित में से सही विकल्प का चयन करें: ('कोपेन' के जलवायु के वर्गीकरण के अनुसार)\nI. Dfc - लघु ग्रीष्म तथा ठंडी आर्द्र शीत ऋतु वाला जलवायु प्रदेश - अरुणाचल प्रदेश\nII. As - शुष्क ग्रीष्म ऋतु वाला मानसून प्रकार - तमिलनाडु का कोरोमंडल तट\nIII. BWhw - गर्म मरुस्थल - राजस्थान का सबसे पूर्वी भाग\nSelect the Correct Option from the following: (According to classification of climate of 'Koeppen')\nI. Dfc - Cold Humid Winter with Short Summer - Arunachal Pradesh\nII. As - A type of Monsoon with Dry Summer - Coromandel Coast of Tamilnadu\nIII. BWhw - Hot Desert - Easternmost part of Rajasthan", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कोपेन के जलवायु के वर्गीकरण के अनुसार\nDfc - लघु ग्रीष्म तथा ठंडी आर्द्र शीत ऋतु वाला जलवायु प्रदेश - अरुणाचल प्रदेश\nAs - शुष्क ग्रीष्म ऋतु वाला मानसून प्रकार - तमिलनाडु का कोरोमंडल तट\nBWhw - गर्म मरुस्थल - राजस्थान का सबसे पश्चिमी भाग\nAccording to classification of climate of 'Koeppen'\nDfc - Cold Humid Winter with Short Summer - Arunachal Pradesh\nAs - A type of Monsoon with Dry Summer - Coromandel Coast of Tamilnadu\nBWhw - Hot Desert - Westernmost part of Rajasthan", "solution_video": ""}, {"id": "33795", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. 'फूलों वाली बौछार' के द्वारा केरल तथा इसके निकटवर्ती कहवा उत्पादक क्षेत्रों में कहवा के फूल खिलने लगते हैं।\nII. 'काल बैसाखी' को पश्चिम बंगाल में 'बारदोली छीड़ा' कहा जाता है।\nSelect the Incorrect Option from the following\nI. Coffee flowers start blooming in Kerala and its nearby coffee growing areas through 'Blossom Shower'.\nII. 'Nor Westers' is called 'Bardoli Chheerha' in West Bengal.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'फूलों वाली बौछार' के द्वारा केरल तथा इसके निकटवर्ती कहवा उत्पादक क्षेत्रों में कहवा के फूल खिलने लगते हैं।\n'काल बैसाखी' - चाय, पटसन तथा चावल की फसलों के लिए बहुत ही लाभकारी होती है।\n'काल बैसाखी' को असम में 'बारदोली छीड़ा' कहा जाता है।\nCoffee flowers start blooming in Kerala and its nearby coffee growing areas through 'Blossom Shower'.\n'Nor Westers' - It is very beneficial for the crops of Tea, Jute and Rice.\n'Nor Westers' is called 'Bardoli Chheerha' in Assam.", "solution_video": ""}, {"id": "33796", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "वन आवरण का सबसे अधिक प्रतिशत महाराष्ट्र राज्य में है।\nThe highest percentage of forest cover is in the state of Maaharashtra.", "option_2": "सबसे अधिक मैंग्रोव आवरण वाला राज्य पश्चिम बंगाल है।\nThe state with maximum Mangrove Cover is West Bengal.", "option_3": "भारत में मौजूद कुल मैंग्रोव आवरण 4992 वर्ग किलोमीटर के क्षेत्र में फैला हुआ है।\nThe total Mangrove Cover present in India is spread over an area of 4992 sq km.", "option_4": "मैंग्रोव आवरण में सबसे अधिक वृद्धि ओडिशा में दर्ज की गई है।\nThe highest increase in Mangrove Cover has been recorded in Odisha.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वन आवरण का सबसे अधिक प्रतिशत मिजोरम राज्य में है। (84.53%)\nसबसे अधिक मैंग्रोव आवरण वाला राज्य पश्चिम बंगाल है। (2114 वर्ग किलोमीटर) भारत में मौजूद कुल मैंग्रोव आवरण 4992 वर्ग किलोमीटर के क्षेत्र में फैला हुआ है।\nपिछले आकलन, 2019 की तुलना में मैंग्रोव आवरण में 17 वर्ग किलोमीटर की वृद्धि दर्ज की गई है।\nमैंग्रोव आवरण में सबसे अधिक वृद्धि ओडिशा (8 वर्ग किलोमीटर) में दर्ज की गई है।\nThe highest percentage of forest cover is in the state of Mizoram. (84.53%)\nThe state with maximum Mangrove Cover is West Bengal. (2114 sq km)\nThe total Mangrove Cover present in India is spread over an area of 4992 sq km.\nCompared to the previous assessment, 2019, an increase of 17 square kilometers has been recorded in the Mangrove Cover.\nThe highest increase in Mangrove Cover has been recorded in Odisha (8 sq km).", "solution_video": ""}, {"id": "33797", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. '30 डिग्री देशांतर' के कारण ही भारत के सबसे पूर्वी तथा सबसे पश्चिमी भागों के समय में लगभग 2 घंटे का अंतर है।\nII. हिंद महासागर में अवस्थित द्वीपीय देश श्रीलंका और मालदीव भारत के पड़ोसी देश है।\nIII. मालदीव भारत से मन्नार की खाड़ी और पाक जलडमरूमध्य द्वारा अलग हुआ है।\nSelect the Correct Option from the following\nI. Due to '30 Degree Longitude', there is a difference of about 2 hours in the time between the Easternmost and Westernmost parts of India.\nII. Sri Lanka and Maldives are the neighboring countries of India located in the Indian Ocean.\nIII. Maldives is separated from India by the Gulf of Mannar and the Palk Strait.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'30 डिग्री देशांतर' के कारण ही भारत के सबसे पूर्वी तथा सबसे पश्चिमी भागों के समय में लगभग 2 घंटे का अंतर है। [1 डिग्री देशांतर 4 मिनट के बराबर होता है]\nहिंद महासागर में अवस्थित द्वीपीय देश श्रीलंका और मालदीव भारत के पड़ोसी देश है। श्रीलंका भारत से मन्नार की खाड़ी और पाक जलडमरूमध्य द्वारा अलग हुआ है।\nDue to '30 Degree Longitude', there is a difference of about 2 hours in the time between the Easternmost and Westernmost parts of India. [1 degree longitude is equal to 4 minutes]\nSri Lanka and Maldives are the neighboring countries of India located in the Indian Ocean. Sri Lanka is separated from India by the Gulf of Mannar and the Palk Strait.", "solution_video": ""}, {"id": "33798", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (भारत की सीमाओं के संदर्भ में)\nSelect the Incorrect Option from the following: (With reference to the boundaries of India)", "option_1": "उत्तरी सीमा - हिमालय पर्वत\nNorthern Boundary – Himalayan Mountains", "option_2": "उत्तर-पश्चिमी सीमा - हिंदूकुश श्रेणी\nNorth-Western Boundary - Hindukush Range", "option_3": "उत्तर-पूर्वी सीमा - पूर्वांचल पहाड़ियां\nNorth-Eastern Boundary – Purvanchal Hills", "option_4": "दक्षिणी सीमा - सुलेमान श्रेणी\nSouthern Boundary - Sulaiman Range", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत की सीमाओं के सन्दर्भ में\nउत्तरी सीमा - हिमालय पर्वत\nउत्तर-पश्चिमी सीमा - हिंदूकुश व सुलेमान श्रेणियां\nउत्तर-पूर्वी सीमा - पूर्वांचल पहाड़ियां\nदक्षिणी सीमा - हिंद महासागर\nभारतीय उपमहाद्वीप - पाकिस्तान, नेपाल, भूटान, बांग्लादेश और भारत\nWith reference to the boundaries of India\nNorthern Boundary – Himalayan Mountains\nNorth-Western Boundary - Hindukush and Sulaiman ranges\nNorth-Eastern Boundary – Purvanchal Hills\nSouthern Boundary - Indian Ocean\nIndian Subcontinent - Pakistan, Nepal, Bhutan, Bangladesh and India", "solution_video": ""}, {"id": "33799", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. वृहद हिमालय - जोजिला दर्रा\nII. पीर पंजाल श्रेणी - बनिहाल दर्रा\nIII. जास्कर श्रेणी - फोटुला दर्रा\nIV. लद्दाख श्रेणी - खारदुंगला दर्रा\nSelect the Correct Option from the following\nI. Greater Himalayas - Zoji La Pass\nII. Pir Panjal Range- Banihal Pass\nIII. Zaskar Range - Photu La Pass\nIV. Ladakh Range - Khardung La Pass", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल IV\nOnly IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वृहद हिमालय - जोजिला दर्रा\nपीर पंजाल श्रेणी - बनिहाल दर्रा\nजास्कर श्रेणी - फोटुला दर्रा\nलद्दाख श्रेणी - खारदुंगला दर्रा\nGreater Himalayas - Zoji La Pass\nPir Panjal Range- Banihal Pass\nZaskar Range - Photu La Pass\nLadakh Range - Khardung La Pass", "solution_video": ""}, {"id": "33800", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. 'दार्जिलिंग और सिक्किम हिमालय' में 'दुआर स्थलाकृतियां' पाई जाती हैं जिनका उपयोग चाय बागान लगाने के लिए किया जाता है।\nII. लघु हिमालय को हिमाचल प्रदेश में 'नागतीभा' तथा उत्तराखंड में 'धौलाधार' के नाम से जाना जाता है।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. 'Duar Topographies', found in the 'Darjiling and Sikkim Himalayas', are used for planting the Tea Plantations.\nII. The Lesser Himalayas is known as 'Nagtibha' in Himachal Pradesh and 'Dhauladhar' in Uttarakhand.\nSelect the Correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'दार्जिलिंग और सिक्किम हिमालय' में 'दुआर स्थलाकृतियां' पाई जाती हैं जिनका उपयोग चाय बागान लगाने के लिए किया जाता है।\nलघु हिमालय को हिमाचल प्रदेश में 'धौलाधार' तथा उत्तराखंड में 'नागतीभा' के नाम से जाना जाता है।\n'Duar Topographies', found in the 'Darjiling and Sikkim Himalayas', are used for planting the Tea Plantations.\nThe Lesser Himalayas is known as 'Dhauladhar' in Himachal Pradesh and 'Nagtibha' in Uttarakhand.", "solution_video": ""}, {"id": "33801", "question": "पश्चिमी घाट' के संबंध में सही विकल्प का चयन करें\nI. पश्चिमी घाट को महाराष्ट्र में 'सह्याद्री' के रूप में जाना जाता है\nII. पश्चिमी घाट को कर्नाटक और तमिलनाडु में 'नीलगिरि पहाड़ियों' के रूप में जाना जाता है।\nIII.पश्चिमी घाट केरल में 'अनामलाई' और 'इलायची' पहाड़ियों के रूप में जाना जाता है।\nSelect the Correct Option regarding the 'Western Ghats'\nI. Western Ghats are known as the 'Sahyadri' in Maharashtra.\nII. Western Ghats are known as the 'Nilgiris Hills' in Karnataka and Tamil Nadu.\nIII. Western Ghats are known as the 'Anamalai' and the 'Cardamom' Hills in Kerala.", "option_1": "केवल II\nOnly II", "option_2": "केवल III\nOnly III", "option_3": "केवल I और II\nOnly I and II", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पश्चिमी घाट को महाराष्ट्र में 'सह्याद्री', कर्नाटक तथा तमिलनाडु में नीलगिरी और केरल में अनामलाई और इलायची पहाड़ियों के रूप में जाना जाता है।\nThe Western Ghats are known as the 'Sahyadri' in Maharashtra, the Nilgiris in Karnataka and Tamil Nadu, and the Anamalai and the Cardamom Hills in Kerala.", "solution_video": ""}, {"id": "33802", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nनदियां - उद्गम स्थल (राज्य)\nSelect the Incorrect Option from the following\nRivers - Place of Origin (State)", "option_1": "सोन नदी - मध्य प्रदेश\nSon River - Madhya Pradesh", "option_2": "गोमती नदी - मध्य प्रदेश\nGomti River - Madhya Pradesh", "option_3": "नर्मदा नदी - मध्य प्रदेश\nNarmada River - Madhya Pradesh", "option_4": "ताप्ती नदी - मध्य प्रदेश\nTapti River - Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नदियां - उद्गम स्थल\nसोन नदी - अमरकंटक पहाड़ी, मध्य प्रदेश\nगोमती नदी - फुलहर झील, पीलीभीत जिला (उत्तर प्रदेश)\nनर्मदा नदी - अमरकंटक पहाड़ी, मध्य प्रदेश\nताप्ती/तापी नदी - बैतूल जिला, मध्य प्रदेश\nRivers - Place of Origin\nSon River - Amarkantak Hill, Madhya Pradesh\nGomti River - Fulhar Lake, Pilibhit District (Uttar Pradesh)\nNarmada River - Amarkantak Hill, Madhya Pradesh\nTapti / Tapi River - Betul District, Madhya Pradesh", "solution_video": ""}, {"id": "33803", "question": "निम्नलिखित में से कौन सा विकल्प गलत है?\nWhich among the following option is incorrect?", "option_1": "उत्तरी अमेरिका - सुपीरियर झील\nNorth America - Lake Superior", "option_2": "दक्षिण अमेरिका - वोस्तोक झील\nSouth America - Lake Vostok", "option_3": "ऑस्ट्रेलिया - आइरे झील\nAustralia - Lake Eyre", "option_4": "यूरोप - लाडोगा झील\nEurope - Lake Ladoga", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अंटार्कटिका - वोस्तोक झील\nउत्तरी अमेरिका - सुपीरियर झील\nदक्षिण अमेरिका - टिटिकाका झील\nऑस्ट्रेलिया - आइरे झील\nएशिया - बैकाल झील\nयूरोप - लाडोगा/लादोगा झील\nअफ्रीका - विक्टोरिया झील (दुनिया की तीसरी सबसे बड़ी ताजे पानी की झील)\nAntarctica - Lake Vostok\nNorth America - Lake Superior\nSouth America - Lake Titicaca\nAustralia - Lake Eyre\nAsia - Lake Baikal\nEurope - Lake Ladoga\nAfrica - Lake Victoria (3rd Largest Freshwater Lake in the World)", "solution_video": ""}, {"id": "33804", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. कांगो या जायरे नदी, 'भूमध्य रेखा' को दो बार काटती है।\nII. लिम्पोपो नदी 'मकर रेखा' को दो बार काटती है।\nIII. मध्य प्रदेश की विंध्य पर्वतमाला से निकलने वाली माही नदी 'कर्क रेखा' को दो बार काटती है।\nSelect the Incorrect Option from the following\nI. The Congo or Zaire River crosses the 'Equator' twice.\nII. The Limpopo River crosses the 'Tropic of Capricorn' twice.\nIII. The Mahi River originating from the Vindhya ranges of Madhya Pradesh cuts the 'Tropic of Cancer' twice.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कांगो या जायरे नदी, 'भूमध्य रेखा' को दो बार पार काटती है।\nलिम्पोपो नदी 'मकर रेखा' को दो बार काटती है।\nमध्य प्रदेश की (धार जिले में) विंध्य पर्वतमाला से निकलने वाली माही नदी 'कर्क रेखा' को दो बार काटती है।\nThe Congo or Zaire River crosses the 'Equator' twice.\nThe Limpopo River crosses the 'Tropic of Capricorn' twice.\nThe Mahi River originating from the Vindhya ranges of Madhya Pradesh (in Dhar district) cuts the 'Tropic of Cancer' twice.", "solution_video": ""}, {"id": "33805", "question": "निम्नलिखित पहाड़ियों को दक्षिण से उत्तर की ओर व्यवस्थित करें\nArrange the following Hills from South to North", "option_1": "पलानी पहाड़ियाँ → इलायची पहाड़ियाँ → पचमलाई पहाड़ियाँ → जावदी पहाड़ियाँ\nPalani Hills→Cardamom Hills→Pachamalai Hills→Javadi Hills", "option_2": "इलायची पहाड़ियाँ → पलानी पहाड़ियाँ → पचमलाई पहाड़ियाँ → जावदी पहाड़ियाँ\nCardamom Hills→Palani Hills→Pachamalai Hills→Javadi Hills", "option_3": "पचमलाई पहाड़ियाँ → पलानी पहाड़ियाँ → इलायची पहाड़ियाँ → जावदी पहाड़ियाँ\nPachamalai Hills→Palani Hills→Cardamom Hills→Javadi Hills", "option_4": "जावड़ी पहाड़ियाँ → पलानी पहाड़ियाँ → पचमलाई पहाड़ियाँ → इलायची पहाड़ियाँ\nJavadi Hills→Palani Hills→Pachamalai Hills→Cardamom Hills", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "दक्षिण से उत्तर की ओर\nइलायची पहाड़ियाँ → पलानी पहाड़ियाँ → पचमलाई पहाड़ियाँ → जावदी पहाड़ियाँ\nFrom South to North\nCardamom Hills→Palani Hills→Pachamalai Hills→Javadi Hills", "solution_video": ""}, {"id": "33806", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. कलसुबाई - महाराष्ट्र की सबसे ऊँची पर्वत चोटी\nII. देवमाली - ओडिशा की सबसे ऊंची पर्वत चोटी\nIII. धूपगढ़ - मध्य प्रदेश की सबसे ऊँची पर्वत चोटी\nIV. गुरु शिखर - राजस्थान की सबसे ऊंची पर्वत चोटी\nV. मुल्लायनगिरी - केरल की सबसे ऊंची पर्वत चोटी\nSelect the correct Option from the following\nI. Kalsubai - Highest Moutain Peak in Maharashtra\nII. Deomali - Highest Moutain Peak in Odisha\nIII. Dhupgarh - Highest Moutain Peak in Madhya Pradesh\nIV. Guru Shikhar - Highest Moutain Peak in Rajasthan\nV. Mullayanagiri - Highest Moutain Peak in Kerala", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "I, II, III और IV\nI, II, III and IV", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कलसुबाई - महाराष्ट्र की सबसे ऊँची पर्वत चोटी\nदेवमाली - ओडिशा की सबसे ऊंची पर्वत चोटी\nधूपगढ़ - मध्य प्रदेश की सबसे ऊँची पर्वत चोटी\nगुरु शिखर - राजस्थान की सबसे ऊंची पर्वत चोटी\nअनामुडी - केरल की सबसे ऊंची पर्वत चोटी\nमुल्लायनगिरी - कर्नाटक की सबसे ऊंची पर्वत चोटी\nडोड्डाबेट्टा - तमिलनाडु की सबसे ऊंची पर्वत चोटी\nKalsubai - Highest Moutain Peak in Maharashtra\nDeomali - Highest Moutain Peak in Odisha\nDhupgarh - Highest Moutain Peak in Madhya Pradesh\nGuru Shikhar - Highest Moutain Peak in Rajasthan\nAnamudi - Highest Moutain Peak in Kerala\nMullayanagiri - Highest Moutain Peak in Karnataka\nDoddabetta - Highest Moutain Peak in Tamil Nadu", "solution_video": ""}, {"id": "33807", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nराज्य - स्थानांतरित कृषि के प्रकार\nSelect the Incorrect Option from the following\nStates - Type of Shifting Agriculture", "option_1": "मणिपुर - पामलू\nManipur - Pam-Lou", "option_2": "झारखंड - कुरुवा\nJharkhand - Kuruwa", "option_3": "मिजोरम - बोगमा\nMizoram - Bogma", "option_4": "आंध्र प्रदेश - पोडू या पेंडा\nAndhra Pradesh - Podu or Penda", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - स्थानांतरित कृषि के प्रकार\nमणिपुर - पामलू\nझारखंड - कुरुवा\nमेघालय - बोगमा\nआंध्र प्रदेश - पोडू या पेंडा\nStates - Type of Shifting Agriculture\nManipur - Pam-Lou\nJharkhand - Kuruwa\nMeghalaya - Bogma\nAndhra Pradesh - Podu or Penda", "solution_video": ""}, {"id": "33808", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "मक्का - हरित बाली रोग\nMaize - Green Ear Disease", "option_2": "मूंगफली - पीला चित्रवर्ण रोग\nPeanut - Yellow Mosaic Disease", "option_3": "सोयाबीन - टिक्का रोग\nSoybean - Tikka Disease", "option_4": "बाजरा - अरगट रोग\nMillet - Ergot Disease", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मक्का - तुलिसिता रोग\nमूंगफली - टिक्का रोग\nसोयाबीन - पीला चित्रवर्ण रोग\nबाजरा - अरगट रोग तथा हरित बाली रोग\nगन्ना - रेड रॉट रोग\nMaize - Downy Mildew Disease\nPeanut - Tikka Disease\nSoybean - Yellow Mosaic Disease\nMillet - Ergot Disease and Green Ear Disease\nSugarcane - Red Rot Disease", "solution_video": ""}, {"id": "33809", "question": "गलत विकल्प का चयन करें: (नवीनतम खनिज डेटा, 2022)\nSelect the Incorrect Option: (Latest Mineral Data, 2022)", "option_1": "रॉक फास्फेट के उत्पादन में भारत का विश्व में 16वां स्थान है।\nIndia ranks sixteenth in the world in the production of Rock Phosphate.", "option_2": "लौह अयस्क के उत्पादन में भारत का विश्व में चौथा स्थान है।\nIndia ranks fourth in the world in the production of Iron Ore.", "option_3": "कोयले के उत्पादन में भारत का विश्व में दूसरा स्थान है।\nIndia ranks second in the world in the production of Coal.", "option_4": "इनमे से कोई भी नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम खनिज डेटा, 2022\nरॉक फास्फेट के उत्पादन में भारत का विश्व में 16वां स्थान है।\nलौह अयस्क के उत्पादन में भारत का विश्व में चौथा स्थान है।\nकोयले के उत्पादन में भारत का विश्व में दूसरा स्थान है।\nबॉक्साइट के उत्पादन में भारत का विश्व में पांचवा स्थान है।\nसीमेंट के उत्पादन में भारत का विश्व में दूसरा स्थान है।\nLatest Mineral Data, 2022\nIndia ranks sixteenth in the world in the production of Rock Phosphate.\nIndia ranks fourth in the world in the production of Iron Ore.\nIndia ranks second in the world in the production of Coal.\nIndia ranks fifth in the world in the production of Bauxite.\nIndia ranks second in the world in the production of Cement.", "solution_video": ""}, {"id": "33810", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (नवीनतम कृषि डेटा, 2022)\nफसलें - उत्पादन में प्रथम राज्य\nSelect the Correct Option from the following: (Latest Agriculture Data, 2022) Crops - First state in their Production", "option_1": "सोयाबीन - मध्य प्रदेश\nSoybean - Madhya Pradesh", "option_2": "मसाले - कर्नाटक\nSpices - Karnataka", "option_3": "गन्ना, चीनी - महाराष्ट्र\nSugarcane, Sugar - Maharashtra", "option_4": "सूरजमुखी - कर्नाटक\nSunflower - Karnataka", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम कृषि डेटा, 2022\nफसलें - उत्पादन के आधार पर अवरोही क्रम में शीर्ष तीन देश\nसोयाबीन - महाराष्ट्र > मध्य प्रदेश > राजस्थान\nमसाला - मध्य प्रदेश > राजस्थान > गुजरात\nगन्ना, चीनी - उत्तर प्रदेश > महाराष्ट्र > कर्नाटक\nसूरजमुखी - कर्नाटक > ओड़िशा > हरियाणा\nचाय - असम>पश्चिम बंगाल> तमिलनाडु\nतंबाकू - गुजरात > आंध्र प्रदेश > उत्तर प्रदेश\nLatest Agriculture Data, 2022\nCrops - Top Three Countries in Descending order on the basis of production\nSoybean - Maharashtra > Madhya Pradesh > Rajasthan\nSpices - Madhya Pradesh > Rajasthan > Gujarat\nSugarcane, Sugar - Uttar Pradesh > Maharashtra > Karnataka\nSunflower - Karnataka > Odisha > Haryana\nTea - Assam>West Bengal>Tamil Nadu\nTobacco - Gujarat > Andhra Pradesh > Uttar Pradesh", "solution_video": ""}, {"id": "33811", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है?\nWhich of the following option is not correctly matched?", "option_1": "सिक्किम का प्रमुख तांबा उत्पादक क्षेत्र - भोटांग\nMajor Copper producing area of Sikkim - Bhotang", "option_2": "झारखण्ड का प्रमुख मैंगनीज उत्पादक क्षेत्र - धनबाद\nMajor Manganese producing area of Jharkhand - Dhanbad", "option_3": "पश्चिम बंगाल का प्रमुख बॉक्साइट उत्पादक क्षेत्र - कालाहांडी\nMajor Bauxite producing area of West Bengal - Kalahandi", "option_4": "राजस्थान का प्रमुख अभ्रक उत्पादक क्षेत्र - सीकर\nMajor Mica producing area of Rajasthan - Sikar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सिक्किम का प्रमुख तांबा उत्पादक क्षेत्र - भोटांग\nझारखण्ड का प्रमुख मैंगनीज उत्पादक क्षेत्र - धनबाद\nओडिशा का प्रमुख बॉक्साइट उत्पादक क्षेत्र - कालाहांडी\nराजस्थान का प्रमुख अभ्रक उत्पादक क्षेत्र - सीकर\nMajor Copper producing area of Sikkim - Bhotang\nMajor Manganese producing area of Jharkhand - Dhanbad\nMajor Bauxite producing area of Odisha - Kalahandi\nMajor Mica producing area of Rajasthan - Sikar", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

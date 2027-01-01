@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Full Length Test 3";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "41712", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nसमाचार पत्र - संपादक/संस्थापक\nSelect the Incorrect Option from the following\nNewspapers - Editors/Founders", "option_1": "संध्या समाचार पत्र - बंकिमचंद्र चटर्जी\nSandhya Newspaper - Bankimchandra Chatterji", "option_2": "रास्ता गोफ्तार समाचार पत्र - दादाभाई नौरोजी\nRast Goftar Newspaper - Dadabhai Naoroji", "option_3": "इंडियन मिरर समाचार पत्र - देवेंद्रनाथ टैगोर\nIndian Mirror Newspaper - Devendra Nath Tagore", "option_4": "सोमप्रकाश समाचार पत्र - द्वारकानाथ विद्याभूषण\nSomprakash Newspaper - Dwarkanath Vidyabhushan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संध्या समाचार पत्र - 1906 - बंगाल - ब्रह्मबांधव उपाध्याय\nरास्ता गोफ्तार समाचार पत्र - 1851 - दादाभाई नौरोजी\nइंडियन मिरर समाचार पत्र - 1862 - कलकत्ता - देवेंद्रनाथ टैगोर\nसोमप्रकाश समाचार पत्र - 1858 - कलकत्ता - द्वारकानाथ विद्याभूषण\nSandhya Newspaper - 1906 - Bengal - Brahmabandhab Upadhyay\nRast Goftar Newspaper - 1851 - Dadabhai Naoroji\nIndian Mirror Newspaper - 1862 - Calcutta - Devendra Nath Tagore\nSomprakash Newspaper - 1858 - Calcutta - Dwarkanath Vidyabhushan", "solution_video": ""}, {"id": "41713", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. 1921-22 के दौरान पासी और अहीर जातियों के लोगों द्वारा 'एका आंदोलन' शुरू किया गया था।\nII. उत्तर प्रदेश राज्य के तीन जिले - हरदोई, बाराबंकी और सीतापुर इस आंदोलन से प्रभावित थे।\nSelect the Incorrect Option from the following\nI. The 'Eka Movement' was started by people of Pasi and Ahir castes during 1921-22.\nII. Three districts - Hardoi, Barabanki and Sitapur of the state of Uttar Pradesh were affected by this Movement.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I न ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "1921-22 के दौरान पासी और अहीर जातियों के लोगों द्वारा 'एका आंदोलन' शुरू किया गया था।\nउत्तर प्रदेश राज्य के तीन जिले - हरदोई, बाराबंकी और सीतापुर इस आंदोलन से प्रभावित थे।\nThe 'Eka Movement' was started by people of Pasi and Ahir castes during 1921-22.\nThree districts - Hardoi, Barabanki and Sitapur of the state of Uttar Pradesh were affected by this Movement.", "solution_video": ""}, {"id": "41714", "question": "'पबना कृषि विद्रोह' के संबंध में गलत विकल्प का चयन करें\nSelect the Incorrect Option regarding the 'Pabna Agrarian Uprising'", "option_1": "यह विद्रोह शाह चंद्र रॉय, शंभू पाल, खुदी मोल्लाह के नेतृत्व में शुरू हुआ था।\nThis Uprising was started under the leadership of Shah Chandra Roy, Shambhu Pal, Khoodi Mollah.", "option_2": "इस विद्रोह का नेतृत्व बी सी चटर्जी और आर सी दत्त ने किया था।\nThis Uprising was supported by B C Chatterjee and R C Dutt.", "option_3": "यह विद्रोह 1873 में शुरू हुआ था।\nThis Uprising was started in 1873.", "option_4": "यह विद्रोह वर्तमान में पश्चिम बंगाल के पबना जिले में शुरू हुआ था।\nThis Uprising was started in Pabna district of present West Bengal.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पबना कृषि विद्रोह\nयह विद्रोह शाह चंद्र रॉय, शंभू पाल, खुदी मोल्लाह के नेतृत्व में शुरू हुआ था।\nइस विद्रोह का नेतृत्व बी सी चटर्जी और आर सी दत्त ने किया था।\nयह विद्रोह 1873 में शुरू हुआ था।\nयह विद्रोह पूर्वी बंगाल के पबना जिले में शुरू हुआ था, जो अब बांग्लादेश में है।\nThe 'Pabna Agrarian Uprising\nThis Uprising was started under the leadership of Shah Chandra Roy, Shambhu Pal, Khoodi Mollah.\nThis Uprising was supported by B C Chatterjee and R C Dutt.\nThis Uprising was started in 1873.\nThis Uprising was started in Pabna district, East Bengal (presently, Bangladesh).", "solution_video": ""}, {"id": "41715", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "डिप्रेस्ड क्लासेस इंस्टीट्यूशन - 1924\nThe Depressed Classes Institution - 1924", "option_2": "बहिष्कृत भारत - 1929\nBahiskrit Bharat - 1929", "option_3": "समाज समता संघ - 1927\nThe Samaj Samta Sangh - 1927", "option_4": "अनुसूचित जाति संघ - 1942\nThe Scheduled Caste Federation - 1942", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "डिप्रेस्ड क्लासेस इंस्टीट्यूशन - 1924\nबहिष्कृत भारत - 1927\nसमाज समता संघ - 1927\nअनुसूचित जाति संघ - 1942\nThe Depressed Classes Institution - 1924\nThe Bahiskrit Bharat - 1927\nThe Samaj Samta Sangh - 1927\nThe Scheduled Caste Federation – 1942", "solution_video": ""}, {"id": "41716", "question": "निम्न में से सही विकल्प का चयन करें\nI. भारत स्त्री मंडल - सरलबाला देवी चौधरानी\nII. सोशल सर्विस लीग - नारायण मल्हार जोशी\nIII. सेवा समिति - हृदयनाथ कुंजरू\nSelect the Correct Option from the following\nI. Bharat Stri Mandal - Saralabala Devi Choudharani\nII. Social Service League - Narayan Malhar Joshi\nIII. Seva Samiti - Hridyanath Kunzru", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत स्त्री मंडल - कलकत्ता - 1910 - सरलबाला देवी चौधरानी\nसोशल सर्विस लीग - 1911 - नारायण मल्हार जोशी\nसेवा समिति - इलाहाबाद - 1914 - हृदयनाथ कुंजरू\nBharat Stri Mandal - Calcutta - 1910 - Saralabala Devi Choudharani\nSocial Service League - 1911 - Narayan Malhar Joshi\nSeva Samiti - Allahabad - 1914 - Hridyanath Kunzru", "solution_video": ""}, {"id": "41717", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (डेक्कन एजुकेशन सोसाइटी से संबंधित)\nI. स्थापना का स्थान - पुणे\nII. स्थापना का वर्ष - 1884\nIII. संस्थापक सदस्य - एम. जी. रानाडे, वी. जी. छिबदोनकर और जी. जी. आगरकर\nSelect the Correct Option from the following: (Related to the Deccan Education Society)\nI. Place of Establishment - Pune\nII. Year of Establishment - 1884\nIII. Founding Members - M. G. Ranade, V. G. Chibdonkar and G. G. Agarkar", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "डेक्कन एजुकेशन सोसाइटी\nस्थापना का स्थान - पुणे\nस्थापना का वर्ष - 1884\nसंस्थापक सदस्य - एम. जी. रानाडे, वी. जी. छिब दोनकर और जी. जी. आगरकर\nDeccan Education Society\nPlace of Establishment - Pune\nYear of Establishment - 1884\nFounding Members - M. G. Ranade, V. G. Chibdonkar and G. G. Agarkar", "solution_video": ""}, {"id": "41718", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. फॉरवर्ड ब्लॉक का गठन\nII. अगस्त ऑफर\nIII. सी राजगोपालाचारी का सीआर फॉर्मूला\nIV. वेवेल योजना और शिमला सम्मेलन\nArrange the following in chronological order\nI. Formation of the Forward Bloc\nII. August Offer\nIII. C. Rajagopalachari’s CR Formula\nIV. Wavell Plan and the Shimla Conference", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, I और IV\nII, III, I and IV", "option_3": "IV, III, II और I\nIV, III, II and I", "option_4": "III, II, I और IV\nIII, II, I and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "फॉरवर्ड ब्लॉक का गठन - 1939\nअगस्त ऑफर - 1940\nसी राजगोपालाचारी का सीआर फॉर्मूला - 1944\nवेवेल योजना और शिमला सम्मेलन - 1942\nFormation of the Forward Bloc - 1939\nAugust Offer - 1940\nC. Rajagopalachari’s CR Formula - 1944\nWavell Plan and the Shimla Conference – 1942", "solution_video": ""}, {"id": "41719", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. अखिल भारतीय किसान सभा की स्थापना\nII. दांडी मार्च\nIII. दीपावली घोषणा\nIV. गांधी-इरविन समझौता\nArrange the following in chronological order\nI. Establishment of All India Kisan Sabha\nII. Dandi March\nIII. Deepavali Declaration\nIV. Gandhi-Irwin Pact", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, IV, I और III\nII, IV, I and III", "option_3": "III, II, IV और I\nIII, II, IV and I", "option_4": "II, I, III और IV\nII, I, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "व्यक्तिगत सविनय अवज्ञा का शुभारंभ - 1933\nअखिल भारतीय किसान सभा की स्थापना - 1936\nदांडी मार्च - 12 मार्च, 1930\nदीपावली घोषणा - 1929\nगांधी-इरविन समझौता - 1931\nLaunch of Individual Civil Disobedience - 1933\nEstablishment of All India Kisan Sabha - 1936\nDandi March - 12th March, 1930\nDeepavali Declaration - 1929\nGandhi-Irwin Pact – 1931", "solution_video": ""}, {"id": "41720", "question": "भारतीय संविधान की निम्नलिखित में से कौन सी विशेषता अमेरिकी संविधान से नहीं ली गई है?\nWhich among the following feature of the Indian Constitution has not been taken from the US Constitution?", "option_1": "मौलिक अधिकार\nFundamental Rights", "option_2": "राज्‍य के नीति निर्देशक सिद्धांत\nDirective Principles of State Policy", "option_3": "न्यायपालिका की स्वतंत्रता\nIndependence of Judiciary", "option_4": "राष्ट्रपति का महाभियोग\nImpeachment of the President", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अमेरिका का संविधान\nमौलिक अधिकार\nन्यायपालिका की स्वतंत्रता\nराष्ट्रपति का महाभियोग\nआयरिश संविधान - राज्‍य के नीति निर्देशक सिद्धांत\nUS Constitution\nFundamental Rights\nIndependence of Judiciary\nImpeachment of the President\nIrish Constitution - Directive Principles of State Policy", "solution_video": ""}, {"id": "41721", "question": "'छठी अनुसूची' में किन राज्यों के जनजातीय क्षेत्रों के प्रशासन संबंधी प्रावधान दिए गए हैं?\nI. असम\nII. मेघालय\nIII. त्रिपुरा\nIV. मिजोरम\nProvisions relating to the administration of tribal areas in which states have been given in the 'Sixth Schedule'?\nI. Assam\nII. Meghalaya\nIII. Tripura\nIV. Mizoram", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, III और IV\nOnly I, III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "असम, मेघालय, त्रिपुरा और मिजोरम राज्यों में आदिवासी क्षेत्रों के प्रशासन से संबंधित प्रावधान 'छठी अनुसूची' में दिए गए हैं।\nProvisions relating to the administration of tribal areas in the states of Assam, Meghalaya, Tripura and Mizoram have been given in the 'Sixth Schedule'.", "solution_video": ""}, {"id": "41722", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "अनुच्छेद 14 - कानून के समक्ष समानता\nArticle 14 - Equality before Law", "option_2": "अनुच्छेद 17 - अस्पृश्यता का उन्मूलन\nArticle 17 - Abolition of Untouchability", "option_3": "अनुच्छेद 21 - प्राण और दैहिक स्वतंत्रता का संरक्षण\nArticle 21 - Protection of Life and Personal Liberty", "option_4": "अनुच्छेद 40 - नागरिकों के लिए समान नागरिक संहिता\nArticle 40 - Uniform Civil Code for the Citizens", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 14 - कानून के समक्ष समानता\nअनुच्छेद 17 - अस्पृश्यता का उन्मूलन\nअनुच्छेद 21 - प्राण और दैहिक स्वतंत्रता का संरक्षण\nअनुच्छेद 21ए - प्रारंभिक शिक्षा का अधिकार\nअनुच्छेद 40 - ग्राम पंचायतों का संगठन\nअनुच्छेद 44 - नागरिकों के लिए समान नागरिक संहिता\nArticle 14 - Equality before Law\nArticle 17 - Abolition of Untouchability\nArticle 21 - Protection of Life and Personal Liberty\nArticle 21A - Right to Elementary Education\nArticle 40 - Organisation of Village Panchayats\nArticle 44 - Uniform Civil Code for the Citizens", "solution_video": ""}, {"id": "41723", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "भाग VIII - केंद्र शासित प्रदेश\nPart VIII - The Union Territories", "option_2": "भाग IX - सहकारी समितियाँ\nPart IX - The Co-operative Societies", "option_3": "भाग IXA - पंचायतें\nPart IXA - The Panchayats", "option_4": "भाग IXB - नगर पालिकाएँ\nPart IXB - The Municipalities", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भाग VIII - केंद्र शासित प्रदेश\nभाग IX - पंचायतें\nभाग IXA - नगर पालिकाएँ\nभाग IXB - सहकारी समितियाँ\nPart VIII - The Union Territories\nPart IX - The Panchayats\nPart IXA - The Municipalities\nPart IXB - The Co-operative Societies", "solution_video": ""}, {"id": "41724", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. एच. वी. आर. अयंगर संविधान सभा के सचिव थे।\nII. एस. एन. मुखर्जी संविधान सभा में संविधान के मुख्य प्रारूपकार थे।\nSelect the Incorrect Option from the following\nI. H. V. R. Iyengar was the Secretary to the Constituent Assembly.\nII. S. N. Mukerjee was the chief draftsman of the constitution in the Constituent Assembly.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I न ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "एच. वी. आर. अयंगर संविधान सभा के सचिव थे।\nएस. एन. मुखर्जी संविधान सभा में संविधान के मुख्य प्रारूपकार थे।\nH. V. R. Iyengar was the Secretary to the Constituent Assembly.\nS. N. Mukerjee was the chief draftsman of the constitution in the Constituent Assembly.", "solution_video": ""}, {"id": "41725", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "संघ शक्ति समिति - जवाहरलाल नेहरू\nUnion Powers Committee - Jawaharlal Nehru", "option_2": "संघीय संविधान समिति - डॉ. राजेंद्र प्रसाद\nUnion Constitution Committee - Dr. Rajendra Prasad", "option_3": "प्रांतीय संविधान समिति - सरदार पटेल\nProvincial Constitution Committee - Sardar Patel", "option_4": "प्रारूप समिति - डॉ. बी. आर. अम्बेडकर\nDrafting Committee - Dr. B. R. Ambedkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संघ शक्ति समिति - जवाहरलाल नेहरू\nसंघीय संविधान समिति - जवाहरलाल नेहरू\nप्रांतीय संविधान समिति - सरदार पटेल\nप्रारूप समिति - डॉ. बी. आर. अम्बेडकर\nUnion Powers Committee - Jawaharlal Nehru\nUnion Constitution Committee -Jawaharlal Nehru\nProvincial Constitution Committee - Sardar Patel\nDrafting Committee - Dr. B. R. Ambedkar", "solution_video": ""}, {"id": "41726", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. संविधान सभा ने 22 जुलाई, 1947 को राष्ट्रीय ध्वज को अपनाया था।\nII. संविधान सभा ने 24 जनवरी, 1950 को राष्ट्रगान को अपनाया था।\nIII. संविधान सभा ने 24 जनवरी, 1950 को राष्ट्रीय गीत को अपनाया था।\nSelect the Correct Option from the following\nI. Constituent Assembly had adopted the national flag on July 22, 1947.\nII. Constituent Assembly had adopted the national anthem on January 24, 1950.\nIII. Constituent Assembly had adopted the national song on January 24, 1950.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संविधान सभा ने 22 जुलाई, 1947 को राष्ट्रीय ध्वज को अपनाया था।\nसंविधान सभा ने 24 जनवरी, 1950 को राष्ट्रगान को अपनाया था।\nसंविधान सभा ने 24 जनवरी 1950 को राष्ट्रीय गीत को अपनाया था।\nConstituent Assembly had adopted the national flag on July 22, 1947.\nConstituent Assembly had adopted the national anthem on January 24, 1950.\nConstituent Assembly had adopted the national song on January 24, 1950.", "solution_video": ""}, {"id": "41727", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "कालीबंगन - लकड़ी के हल के साक्ष्य\nKalibangan - Evidence of Wooden Plough", "option_2": "सुरकोटदा - ताबूत दफनाने के साक्ष्य\nSurkotada - Evidence of Coffin Burial", "option_3": "मोहनजोदड़ो - नृत्य करती हुई लड़की की मूर्ति के साक्ष्य\nMohenjo-Daro - Evidence of statue of a dancing girl", "option_4": "लोथल - चावल का साक्ष्य\nLothal - Evidence of Rice", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कालीबंगन - लकड़ी के हल के साक्ष्य\nहड़प्पा - ताबूत दफनाने के साक्ष्य\nमोहनजोदड़ो - नृत्य करती हुई लड़की की मूर्ति के साक्ष्य\nलोथल - चावल का साक्ष्य\nसुरकोटदा - घोड़े की हड्डियों के साक्ष्य\nKalibangan - Evidence of Wooden Plough\nHarappa - Evidence of Coffin Burial\nMohenjo-Daro - Evidence of statue of a dancing girl\nLothal - Evidence of Rice\nSurkotada - Evidence of Horse Bones", "solution_video": ""}, {"id": "41728", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. अशोक का पहला शिलालेख - पशु बलि का निषेध घोषित\nII. अशोक का पांचवां शिलालेख - धम्म महामत्तों की नियुक्ति\nIII. अशोक का नौवां शिलालेख - इथिजिका महामत्ता\nSelect the Incorrect Option from the following\nI. First Rock Edict of Ashoka - Prohibition of animal sacrifice\nII. Fifth Rock Edict of Ashoka - Appointment of Dhamma Mahamattas\nIII. Ninth Rock Edict of Ashoka - Mention of Ithijika Mahamatta", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अशोक का पहला शिलालेख - पशु बलि का निषेध घोषित\nअशोक का पांचवां शिलालेख - धम्म महामत्तों की नियुक्ति\nअशोक का बारहवां शिलालेख - इथिजिका महामत्ता (महिलाओं के कल्याण के प्रभारी महामत्ता) का उल्लेख\nFirst Rock Edict of Ashoka - Prohibition of animal sacrifice\nFifth Rock Edict of Ashoka - Appointment of Dhamma Mahamattas\nTwelfth Rock Edict of Ashoka - Mention of Ithijika Mahamatta (mahamattas in charge of women’s welfare)", "solution_video": ""}, {"id": "41729", "question": "निम्न में से गलत विकल्प का चयन करें\nऋग्वैदिक युग में प्रयुक्त शब्द - उनके अर्थ\nSelect the Incorrect Option from the following\nTerms used in Rig Vedic Age - Their Meaning", "option_1": "गण - वंश\nGana - Lineage", "option_2": "वाप - अनाज\nVap - Cereals", "option_3": "क्षेत्र - कृषि योग्य क्षेत्र\nKshetra - Cultivated field", "option_4": "उर्वरा - उपजाऊ खेत\nUrvara - Fertile fields", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "ऋग्वैदिक युग में प्रयुक्त शब्द - उनके अर्थ\nगण - वंश\nवाप - बोना\nक्षेत्र - कृषि योग्य क्षेत्र\nउर्वरा - उपजाऊ खेत\nधान्य - अनाज\nTerms used in Rig Vedic Age -Their Meaning\nGana - Lineage\nVap - To sow\nKsehtra - Cultivated field\nUrvara - Fertile fields\nDhanya – Cereals", "solution_video": ""}, {"id": "41730", "question": "निम्न में से गलत विकल्प का चयन करें\nमहाजनपद - राजधानियाँ\nSelect the Incorrect Option from the following\nMahajanapadas - Capitals", "option_1": "कम्बोज - पुंछ\nKamboja - Pooncha", "option_2": "गांधार - तक्षशिला\nGandhara - Takshashila", "option_3": "सुरसेना - इंद्रप्रस्थ\nShurasena - Indraprastha", "option_4": "मत्स्य - विराटनगर\nMatsya - Viratanagara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "महाजनपद - राजधानियाँ\nकम्बोज - पुंछ\nगांधार - तक्षशिला\nसुरसेना - मथुरा\nमत्स्य - विराटनगर\nकुरु - इंद्रप्रस्थ\nMahajanapadas - Capitals\nKamboja - Pooncha\nGandhara - Takshashila\nShurarena - Mathura\nMatsya - Viratanagara\nKuru - Indraprastha", "solution_video": ""}, {"id": "41731", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. पाटलिपुत्र में प्रथम जैन संगीति का आयोजन किया गया था जिसके अध्यक्ष 'स्थूलभद्र' थे।\nII. वल्लभी में द्वितीय जैन संगीति का आयोजन किया गया था जिसके अध्यक्ष 'देर्रीधिगंज' थे।\nSelect the Incorrect Option from the following\nI. The First Jain Council had been organized in Pataliputra whose president was 'Sthulabhadra'.\nII. The Second Jain Council had been organized in vallabhi whose president was 'Derridhiganj'", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "ना तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पाटलिपुत्र में प्रथम जैन संगीति का आयोजन किया गया था जिसके अध्यक्ष 'स्थूलभद्र' थे।\nवल्लभी में द्वितीय जैन संगीति का आयोजन किया गया था जिसके अध्यक्ष 'देर्रीधिगंज' थे।\nThe First Jain Council had been organized in Pataliputra whose president was 'Sthulabhadra'.\nThe Second Jain Council had been organized in vallabhi whose president was 'Derridhiganj'.", "solution_video": ""}, {"id": "41732", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. प्रथम संगम साहित्य के आयोजन का स्थान - थेनमदुरै\nII. द्वितीय संगम साहित्य के आयोजन का स्थान - कपाटपुरम\nIII. तृतीय संगम साहित्य के आयोजन का स्थान - मदुरै\nSelect the Incorrect Option from the following\nI. Place of organization of First Sangam Literature - Thenmadurai\nII. Place of organization of Second Sangam Literature - Kapatapuram\nIII. Place of organization of Third Sangam Literature - Madurai", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रथम संगम साहित्य के आयोजन का स्थान - थेनमदुरई\nद्वितीय संगम साहित्य के आयोजन का स्थान - कपाटपुरम\nतृतीय संगम साहित्य के आयोजन का स्थान - मदुरै\nPlace of organization of First Sangam Literature - Thenmadurai\nPlace of organization of Second Sangam Literature - Kapatapuram\nPlace of organization of Third Sangam Literature – Madurai", "solution_video": ""}, {"id": "41733", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. पांड्य साम्राज्य का प्रतीक - मछली\nII. चोल साम्राज्य का प्रतीक - बाघ\nIII. चेर साम्राज्य का प्रतीक - धनुष\nSelect the Correct Option from the following\nI. Emblem of the Pandya Kingdom - Fish\nII. Emblem of the Chola Kingdom - Tiger\nIII. Emblem of the Chera Kingdom - Bow", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पांड्य साम्राज्य का प्रतीक - मछली\nचोल साम्राज्य का प्रतीक - बाघ\nचेर साम्राज्य का प्रतीक - धनुष\nEmblem of the Pandya Kingdom - Fish\nEmblem of the Chola Kingdom - Tiger\nEmblem of the Chera Kingdom – Bow", "solution_video": ""}, {"id": "41734", "question": "'दिल्ली सल्तनत' से संबंधित अधिकारियों के संबंध में गलत विकल्प का चयन करें\nSelect the Incorrect Option regarding the Officials related to the 'Delhi Sultanate'", "option_1": "दीवान-ए-बंदगान - गुलामों का विभाग\nDiwan-i-Bandagan - Department of Slaves", "option_2": "दीवान-ए-मुस्तखराज - बकाया विभाग\nDiwan-i-Mustakhraj - Department of Arrears", "option_3": "दीवान-ए-अर्ज - सैन्य विभाग\nDiwan-i-Arz - Department of Military", "option_4": "दीवान-ए-इश्तियाक - न्याय विभाग\nDiwan-i-Ishtiaq - Department of justice", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'दिल्ली सल्तनत' से संबंधित अधिकारी\nदीवान-ए-बंदगान - गुलामों का विभाग\nदीवान-ए-मुस्तखराज - बकाया विभाग\nदीवान-ए-अर्ज - सैन्य विभाग\nदीवान-ए-इश्तियाक - पेंशन विभाग\nOfficials related to the 'Delhi Sultanate'\nDiwan-i-Bandagan - Department of Slaves\nDiwan-i-Mustakhraj - Department of Arrears\nDiwan-i-Arz - Department of Military\nDiwan-i-Ishtiaq - Department of Pensions", "solution_video": ""}, {"id": "41735", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (मुगल साम्राज्य)\nअधिकारी - संबंधित कार्य\nSelect the Incorrect Option from the following: (Mughal Empire)\nOfficials - Related Functions", "option_1": "काजी-उल-कुजात - न्यूज रिपोर्टर\nQazi-ul-Quzat - News Reporters", "option_2": "मुश्रीफ-ए-मुमालिक - महालेखाकार\nMushrif -i-Mumalik - Accountant General", "option_3": "मुस्तौफ-ए-मुमालिक - महालेखा परीक्षक\nMustauf-i-Mumalik - Auditor General", "option_4": "मीर-ए-अर्ज - याचिका का प्रभारी अधिकारी\nMir-i-Arz - Officer in charge of Petition", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मुगल साम्राज्य\nकाजी-उल-कुजात - न्यायिक विभाग का प्रमुख\nमुश्रीफ-ए-मुमालिक - महालेखाकार\nमुस्तौफ-ए-मुमालिक - महालेखा परीक्षक\nमीर-ए-अर्ज - याचिका का प्रभारी अधिकारी\nवाकिया नवीस - न्यूज रिपोर्टर\nMughal Empire\nQazi-ul-Quzat - Head of Judicial Department\nMushrif -i-Mumalik - Accountant General\nMustauf-i-Mumalik - Auditor General\nMir-i-Arz - Officer in charge of Petition\nWaqia Navis - News Reporters", "solution_video": ""}, {"id": "41736", "question": "निम्नलिखित में से किन नगरों की स्थापना 'फिरोज शाह तुगलक' द्वारा की गई थी?\nI. फतेहाबाद\nII. जौनपुर\nIII. फिरोजाबाद\nIV. हिसार\nWhich among the following cities have been founded by 'Firoz Shah Tughlaq'?\nI. Fatehabad\nII. Jaunpur\nIII. Firozabad\nIV. Hissar", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "फतेहाबाद, जौनपुर, फिरोजाबाद और हिसार चारों शहरों की स्थापना फिरोज शाह तुगलक ने की थी।\nFatebabad, Jaunpur, Firozabad, and Hissar, all four towns have been founded by Firoz Shah Tughlaq.", "solution_video": ""}, {"id": "41737", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. मुजफ्फर खां को अकबर के शासनकाल में 'दीवान-ए-कुल' के रूप में नियुक्त किया गया था।\nII. आसफ खां को औरंगजेब के शासनकाल में 'दीवान-ए-कुल' के रूप में नियुक्त किया गया था।\nIII. असद खां को शाहजहां के शासनकाल में 'दीवान-ए-कुल' के रूप में नियुक्त किया गया था।\nSelect the Incorrect Option from the following\nI. Muzaffar Khan was appointed as 'Diwan-i-Kul' during the reign of Akbar.\nII. Asaf Khan was appointed as 'Diwan-i-Kul' during the reign of Aurangzeb.\nIII. Asad Khan was appointed as 'Diwan-i-Kul' during the reign of Shah Jahan.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मुजफ्फर खां को अकबर के शासनकाल में 'वजीर/दीवान-ए-कुल' के रूप में नियुक्त किया गया था।\nआसफ खां को शाहजहां के शासनकाल में 'वजीर/दीवान-ए-कुल' के रूप में नियुक्त किया गया था।\nअसद खां को औरंगजेब के शासनकाल में 'वजीर/दीवान-ए-कुल' के रूप में नियुक्त किया गया था।\nMuzaffar Khan was appointed as 'Wazir/Diwan-i-Kul' during the reign of Akbar.\nAsaf Khan was appointed as 'Wazir/Diwan-i-Kul' during the reign of Shah Jahan.\nAsad Khan was appointed as 'Wazir/Diwan-i-Kul' during the reign of Aurangzeb.", "solution_video": ""}, {"id": "41738", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (मुगल सम्राट - मूल नाम)\nI. बाबर - जहीरूद्दीन\nII. अकबर - जलालुद्दीन\nIII. शाह आलम द्वितीय - अलीगौहर\nIV. औरंगजेब - मुअज्जम\nSelect the correct Option from the following: (Mughal Emperors - Original Name)\nI. Babur - Zahiruddin\nII. Akbar - Jalaluddin\nIII. Shah Alam II - Aligauhar\nIV. Aurangzeb - Muazzam", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मुगल बादशाह - मूल नाम\nबाबर - जहीरूद्दीन\nअकबर - जलालुद्दीन\nशाह आलम द्वितीय - अलीगौहर\nऔरंगजेब - मुहीउद्दीन\nबहादुर शाह प्रथम - मुअज्जम\nMughal Emperors - Original Name\nBabur - Zahiruddin\nAkbar - Jalaluddin\nShah Alam II - Aligauhar\nAurangzeb - Muhiuddin\nBahadur Shah I – Muazzam", "solution_video": ""}, {"id": "41739", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. सफदरजंग\nII. शुजाउद्दौला\nIII. आसफुद्दौला\nIV. वजीर अली\nArrange the following in chronological order\nI. Safdarjung\nII. Shujauddaulah\nIII. Asafuddaula\nIV. Wazir Ali", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, IV, I और II\nIII, IV, I and II", "option_4": "II, IV, III और I\nII, IV, III and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अवध के नवाबों का कालक्रम\nसफदरजंग - 1739-54 ई.\nशुजाउद्दौला - 1754-75 ई.\nआसफुद्दौला - 1775-97 ई.\nवजीर अली - 1797-98 ई.\nChronology of the Nawabs of Awadh\nSafdarjung - 1739-54 AD.\nShujauddaulah - 1754-75 AD.\nAsafuddaula - 1775-97 AD.\nWazir Ali - 1797-98 AD.", "solution_video": ""}, {"id": "41740", "question": "निम्नलिखित में से कौन सा विकल्प सही है?\nI. औरंगजेब के शासनकाल में 1686 ई में बीजापुर राज्य को मुगल साम्राज्य में मिला लिया गया था।\nII. औरंगजेब के शासनकाल में 1687 ई में गोलकुंडा राज्य को मुगल साम्राज्य में मिला लिया गया था।\nIII. औरंगजेब के शासनकाल में 1595 ई में बरार राज्य को मुगल साम्राज्य में मिला लिया गया था।\nWhich of the following option is correct?\nI. During the reign of Aurangzeb in 1686 AD, Bijapur state was merged into the Mughal Empire.\nII. During the reign of Aurangzeb in 1687 AD, Golconda state was merged into the Mughal Empire.\nIII. During the reign of Aurangzeb in 1595 AD, Berar state was merged into the Mughal Empire.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "औरंगजेब के शासनकाल में 1686 ई में बीजापुर राज्य को मुगल साम्राज्य में मिला लिया गया था।\nऔरंगजेब के शासनकाल में 1687 ई में गोलकुंडा राज्य को मुगल साम्राज्य में मिला लिया गया था।\nअकबर के शासनकाल में 1595 ई में बरार राज्य को मुगल साम्राज्य में मिला लिया गया था।\nDuring the reign of Aurangzeb in 1686 AD, Bijapur state was merged into the Mughal Empire.\nDuring the reign of Aurangzeb in 1687 AD, Golconda state was merged into the Mughal Empire.\nDuring the reign of Akbar in 1595 AD, Berar state was merged into the Mughal Empire.", "solution_video": ""}, {"id": "41741", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. ईरानी यात्री अब्दुर्रज्जाक\nII. अरबी यात्री अलमसूदी\nIII. अरबी यात्री सुलेमान\nIV. चीनी यात्री मात्वालिन\nArrange the following in chronological order\nI. Iranian traveller Abdur Razzaq\nII. Arabic traveller Almasudi\nIII. Arabic traveller Suleiman\nIV. Chinese traveller Matwalin", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, IV, I और II\nIII, IV, I and II", "option_4": "II, IV, III और I\nII, IV, III and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "ईरानी यात्री अब्दुर्रज्जाक - 15वीं शताब्दी\nअरबी यात्री अलमसूदी - 10वीं शताब्दी\nअरबी यात्री सुलेमान - 9वीं शताब्दी\nचीनी यात्री मात्वालिन - 7वीं शताब्दी\nIranian traveller Abdur Razzaq - 15th century\nArabic traveller Almasudi - 10th century\nArabic traveller Suleiman - 9th century\nChinese traveller Matwalin - 7th century", "solution_video": ""}, {"id": "41742", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. स्वच्छ सर्वेक्षण पुरस्कार, 2022 में छोटे राज्यों एवं केंद्र शासित प्रदेशों की श्रेणी में अंडमान एवं निकोबार द्वीप समूह को प्रथम पुरस्कार दिया गया है।\nII. स्वच्छ सर्वेक्षण पुरस्कार, 2022 में छोटे राज्यों एवं केंद्र शासित प्रदेशों की श्रेणी में 'दादरा एवं नगर हवेली', 'दमन एवं दीव' और 'सिक्किम' को द्वितीय स्थान पर रखा गया है।\nSelect the Incorrect Option from the following\nI. In the Swachh Survekshan Award - 2022, Andaman and Nicobar Islands has been given the first prize in the category of Small States and Union Territories.\nII. In the Swachh Survekshan Awards - 2022, 'Dadra and Nagar Haveli', 'Daman and Diu' and 'Sikkim' have been placed at the second position in the category of Small States and Union Territories", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्वच्छ सर्वेक्षण पुरस्कार, 2022 में छोटे राज्यों एवं केंद्र शासित प्रदेशों की श्रेणी में अंडमान एवं निकोबार द्वीप समूह को प्रथम पुरस्कार दिया गया है।\nस्वच्छ सर्वेक्षण पुरस्कार, 2022 में छोटे राज्यों एवं केंद्र शासित प्रदेशों की श्रेणी में 'दादरा एवं नगर हवेली', 'दमन एवं दीव' और 'सिक्किम' को द्वितीय स्थान पर रखा गया है।\nIn the Swachh Survekshan Award - 2022, Andaman and Nicobar Islands has been given the first prize in the category of Small States and Union Territories.\nIn the Swachh Survekshan Awards - 2022, 'Dadra and Nagar Haveli', 'Daman and Diu' and 'Sikkim' have been placed at the second position in the category of Small States and Union Territories", "solution_video": ""}, {"id": "41743", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. अनुच्छेद 338 - राष्ट्रीय अनुसूचित जाति आयोग\nII. अनुच्छेद 341 - राष्ट्रीय अनुसूचित जनजाति आयोग\nIII. अनुच्छेद 342 - राष्ट्रीय पिछड़ा वर्ग आयोग\nSelect the Incorrect Option from the following\nI. Article 338 - National Commission for Scheduled Castes\nII. Article 341 - National Commission for Scheduled Tribes\nIII. Article 342 - National Commission for Backward Classes", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 338 - राष्ट्रीय अनुसूचित जाति आयोग\nअनुच्छेद 338ए - राष्ट्रीय अनुसूचित जनजाति आयोग\nअनुच्छेद 338बी - राष्ट्रीय पिछड़ा वर्ग आयोग\nअनुच्छेद 341 - अनुसूचित जातियां\nअनुच्छेद 342 - अनुसूचित जनजातियाँ\nArticle 338 - National Commission for Scheduled Castes\nArticle 338A - National Commission for Scheduled Tribes\nArticle 338B - National Commission for Backward Classes\nArticle 341 - Scheduled Castes\nArticle 342 - Scheduled Tribes", "solution_video": ""}, {"id": "41744", "question": "निम्नलिखित में से किन दो उत्तर पूर्वी राज्य में दोनों शहरी स्थानीय निकाय - 'नगर परिषद' और 'नगर पंचायत' हैं?\nI. सिक्किम\nII. मेघालय\nIII. मिजोरम\nIV. मणिपुर\nWhich of the following two North Eastern State have both the Urban Local Bodies - 'Municipal Councils' and 'Nagar Panchayats'?\nI. Sikkim\nII. Meghalaya\nIII. Mizoram\nIV. Manipur", "option_1": "केवल II और III\nOnly II and III", "option_2": "केवल III और IV\nOnly III and IV", "option_3": "केवल I और IV\nOnly I and IV", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - शहरी स्थानीय निकाय\nसिक्किम - नगर निगम, नगर परिषद और नगर पंचायत\nमेघालय - नगर पालिका\nमिजोरम - नगर पालिका\nमणिपुर - नगर परिषद और नगर पंचायत\nStates - Urban Local Bodies\nSikkim - Municipal Corporations, Municipal Councils and Nagar Panchayats\nMeghalaya - Municipalities\nMizoram - Municipalities\nManipur - Municipal Councils and Nagar Panchayats", "solution_video": ""}, {"id": "41745", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "जनवरी 1957 में, भारत सरकार ने सामुदायिक विकास कार्यक्रम और राष्ट्रीय विस्तार सेवा के कामकाज की जांच करने और उनके बेहतर कामकाज के उपाय सुझाने के लिए एक समिति नियुक्त की थी।\nIn January 1957, the Government of India had appointed a committee to examine the working of the Community Development Programme and the National Extension Service and to suggest measures for their better working.", "option_2": "इस समिति के अध्यक्ष बलवंत राय जी मेहता थे।\nThe chairman of this committee was Balwant Rai G Mehta.", "option_3": "समिति ने नवंबर, 1959 में अपनी रिपोर्ट सौंपी थी।\nThe committee had submitted its report in November, 1959.", "option_4": "समिति ने 'लोकतांत्रिक विकेंद्रीकरण' की योजना की स्थापना की सिफारिश की थी।\nThe committee had recommended the establishment of the scheme of the ‘Democratic Decentralisation’.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनवरी 1957 में, भारत सरकार ने सामुदायिक विकास कार्यक्रम (1952) और राष्ट्रीय विस्तार सेवा (1953) के कामकाज की जांच करने और उनके बेहतर कामकाज के उपाय सुझाने के लिए एक समिति नियुक्त की थी।\nइस समिति के अध्यक्ष बलवंत राय जी मेहता थे।\nसमिति ने नवंबर, 1957 में अपनी रिपोर्ट सौंपी थी।\nसमिति ने 'लोकतांत्रिक विकेंद्रीकरण' की योजना की स्थापना की सिफारिश की थी, जिसे अंततः 'पंचायती राज' के रूप में जाना जाने लगा।\nIn January 1957, the Government of India had appointed a committee to examine the working of the Community Development Programme (1952) and the National Extension Service (1953) and to suggest measures for their better working.\nThe chairman of this committee was Balwant Rai G Mehta.\nThe committee had submitted its report in November, 1957.\nThe committee had recommended the establishment of the scheme of the ‘Democratic Decentralisation’, which ultimately came to be known as 'Panchayati Raj'.", "solution_video": ""}, {"id": "41746", "question": "निम्नलिखित में से किस उत्तर पूर्वी उच्च न्यायालय की स्थापना 2013 में नहीं की गई थी?\nWhich among the following North Eastrn High Court had not been set up in 2013?", "option_1": "मणिपुर उच्च न्यायालय\nManipur High Court", "option_2": "मेघालय उच्च न्यायालय\nMeghalaya High Court", "option_3": "त्रिपुरा उच्च न्यायालय\nTripura High Court", "option_4": "इनमे से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उच्च न्यायालयों का नाम - स्थापना का वर्ष\nमणिपुर उच्च न्यायालय - 2013\nमेघालय उच्च न्यायालय - 2013\nत्रिपुरा उच्च न्यायालय - 2013\nName of the High Courts - Year of Establishment\nManipur High Court - 2013\nMeghalaya High Court - 2013\nTripura High Court – 2013", "solution_video": ""}, {"id": "41747", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "अनुच्छेद 81 - लोकसभा की संरचना\nArticle 81 - Composition of the House of the People", "option_2": "अनुच्छेद 87 - संसद की सदस्यता के लिए योग्यता\nArticle 87 - Qualification for membership of Parliament", "option_3": "अनुच्छेद 84 - संसद के सत्र, सत्रावसान और विघटन\nArticle 84 - Sessions of Parliament, prorogation and dissolution", "option_4": "अनुच्छेद 85 - राष्ट्रपति द्वारा विशेष अभिभाषण\nArticle 85 - Special address by the President", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 81 - लोकसभा की संरचना\nअनुच्छेद 84 - संसद की सदस्यता के लिए योग्यता\nअनुच्छेद 85 - संसद के सत्र, सत्रावसान और विघटन\nअनुच्छेद 87 - राष्ट्रपति द्वारा विशेष अभिभाषण\nArticle 81 - Composition of the House of the People\nArticle 84 - Qualification for membership of Parliament\nArticle 85 - Sessions of Parliament, prorogation and dissolution\nArticle 87 - Special address by the President", "solution_video": ""}, {"id": "41748", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "केंद्रीय औषधि अनुसंधान संस्थान - लखनऊ\nCentral Drug Research Institute - Lucknow", "option_2": "राष्ट्रीय कृषि वानिकी अनुसंधान केंद्र - झांसी\nNational Research Centre for Agroforestry - Jhansi", "option_3": "हरिशचंद्र अनुसंधान संस्थान - मेरठ\nHarishchandra Research Institute - Meerut", "option_4": "केंद्रीय बकरी अनुसंधान संस्थान - मथुरा\nCentral Institute for Research on Goats - Mathura", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय औषधि अनुसंधान संस्थान - लखनऊ\nराष्ट्रीय कृषि वानिकी अनुसंधान केंद्र - झांसी\nहरिशचंद्र अनुसंधान संस्थान - प्रयागराज\nकेंद्रीय बकरी अनुसंधान संस्थान - मथुरा\nCentral Drug Research Institute - Lucknow\nNational Research Centre for Agroforestry - Jhansi\nHarishchandra Research Institute - Prayagraj\nCentral Institute for Research on Goats – Mathura", "solution_video": ""}, {"id": "41749", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. उत्तर प्रदेश हिंदी संस्थान - 1976\nII. भारतेंदु नाट्य अकादमी - 1976\nIII. उत्तर प्रदेश संस्कृत संस्थान - 1976\nSelect the Incorrect Option from the following\nI. Uttar Pradesh Hindi Institute - 1976\nII. Bharatendu Natya Academy - 1976\nIII. Uttar Pradesh Sanskrit Institute - 1976", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश हिंदी संस्थान - 1976 - लखनऊ\nभारतेंदु नाट्य अकादमी - 1975 - लखनऊ\nउत्तर प्रदेश संस्कृत संस्थान - 1976 - लखनऊ\nUttar Pradesh Hindi Institute - 1976 - Lucknow\nBharatendu Natya Academy - 1975 - Lucknow\nUttar Pradesh Sanskrit Institute - 1976 – Lucknow", "solution_video": ""}, {"id": "41750", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पलास्टिक सिटी - दिबियापुर, औरैया\nPlastic City - Dibiyapur, Auraiya", "option_2": "मेगा फूड पार्क - बहेड़ी, बरेली\nMega Food Park - Baheri, Bareilly", "option_3": "टेक्सटाइल एवं होजरी पार्क - कानपुर\nTextile & Hosiery Park - Kanpur", "option_4": "ट्रोनिका सिटी - गौतम बुद्ध नगर\nTronica City - Gautam Buddha Nagar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पलास्टिक सिटी - दिबियापुर, औरैया\nमेगा फूड पार्क - बहेड़ी, बरेली\nटेक्सटाइल एवं होजरी पार्क - कानपुर\nट्रोनिका सिटी - गाजियाबाद\nPlastic City - Dibiyapur, Auraiya\nMega Food Park - Baheri, Bareilly\nTextile & Hosiery Park - Kanpur\nTronica City – Ghaziabad", "solution_video": ""}, {"id": "41751", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "गाजियाबाद तथा गौतम बुद्ध नगर जिले केंद्र शासित प्रदेश दिल्ली की सीमा को स्पर्श करते हैं।\nGhaziabad and Gautam Buddha Nagar districts touch the border of Union Territory of Delhi.", "option_2": "शामली जिला हिमाचल प्रदेश की सीमा को स्पर्श करता है।\nShamali district touches the border of Himachal Pradesh.", "option_3": "सोनभद्र जिला छत्तीसगढ़ तथा झारखंड राज्यों की सीमाओं को स्पर्श करता है।\nSonbhadra district touches the borders of Chhattisgarh and Jharkhand states.", "option_4": "मथुरा तथा आगरा जिले राजस्थान की सीमा को स्पर्श करते हैं।\nMathura and Agra districts touch the border of Rajasthan.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "गाजियाबाद तथा गौतम बुद्ध नगर जिले केंद्र शासित प्रदेश दिल्ली की सीमा को स्पर्श करते हैं।\nसहारनपुर जिला हिमाचल प्रदेश की सीमा को स्पर्श करता है।\nसोनभद्र जिला छत्तीसगढ़ तथा झारखंड राज्यों की सीमाओं को स्पर्श करता है।\nमथुरा तथा आगरा जिले राजस्थान की सीमा को स्पर्श करते हैं।\nGhaziabad and Gautam Buddha Nagar districts touch the border of Union Territory of Delhi.\nSaharanpur district touches the border of Himachal Pradesh.\nSonbhadra district touches the borders of Chhattisgarh and Jharkhand states.\nMathura and Agra districts touch the border of Rajasthan.", "solution_video": ""}, {"id": "41752", "question": "निम्नलिखित में से कौन सा सुमेलित नहीं है?\nWhich among the following is not correctly matched?", "option_1": "बल्हापारा झील - उन्नाव\nBalhapara Lake - Unnao", "option_2": "औंधी ताल झील - वाराणसी\nAundhi Tal Lake - Varanasi", "option_3": "चितौरा झील - बहराइच\nChittaura Lake - Bahraich", "option_4": "दरवन झील - अयोध्या\nDarwan Lake - Ayodhya", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "बल्हापारा झील - कानपुर\nऔंधी ताल झील - वाराणसी\nचितौरा झील - बहराइच\nदरवन झील - अयोध्या\nकुन्द्रा समुंदर झील - उन्नाव\nBalhapara Lake - Kanpur\nAundhi Tal Lake - Varanasi\nChittaura Lake - Bahraich\nDarwan Lake - Ayodhya\nKundra Samundar Lake – Unnao", "solution_video": ""}, {"id": "41753", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "पथराई बांध - झांसी\nPathrai Dam - Jhansi", "option_2": "मौदहा बांध - हमीरपुर\nMaudaha Dam - Hamirpur", "option_3": "ओबरा बांध - ललितपुर\nObra Dam - Lalitpur", "option_4": "अहरौरा बांध - मिर्जापुर\nAhraura Dam - Mirzapur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पथराई बांध - झांसी\nमौदहा बांध - हमीरपुर\nगोविंद सागर बांध - ललितपुर\nअहरौरा बांध - मिर्जापुर\nओबरा बांध - रॉबर्ट्सगंज, सोनभद्र\nPathrai Dam - Jhansi\nMaudaha Dam - Hamirpur\nGovind Sagar Dam - Lalitpur\nAhraura Dam - Mirzapur\nObra Dam - Robertsganj, Sonbhadra", "solution_video": ""}, {"id": "41754", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "चंद्रप्रभा वन्यजीव अभयारण्य - ललितपुर\nChandraprabha Wildlife Sanctuary - Lalitpur", "option_2": "किशनपुर वन्यजीव अभयारण्य - चंदौली\nKishanpur Wildlife Sanctuary - Chandauli", "option_3": "सुहागी बरवा वन्यजीव अभयारण्य - महाराजगंज\nSuhagi Barwa Wildlife Sanctuary - Maharajganj", "option_4": "महावीर स्वामी वन्यजीव अभयारण्य - लखीमपुर खीरी\nMahavir Swami Wildlife Sanctuary - Lakhimpur Kheri", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चंद्रप्रभा वन्यजीव अभयारण्य - चंदौली\nकिशनपुर वन्यजीव अभयारण्य - लखीमपुर खीरी\nसुहागी बरवा वन्यजीव अभयारण्य - महाराजगंज\nमहावीर स्वामी वन्यजीव अभयारण्य - ललितपुर\nChandraprabha Wildlife Sanctuary - Chandauli\nKishanpur Wildlife Sanctuary - Lakhimpur Kheri\nSuhagi Barwa Wildlife Sanctuary - Maharajganj\nMahavir Swami Wildlife Sanctuary – Lalitpur", "solution_video": ""}, {"id": "41755", "question": "निम्नलिखित में से किन राज्यों में उतने ही रामसर स्थल हैं जितने कि तमिलनाडु राज्य में हैं?\nWhich of the following states have the same number of Ramsar sites as the state of Tamil Nadu has?", "option_1": "पंजाब, ओडिशा और उत्तर प्रदेश\nPunjab, Odisha and Uttar Pradesh", "option_2": "पंजाब, ओडिशा और मध्य प्रदेश\nPunjab, Odisha and Madhya Pradesh", "option_3": "गुजरात, ओडिशा और मध्य प्रदेश\nGujarat, Odisha and Madhya Pradesh", "option_4": "पंजाब, ओडिशा और हिमाचल प्रदेश\nPunjab, Odisha and Himachal Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - रामसर स्थलों की संख्या\nतमिलनाडु - 14\nउत्तर प्रदेश - 10\nपंजाब - 6\nओडिशा - 6\nमध्य प्रदेश - 4\nगुजरात - 4\nहिमाचल प्रदेश - 3\nState - Number of Ramsar sites\nTamil Nadu - 14\nUttar Pradesh - 10\nPunjab - 6\nOdisha - 6\nMadhya Pradesh - 4\nGujarat - 4\nHimachal Pradesh - 3", "solution_video": ""}, {"id": "41756", "question": "निम्नलिखित में से कौन से विषय भारतीय संविधान की संघ सूची से हैं?\nI. जन-स्वास्थ्य\nII. स्वच्छता\nIII. अस्पताल\nIV. कृषि\nV. सिंचाई\nWhich among the following subjects are from the Union List of the Indian Constitution?\nI. Public Health\nII. Sanitation\nIII. Hospital\nIV. Agriculture\nV. Irrigation", "option_1": "उपरोक्त सभी\nAll of the Above", "option_2": "केवल I, II और III\nOnly I, II and III", "option_3": "केवल II, III और IV\nOnly II, III and IV", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य सूची - जन-स्वास्थ्य, स्वच्छता, अस्पताल, कृषि तथा सिंचाई\nState List - Public Health, Sanitation, Hospital, Agriculture and Irrigation", "solution_video": ""}, {"id": "41757", "question": "निम्नलिखित में से कौन सा विकल्प सही है? (गैसें - उनके प्रभाव)\nI. क्लोरोफ्लोरोकार्बन - ओजोन क्षरण\nII. सल्फर डाइऑक्साइड - अम्लीय वर्षा\nIII. कार्बन डाइऑक्साइड - श्वास तथा फेफड़ों से सम्बंधित समस्याएं\nWhich of the following option is correct? (Gases - Their Effects)\nI. Chlorofluorocarbons - Ozone Depletion\nII. Sulfur Dioxide - Acid Rain\nIII. Carbon Dioxide - Breathing and Lung related problems", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "गैस - उनके प्रभाव\nक्लोरोफ्लोरोकार्बन - ओजोन क्षरण\nसल्फर डाइऑक्साइड - अम्लीय वर्षा\nकार्बन मोनोऑक्साइड - श्वास तथा फेफड़ों से सम्बंधित समस्याएं\nGases - Their Effects\nChlorofluorocarbons - Ozone Depletion\nSulfur Dioxide - Acid Rain\nCarbon Monoxide - Breathing and Lung related problems", "solution_video": ""}, {"id": "41758", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें\nI. बंगाल राइनोसेरस प्रीजर्वेशन एक्ट\nII. असम राइनोसेरस प्रीजर्वेशन एक्ट\nIII. वाइल्ड लाइफ प्रोटेक्शन एक्ट\nIV. आल इंडिया एलिफैण्ट प्रीजर्वेशन एक्ट\nArrange the following in chronological order\nI. Bengal Rhinoceros Preservation Act\nII. Assam Rhinoceros Preservation Act\nIII. Wild Life Protection Act\nIV. All India Elephant Preservation Act", "option_1": "II, III, I और IV\nII, III, I and IV", "option_2": "I, II, III और IV\nI, II, III and IV", "option_3": "II, IV, III और I\nII, IV, III and I", "option_4": "IV, III, II और I\nIV, III, II and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "बंगाल राइनोसेरस प्रीजर्वेशन एक्ट, 1932\nअसम राइनोसेरस प्रीजर्वेशन एक्ट, 1954\nवाइल्ड लाइफ प्रोटेक्शन एक्ट, 1972\nआल इंडिया एलिफैण्ट प्रीजर्वेशन एक्ट, 1979\nBengal Rhinoceros Preservation Act, 1932\nAssam Rhinoceros Preservation Act, 1954\nWild Life Protection Act, 1972\nAll India Elephant Preservation Act, 1979", "solution_video": ""}, {"id": "41759", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है?\nराज्य - मैंग्रोव स्थल\nWhich among the following option is not correctly matched?\nState - Mangrove Site", "option_1": "आन्ध्र प्रदेश - देवी कडुआ\nAndhra Pradesh - Devi Kadua", "option_2": "तमिलनाडु - काज़ुवेली\nTamil Nadu - Kazhuveli", "option_3": "केरल - वेम्बनाड\nKerala - Vembanad", "option_4": "कर्नाटक - कुन्डापुर\nKarnataka - Kundapur", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - मैंग्रोव स्थल\nआन्ध्र प्रदेश - पूर्वी गोदावरी\nतमिलनाडु - काज़ुवेली\nकेरल - वेम्बनाड\nकर्नाटक - कुन्डापुर\nओडिशा - देवी कडुआ\nState - Mangrove Site\nAndhra Pradesh - East Godavari\nTamil Nadu - Kazhuveli\nKerala - Vembanad\nKarnataka - Kundapur\nOdisha – Devi Kadua", "solution_video": ""}, {"id": "41760", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nSelect the Correct Option from the following", "option_1": "लिथोफाइट - जल की ऊपरी सतह पर उगने वाली वनस्पतियाँ\nLithophyte - Plants that grow on the upper surface of the Water", "option_2": "हाइग्रोफाइट - अधिक आर्द्रता वाले क्षेत्रों में उगने वाली वनस्पतियाँ\nHygrophytes - Plants that grow in areas of High Humidity", "option_3": "हाइड्रोफाइट - उष्ण कटिबंधीय मरुस्थलीय क्षेत्रों में उगने वाली वनस्पतियाँ\nHydrophyte - Plants that grow in the Tropical Desert Regions", "option_4": "जेरोफाइट - कठोर चट्टानों पर उगने वाली वनस्पतियाँ\nXerophytes - Plants that grow on the Hard Rocks", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "हाइड्रोफाइट - जल की ऊपरी सतह पर उगने वाली वनस्पतियाँ\nहाइग्रोफाइट - अधिक आर्द्रता वाले क्षेत्रों में उगने वाली वनस्पतियाँ\nजेरोफाइट - उष्ण कटिबंधीय मरुस्थलीय क्षेत्रों में उगने वाली वनस्पतियाँ\nलिथोफाइट - कठोर चट्टानों पर उगने वाली वनस्पतिया\nHydrophyte - Plants that grow on the upper surface of the Water\nHygrophytes - Plants that grow in areas of High Humidity\nXerophytes - Plants that grow in the Tropical Desert Regions\nLithophyte - Plants that grow on the Hard Rocks", "solution_video": ""}, {"id": "41761", "question": "निम्नलिखित में से कौन सा घास का मैदान दक्षिण अमेरिकी महाद्वीप में नहीं पाया जाता है?\nWhich among the following Grassland is not found in the South American continent?", "option_1": "कैम्पोस\nCampos", "option_2": "लानोस\nLlanos", "option_3": "प्रेयरीज\nPrairies", "option_4": "पम्पास\nPampas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "क्षेत्र - घासस्थल\nदक्षिण अमेरिका (ब्राजील) - कैम्पोस\nदक्षिण अमेरिका (वेनेजुएला) - लानोस\nउत्तरी अमेरिका - प्रेयरीज\nदक्षिण अमेरिका (अर्जेटीना एवं उरुग्वे) - पम्पास\nRegion - Grassland\nSouth America (Brazil) - Campos\nSouth America (Venezuela) - Llanos\nNorth America - Prairies\nSouth America (Argentina and Uruguay) – Pampas", "solution_video": ""}, {"id": "41762", "question": "निम्नलिखित में से सही विकल्प का चयन करें\n1. उत्तर प्रदेश के कानपुर में स्थित छत्रपति शाहू जी महाराज विश्वविद्यालय ने हाल ही में एक नई पहल करते हुए जीवित साहित्यकारों पर भी पीएचडी कराने का निर्णय लिया है.\n2. राष्ट्रीय चिकित्सा आयोग ने हाल ही में किंग जॉर्ज मेडिकल यूनिवर्सिटी, लखनऊ को चिकित्सा शिक्षा केंद्र के लिए नोडल केंद्र बनाया है.\n3. 11 से 16 जुलाई तक उत्तर प्रदेश राज्य में आयोजित कॉमनवेल्थ वेटलिफ्टिंग चैम्पियनशिप की मेजबानी गौतम बुद्ध विश्वविद्यालय को सौंपी गई है.\n4. उत्तर मध्य रेलवे का वाराणसी जंक्शन हाल ही में यात्रियों के लिए स्लीपिंग पॉड की सुविधा शुरू करने वाला उत्तर प्रदेश का पहला स्टेशन बन गया है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nSelect the Correct Option from the following\n1. Chhatrapati Shahu Ji Maharaj University, located in Kanpur, Uttar Pradesh, has recently taken a new initiative and decided to conduct PhD on living litterateurs also.\n2. The National Medical Commission has recently made King George's Medical University, Lucknow, the nodal center for medical education centre.\n3. The hosting of the Commonwealth Weightlifting Championship held in the state of Uttar Pradesh from 11 to 16 July has been handed over to Gautam Buddha University.\n4. Varanasi Junction of North Central Railway has recently become the first station in Uttar Pradesh to launch the facility of sleeping pods for passengers.\nSelect the correct answer using the code given below", "option_1": "(1) एवं (2)\n(1) and (2)", "option_2": "(1), (2) एवं (3)\n(1), (2) and (3)", "option_3": "(2), (3) एवं (4)\n(2), (3) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर मध्य रेलवे का प्रयागराज जंक्शन हाल ही में यात्रियों के लिए स्लीपिंग पॉड की सुविधा शुरू करने वाला उत्तर प्रदेश का पहला स्टेशन बन गया है.\nPrayagraj Junction of North Central Railway has recently become the first station in Uttar Pradesh to launch the facility of sleeping pods for passengers.", "solution_video": ""}, {"id": "41763", "question": "निम्नलिखित में से गलत विकल्प का चयन कीजिए\n1. प्रधानमंत्री नरेंद्र मोदी ने हाल ही में उत्तर प्रदेश के मुरादाबाद में साहिबाबाद रैपिडएक्स स्टेशन पर 'दिल्ली-गाजियाबाद-मेरठ आरआरटीएस कॉरिडोर' के 'प्राथमिकता खंड' का उद्घाटन किया है.\n2. 'केंद्रीय आयुर्वेदिक विज्ञान अनुसंधान परिषद', नई दिल्ली ने हाल ही में 'आयुर्वेद ज्ञान नैपुण्य पहल' शुरू की है.\n3. भारत की संसद ने हाल ही में जम्मू और कश्मीर पुनर्गठन (संशोधन) विधेयक, 2023 और जम्मू और कश्मीर आरक्षण (संशोधन) विधेयक, 2023 पारित किया है.\nSelect the Incorrect option from the following\nPrime Minister Narendra Modi has recently inaugurated the 'Priority Section' of 'Delhi-Ghaziabad-Meerut RRTS Corridor' at Sahibabad RapidX station in Moradabad, Uttar Pradesh.\n'Central Council for Research in Ayurvedic Sciences', New Delhi has recently launched 'Ayurveda Gyan Naipunya Initiative'.\nThe Parliament of India has recently passed the Jammu and Kashmir Reorganization (Amendment) Bill, 2023 and the Jammu and Kashmir Reservation (Amendment) Bill, 2023.", "option_1": "केवल (1)\nOnly (1)", "option_2": "केवल (2)\nOnly (2)", "option_3": "केवल (3)\nOnly (3)", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रधानमंत्री नरेंद्र मोदी ने हाल ही में उत्तर प्रदेश के गाजियाबाद में साहिबाबाद रैपिडएक्स स्टेशन पर 'दिल्ली-गाजियाबाद-मेरठ आरआरटीएस कॉरिडोर' के 'प्राथमिकता खंड' का उद्घाटन किया है.\n'केंद्रीय आयुर्वेदिक विज्ञान अनुसंधान परिषद', नई दिल्ली ने हाल ही में 'आयुर्वेद ज्ञान नैपुण्य पहल' शुरू की है.\nभारत की संसद ने हाल ही में जम्मू और कश्मीर पुनर्गठन (संशोधन) विधेयक, 2023 और जम्मू और कश्मीर आरक्षण (संशोधन) विधेयक, 2023 पारित किया है.\nPrime Minister Narendra Modi has recently inaugurated the 'Priority Section' of 'Delhi-Ghaziabad-Meerut RRTS Corridor' at Sahibabad RapidX station in Ghaziabad, Uttar Pradesh.\n'Central Council for Research in Ayurvedic Sciences', New Delhi has recently launched 'Ayurveda Gyan Naipunya Initiative'.\nThe Parliament of India has recently passed the Jammu and Kashmir Reorganization (Amendment) Bill, 2023 and the Jammu and Kashmir Reservation (Amendment) Bill, 2023.", "solution_video": ""}, {"id": "41764", "question": "केंद्रीय रसायन एवं उर्वरक तथा स्वास्थ्य एवं परिवार कल्याण मंत्री डॉ. मनसुख मंडाविया ने हाल ही में निम्नलिखित में से किन तीन राज्यों में नए केंद्रीय पेट्रोकेमिकल्स इंजीनियरिंग और प्रौद्योगिकी संस्थान का उद्घाटन किया है?\n1. महाराष्ट्र\n2. झारखंड\n3. मध्य प्रदेश\n4. हिमाचल प्रदेश\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nDr. Mansukh Mandaviya, Union Minister of Chemicals and Fertilizers and Health and Family Welfare, has recently inaugurated new Central Institute of Petrochemicals Engineering and Technology in which of the following three states?\n1. Maharashtra\n2. Jharkhand\n3. Madhya Pradesh\n4. Himachal Pradesh\nSelect the correct answer using the code given below", "option_1": "(1), (2) एवं (3)\n(1), (2) and (3)", "option_2": "(1), (3) एवं (4)\n(1), (3) and (4)", "option_3": "इनमे से कोई नहीं\nNone of these", "option_4": "(2), (3) एवं (4)\n(2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय रसायन एवं उर्वरक तथा स्वास्थ्य एवं परिवार कल्याण मंत्री डॉ. मनसुख मंडाविया ने हाल ही में हिमाचल प्रदेश, झारखंड और मध्य प्रदेश में तीन नए केंद्रीय पेट्रोकेमिकल्स इंजीनियरिंग संस्थान और प्रौद्योगिकी केंद्रों का उद्घाटन किया है.\nUnion Minister of Chemicals and Fertilizers and Health and Family Welfare, Dr. Mansukh Mandaviya has recently inaugurated three new Central Institute of Petrochemicals Engineering and Technology centers in Himachal Pradesh, Jharkhand and Madhya Pradesh.", "solution_video": ""}, {"id": "41765", "question": "निम्नलिखित में से सही विकल्प चुनें\n1. पर्यावरण, वन एवं जलवायु परिवर्तन मंत्री भूपेन्द्र यादव ने हाल ही में अंतर्राष्ट्रीय वन दिवस के अवसर पर हरियाणा के टिकली गांव में 'अरावली हरित परियोजना' का शुभारंभ किया है.\n2. जम्मू-कश्मीर के बांदीपोरा जिले के अरगाम गांव को हाल ही में भारत का 'सबसे बड़ा पुस्तक गांव' घोषित किया गया है.\n3. प्रधानमंत्री नरेंद्र मोदी की अध्यक्षता में केंद्रीय मंत्रिमंडल ने हाल ही में 'राष्ट्रीय चिकित्सा उपकरण नीति, 2023' को मंजूरी दे दी है.\nChoose the Correct Option from the following\nEnvironment, Forest and Climate Change Minister Bhupendra Yadav has recently launched 'Aravalli Green Project' in Tikli village of Haryana on the occasion of International Forest Day.\nArgam village in Bandipora district of Jammu and Kashmir has recently been announced to be India's 'largest book village'.\nThe Union Cabinet chaired by Prime Minister Narendra Modi has recently approved the 'National Medical Devices Policy, 2023'.", "option_1": "केवल (1) सही है\nOnly (1) is correct", "option_2": "केवल (2) और (3) सही हैं\nOnly (2) and (3) are correct", "option_3": "(1), (2) और (3) सही हैं\n(1), (2) and (3) are correct", "option_4": "केवल (1) और (2) सही हैं\nOnly (1) and (2) are correct", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पर्यावरण, वन एवं जलवायु परिवर्तन मंत्री भूपेन्द्र यादव ने हाल ही में अंतर्राष्ट्रीय वन दिवस के अवसर पर हरियाणा के टिकली गांव में 'अरावली हरित परियोजना' का शुभारंभ किया है.\nजम्मू-कश्मीर के बांदीपोरा जिले के अरगाम गांव को हाल ही में भारत का 'सबसे बड़ा पुस्तक गांव' घोषित किया गया है. मई 2017 में, महाराष्ट्र के सतारा जिले के भिलार गांव को देश के पहले पुस्तक गांव के रूप में मान्यता दी गई थी. अप्रैल, 2022 में, झारखंड का जामताड़ा जिला 'हर गांव में पुस्तकालय' बनाने वाला देश का पहला जिला बन गया था.\nप्रधानमंत्री नरेंद्र मोदी की अध्यक्षता में केंद्रीय मंत्रिमंडल ने हाल ही में 'राष्ट्रीय चिकित्सा उपकरण नीति, 2023' को मंजूरी दे दी है.\nEnvironment, Forest and Climate Change Minister Bhupendra Yadav has recently launched 'Aravalli Green Project' in Tikli village of Haryana on the occasion of International Forest Day.\nArgam village in Bandipora district of Jammu and Kashmir has recently been announced to be India's 'largest book village'. In May 2017, Bhilar village in Satara district of Maharashtra was recognized as the country's first book village. In April, 2022, Jamtara district of Jharkhand had become the first district in the country to have a 'library in every village'.\nThe Union Cabinet chaired by Prime Minister Narendra Modi has recently approved the 'National Medical Devices Policy, 2023'.", "solution_video": ""}, {"id": "41766", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. ऑस्ट्रेलिया की डीकिन यूनिवर्सिटी हाल ही में भारत के गांधीनगर, गुजरात में अपनी शाखा खोलने वाली पहली विदेशी यूनिवर्सिटी बन गई है.\n2. केरल हाल ही में सभी पात्र खातों में डिजिटल बैंकिंग लागू करने वाला देश का पहला राज्य बन गया है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nSelect the correct option from the following\n1. Deakin University of Australia has recently become the first foreign university to open its branch in Gandhinagar, Gujarat, India.\n2. Kerala has recently become the first state in the country to implement digital banking in all eligible accounts.\nSelect the correct answer using the code given below", "option_1": "केवल 1\nOnly 1", "option_2": "केवल 2\nOnly 2", "option_3": "दोनों 1 और 2\nBoth 1 and 2", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "ऑस्ट्रेलिया की डीकिन यूनिवर्सिटी हाल ही में भारत के गांधीनगर, गुजरात में अपनी शाखा खोलने वाली पहली विदेशी यूनिवर्सिटी बन गई है.\nकेरल हाल ही में सभी पात्र खातों में डिजिटल बैंकिंग लागू करने वाला देश का पहला राज्य बन गया है.\nDeakin University of Australia has recently become the first foreign university to open its branch in Gandhinagar, Gujarat, India.\nKerala has recently become the first state in the country to implement digital banking in all eligible accounts.", "solution_video": ""}, {"id": "41767", "question": "हाल ही में जारी 'मर्सर सीएफए इंस्टीट्यूट वैश्विक पेंशन सूचकांक' से सम्बंधित सही विकल्प का चयन कीजिये\n1. 1st रैंक - नीदरलैण्ड्स\n2. 2nd रैंक - डेनमार्क\n3. 3rd रैंक - आइसलैण्ड\n4. 45वीं रैंक - भारत\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nSelect the correct option regarding the recently released 'Mercer CFA Institute Global Pension Index'\n1. 1st Rank - Netherlands\n2. 2nd Rank - Denmark\n3. 3rd Rank - Iceland\n4. 45th Rank - India\nSelect the correct answer using the code given below", "option_1": "(1) एवं (2)\n(1) and (2)", "option_2": "(1), (2) एवं (3)\n(1), (2) and (3)", "option_3": "(1) एवं (4)\n(1) and (4)", "option_4": "(1), (2), (3) एवं (4)\n(1), (2), (3) and (4)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "हाल ही में 'मर्सर सीएफए इंस्टीट्यूट वैश्विक पेंशन सूचकांक' 2023 जारी किया गया है.\nMCGPI, 2023 के अनुसार, नीदरलैण्ड्स, आइसलैण्ड, डेनमार्क एवं इस्राइल की सेवानिवृत्त आय प्रणालियां विश्व में सर्वश्रेष्ठ हैं.\n1st रैंक - नीदरलैण्ड्स\n2nd रैंक - आइसलैण्ड\n3rd रैंक - डेनमार्क\n45वीं रैंक - भारत\n'Mercer CFA Institute Global Pension Index' 2023 has recently been released.\nAccording to MCGPI, 2023, the Netherlands, Iceland, Denmark and Israel have the best retirement income systems in the world.\n1st Rank – Netherlands\n2nd Rank – Iceland\n3rd Rank – Denmark\n45th Rank – India.", "solution_video": ""}, {"id": "41768", "question": "निम्नलिखित में से किन वैज्ञानिकों को हाल ही में क्वांटम डॉट्स की खोज और संश्लेषण के लिए रसायन विज्ञान, 2023 नोबेल पुरस्कार से सम्मानित किया गया है?\n1. मौंगी बावेंडी\n2. लुईस ब्रूस\n3. एलेक्सी एकिमोव\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nWhich of the following scientists has recently been awarded the Nobel Prize, 2023 in Chemistry for the discovery and synthesis of quantum dots?\n1. Moungi Bawendi\n2. Louis Brus\n3. Alexei Ekimov\nSelect the correct answer using the code given below", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "केवल 1 और 3\nOnly 1 and 3", "option_4": "1, 2 और 3\n1, 2 and 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "रसायन विज्ञान का नोबेल पुरस्कार, 2023 संयुक्त रूप से तीन वैज्ञानिकों को प्रदान किया गया हैं\nमौंगी बावेंडी, लुईस ब्रूस और एलेक्सी एकिमोव को हाल ही में क्वांटम डॉट्स की खोज और संश्लेषण के लिए रसायन विज्ञान में 2023 के नोबेल पुरस्कार से सम्मानित किया गया है।\nThe Nobel Prize in Chemistry, 2023 has been jointly awarded to three scientists\nMoungi Bawendi, Louis Brus and Alexei Ekimov have recently been awarded the Nobel Prize in Chemistry, 2023 for the discovery and synthesis of quantum dots.", "solution_video": ""}, {"id": "41769", "question": "निम्नलिखित में से गलत विकल्प का चयन कीजिये\n1. आतंकी संगठन हमास द्वारा हाल ही में इजरायल पर किए गए हमले को ऑपरेशन अल-अक्सा फ्लड का नाम दिया गया है.\n2. ऑपरेशन अल-अक्सा फ्लड का उद्देश्य गाजा पर 15 साल से जारी इजरायली नाकेबंदी को खत्म करना भी है.\n3. ऑपरेशन अल-अक्सा फ्लड के जवाब में, इज़राइल ने ऑपरेशन आयरन स्वॉर्ड्स नामक एक अभियान शुरू किया है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nSelect the Incorrect option from the following\n1. The recent attack on Israel by the militant organization Hamas has recently been named Operation Al-Aqsa Flood.\n2. Operation Al-Aqsa Flood also aims to end the 15-year Israeli blockade of Gaza.\n3. In response to Operation Al-Aqsa Flood, Israel has launched a campaign called Operation Iron Swords.\nSelect the correct answer using the code given below", "option_1": "केवल 1\nOnly 1", "option_2": "केवल 2\nOnly 2", "option_3": "केवल 3\nOnly 3", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "आतंकी संगठन हमास द्वारा हाल ही में इजरायल पर किए गए हमले को ऑपरेशन अल-अक्सा फ्लड का नाम दिया गया है.\nऑपरेशन अल-अक्सा फ्लड का उद्देश्य गाजा पर 15 साल से जारी इजरायली नाकेबंदी को खत्म करना भी है.\nऑपरेशन अल-अक्सा फ्लड के जवाब में, इज़राइल ने ऑपरेशन आयरन स्वॉर्ड्स नामक एक अभियान शुरू किया है.\nThe recent attack on Israel by the militant organization Hamas has recently been named Operation Al-Aqsa Flood.\nOperation Al-Aqsa Flood also aims to end the 15-year Israeli blockade of Gaza.\nIn response to Operation Al-Aqsa Flood, Israel has launched a campaign called Operation Iron Swords.", "solution_video": ""}, {"id": "41770", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\nभूटान नरेश जिग्मे खेसर नामग्याल वांगचुक ने हाल ही में भारत की अपनी आधिकारिक यात्रा के दौरान नई दिल्ली के अलावा मध्यप्रदेश और महाराष्ट्र का दौरा किया है.\nभारत के सहयोग से भूटान में 720 मेगावाट क्षमता वाली 'मंगदेछू जलविद्युत परियोजना' का निर्माण किया गया है, जिसे हाल ही में भूटान को सौंप दिया गया है.\nभारत और भूटान के बीच पहले रेल लिंक 'सीमापारीय रेल लिंक' का निर्माण भी प्रस्तावित है.\nSelect the Correct option from the following\nBhutan King Jigme Khesar Namgyel Wangchuk has recently visited Madhya Pradesh and Maharashtra apart from New Delhi during his official visit to India.\n'Mangdechhu Hydroelectric Project' with 720 MW capacity has been constructed in Bhutan with the cooperation of India, which has recently been handed over to Bhutan.\nConstruction of the first rail link 'Cross Border Rail Link' between India and Bhutan is also proposed.", "option_1": "केवल 1 और 2\nOnly 1 and 2", "option_2": "केवल 2 और 3\nOnly 2 and 3", "option_3": "केवल 1 और 3\nOnly 1 and 3", "option_4": "1, 2 और 3\n1, 2 and 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भूटान नरेश जिग्मे खेसर नामग्याल वांगचुक ने हाल ही में भारत की अपनी आधिकारिक यात्रा के दौरान नई दिल्ली के अलावा असम और महाराष्ट्र का दौरा किया है.\nभारत के सहयोग से भूटान में 720 मेगावाट क्षमता वाली 'मंगदेछू जलविद्युत परियोजना' का निर्माण किया गया है, जिसे हाल ही में भूटान को सौंप दिया गया है.\nभारत और भूटान के बीच पहले रेल लिंक 'सीमापारीय रेल लिंक' का निर्माण भी प्रस्तावित है.\nBhutan King Jigme Khesar Namgyel Wangchuk has recently visited Assam and Maharashtra besides New Delhi during his official visit to India.\n'Mangdechhu Hydroelectric Project' with 720 MW capacity has been constructed in Bhutan with the cooperation of India, which has recently been handed over to Bhutan.\nConstruction of the first rail link 'Cross Border Rail Link' between India and Bhutan is also proposed.", "solution_video": ""}, {"id": "41771", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\nनासा ने हाल ही में अपने इन्फ्यूज मिशन के हिस्से के रूप में एक साउंडिंग रॉकेट लॉन्च किया है.\nINFUSE का पूरा नाम इंटीग्रल फील्ड अल्ट्रावॉयलेट सैटेलाइट एक्सपेरिमेंट है.\nइस मिशन का लक्ष्य पृथ्वी से 2,600 प्रकाश वर्ष दूर स्थित 20,000 साल पुराने सुपरनोवा अवशेष सिग्नस लूप का अध्ययन करना है.\nSelect the correct option from the following\nNASA recently launched a sounding rocket as part of its Infuse mission.\nThe full name of INFUSE is Integral Field Ultraviolet Satellite Experiment.\nThe goal of this mission is to study the Cygnus Loop, a 20,000-year-old supernova remnant located 2,600 light years from Earth.", "option_1": "केवल (1) सही है\nOnly (1) is correct", "option_2": "केवल (1) और (3) सही हैं\nOnly (1) and (3) are correct", "option_3": "(1), (2) और (3) सही हैं\n(1), (2) and (3) are correct", "option_4": "केवल (1) और (2) सही हैं\nOnly (1) and (2) are correct", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नासा ने हाल ही में अपने इन्फ्यूज मिशन के हिस्से के रूप में एक साउंडिंग रॉकेट लॉन्च किया है.\nINFUSE का पूरा नाम इंटीग्रल फील्ड अल्ट्रावॉयलेट स्पेक्ट्रोस्कोप एक्सपेरिमेंट है.\nइस मिशन का लक्ष्य पृथ्वी से 2,600 प्रकाश वर्ष दूर स्थित 20,000 साल पुराने सुपरनोवा अवशेष सिग्नस लूप का अध्ययन करना है.\nNASA recently launched a sounding rocket as part of its Infuse mission.\nThe full name of INFUSE is Integral Field Ultraviolet Spectroscope Experiment.\nThe goal of this mission is to study the Cygnus Loop, a 20,000-year-old supernova remnant located 2,600 light years from Earth.", "solution_video": ""}, {"id": "41772", "question": "निम्नलिखित व्यक्तियों को उनके निधन के माह के अनुसार कालानुक्रमिक व्यवस्थित कीजिये\nकर्नाटक के पूर्व जूनियर क्रिकेटर के होयसला\nकांग्रेस के अनुभवी नेता और उत्तर प्रदेश के पूर्व राज्यपाल अजीज कुरेशी\nयूरोपीय संघ की एकल मुद्रा परियोजना के संस्थापक जैक्स डेलर्स\nप्रख्यात इतिहासकार और जवाहरलाल नेहरू विश्वविद्यालय के ऐतिहासिक अध्ययन केंद्र की प्रोफेसर आर चंपकलक्ष्मी\nArrange the following people chronologically according to the month of their Death\nFormer Karnataka junior cricketer K Hoysala\nVeteran Congress leader and former Governor of Uttar Pradesh Aziz Qureshi\nJacques Delors, founder of the European Union's single currency project\nR Champakalakshmi, renowned historian and professor at the Center for Historical Studies of Jawaharlal Nehru University.", "option_1": "4, 3, 2 और 1\n4, 3, 2 and 1", "option_2": "3, 4, 1 और 2\n3, 4, 1 and 2", "option_3": "2, 3, 4 और 1\n2, 3, 4 and 1", "option_4": "1, 2, 3 और 4\n1, 2, 3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कर्नाटक के 34 वर्षीय पूर्व जूनियर क्रिकेटर के होयसला का फरवरी महीने में निधन हो गया है.\nकांग्रेस के अनुभवी नेता और उत्तर प्रदेश के पूर्व राज्यपाल अजीज कुरेशी का मार्च महीने में निधन हो गया है.\nयूरोपीय संघ की एकल मुद्रा परियोजना के संस्थापक जैक्स डेलर्स का हाल ही में दिसंबर माह में 98 वर्ष की आयु में निधन हो गया है.\nप्रख्यात इतिहासकार और जवाहरलाल नेहरू विश्वविद्यालय के ऐतिहासिक अध्ययन केंद्र की प्रोफेसर आर चंपकलक्ष्मी का जनवरी महीने में निधन हो गया है.\n34-year-old former junior cricketer of Karnataka K Hoysala has passed away in the month of February.\nAziz Qureshi, an experienced Congress leader and former Governor of Uttar Pradesh, has passed away in the month of March.\nThe founder of the European Union's single currency project Jacques Delors has recently passed away at the age of 98 in the month of December.\nEminent historian and professor at the Center for Historical Studies of Jawaharlal Nehru University R Champakalakshmi has passed away in the month of January.", "solution_video": ""}, {"id": "41773", "question": "निम्नलिखित में से गलत विकल्प चुनें\nउत्तर प्रदेश के सिकंदराबाद जिले के 'अरविन्द सिंह' ने हाल ही में गोवा में आयोजित राष्ट्रीय खेलों के अंतर्गत 'पुरुष युगल रोइंग प्रतियोगिता' में स्वर्ण पदक जीता है.\nहाल ही में उत्तर प्रदेश के वाराणसी के उमरा में 'स्वर्वेद महामंदिर' का उद्घाटन प्रधानमंत्री नरेंद्र मोदी ने किया है.\nउत्तर प्रदेश के मुख्यमंत्री योगी आदित्यनाथ ने हाल ही में मुरादाबाद के बिलारी में पूर्व प्रधानमंत्री चौधरी चरण सिंह की जयंती पर उनकी 51 फीट ऊंची प्रतिमा का अनावरण किया है.\nChoose the Incorrect Option from the following\n'Arvind Singh' from Sikandarabad district of Uttar Pradesh has recently won the gold medal in the 'Men's Doubles Rowing Competition' under the National Games held in Goa.\n'Swarved Mahamandir' has recently been inaugurated by Prime Minister Narendra Modi in Umrah of Varanasi, Uttar Pradesh.\nUttar Pradesh Chief Minister Yogi Adityanath has recently unveiled a 51 feet high statue of former Prime Minister Chaudhary Charan Singh on his birth anniversary in Bilari, Moradabad.", "option_1": "केवल (1)\nOnly (1)", "option_2": "केवल (2)\nOnly (2)", "option_3": "केवल (3)\nOnly (3)", "option_4": "इनमें से कोई नहीं.\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश के बुलन्दशहर जिले के 'अरविन्द सिंह' ने हाल ही में गोवा में आयोजित राष्ट्रीय खेलों के अंतर्गत 'पुरुष युगल रोइंग प्रतियोगिता' में स्वर्ण पदक जीता है.\nहाल ही में उत्तर प्रदेश के वाराणसी के उमरा में 'स्वर्वेद महामंदिर' का उद्घाटन प्रधानमंत्री नरेंद्र मोदी ने किया है. इस मंदिर का निर्माण विहंगम योग संस्थान के संस्थापक संत सदाफल महाराज ने कराया है.\nउत्तर प्रदेश के मुख्यमंत्री योगी आदित्यनाथ ने हाल ही में मुरादाबाद के बिलारी में पूर्व प्रधानमंत्री चौधरी चरण सिंह की जयंती पर उनकी 51 फीट ऊंची प्रतिमा का अनावरण किया है.\n'Arvind Singh' from Bulandshahr district of Uttar Pradesh has recently won the gold medal in the 'Men's Doubles Rowing Competition' under the National Games held in Goa.\n'Swarved Mahamandir' has recently been inaugurated by Prime Minister Narendra Modi in Umrah of Varanasi, Uttar Pradesh. This temple has been built by Saint Sadaphal Maharaj, the founder of Vihangam Yoga Institute.\nUttar Pradesh Chief Minister Yogi Adityanath has recently unveiled a 51 feet high statue of former Prime Minister Chaudhary Charan Singh on his birth anniversary in Bilari, Moradabad.", "solution_video": ""}, {"id": "41774", "question": "हाल ही में राष्ट्रपति द्रौपदी मुर्मू द्वारा स्वच्छ सर्वेक्षण पुरस्कार, 2023 वितरित किये गए है. इससे सम्बंधित सही विकल्प का चयन कीजिये\nराज्यों में सर्वश्रेष्ठ प्रदर्शन करने वाले शहरों में उत्तर प्रदेश को 9वां स्थान प्राप्त हुआ है.\nउत्तर प्रदेश राज्य में 1 लाख से अधिक जनसंख्या श्रेणी में नोएडा ने 5 स्टार रेटिंग प्राप्त की है.\nलखनऊ, गोरखपुर, वाराणसी, कानपुर, गाज़ियाबाद, गौतमबुद्ध नगर, झाँसी और फिरोज़ाबाद सहित आठ शहरों ने 3-स्टार रेटिंग प्राप्त की है.\nSwachh Survekshan Award, 2023 has recently been distributed by President Draupadi Murmu. Select the correct option related to it\nUttar Pradesh has been ranked 9th among the best performing cities among the states.\nNoida has received 5-Star rating in the more than 1 lakh population category in the state of Uttar Pradesh.\nEight cities including Lucknow, Gorakhpur, Varanasi, Kanpur, Ghaziabad, Gautam Buddha Nagar, Jhansi and Firozabad have received 3-star rating.", "option_1": "केवल (1) और (3)\nOnly (1) and (3)", "option_2": "केवल (2) और (3)\nOnly (2) and (3)", "option_3": "(1), (2) और (3)\n(1), (2) and (3)", "option_4": "केवल (1) और (2)\nOnly (1) and (2)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्वच्छ सर्वेक्षण पुरस्कार 2023 हाल ही में राष्ट्रपति द्रौपदी मुर्मू द्वारा वितरित किए गए हैं.\nउत्तर प्रदेश को राज्यों में सबसे अच्छा प्रदर्शन करने वाले शहरों में 9वां स्थान दिया गया है.\nउत्तर प्रदेश राज्य में 1 लाख से अधिक जनसंख्या श्रेणी में नोएडा को 5 स्टार रेटिंग प्राप्त हुई है। जबकि लखनऊ, गोरखपुर, वाराणसी, कानपुर, गाजियाबाद, अलीगढ़, झांसी और फिरोजाबाद सहित आठ शहरों ने 3-स्टार रेटिंग प्राप्त की है.\nSwachh Survekshan Awards 2023 have recently been distributed by President Draupadi Murmu.\nUttar Pradesh has been ranked 9th among the best performing cities among the states.\nNoida has received 5-Star rating in the more than 1 lakh population category in the state of Uttar Pradesh. While eight cities including Lucknow,\nGorakhpur, Varanasi, Kanpur, Ghaziabad, Aligarh, Jhansi and Firozabad have received 3-star rating.", "solution_video": ""}, {"id": "41775", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिये\n1. गृह मंत्री अमित शाह ने हाल ही में लखनऊ नगर निगम के साथ साझेदारी में लखनऊ स्वच्छता अभियान द्वारा एक नई एकीकृत परियोजना का उद्घाटन किया है.\n2. प्रधानमंत्री नरेंद्र मोदी ने हाल ही में सांस्कृतिक विरासत और युवा सशक्तिकरण के प्रति अपनी प्रतिबद्धता दिखाते हुए वाराणसी में संसद संस्कृत प्रतियोगिता के विजेताओं को सम्मानित किया है.\nनीचे दिए गए कूट का उपयोग कर सही उत्तर चुनिए\nSelect the correct option from the following\n1. Home Minister Amit Shah has recently inaugurated a new integrated project by Lucknow Swachhta Abhiyan in partnership with Lucknow Municipal Corporation.\n2. Prime Minister Narendra Modi has recently honored the winners of the Sansad Sanskrit Competition in Varanasi, showing his commitment towards cultural heritage and youth empowerment.\nSelect the correct answer using the code given below", "option_1": "केवल (1)\nOnly (1)", "option_2": "केवल (2)\nOnly (2)", "option_3": "इनमे से कोई नहीं\nNone of these", "option_4": "दोनों (1) एवं (2)\nBoth (1) and (2)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "रक्षा मंत्री राजनाथ सिंह ने हाल ही में लखनऊ नगर निगम के साथ साझेदारी में लखनऊ स्वच्छता अभियान द्वारा एक नई एकीकृत परियोजना का उद्घाटन किया है, जिसका उद्देश्य लखनऊ में अपशिष्ट प्रबंधन प्रणाली को मजबूत करना है.\nप्रधानमंत्री नरेंद्र मोदी ने हाल ही में सांस्कृतिक विरासत और युवा सशक्तिकरण के प्रति अपनी प्रतिबद्धता दिखाते हुए वाराणसी में संसद संस्कृत प्रतियोगिता के विजेताओं को सम्मानित किया है.\nDefense Minister Rajnath Singh has recently inaugurated a new integrated project by Lucknow Swachhta Abhiyan in partnership with Lucknow Municipal Corporation, aimed at strengthening the waste management system in Lucknow.\nPrime Minister Narendra Modi has recently honored the winners of the Sansad Sanskrit Competition in Varanasi, showing his commitment towards cultural heritage and youth empowerment.", "solution_video": ""}, {"id": "41776", "question": "निम्नलिखित कथनों पर विचार करें\n1. उत्तर प्रदेश के मुख्य सचिव दुर्गा शंकर मिश्रा का कार्यकाल हाल ही में तीसरी बार बढ़ाया गया है.\n2. एसजेवीएन लिमिटेड ने हाल ही में उत्तर प्रदेश के कानपुर देहात में 50 मेगावाट के गुजराई सौर ऊर्जा स्टेशन पर सफल वाणिज्यिक परिचालन शुरू किया है.\n3. अंबानी ग्रुप ने हाल ही में उत्तर प्रदेश के कानपुर में दक्षिण एशिया का सबसे बड़ा गोला-बारूद और मिसाइल कॉम्प्लेक्स लॉन्च किया है.\nऊपर दिए गए निम्नलिखित में से कौन सा/से कथन सही है/हैं?\nConsider the Following Statements\nThe tenure of Uttar Pradesh Chief Secretary Durga Shankar Mishra has recently been extended for the third time.\nSJVN Limited has recently started successful commercial operations at 50 MW Gujrai Solar Power Station in Kanpur Dehat, Uttar Pradesh.\nAmbani Group has recently launched South Asia's largest ammunition and missile complex in Kanpur, Uttar Pradesh.\nWhich of the Following Statement(s) given above is/are correct?", "option_1": "केवल (1) और (3)\nOnly (1) and (3)", "option_2": "केवल (2) और (3)\nOnly (2) and (3)", "option_3": "(1), (2) और (3)\n(1), (2) and (3)", "option_4": "केवल (1) और (2)\nOnly (1) and (2)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश के मुख्य सचिव दुर्गा शंकर मिश्रा का कार्यकाल हाल ही में तीसरी बार बढ़ाया गया है.\nएसजेवीएन लिमिटेड ने हाल ही में उत्तर प्रदेश के कानपुर देहात में 50 मेगावाट के गुजराई सौर ऊर्जा स्टेशन पर सफल वाणिज्यिक परिचालन शुरू किया है.\nअडानी ग्रुप ने हाल ही में उत्तर प्रदेश के कानपुर में दक्षिण एशिया का सबसे बड़ा गोला-बारूद और मिसाइल कॉम्प्लेक्स लॉन्च किया है.\nThe tenure of Uttar Pradesh Chief Secretary Durga Shankar Mishra has recently been extended for the third time.\nSJVN Limited has recently started successful commercial operations at 50 MW Gujrai Solar Power Station in Kanpur Dehat, Uttar Pradesh.\nAdani Group has recently launched South Asia's largest ammunition and missile complex in Kanpur, Uttar Pradesh.", "solution_video": ""}, {"id": "41777", "question": "उत्तर प्रदेश के संदर्भ में गलत विकल्प का चयन करें\nSelect the Incorrect Option with reference to Uttar Pradesh", "option_1": "'भविष्य' नामक समाचार पत्र का संपादन जुगुल किशोर ने 1919 ई. में प्रयागराज से शुरू किया था।\nEditing of the newspaper named 'Bhavishya' was started by Jugul Kishore in 1919 AD from Prayagraj.", "option_2": "'हिन्दी केसरी' नामक समाचार पत्र का संपादन गंगा प्रसाद गुप्त ने 1914 ई. में वाराणसी से शुरू किया था।\nEditing of a newspaper named 'Hindi Kesari' was started by Ganga Prasad Gupta in 1914 from Varanasi.", "option_3": "'अभ्युदय' नामक समाचार पत्र का संपादन मदन मोहन मालवीय ने 1907 में प्रयागराज से शुरू किया था।\nEditing of a newspaper named 'Abhyudaya' was started by Madan Mohan Malviya in 1907 from Prayagraj.", "option_4": "'इंडिपेंडेंट' नामक समाचार पत्र का संपादन मोतीलाल नेहरू ने 1919 ई. में प्रयागराज से शुरू किया था।\nEditing of a newspaper named 'Independent' was started by Motilal Nehru in 1919 from Prayagraj.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश के सन्दर्भ में\n'भविष्य' नामक समाचार पत्र का संपादन पंडित सुंदरलाल ने 1919 ई. में प्रयागराज से शुरू किया था।\n'हिन्दी केसरी' नामक समाचार पत्र का संपादन गंगा प्रसाद गुप्त ने 1914 ई. में वाराणसी से शुरू किया था।\n'अभ्युदय' नामक समाचार पत्र का संपादन मदन मोहन मालवीय ने 1907 में प्रयागराज से शुरू किया था।\n'इंडिपेंडेंट' नामक समाचार पत्र का संपादन मोतीलाल नेहरू ने 1919 ई. में प्रयागराज से शुरू किया था।\nWith reference to Uttar Pradesh\nEditing of the newspaper named 'Bhavishya' was started by Pandit Sunderlal in 1919 AD from Prayagraj.\nEditing of a newspaper named 'Hindi Kesari' was started by Ganga Prasad Gupta in 1914 from Varanasi.\nEditing of a newspaper named 'Abhyudaya' was started by Madan Mohan Malviya in 1907 from Prayagraj.\nEditing of a newspaper named 'Independent' was started by Motilal Nehru in 1919 from Prayagraj.", "solution_video": ""}, {"id": "41778", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (एक जनपद एक उत्पाद, उत्तर प्रदेश)\nSelect the Incorrect Option from the following: (One District One Product, Uttar Pradesh)", "option_1": "अमेठी - मूंज उत्पाद\nAmethi - Moonj Products", "option_2": "आजमगढ़ - ब्लैक पॉटरी\nAzamgarh - Black Pottery", "option_3": "बदायूं - जरी-जरदोजी\nBudaun - Zari-Zardozi", "option_4": "बलरामपुर - खाद्य प्रसंस्करण (केला)\nBalrampur - Food Processing (Banana)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "एक जनपद एक उत्पाद, उत्तर प्रदेश\nअमेठी - मूंज उत्पाद\nआजमगढ़ - ब्लैक पॉटरी\nबदायूं - जरी-जरदोजी\nबलरामपुर - खाद्य प्रसंस्करण (दलहन)\nगोंडा - खाद्य प्रसंस्करण (दलहन)\nकौशाम्बी - खाद्य प्रसंस्करण (केला)\nशाहजहांपुर - जरी-जरदोजी\nOne District One Product, Uttar Pradesh\nAmethi - Moonj Products\nAzamgarh - Black Pottery\nBudaun - Zari-Zardozi\nBalrampur - Food Processing (Pulses)\nGonda - Food Processing (Pulses)\nKaushambi - Food Processing (Banana)\nShahjahanpur - Zari-Zardozi", "solution_video": ""}, {"id": "41779", "question": "सही विकल्प का चयन करें: (उत्तर प्रदेश - जनगणना, 2011)\nI. सबसे अधिक जनसंख्या वाला जिला - प्रयागराज\nII. सबसे कम जनसंख्या वाला जिला - महोबा\nIII. सबसे अधिक पुरुषों की जनसंख्या वाला जिला - प्रयागराज\nIV. सबसे अधिक महिलाओं की जनसंख्या वाला जिला - गाजियाबाद\nSelect the Correct Option: (Uttar Pradesh - Census, 2011)\nI. District with the highest population - Prayagraj\nII. District with the lowest population - Mahoba\nIII. District with highest population of Men - Prayagraj\nIV. District with highest population of Women - Ghaziabad", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश – जनगणना, 2011\nसबसे अधिक जनसंख्या वाला जिला - प्रयागराज\nसबसे कम जनसंख्या वाला जिला - महोबा\nसबसे अधिक पुरुषों की जनसंख्या वाला जिला - प्रयागराज\nसबसे अधिक महिलाओं की जनसंख्या वाला जिला - प्रयागराज\nUttar Pradesh - Census, 2011\nDistrict with the highest population - Prayagraj\nDistrict with the lowest population - Mahoba\nDistrict with highest population of Men - Prayagraj\nDistrict with highest population of Women – Prayagraj", "solution_video": ""}, {"id": "41780", "question": "जनगणना 2011 के अंतिम आँकड़ों के अनुसार गलत विकल्प का चयन करें - उत्तर प्रदेश\nSelect the Incorrect Option as per the final data of the census, 2011 - Uttar Pradesh", "option_1": "सबसे अधिक अनुसूचित जाति की जनसंख्या वाला जिला - सीतापुर\nDistrict with highest Scheduled Caste population - Sitapur", "option_2": "सबसे कम अनुसूचित जाति की जनसंख्या वाला जिला - श्रावस्ती\nDistrict with lowest Scheduled Caste population - Shravasti", "option_3": "प्रतिशत की दृष्टि से अनुसूचित जाति की सबसे अधिक जनसंख्या वाला जिला - कौशाम्बी\nThe district with the highest population of Scheduled Castes in terms of percentage - Kaushambi", "option_4": "प्रतिशत की दृष्टि से अनुसूचित जाति की सबसे कम जनसंख्या वाला जिला - बागपत\nThe district with the lowest population of Scheduled Castes in terms of percentage - Baghpat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सबसे अधिक अनुसूचित जाति की जनसंख्या वाला जिला - सीतापुर\nसबसे कम अनुसूचित जाति की जनसंख्या वाला जिला - बागपत\nप्रतिशत की दृष्टि से अनुसूचित जाति की सबसे अधिक जनसंख्या वाला जिला - कौशाम्बी\nप्रतिशत की दृष्टि से अनुसूचित जाति की सबसे कम जनसंख्या वाला जिला - बागपत\nDistrict with highest Scheduled Caste population - Sitapur\nDistrict with lowest Scheduled Caste population - Baghpat\nThe district with the highest population of Scheduled Castes in terms of percentage - Kaushambi\nThe district with the lowest population of Scheduled Castes in terms of percentage – Baghpat", "solution_video": ""}, {"id": "41781", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (जनगणना, 2011)\nSelect the Incorrect Option from the following: (Census, 2011)", "option_1": "सबसे अधिक ग्रामीण जनसंख्या वाला जिला - प्रयागराज\nDistrict with highest rural population - Prayagraj", "option_2": "सबसे अधिक नगरीय जनसंख्या वाला जिला - गाजियाबाद\nDistrict with highest urban population - Ghaziabad", "option_3": "सबसे अधिक महिला साक्षरता दर वाला जिला - शामली\nDistrict with highest female literacy rate - Shamli", "option_4": "सबसे अधिक अनुसूचित जनजाति की जनसंख्या वाला जिला - सोनभद्र\nDistrict with highest Scheduled Tribe population - Sonbhadra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011\nसबसे अधिक ग्रामीण जनसंख्या वाला जिला - प्रयागराज\nसबसे अधिक नगरीय जनसंख्या वाला जिला - गाजियाबाद\nसबसे अधिक महिला साक्षरता दर वाला जिला - कानपुर नगर\nसबसे अधिक अनुसूचित जनजाति की जनसंख्या वाला जिला - सोनभद्र\nCensus, 2011\nDistrict with highest rural population - Prayagraj\nDistrict with highest urban population - Ghaziabad\nDistrict with highest female literacy rate - Kanpur Nagar\nDistrict with highest Scheduled Tribe population – Sonbhadra", "solution_video": ""}, {"id": "41782", "question": "निम्न में से कौन सा राज्य 'जनगणना - 2011' के अंतिम आंकड़ों के अनुसार उच्चतम साक्षरता दर वाले शीर्ष तीन राज्यों में नहीं आता है?\nWhich among the following state does not come under the top three states with highest literacy rate as per final figures of 'Census - 2011'?", "option_1": "केरल\nKerala", "option_2": "मेघालय\nMeghalaya", "option_3": "मिजोरम\nMizoram", "option_4": "गोवा\nGoa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना 2011 के अंतिम आंकड़ों के अनुसार शीर्ष तीन सबसे अधिक साक्षरता दर वाले राज्य - केरल>मिजोरम>गोवा\nTop three states with highest literacy rate as per final figures of Census 2011 - Kerala>Mizoram>Goa", "solution_video": ""}, {"id": "41783", "question": "जनगणना, 2011 के अंतिम आँकड़ों के अनुसार सबसे अधिक महिला साक्षरता दर वाले तथा तीसरे सबसे अधिक जनसंख्या घनत्व वाले राज्य का नाम बताएं\nName a state with highest female Literacy Rate and with the third highest Population Density as per the final data of Census, 2011.", "option_1": "उत्तर प्रदेश\nUttar Pradesh", "option_2": "केरल\nKerala", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "जनगणना, 2011\nसबसे अधिक महिला साक्षरता दर वाला राज्य - केरल\nतीसरा सबसे अधिक जनसंख्या घनत्व वाला राज्य - केरल (860)\nCensus, 2011\nState with highest female Literacy Rate - Kerala\nState with the third highest Population Density - Kerala (860)", "solution_video": ""}, {"id": "41784", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भारतीय कृषि जैव प्रौद्योगिकी संस्थान - रांची, झारखण्ड\nIndian Institute of Agricultural Biotechnology - Ranchi, Jharkhand", "option_2": "भारतीय मृदा विज्ञान संस्थान - जबलपुर, मध्य प्रदेश\nIndian Institute of Soil Science - Jabalpur, Madhya Pradesh", "option_3": "केंद्रीय भेड़ और ऊन अनुसंधान संस्थान - अविकानगर, राजस्थान\nCentral Sheep and Wool Research Institute - Avikanagar, Rajasthan", "option_4": "राष्ट्रीय चावल अनुसंधान संस्थान - कटक, ओडिशा\nNational Rice Research Institute - Cuttack, Odisha", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय कृषि जैव प्रौद्योगिकी संस्थान - रांची, झारखण्ड\nभारतीय मृदा विज्ञान संस्थान - भोपाल, मध्य प्रदेश\nकेंद्रीय भेड़ और ऊन अनुसंधान संस्थान - अविकानगर, राजस्थान\nराष्ट्रीय चावल अनुसंधान संस्थान - कटक, ओडिशा\nIndian Institute of Agricultural Biotechnology - Ranchi, Jharkhand\nIndian Institute of Soil Science - Bhopal, Madhya Pradesh\nCentral Sheep and Wool Research Institute - Avikanagar, Rajasthan\nNational Rice Research Institute - Cuttack, Odisha", "solution_video": ""}, {"id": "41785", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nपर्वतीय शहर - राज्य/संघ राज्य क्षेत्र\nSelect the Correct Option from the following\nHill City - State/UT", "option_1": "यरकौड - कर्नाटक\nYercaud - Karnataka", "option_2": "भोवाली - महाराष्ट्र\nBhowali - Maharashtr", "option_3": "मुक्तेश्वर - ओडिशा\nMukteshwar - Odisha", "option_4": "डलहौजी - हिमाचल प्रदेश\nDalhousie - Himachal Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पर्वतीय शहर - राज्य/केन्द्र शासित प्रदेश\nकेम्मनगुंडी - कर्नाटक\nयरकौड - तमिलनाडु\nभोवाली - उत्तराखंड\nपहलगाम - जम्मू एवं कश्मीर\nमुक्तेश्वर - उत्तराखंड\nडलहौजी - हिमाचल प्रदेश\nलैंसडाउन - उत्तराखंड\nरानीखेत - उत्तराखंड\nHill City - State/UT\nKemmangundi - Karnataka\nYercaud - Tamil Nadu\nBhowali - Uttarakhand\nPahalgam - Jammu and Kashmir\nMukteshwar - Uttarakhand\nDalhousie - Himachal Pradesh\nLansdowne - Uttarakhand\nRanikhet – Uttarakhand", "solution_video": ""}, {"id": "41786", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भिलाई इस्पात कारखाना, छत्तीसगढ़ - 1959\nBhilai Steel Plant, Chhattisgarh - 1959", "option_2": "सलेम इस्पात कारखाना, तमिलनाडु - 1959\nSalem Steel Plant, Tamil Nadu - 1959", "option_3": "राउरकेला इस्पात कारखाना, ओडिशा - 1959\nRourkela Steel Plant, Odisha - 1959", "option_4": "दुर्गापुर इस्पात कारखाना, पश्चिम बंगाल - 1959\nDurgapur Steel Plant, West Bengal - 1959", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भिलाई इस्पात कारखाना, छत्तीसगढ़ - 1959\nसलेम इस्पात कारखाना, तमिलनाडु - 1972\nराउरकेला इस्पात कारखाना, ओडिशा - 1959\nदुर्गापुर इस्पात कारखाना, पश्चिम बंगाल - 1959\nBhilai Steel Plant, Chhattisgarh - 1959\nSalem Steel Plant, Tamil Nadu - 1972\nRourkela Steel Plant, Odisha - 1959\nDurgapur Steel Plant, West Bengal - 1959", "solution_video": ""}, {"id": "41787", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "कोलदम जल विद्युत परियोजना - हिमाचल प्रदेश\nKoldam Hydro Electric Project - Himachal Pradesh", "option_2": "पारे जल विद्युत परियोजना - अरुणाचल प्रदेश\nPare Hydro Electric Project - Arunachal Pradesh", "option_3": "चुटक जल विद्युत परियोजना - गुजरात\nChutak Hydro Electric Project - Gujarat", "option_4": "इंदिरा सागर जल विद्युत परियोजना - मध्य प्रदेश\nIndira Sagar Hydro Electric Project - Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "कोलदम जल विद्युत परियोजना, हिमाचल प्रदेश - सतलज नदी\nपारे जल विद्युत परियोजना, अरुणाचल प्रदेश - दिकरोंग नदी\nचुटक जल विद्युत परियोजना, लद्दाख - सुरू नदी (सिंधु नदी की सहायक नदी)\nइंदिरा सागर जल विद्युत परियोजना, मध्य प्रदेश - नर्मदा नदी\nसलाल जल विद्युत परियोजना, जम्मू कश्मीर - चिनाब नदी\nKoldam Hydro Electric Project, Himachal Pradesh - Sutlej River\nPare Hydro Electric Project, Arunachal Pradesh - Dikrong River\nChutak Hydro Electric Project, Ladakh - Suru River (tributary of Indus River)\nIndira Sagar Hydro Electric Project, Madhya Pradesh - Narmada River\nSalal Hydroelectric Project, Jammu and Kashmir - Chenab River", "solution_video": ""}, {"id": "41788", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "फरक्का ताप विद्युत परियोजना - पश्चिम बंगाल\nFarakka Thermal Power Project - West Bengal", "option_2": "सिंगरौली ताप विद्युत परियोजना - उत्तर प्रदेश\nSingrauli Thermal Power Project - Uttar Pradesh", "option_3": "बोंगाईगांव ताप विद्युत परियोजना - असम\nBongaigaon Thermal Power Project - Assam", "option_4": "मौउदा ताप विद्युत परियोजना - छत्तीसगढ़\nMauda Thermal Power Project - Chhattisgarh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "फरक्का ताप विद्युत परियोजना - पश्चिम बंगाल\nसिंगरौली ताप विद्युत परियोजना - उत्तर प्रदेश\nबोंगाईगांव ताप विद्युत परियोजना - असम\nमौउदा ताप विद्युत परियोजना - महाराष्ट्र\nसीपत ताप विद्युत परियोजना - छत्तीसगढ़\nकहलगांव ताप विद्युत परियोजना - बिहार\nFarakka Thermal Power Project - West Bengal\nSingrauli Thermal Power Project - Uttar Pradesh\nBongaigaon Thermal Power Project - Assam\nMauda Thermal Power Project - Maharashtra\nSipat Thermal Power Project - Chhattisgarh\nKahalgaon Thermal Power Project – Bihar", "solution_video": ""}, {"id": "41789", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nराज्य - कोयला क्षेत्र\nSelect the Incorrect Option from the following\nState - Coal Field", "option_1": "असम - डिल्ली जेपोर\nAssam - Dilli Jeypore", "option_2": "अरुणाचल प्रदेश - मियाओ बुम\nArunachal Pradesh - Miao Bum", "option_3": "मिजोरम - मावलोंग शिलिया\nMizoram - Mawlong Shilia", "option_4": "नागालैंड - झांजी दिसाई\nNagaland - Jhanzi Disai", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - कोयला क्षेत्र\nअसम - डिल्ली जेपोर\nअरुणाचल प्रदेश - मियाओ बुम\nमेघालय - मावलोंग शिलिया\nनागालैंड - झांजी दिसाई\nState - Coal Field\nAssam - Dilli Jeypore\nArunachal Pradesh - Miao Bum\nMeghalaya - Mawlong Shilia\nNagaland - Jhanzi Disai", "solution_video": ""}, {"id": "41790", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "'कुसुम' एक प्रकार की वार्षिक दलहनी फसल होती है।\n'Safflower' is a type of annual pulses crop.", "option_2": "कौशल एवं चित्रा-64 मूंगफली की प्रमुख प्रजातियों के नाम हैं।\nKaushal and Chitra-64 are the names of the main species of Groundnut.", "option_3": "पीतांबरी और वरुणा सरसों की प्रमुख किस्मों के नाम हैं।\nPitambari and Varuna are the names of the major varieties of Mustard.", "option_4": "सुविन और सुजाता कपास की प्रमुख किस्मों के नाम हैं।\nSuvin and Sujata are the names of the major varieties of Cotton.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'कुसुम' एक प्रकार की वार्षिक तिलहनी फसल होती है।\nकौशल, चित्रा-64 इत्यादि मूंगफली की प्रमुख प्रजातियों के नाम हैं।\nपीतांबरी, पूसा बोल्ड, वरुणा, पूसा जय किसान इत्यादि सरसों की प्रमुख प्रजातियों के नाम हैं।\nदेशी श्यामली, सुविन, सुजाता इत्यादि कपास की प्रमुख प्रजातियों के नाम हैं।\n'Safflower' is a type of annual oilseed crop.\nKaushal, Chitra-64 etc. are the names of the main species of Groundnut.\nPitambari, Pusa Bold, Varuna, Pusa Jai Kisan etc. are the names of the major varieties of Mustard.\nDesi Shyamli, Suvin, Sujata etc. are the names of the major varieties of Cotton.", "solution_video": ""}, {"id": "41791", "question": "निम्नलिखित में से कौन सा राज्य सरदार सरोवर परियोजना से लाभान्वित नहीं हुआ है?\nWhich among the following state has not benefited from the Sardar Sarovar Project?", "option_1": "गुजरात\nGujarat", "option_2": "छत्तीसगढ़\nChhattisgarh", "option_3": "महाराष्ट्र\nMaharashtra", "option_4": "मध्य प्रदेश\nMadhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सरदार सरोवर परियोजना से लाभान्वित होने वाले राज्य गुजरात, राजस्थान, महाराष्ट्र तथा मध्य प्रदेश हैं।\nThe states to be benefited from the Sardar Sarovar Project are Gujarat, Rajasthan, Maharashtra and Madhya Pradesh.", "solution_video": ""}, {"id": "41792", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nपर्वत शिखर - राज्य\nSelect the Incorrect Option from the following\nMountain Peak - State", "option_1": "सोमेश्वर किला - गोवा\nSomeshwar Fort - Goa", "option_2": "बैलाडीला रेंज - छत्तीसगढ़\nBailadila Range - Chhattisgarh", "option_3": "मुल्लायनगिरी - कर्नाटक\nMullayanagiri - Karnataka", "option_4": "रियो पुर्जिल - हिमाचल प्रदेश\nReo Purgyil - Himachal Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पर्वत शिखर - राज्य\nसोमेश्वर किला - बिहार\nबैलाडीला रेंज - छत्तीसगढ़\nमुल्लायनगिरी - कर्नाटक\nरियो पुर्जिल - हिमाचल प्रदेश\nसोंसोगोर - गोवा\nकरोह चोटी - हरियाणा\nMountain Peak - State\nSomeshwar Fort - Bihar\nBailadila Range - Chhattisgarh\nMullayanagiri - Karnataka\nReo Purgyil - Himachal Pradesh\nSonsogor - Goa\nKaroh Peak – Haryana", "solution_video": ""}, {"id": "41793", "question": "निम्नलिखित झीलों को पश्चिम से पूर्व की ओर व्यवस्थित करें.\nArrange the following Lakes from West to East.", "option_1": "इंदिरा सागर झील → हमीरसर झील → बेलसागर झील\nIndira Sagar Lake → Hamirsar Lake → Belasagar Lake", "option_2": "हमीरसर झील → बेलसागर झील → इंदिरा सागर झील\nHamirsar Lake → Belasagar Lake → Indira Sagar Lake", "option_3": "हमीरसर झील → इंदिरा सागर झील → बेलसागर झील\nHamirsar Lake → Indira Sagar Lake → Belasagar Lake", "option_4": "बेलासागर झील → इंदिरा सागर झील → हमीरसर झील\nBelasagar Lake → Indira Sagar Lake → Hamirsar Lake", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पश्चिम से पूर्व की ओर\nहमीरसर झील → इंदिरा सागर झील → बेलसागर झील → गोविंद बल्लभ पंत सागर झील\nFrom West to East\nHamirsar Lake → Indira Sagar Lake → Belasagar Lake → Govind Ballabh Pant Sagar Lake", "solution_video": ""}, {"id": "41794", "question": "निम्नलिखित में से कौन सा राज्य भूटान के साथ सबसे छोटी अंतरराष्ट्रीय सीमा रेखा साझा करता है?\nWhich among the following state shares the shortest international border line with Bhutan?", "option_1": "असम\nAssam", "option_2": "अरुणाचल प्रदेश\nArunachal Pradesh", "option_3": "पश्चिम बंगाल\nWest Bengal", "option_4": "सिक्किम\nSikkim", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत भूटान के साथ 699 किलोमीटर लंबी सीमा साझा करता है।\nअसम - 267 किमी\nअरुणाचल प्रदेश - 217 किमी\nपश्चिम बंगाल - 183 किमी\nसिक्किम - 32 किमी\nIndia shares 699 kilometers long border with Bhutan.\nAssam - 267 km\nArunachal Pradesh - 217 km\nWest Bengal - 183 km\nSikkim - 32 km", "solution_video": ""}, {"id": "41795", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (भूतापीय ऊर्जा संबंधित क्षेत्रों से संबंधित)\nSelect the incorrect option from the following: (Related to the Geothermal Energy related Sectors)", "option_1": "सूरजकुंड - ओडिशा\nSurajkund - Odisha", "option_2": "तातापानी - छत्तीसगढ़\nTatapani - Chhattisgarh", "option_3": "तप्तपानी - ओडिशा\nTaptapani - Odisha", "option_4": "अनहोनी - मध्य प्रदेश\nAnhoni - Madhya Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भूतापीय ऊर्जा संबंधी क्षेत्र\nसूरजकुंड, हजारीबाग - झारखंड\nतातापानी, बलरामपुर - छत्तीसगढ़\nतप्तपानी - ओडिशा\nअनहोनी, छिंदवाड़ा - मध्य प्रदेश\nGeothermal Energy related Sectors\nSurajkund, Hazaribagh - Jharkhand\nTatapani, Balrampur - Chhattisgarh\nTaptapani - Odisha\nAnhoni, Chhindwara - Madhya Pradesh", "solution_video": ""}, {"id": "41796", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है\nअंतर्राष्ट्रीय संगठन - मुख्यालय\nWhich of the following option is not correctly matched?\nInternational Organisations - Headquarters", "option_1": "एमनेस्टी इंटरनेशनल - बर्लिन, जर्मनी\nAmnesty International - Berlin, Germany", "option_2": "अंतर्राष्ट्रीय पुलिस - ल्योन, फ्रांस\nInternational Police - Lyon, France", "option_3": "यूनिवर्सल पोस्टल यूनियन - बर्न, स्विट्जरलैंड\nUniversal Postal Union - Bern, Switzerland", "option_4": "अंतर्राष्ट्रीय नागरिक उड्डयन संगठन - मॉन्ट्रियल, कनाडा\nInternational Civil Aviation Organisation - Montreal, Canada", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अंतर्राष्ट्रीय संगठन - मुख्यालय\nएमनेस्टी इंटरनेशनल - लंदन, यूनाइटेड किंगडम\nअंतर्राष्ट्रीय पुलिस - ल्योन, फ्रांस\nयूनिवर्सल पोस्टल यूनियन - बर्न, स्विट्जरलैंड\nट्रांसपेरेंसी इंटरनेशनल - बर्लिन, जर्मनी\nअंतर्राष्ट्रीय नागरिक उड्डयन संगठन - मॉन्ट्रियल, कनाडा\nInternational Organisations - Headquarters\nAmnesty International - London, United Kingdom\nInternational Police - Lyon, France\nUniversal Postal Union - Bern, Switzerland\nTransparency International - Berlin, Germany\nInternational Civil Aviation Organisation - Montreal, Canada", "solution_video": ""}, {"id": "41797", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है?\nशास्त्रीय नृत्य - राज्य\nWhich of the following option is not correctly matched?\nClassical Dances - States", "option_1": "सत्त्रिया - असम\nSattriya - Assam", "option_2": "मोहिनीअट्टम - तमिलनाडु\nMohiniyattam - Tamil Nadu", "option_3": "कुचिपुड़ी - आंध्र प्रदेश\nKuchipudi - Andhra Pradesh", "option_4": "कथकली - केरल\nKathakali - Kerala", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "शास्त्रीय नृत्य - राज्य\nसत्त्रिया - असम\nमोहिनीअट्टम - केरल\nकुचिपुड़ी - आंध्र प्रदेश\nकथकली - केरल\nकथक - उत्तर भारत\nभरतनाट्यम - तमिलनाडु\nClassical Dances - States\nSattriya - Assam\nMohiniyattam - Kerala\nKuchipudi - Andhra Pradesh\nKathakali - Kerala\nKathak - North India\nBharatnatyam - Tamil Nadu", "solution_video": ""}, {"id": "41798", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nत्यौहार - राज्य\nSelect the incorrect option from the following\nFestivals - States", "option_1": "तोरग्या महोत्सव - अरुणाचल प्रदेश\nTorgya Festival - Arunachal Pradesh", "option_2": "सागा दावा - सिक्किम\nSaga Dawa - Sikkim", "option_3": "खर्ची पूजा - मेघालय\nKharchi Puja - Meghalaya", "option_4": "चापचर कुट - मिजोरम\nChapchar Kut - Mizoram", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "त्यौहार - राज्य\nतोरग्या महोत्सव - अरुणाचल प्रदेश\nसागा दावा - सिक्किम\nखर्ची पूजा - त्रिपुरा\nचापचर कुट - मिजोरम\nवांगला महोत्सव - मेघालय\nFestivals - States\nTorgya Festival - Arunachal Pradesh\nSaga Dawa - Sikkim\nKharchi Puja - Tripura\nChapchar Kut - Mizoram\nWangala Festival - Meghalaya", "solution_video": ""}, {"id": "41799", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nवित्त आयोग - अध्यक्ष\nSelect the correct option from the following\nFinance Commission - Chairman", "option_1": "11वां - वाई. वी. रेड्डी\n11th - Y. V. Reddy", "option_2": "12वीं - सी. रंगराजन\n12th - C. Rangarajan", "option_3": "13वां - ए. एम. खुसरो\n13th - A. M. Khusro", "option_4": "14वां - विजय एल. केलकर\n14th - Vijay L. Kelkar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वित्त आयोग - नियुक्ति वर्ष - अध्यक्ष\n11वाँ - 1998 - ए.एम. खुसरो\n12वाँ - 2003 - सी. रंगराजन\n13वाँ - 2007 - विजय एल. केलकर\n14वां - 2012 - वाई.वी. रेड्डी\n15वां - 2017 - एन.के. सिंह\nFinance Commission - Year of Appointment - Chairman\n11th - 1998 - A. M. Khusro\n12th - 2003 - C. Rangarajan\n13th - 2007 - Vijay L. Kelkar\n14th - 2012 - Y. V. Reddy\n15th - 2017 - N. K. Singh", "solution_video": ""}, {"id": "41800", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. बैंक ऑफ हिंदोस्तान की स्थापना 1770 में हुई थी, यह भारत का पहला बैंक था।\nII. भारतीय रिजर्व बैंक का राष्ट्रीयकरण 1949 में किया गया था।\nIII. 1969 में 14 प्रमुख बैंकों का राष्ट्रीयकरण किया गया था।\nSelect the correct option from the following\nI. The Bank of Hindostan was established in 1770, it was the first Bank of India.\nII. The Reserve Bank of India had been nationalised in 1949.\nIII. 14 major banks had been Nationalised in 1969.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "बैंक ऑफ हिंदोस्तान की स्थापना 1770 में हुई थी, यह भारत का पहला बैंक था।\nभारतीय रिजर्व बैंक की स्थापना 1935 में हुई थी. भारतीय रिजर्व बैंक का राष्ट्रीयकरण 1949 में किया गया था।\n1969 में 14 प्रमुख बैंकों का राष्ट्रीयकरण किया गया था।\nThe Bank of Hindostan was established in 1770, it was the first Bank of India.\nThe Reserve Bank of India was established in 1935. Reserve Bank of India had been nationalised in 1949.\n14 major banks had been Nationalised in 1969.", "solution_video": ""}, {"id": "41801", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भारतीय प्रतिभूति और विनिमय बोर्ड अधिनियम 1992 में अधिनियमित किया गया था।\nSecurities and Exchange Board of India Act was enacted in 1992.", "option_2": "धन शोधन निवारण अधिनियम 2002 में अधिनियमित किया गया था।\nPrevention of Money Laundering Act was enacted in 2002.", "option_3": "सरकारी प्रतिभूति अधिनियम 2006 में अधिनियमित किया गया था।\nGovernment Securities Act was enacted in 2006.", "option_4": "विदेशी मुद्रा प्रबंधन अधिनियम 1996 में अधिनियमित किया गया था।\nForeign Exchange Management Act was enacted in 1996.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय प्रतिभूति और विनिमय बोर्ड अधिनियम 1992 में अधिनियमित किया गया था।\nधन शोधन निवारण अधिनियम 2002 में अधिनियमित किया गया था।\nसरकारी प्रतिभूति अधिनियम 2006 में अधिनियमित किया गया था।\nविदेशी मुद्रा प्रबंधन अधिनियम 1999 में अधिनियमित किया गया था।\nSecurities and Exchange Board of India Act was enacted in 1992.\nPrevention of Money Laundering Act was enacted in 2002.\nGovernment Securities Act was enacted in 2006.\nForeign Exchange Management Act was enacted in 1999.", "solution_video": ""}, {"id": "41802", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect option from the following", "option_1": "2003 - ताजे पानी का अंतर्राष्ट्रीय वर्ष\n2003 - International Year of Freshwater", "option_2": "2005 - आलू का अंतर्राष्ट्रीय वर्ष\n2005 - International Year of the Potato", "option_3": "2009 - प्राकृतिक रेशों का अंतर्राष्ट्रीय वर्ष\n2009 - International Year of Natural Fibres", "option_4": "2014 - पारिवारिक खेती का अंतर्राष्ट्रीय वर्ष\n2014 - International Year of Family Farming", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2003 - ताजे पानी का अंतर्राष्ट्रीय वर्ष\n2008 - आलू का अंतर्राष्ट्रीय वर्ष\n2009 - प्राकृतिक रेशों का अंतर्राष्ट्रीय वर्ष\n2014 - पारिवारिक खेती का अंतर्राष्ट्रीय वर्ष\n2003 - International Year of Freshwater\n2008 - International Year of the Potato\n2009 - International Year of Natural Fibres\n2014 - International Year of Family Farming", "solution_video": ""}, {"id": "41803", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nदेश - उनकी राजधानियाँ\nSelect the Incorrect Option from the following\nCountries - Their Capitals", "option_1": "क्यूबा - बुडापेस्ट\nCuba - Budapest", "option_2": "इथियोपिया - अदीस अबाबा\nEthiopia - Addis Ababa", "option_3": "फिजी - सुवा\nFiji - Suva", "option_4": "घाना - अकरा\nGhana - Accra", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "देश - उनकी राजधानियाँ\nकंबोडिया - नोम पेन्ह\nक्यूबा - हवाना\nइथियोपिया - अदीस अबाबा\nफिजी - सुवा\nघाना - अकरा\nहंगरी - बुडापेस्ट\nCountries - Their Capitals\nCambodia - Phnom Penh\nCuba - Havana\nEthiopia - Addis Ababa\nFiji - Suva\nGhana - Accra\nHungary – Budapest", "solution_video": ""}, {"id": "41804", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (भारत की वन स्थिति रिपोर्ट, 2021)\nSelect the Incorrect Option from the following: (India state of forest report, 2021)", "option_1": "केरल में प्रतिशत की दृष्टि से सबसे अधिक वृक्षों का आच्छादन है।\nKerala has the highest Tree Cover in terms of percentage.", "option_2": "कर्नाटक में प्रतिशत की दृष्टि से दूसरा सबसे बड़ा वृक्षों का आच्छादन है।\nKarnataka has the second highest Tree Cover in terms of percentage.", "option_3": "छत्तीसगढ़ में प्रतिशत की दृष्टि से तीसरा सबसे बड़ा वृक्षों का आच्छादन है।\nChhattisgarh has the third highest Tree Cover in terms of percentage.", "option_4": "महाराष्ट्र में प्रतिशत की दृष्टि से चौथा सबसे बड़ा वृक्षों का आच्छादन है।\nMaharashtra has the fourth highest Tree Cover in terms of percentage.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत वन स्थिति रिपोर्ट, 2021\nप्रतिशत की दृष्टि से सर्वाधिक वृक्षावरण वाले शीर्ष पांच राज्य\nकेरल - 7.26 प्रतिशत > गोवा - 6.59 प्रतिशत > छत्तीसगढ़ - 3.96 प्रतिशत > महाराष्ट्र - 3.93 प्रतिशत > कर्नाटक - 3.91 प्रतिशत\nIndia state of forest report, 2021\nTop Five States with the highest Tree Cover in terms of percentage\nKerala - 7.26 percent > Goa - 6.59 percent > Chhattisgarh - 3.96 percent > Maharashtra - 3.93 percent > Karnataka - 3.91 percent", "solution_video": ""}, {"id": "41805", "question": "भारत वन रिपोर्ट, 2021 के अनुसार मैंग्रोव कवर के संदर्भ में सबसे अधिक वृद्धि निम्नलिखित में से किस राज्य में दर्ज की गई है?\nHighest increase in terms of the mangrove cover has been recorded in which of the following state as per the India state of forest report, 2021?", "option_1": "मिजोरम\nMizoram", "option_2": "आंध्र प्रदेश\nAndhra Pradesh", "option_3": "ओडिशा\nOdisha", "option_4": "कर्नाटक\nKarnataka", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत वन स्थिति रिपोर्ट, 2021\nमैंग्रोव आवरण में सर्वाधिक वृद्धि - ओडिशा (8 वर्ग किमी) > महाराष्ट्र (4 वर्ग किमी) > कर्नाटक (3 वर्ग किमी)\nIndia State of Forest Report, 2021\nHighest increase in the Mangrove Cover - Odisha (8 sq km) > Maharashtra (4 sq km) > Karnataka (3 sq km)", "solution_video": ""}, {"id": "41806", "question": "उत्तर प्रदेश वन सर्वेक्षण रिपोर्ट, 2021 के सन्दर्भ में गलत विकल्प का चयन करें\nI. सहारनपुर जिले में वनावरण की दृष्टि से सबसे अधिक वृद्धि दर्ज की गई है।\nII. सोनभद्र जिले में वनावरण की दृष्टि से सबसे अधिक कमी दर्ज की गई है।\nSelect the incorrect option in context with the Uttar Pradesh Forest Survey Report, 2021\nI. Highest increase in terms of the forest cover has been registered in Saharanpur district.\nII. Highest decrease in terms of the forest cover has been registered in the Sonbhadra district.", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "उत्तर प्रदेश वन सर्वेक्षण रिपोर्ट, 2021\nसहारनपुर जिले में वनावरण की दृष्टि से सबसे अधिक वृद्धि दर्ज की गई है।\nसोनभद्र जिले में वनावरण की दृष्टि से सबसे अधिक कमी दर्ज की गई है।\nUttar Pradesh Forest Survey Report, 2021\nHighest increase in terms of the forest cover has been registered in Saharanpur district.\nHighest decrease in terms of the forest cover has been registered in the Sonbhadra district.", "solution_video": ""}, {"id": "41807", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित नहीं है?\nरसायन - सामान्य नाम\nWhich among the following option is not correctly matched?\nChemicals - Common Names", "option_1": "म्यूरिएटिक एसिड - मरक्यूरस क्लोराइड\nMuriatic Acid - Mercurous Chloride", "option_2": "कास्टिक पोटाश - पोटेशियम हाइड्रोक्साइड\nCaustic Potash - Potassium Hydroxide", "option_3": "गैलेना - लेड सल्फाइड\nGalena - Lead Sulphide", "option_4": "चूना पत्थर - कैल्शियम कार्बोनेट\nLimestone - Calcium Carbonate", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "रसायन - सामान्य नाम\nकैलोमल - मरक्यूरस क्लोराइड\nकास्टिक पोटाश - पोटेशियम हाइड्रोक्साइड\nगैलेना - लेड सल्फाइड\nचूना पत्थर - कैल्शियम कार्बोनेट\nम्यूरिएटिक एसिड - हाइड्रोक्लोरिक एसिड\nChemicals - Common Names\nCalomel - Mercurous Chloride\nCaustic Potash - Potassium Hydroxide\nGalena - Lead Sulphide\nLimestone - Calcium Carbonate\nMuriatic Acid - Hydrochloric Acid", "solution_video": ""}, {"id": "41808", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित है?\nWhich among the following option is correctly matched?", "option_1": "विटामिन बी 1 - पाइरिडॉक्सिन\nVitamin B1 - Pyridoxine", "option_2": "विटामिन बी 2 - थायमिन\nVitamin B2 - Thiamine", "option_3": "विटामिन बी 3 - नियासिन\nVitamin B3 - Niacin", "option_4": "विटामिन बी 6 - राइबोफ्लेविन\nVitamin B6 - Riboflavin", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "विटामिन बी 1 - थायमिन\nविटामिन बी2 - राइबोफ्लेविन\nविटामिन बी 3 - नियासिन\nविटामिन बी 6 - पाइरिडॉक्सिन\nVitamin B1 - Thiamine\nVitamin B2 - Riboflavin\nVitamin B3 - Niacin\nVitamin B6 – Pyridoxine", "solution_video": ""}, {"id": "41809", "question": "निम्नलिखित में से कौन सा विकल्प सही ढंग से सुमेलित नहीं है?\nWhich among the following option is not correctly matched?", "option_1": "अक्रिय गैसों की खोज - मौरिस हिलमैन\nDiscovery of Inert Gases - Maurice Hilleman", "option_2": "हाइड्रोजन की खोज - हेनरी कैवेंडिश\nDiscovery of Hydrogen - Henry Cavendish", "option_3": "रेडियोधर्मिता की खोज - हेनरी बेकरेल\nDiscovery of Radioactivity - Henri Becquerel", "option_4": "कैल्शियम की खोज - हम्फ्री डेवी\nDiscovery of Calcium - Humphry Davy", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अक्रिय गैसों की खोज - सर विलियम रैम्जे\nहाइड्रोजन की खोज - हेनरी कैवेंडिश\nरेडियोधर्मिता की खोज - हेनरी बेकरेल\nकैल्शियम की खोज - हम्फ्री डेवी\nDiscovery of Inert Gases - Sir William Ramsay\nDiscovery of Hydrogen - Henry Cavendish\nDiscovery of Radioactivity - Henri Becquerel\nDiscovery of Calcium - Humphry Davy", "solution_video": ""}, {"id": "41810", "question": "निम्नलिखित में से कौन-सा रोग विषाणु के कारण होता है?\nWhich among the following Disease is caused by Virus?", "option_1": "काली खांसी\nWhooping Cough", "option_2": "रेबीज\nRabies", "option_3": "डिप्थीरिया\nDiphtheria", "option_4": "प्लेग\nPlague", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "बैक्टीरिया से होने वाले रोग-काली खांसी, डिप्थीरिया और प्लेग आदि।\nविषाणु से होने वाला रोग - रेबीज\nDiseases caused by Bacteria - Whooping Cough, Diphtheria and Plague etc\nDisease caused by Virus - Rabies", "solution_video": ""}, {"id": "41811", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. गन मेटल - कॉपर और टिन\nII. जर्मन सिल्वर - कॉपर, जिंक और निकेल\nIII. रोज मेटल - सीसा, टिन और निकेल\nSelect the Correct Option from the following\nI. Gun Metal - Copper and Tin\nII. German Silver - Copper, Zinc and Nickel\nIII. Rose Metal - Lead, Tin and Nickel", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "गन मेटल - कॉपर और टिन\nजर्मन सिल्वर - कॉपर, जिंक और निकेल\nरोज मेटल - सीसा, टिन और बिस्मथ\nGun Metal - Copper and Tin\nGerman Silver - Copper, Zinc and Nickel\nRose Metal - Lead, Tin and Bismuth", "solution_video": ""}, {"id": "41812", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nधातु - संबंधित अयस्क\nSelect the Incorrect Option from the following\nMetals - Related Ores", "option_1": "एल्युमिनियम - फेल्डस्पार\nAluminium - Feldspar", "option_2": "पोटैशियम - चिली साल्टपीटर\nPotassium - Chile Saltpetre", "option_3": "कैल्शियम - अभ्रक\nCalcium - Asbestos", "option_4": "जिंक - कैलामाइन\nZinc - Calamine", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "धातु - संबंधित अयस्क\nएल्युमिनियम - फेल्डस्पार\nसोडियम - चिली साल्टपीटर\nकैल्शियम - अभ्रक\nजिंक - कैलामाइन\nMetals - Related Ores\nAluminium - Feldspar\nSodium - Chile Saltpetre\nCalcium - Asbestos\nZinc – Calamine", "solution_video": ""}, {"id": "41813", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nफसलें - उत्पादन में प्रथम राज्य\nSelect the Incorrect Option from the following\nCrops - First state in their Production", "option_1": "तंबाकू - गुजरात\nTobacco - Gujarat", "option_2": "सोयाबीन - महाराष्ट्र\nSoybean - Maharashtra", "option_3": "आलू - उत्तर प्रदेश\nPotato - Uttar Pradesh", "option_4": "प्राकृतिक रबर - आंध्र प्रदेश\nNatural Rubber - Andhra Pradesh", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम कृषि डेटा, 2023\nफसलें - उत्पादन में प्रथम\nतंबाकू - गुजरात\nसोयाबीन - महाराष्ट्र\nआलू - उत्तर प्रदेश\nप्याज - महाराष्ट्र\nप्राकृतिक रबर - केरल\nLatest Agriculture Data, 2023\nCrops - First in Production\nTobacco - Gujarat\nSoybean - Maharashtra\nPotato - Uttar Pradesh\nOnion - Maharashtra\nNatural Rubber – Kerala", "solution_video": ""}, {"id": "41814", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (नवीनतम खनिज डेटा, 2023)\nSelect the Incorrect Option from the following: (Latest Mineral Data, 2023)", "option_1": "झारखंड में क्रोमाइट का सर्वाधिक भंडार है।\nJharkhand has the highest reserves of Chromite.", "option_2": "ओडिशा में लौह अयस्क का उच्चतम भंडार है।\nOdisha has the highest Reserve of Iron Ore.", "option_3": "आंध्र प्रदेश में अभ्रक का सर्वाधिक भंडार है।\nAndhra Pradesh has the highest reserves of Mica.", "option_4": "असम में प्राकृतिक गैस का सर्वाधिक भंडार है।\nAssam has the highest Reserve of Natural Gas.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नवीनतम खनिज डेटा, 2023\nओडिशा में क्रोमाइट का सर्वाधिक भंडार है।\nओडिशा में लौह अयस्क का उच्चतम भंडार है।\nआंध्र प्रदेश में अभ्रक का सर्वाधिक भंडार है।\nअसम में प्राकृतिक गैस का सर्वाधिक भंडार है।\nLatest Mineral Data, 2023\nOdisha has the highest reserves of Chromite.\nOdisha has the highest Reserve of Iron Ore.\nAndhra Pradesh has the highest reserves of Mica.\nAssam has the highest Reserve of Natural Gas.", "solution_video": ""}, {"id": "41815", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nस्रोत - संबंधित अम्ल\nSelect the Incorrect Option from the following\nSources - Related Acids", "option_1": "सोडा वाटर - कार्बोनिक एसिड\nSoda Water - Carbonic Acid", "option_2": "सिरका - एसिटिक एसिड\nVinegar - Acetic Acid", "option_3": "आमाशय - हाइड्रोक्लोरिक अम्ल\nStomach - Hydrochloric Acid", "option_4": "नारियल का तेल - ग्लूटामिक एसिड\nCoconut Oil - Glutamic Acid", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सोडा वाटर - कार्बोनिक एसिड\nसिरका - एसिटिक एसिड\nआमाशय - हाइड्रोक्लोरिक अम्ल\nनारियल का तेल - लॉरिक एसिड\nSoda Water - Carbonic Acid\nVinegar - Acetic Acid\nStomach - Hydrochloric Acid\nCoconut Oil - Lauric Acid", "solution_video": ""}, {"id": "41816", "question": "निम्न में से गलत विकल्प का चयन करें\nI. ब्रह्मांड की उत्पत्ति - जाबल उपनिषद\nII. 'सत्यमेव जयते' - मांडूक्य उपनिषद\nIII. प्रथम तीन आश्रम (ब्रह्मचर्य, गृहस्थ, वानप्रस्थ) - छांदोग्य उपनिषद\nSelect the Incorrect Option from the following\nI. Origin of the Universe - Jabala Upanishad\nII. ’Satyamev Jayate’ - Mandukya Upanishad\nIII. First three Ashramas (Brahmacharya, Garhasthya, Vanaprastha) -Chhandogya Upanishad", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "ब्रह्मांड की उत्पत्ति - ऋग्वेद का दसवां मंडल\n'सत्यमेव जयते' - मांडूक्य उपनिषद\nप्रथम तीन आश्रम (ब्रह्मचर्य, गृहस्थ, वानप्रस्थ) - छांदोग्य उपनिषद\nOrigin of the Universe - Tenth Mandala of Rig Veda\n‘Satyamev Jayate’ - Mandukya Upanishad\nFirst three Ashramas (Brahmacharya, Garhasthya, Vanaprastha) -Chhandogya Upanishad", "solution_video": ""}, {"id": "41817", "question": "निम्नलिखित चित्र में लुप्त संख्या ज्ञात कीजिये\nFind the missing number in the following picture", "option_1": "36", "option_2": "16", "option_3": "25", "option_4": "49", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "16", "solution_video": ""}, {"id": "41818", "question": "2 वर्ष पहले अभिषेक की आयु विवेक की आयु की दोगुनी थी। यदि उनकी आयु का अंतर 2 वर्ष है तो अभिषेक की आयु ज्ञात कीजिये\nTwo years ago Abhishek's age was double of Vivek's age. If the difference of their ages is 2 years, then find the age of Abhishek", "option_1": "4 वर्ष\n4 years", "option_2": "5 वर्ष\n5 years", "option_3": "6 वर्ष\n6 years", "option_4": "7 वर्ष\n7 years", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "6 वर्ष\n6 years", "solution_video": ""}, {"id": "41819", "question": "In the following question, select the analogous letters from the given alternatives\nADGJ : MPSV :: EHKN :?\nनिम्नलिखित प्रश्न में दिए गए विकल्पों में से सदृश्य अक्षरों को चुनिए\nADGJ : MPSV :: EHKN :?", "option_1": "QTWZ", "option_2": "QTWY", "option_3": "QTXZ", "option_4": "QTYZ", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "QTWZ", "solution_video": ""}, {"id": "41820", "question": "निम्नलिखित श्रृंखला में प्रश्नवाचक चिन्ह के स्थान पर क्या आएगा?\n7, 12, 19, 30, 47, 72, 107,?, 215\nWhat will come in place of the question mark in the following series?\n7, 12, 19, 30, 47, 72, 107,?, 215", "option_1": "152", "option_2": "154", "option_3": "156", "option_4": "158", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "154", "solution_video": ""}, {"id": "41821", "question": "एक निश्चित सांकेतिक भाषा में 'ACQUIRE' को 'HULXTFD' लिखा जाता है, 'CAUTION' को उस सांकेतिक भाषा में कैसे लिखेंगे?\nIn a certain code language 'ACQUIRE' is written as 'HULXTFD', how will 'CAUTION' be written in that code language?", "option_1": "QRLOWDF", "option_2": "QRLWOFS", "option_3": "QRLWOCF", "option_4": "QRLWXDF", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "QRLWXDF", "solution_video": ""}, {"id": "41822", "question": "यदि महीने का 26 वां दिन बुधवार को पड़ता है तो सप्ताह का तीसरा दिन किस दिन होगा?\nIf the 26th day of the month falls on a Wednesday, then what day will be the 3rd day of the week?", "option_1": "शुक्रवार\nFriday", "option_2": "शनिवार\nSaturday", "option_3": "रविवार\nSunday", "option_4": "सोमवार\nMonday", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सोमवार\nMonday", "solution_video": ""}, {"id": "41823", "question": "एक फोटो की ओर इशारा करते हुए एक औरत कहती है कि 'वह आदमी मेरी सास के इकलौते पुत्र है।' आदमी का औरत से सम्बन्ध बताइये।\nPointing to a photograph, a woman says, 'That man is the only son of my mother-in-law.' Find the relation of man with woman.", "option_1": "भाई\nBrother", "option_2": "पौत्र\nGrandson", "option_3": "पति\nHusband", "option_4": "पुत्र\nSon", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "पति\nHusband", "solution_video": ""}, {"id": "41824", "question": "दिवाकर अपनी दो साइकिलें समान मूल्य पर बेचता है। एक साइकिल पर उसे 10% हानि तथा दूसरी साइकिल पर 5 % की हानि होती है। यदि पहली साइकिल 9500 रूपए में खरीदी हो तो दूसरी साइकिल कितने रूपए में खरीदी है?\nDiwakar sells his two cycles at the same price. He suffers a loss of 10% on one cycle and 5% on the other cycle. If the first cycle was bought for Rs 9500, then for how much was the second cycle bought?", "option_1": "7000 रूपए\nRs 7000", "option_2": "8000 रूपए\nRs 8000", "option_3": "9000 रूपए\nRs 9000", "option_4": "10000 रूपए\nRs10000", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "9000 रूपए\nRs 9000", "solution_video": ""}, {"id": "41825", "question": "एक घुड़सवार एक निश्चित दूरी का आधा भाग 12किमी/घंटा तथा शेष आधा भाग 10 किमी/घंटा की चाल से चलकर कुल 11 घंटे का समय लेता है। वह दूरी ज्ञात कीजिये।\nA Horse rider covers half of a certain distance at 12 km/hr and the remaining half at 10 km/hr in a total of 11 hours. Find that distance.", "option_1": "100 किलोमीटर\n100 kilometers", "option_2": "80 किलोमीटर\n80 kilometers", "option_3": "60 किलोमीटर\n60 kilometers", "option_4": "40 किलोमीटर\n40 kilometers", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "60 किलोमीटर\n60 kilometers", "solution_video": ""}, {"id": "41826", "question": "यदि एक समबाहु त्रिभुज की प्रत्येक माध्यिका की लम्बाई 4√3 सेंटीमीटर है तो उस त्रिभुज का परिमाप क्या होगा?\nIf the length of each median of an equilateral triangle is 4√3 cm, then what will be the perimeter of that triangle?", "option_1": "20 सेंटीमीटर\n20 centimeter", "option_2": "22 सेंटीमीटर\n22 centimeter", "option_3": "24 सेंटीमीटर\n24 centimeter", "option_4": "26 सेंटीमीटर\n26 centimeter", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "24 सेंटीमीटर\n24 centimeter", "solution_video": ""}, {"id": "41827", "question": "निम्नलिखित संख्या श्रृंखला में प्रश्नवाचक चिन्ह के स्थान पर क्या आएगा?\n30, 33, 39, 50, 68, 95,?\nWhat will come in place of the question mark in the following number series?\n30, 33, 39, 50, 68, 95,?", "option_1": "132", "option_2": "133", "option_3": "134", "option_4": "135", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "133", "solution_video": ""}, {"id": "41828", "question": "रमेश और सुरेश किसी काम को एक साथ 10 दिन में कर लेते है. सुरेश और महेश एक साथ एक साथ किसी काम को 15 दिन में कर लेते है। महेश और रमेश एक साथ किसी काम 20 दिन में कर लेते है तो रमेश, सुरेश और महेश तीनों मिलकर उसी काम को कितने दिन में करेंगे?\nRamesh and Suresh can do a piece of work together in 10 days. Suresh and Mahesh together can do a piece of work in 15 days. If Mahesh and Ramesh together can do a work in 20 days, then in how many days will Ramesh, Suresh and Mahesh together do the same work?", "option_1": "27/13 दिन\n27/13 days", "option_2": "29/13 दिन\n29/13 days", "option_3": "120/13 दिन\n120/13 days", "option_4": "41/13 दिन\n41/13 days", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "120/13 दिन\n120/13 days", "solution_video": ""}, {"id": "41829", "question": "एक रेलगाड़ी 240 मीटर लम्बे प्लेटफॉर्म को 20 सेकंड में पार करती है तथा एक खम्भे को 8 सेकंड में पार करती है। रेलगाड़ी की लम्बाई क्या है?\nA train crosses a platform 240 meters long in 20 seconds and a pole in 8 seconds. What is the length of the train?", "option_1": "130 मीटर\n130 meters", "option_2": "140 मीटर\n140 meters", "option_3": "150 मीटर\n150 meters", "option_4": "160 मीटर\n160 meters", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "160 मीटर\n160 meters", "solution_video": ""}, {"id": "41830", "question": "6000 रूपए का 10% वार्षिक ब्याज की दर पर 2 वर्ष 4 माह का चक्रवृद्धि ब्याज क्या होगा?\nWhat will be the compound interest on Rs 6000 at 10% per annum for 2 years 4 months?", "option_1": "1520 रूपए\nRs 1520", "option_2": "1512 रूपए\nRs 1512", "option_3": "1502 रूपए\nRs 1502", "option_4": "1510 रूपए\nRs 1510", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "1502 रूपए\nRs 1502", "solution_video": ""}, {"id": "41831", "question": "यदि x +1/x का मान 2 है तो √x + 1/√x का मान क्या होगा?\nIf the value of x + 1/x is 2, then what is the value of √x + 1/√x?", "option_1": "√2", "option_2": "2", "option_3": "1", "option_4": "0", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "2", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

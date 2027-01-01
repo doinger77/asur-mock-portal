@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "GEOGRAPHY PYQ Practice Set - 5";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "179506", "question": "निम्नांकित में से कौन अंतरिक्ष शब्दावली से संबंधित नहीं है?.\nWhich one of the following is not related to space terminology", "option_1": "टेलीमीटरिंग\nTelemetering", "option_2": "भारहीनता\nWeightlessness", "option_3": "सिसलुनर\nCislunar", "option_4": "बाइट\nByte", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179507", "question": "सूर्य तथा पृथ्वी के मध्य ग्रह है\nThe planets between Earth and Sun are", "option_1": "मंगल एवं बुध\nMars and Mercury", "option_2": "मंगल एवं शुक्र\nMrs and Venus", "option_3": "बुध एवं शुक्र\nMercury and Venus", "option_4": "बृहस्पति एवं शनि\nJupiter and Saturn", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179508", "question": "पृथ्वी स्थित है\nThe Earth is located between", "option_1": "शुक्र एवं मंगल के मध्य\nVenus and Mars", "option_2": "मंगल एवं बृहस्पति के मध्य\nMars and Jupiter", "option_3": "शुक्र एवं बृहस्पति के मध्य\nVenus and Jupiter", "option_4": "बुध एवं शुक्र के मध्य\nMercury and Venus", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179509", "question": "ग्रहों के बारे में निम्न में क्या सत्य है\nWhich is true about planets?", "option_1": "ये प्रकाशहीन होते हैं, और चमकते नहीं हैं।\nPlanets are non-luminous bodies and don’t shine\nPlanets are non-luminous bodies and don’t shine", "option_2": "ये अप्रकाशमान होते हुए भी चमकते हैं।\nPlanets shine though they are non-luminous bodies", "option_3": "ये प्रकाशवान होते हैं, किंतु चमकते नहीं हैं।\nPlanets do not shine though they are the luminous body", "option_4": "ये प्रकाशवान भी हैं और चमकते भी हैं।\nPlanets are the luminous body and also shine", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179510", "question": "सूर्य के निकटतम ग्रह है\nThe planet nearest to the sun is", "option_1": "बुध\nMercury", "option_2": "पृथ्वी\nEarth", "option_3": "शुक्र\nVenus", "option_4": "प्लूटो\nPluto", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179511", "question": "निम्नलिखित युग्मों में से कौन-सा सुमेलित नहीं है?\nWhich of the following pairs is not properly matched?", "option_1": "सौरमंडल का सबसे बड़ा ग्रह - बृहस्पति\nThe largest planet of the solar system – Jupiter", "option_2": "सौरमंडल का सबसे छोटा ग्रह - बुध\nThe smallest planet of the Solar System - Mercury", "option_3": "सौरमंडल का सर्वाधिक चमकीला ग्रह – शुक्र\nThe brightest planet of the Solar System - Venus", "option_4": "सौरमंडल का मन्दतम गति वाला ग्रह – मंगल\nThe slowest moving planet of Solar system - Mars", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179512", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nग्रह 1. चंद्रमा\nउपग्रह 2 यूरेनस\nपुच्छल तारा 3. मेराइनर\nकृत्रिम उपग्रह 4. हैली\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List - II\nPlanet 1. Moon\nSatellite 2. Uranus\nComet 3. Mariner\nPlanetoid or artificial Satellite 4. Halley\nCode", "option_1": "A-2, B-1, C-4, D-3", "option_2": "A-1. B-2, C-3, D-4", "option_3": "A-4. B-3, C-1, D-2", "option_4": "A-2. B-1, C-3, D-4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179513", "question": "सूर्य की ऊर्जा उत्पन्न होती है\nSolar energy in due to", "option_1": "आयनन द्वारा\nIonization", "option_2": "नाभिकीय संलयन द्वारा\nNuclear Fusion", "option_3": "नाभिकीय विखंडन द्वारा\nNuclear Fission", "option_4": "ऑक्सीकरण द्वारा\nOxidation", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179514", "question": "सूर्यग्रहण कब होता है\nThe solar eclipse occurs on", "option_1": "चतुर्थांश चंद्रमा के दिन\nQuarter Moon day", "option_2": "प्रतिपदा (New moon Day)\nNew Moon day", "option_3": "किसी दिन\nAny day", "option_4": "पूर्णिमा को\nFull Moon day (poornima)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179515", "question": "सूर्यग्रहण कब होता है?\nWhen does solar eclipse occur?", "option_1": "सूर्य जब चंद्रमा व पृथ्वी के बीच आता है\nWhen the sun comes between the earth and the moon.", "option_2": "पृथ्वी जब सूर्य और चंद्रमा के बीच आती है\nWhen the earth comes between the sun and the moon.", "option_3": "चंद्रमा जब सूर्य व पृथ्वी के बीच आता है\nWhen the moon comes between the earth and the sun", "option_4": "उपर्युक्त में से कोई भी नहीं\nNone of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179516", "question": "सूर्य से पृथ्वी की दूरी कितनी है?\nThe distance between the earth and the sun is", "option_1": "107.7 मिलियन किमी.\n107.7 Million Km", "option_2": "142.7 मिलियन किमी.\n142.7 Million Km", "option_3": "146.6 मिलियन किमी.\n146.6 Million Km", "option_4": "149.6 मिलियन किमी.\n149.6 Million Km", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179517", "question": "पृथ्वी सूर्य के सबसे निकट होती है\nThe earth is nearest to the sun on", "option_1": "3 जनवरी को\n3rd January", "option_2": "4 जुलाई को\n4th July", "option_3": "22 मार्च को\n22nd March", "option_4": "21 सितबर को\n21st september", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179518", "question": "निम्नलिखित में से कौन-सा ग्रह सबसे कम समय में सूर्य का चक्कर लगाता है\nWhich of the following planet takes the least time to orbit the sun", "option_1": "प्लूटो\nPluto", "option_2": "बुध\nMercury", "option_3": "पृथ्वी\nEarth", "option_4": "शनि\nSaturn", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179519", "question": "निम्नलिखित ग्रह युग्मों में से कौन बिना उपग्रह के हैं?\nWhich of the following pairs of planets is without satellites?", "option_1": "शुक्र एवं मंगल\nVenus and Mars", "option_2": "बुध एवं मंगल\nMercury and Mars", "option_3": "पृथ्वी और बृहस्पति\nEarth and Jupiter", "option_4": "बुध और शुक्र\nMercury and Venus", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179520", "question": "पृथ्वी की जुडवां बहन कहे जाने वाले ग्रह का नाम है\nThe planet which is called twin sister of the earth is", "option_1": "बुध\nMercury", "option_2": "शुक्र\nVenus", "option_3": "मंगल\nMars", "option_4": "प्लूटो\nPluto", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179521", "question": "एक जीवधारी के रूप में पृथ्वी का वैज्ञानिक नाम है\nIn the form of the organism, the Scientific name of Earth is", "option_1": "गाय\nCow", "option_2": "सीता\nSita", "option_3": "ग्रीन प्लैनेट\nGreen Planet", "option_4": "हरमीज\nHarmij", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179522", "question": "पृथ्वी के तरह अभ्यंतर से भिन्न चंद्रमा का अभ्यंतर है\nUnlike the fluid core of the Earth, the core of the moon is", "option_1": "प्लाज्मा\nPlasma", "option_2": "वाष्पशील गैस\nVolatile gas", "option_3": "श्यान द्रव\nViscous liquid", "option_4": "ठोस\nSolid", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179523", "question": "पृथ्वी की परिक्रमण धुरी (ध्रुवीय धुरी) सदा झुकी होती है\nThe Earth’s axis of rotation (polar axis) is always inclined at an angle of", "option_1": "दीर्घवृत्तीय धुरी से 23.0° पर\n23.0° from the elliptic axis", "option_2": "दीर्घवृत्तीय धुरी से 23.1° पर\n23.1° from the elliptic axis", "option_3": "दीर्घवृत्तीय धुरी से 24.5° पर\n24.5° from the elliptic axis", "option_4": "दीर्घवृत्तीय धुरी से 23.5° पर\n23.5° from the elliptic axis", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179524", "question": "निम्न कथनों पर विचार कीजिए तथा नीचे दिए गए कूट से सही उत्तर चुनिए\nपृथ्वी के अक्ष के उत्तरी सिरे को उत्तरी ध्रुव कहते हैं।\n45°अक्षांश की लंबाई विषुवत रेखा की आधी होती है।\nपृथ्वी की धुरी समानांतर है\nअपसौर (Aphelion) अवस्था में पृथ्वी के परिभ्रमण की गति तीव्र होती है।\nकूट\nConsider the following statements and select the correct answer from the codes given below\nThe northern end of the earth’s axis is called North pole.\n45° latitude is half of the length of the equator.\nEarth’s axis is parallel.\nThe earth’s speed of revolution is faster in aphelion position.\nCode", "option_1": "1 तथा 2\n1 and 2", "option_2": "2 तथा 3\n2 and 3", "option_3": "3 तथा 4\n3 and 4", "option_4": "1 तथा 3\n1 and 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179525", "question": "पृथ्वी के परित: घूमने वाले कृत्रिम उपग्रह से बाहर गिराई गई गेंद\nA Ball thrown outside from an artificial satellite revolving around the Earth will", "option_1": "सूर्य पर चली जाएगी\nGo to the Sun", "option_2": "चंद्रमा पर चली जाएगी\nGo to the Moon", "option_3": "पृथ्वी पर गिरेगी\nFall on the Earth", "option_4": "पृथ्वी के परित: उपग्रह के समान आवर्तकाल के साथ उसी के कक्षा में घूमती रहेगी।\nRevolve around the Earth in the same orbit with the same time period as satellite", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179526", "question": "‘एक ग्रह के दिन की अवधि तथा उसके अक्ष का झुकाव लगभग पृथ्वी के दिन की अवधि और झुकाव के समतुल्य है।’ यह सही है\nThe duration of its day and tilt of its axis are almost identical to those of the Earth. This is true of", "option_1": "यूरेनस के विषय में\nUranus", "option_2": "नेप्च्यून के विषय में\nNeptune", "option_3": "शनि के विषय में\nSaturn", "option_4": "मंगल के विषय में\nMars", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179527", "question": "किसमें पृथ्वी के अलावा अन्य जीवन की संभावना है क्योंकि वहां का पर्यावरण जीवन के लिए बहुत अनुकूल है।\nIn which there is a possibility of life other than Earth because the environment there is very favorable for life.", "option_1": "बृहस्पति\nJupiter", "option_2": "मंगल\nMars", "option_3": "यूरोपा – बृहस्पति का चंद्रमा\nEuropa - The Jupiter’s Moon", "option_4": "चंद्रमा- पृथ्वी का चंद्रमा\nMoon – The Earth’s Moon", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179528", "question": "सौरमंडल में सबसे बड़ा ग्रह कौन-सा है?\nWhich is the largest planet of the Solar System?", "option_1": "बृहस्पति\nJupiter", "option_2": "वरूण\nNeptune", "option_3": "शुक्र\nUranus", "option_4": "शनि\nSaturn", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179529", "question": "किस ग्रह के चारों ओर वलय हैं?\nWhich of the following planets has rings around it", "option_1": "शनि\nSaturn", "option_2": "मंगल\nMars", "option_3": "बुध\nMercury", "option_4": "पृथ्वी\nEarth", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179530", "question": "निम्न वक्तव्यों पर विचार कीजिए तथा सही उत्तर का चयन नीचे दिए कूट से कीजिए\nकथन (A) : पृथ्वी पर से चंद्रमा के पृष्ठ का केवल एक फलक ही दिखाई देता है।\nकथन (R): अपने अक्ष पर चंद्रमा के घूर्णन का काल उसके पृथ्वी के चारों ओर घूमने के काल के बराबर होता है।\nकूट\nConsider the following statements and select the correct answer from the code given below\nAssertion (A) : Only one side of the moon’s surface is visible from the earth.\nReason (R): The period of rotation of the moon on its axis is equal to the period of its revolution around the earth.\ncode", "option_1": "(A) तथा (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179531", "question": "जब अर्द्ध चंद्र होता है, तो सूर्य, पृथ्वी तथा चंद्र के बीच का कोण होता है\nWhen there is a half moon, then the angle between the sun, the earth and the moon is", "option_1": "45°", "option_2": "90°", "option_3": "180°", "option_4": "270°", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179532", "question": "सुमेलित कीजिए\nग्रह 1. चंद्रमा\nउपग्रह 2. यूरेनस\nपुच्छल तारा 3. मैरिनर\nकृत्रिम उपग्रहयान 4. हेली\nMatch the following\nPlanet - 1. Moon\nSatellite - 2. Uranus\nCornet - 3. Mariner\nArtificial spacecraft - 4. Halley\nCode", "option_1": "A-2, B-1, C-4, D-3", "option_2": "A-1. B-2, C-3, D-4", "option_3": "A-4. B-3, C-1, D-2", "option_4": "A-2. B-1, C-3, D-4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179533", "question": "जब किसी वस्तु को पृथ्वी से चंद्रमा पर ले जाया जाता है, तो\nWhen any object is taken from the Earth to the Moon", "option_1": "उसका भार बढ़ जाता है।\nIts weight increases", "option_2": "उसका भार घट जाता है।\nIts weight decrease", "option_3": "उसके भार में कोई परिवर्तन नहीं होता है\nThere is no change in its weight", "option_4": "वह पूर्ण रूप से भार रहित हो जाती है\nIt becomes totally weightless", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179534", "question": "एक देश, अपने ‘सेलिनी’ (सेलेनॉलोजिकल तथा अभियांत्रिक अन्वेषक) परीक्षणकर्ता को चंद्रमा की कक्षा में भेजकर एशिया का प्रथम देश हुआ है। यह यश प्राप्त करने वाला देश है\nA country by sending its “SELENE” (Speleological and Engineering Explorer) in the orbit of the Moon became the first country in Asia. The country which achieved this fame is", "option_1": "जापान\nJapan", "option_2": "चीन\nChina", "option_3": "भारत\nIndia", "option_4": "पाकिस्तान\nPakistan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179535", "question": "सौरमंडल में क्षुद्रग्रह (एस्ट्रॉयड) छोटे खगोलीय पिंड हैं। ये जिन ग्रहों के मध्य पाए जाते हैं, वे हैं\nThe Asteroids are small celestial bodies in the solar system which are found between the planets", "option_1": "बुध और शुक्र\nMercury and Venus", "option_2": "मंगल और ब्रहस्पति\nMars and Jupiter", "option_3": "ब्रहस्पति और शनि\nJupiter and Saturn", "option_4": "वरूण (नेप्च्यून) और शनि\nNeptune and Saturn", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179536", "question": "निम्नलिखित नगरों में से कौन दूरतम उत्तर में अवस्थित है?\nAmong the following cities which one lies in the farthest North?", "option_1": "बीजिंग\nBeijing", "option_2": "नई दिल्ली\nNew Delhi", "option_3": "न्ययॉर्क\nNew York", "option_4": "रोम\nRome", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179537", "question": "जब ग्रीनविच में मध्याह्न है, एक जगह का स्थानीय समय 5 बजे सांय है। निम्नांकित में वह कौन-सा याम्योत्तर है, जिस पर उपर्युक्त जगह अवस्थित है?\nWhen, there is mid-day in the Greenwich, local time of a place is 5 O’clock evening’ At which of the following longitude(meridians) that place will be located", "option_1": "75°पू.\n75°E", "option_2": "75° प.\n75° W", "option_3": "150° पू.\n150° E", "option_4": "150°पू.\n150°E", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179538", "question": "कौन-सा देशांतर प्रधान याम्योत्तर के साथ मिलकर ग्लोब पर वृहत-वृत्त का निर्माण करता है?\nWhich one of the following longitudes along with the prime meridian forms a great circle on the globe.", "option_1": "0°", "option_2": "90°पूर्व\n90°E", "option_3": "90°पश्चिम\n90°W", "option_4": "180°", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179539", "question": "नई सहस्त्राब्दि के सूर्योदय की प्रथम किरण भारत के किस एक याम्योत्तर (Meridians) में दिखाई दी?\nIn the New,millennium, the first ray of the Sun was seen in which of the following Meridians of India", "option_1": "2°30’W", "option_2": "82°30’E", "option_3": "92°30’W", "option_4": "93°30’E", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179540", "question": "प्रधान याम्योत्तर गुजरती है\nअल्जीरिया से\nफ्रांस से\nनाइजीरिया से\nपुर्तगाल से\nसही उत्तर के चयन हेतु नीचे दिए गए कूट का प्रयोग कीजिए\nकूट\nThe Prime Meridian passes through\nAlgeria\nFrance\nNigeria\nPortugal\nUse the code below to select the correct answer\nCode", "option_1": "1 एवं 2\n1 and 2", "option_2": "2 एवं 3\n2 and 3", "option_3": "3 एवं 4\n3 and 4", "option_4": "1 एवं 3\n1 and 3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179541", "question": "कथन (A): तिथि निर्धारक रेखा पर ग्रीनविच से 12 घंटे का अंतर है।\nकारण (R): तिथि निर्धारक रेखा 180 डिग्री देशांतर पर स्थित है।\nनीचे दिए गए कूट की सहायता से सही उत्तर का चयन कीजिए\nकूट\nStatement (A): time interval at the date-line is 12 hours from the Greenwich\nReason(R) : Date-line is situated at 180° meridian\nUsing following options choose the correct answer", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(R) सही है, परंतु (A) गलत है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179542", "question": "ग्लोब पर दो स्थानों के बीच न्यूनतम दूरी नहीं होती है\nThe shortest distance between two places on the globe is not", "option_1": "45 ° उ. अक्षांश पर\n45 ° N. Latitude", "option_2": "45 ° द. अक्षांश पर\n45 ° S. Latitude", "option_3": "प्रधान देशांतर पर\nPrime meridian", "option_4": "अंतरराष्ट्रीय तिथि रेखा पर\nInternational Date Line", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179543", "question": "किसी जहाज का सबसे कम समय में एक स्थान से दूसरे स्थान तक जाने के लिए निम्न में से किसे मार्ग बनाना चाहिए?\nWhich of the following routes should be made for a ship to go from one place to another in the shortest possible time?", "option_1": "समुद्री धारा\nocean current", "option_2": "समुद्री हवा\nsea breeze", "option_3": "देशांतर\nlongitude", "option_4": "अक्षांश\nlatitude", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179544", "question": "किसी जगह का स्थानीय समय 6.00 प्रात: है जबकि ग्रीनविच मीन टाइम (जी.एम.टी.) 3.०० प्रात: है। उस जगह की देशांतर रेखा क्या होगी?\nThe local time of a place is 6.00 AM when the Greenwich Mean Time (GMT) is 3:00 AM, what is the longitude of the place?", "option_1": "45° पश्चिम\n45° West", "option_2": "45° पूर्व\n45° East", "option_3": "120° पूर्व\n120° East", "option_4": "120 °पश्चिम\n120 °West", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179545", "question": "निम्नलिखित देशों में से कौन भूमध्य रेखा पर अवस्थित है?\nब्रुनेई\nकोलम्बिया\nकेन्या\nवेनेजुएला\nनीचे दिए गए कूट की सहायता से सही उत्तर चुनिए\nकूट\nWhich of the following countries are located on the Equator?\nBrunei\nColombia\nKenya\nVenezuela\nSelect the correct answer using the codes given below: ‘\nCode", "option_1": "1एवं 2\n1 and 2", "option_2": "2एवं 3\n2 and 3", "option_3": "3 एवं 4\n3 and 4", "option_4": "1एवं 4\n1 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179546", "question": "भूमध्य रेखा गुजरती है\nThe equator passes through which of the following country?", "option_1": "कैमरून से\nCameroon", "option_2": "कोस्टारिका से\nCosta Rica", "option_3": "केन्या से\nKenya", "option_4": "वेनेजुएला से\nVenezuela", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179547", "question": "भूमध्य रेखा, कर्क रेखा और मकर रेखा तीनों निम्न में से किस एक महाद्वीप से गुजरती है?\nThe Equator, Tropic of Cancer and Tropic of Capricorn, all the three pass through which one of the following continents?", "option_1": "अफ्रीका\nAfrica", "option_2": "एशिया\nAsia", "option_3": "उत्तरी अमेरिका\nNorth America", "option_4": "दक्षिणी अमेरिका\nSouth America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179548", "question": "मकर संक्राति के समय कर्क रेखा पर दोपहर के सूर्य का उन्नतांश होता है\nAt the Winter Solstice the noon altitude of the Sun at the Tropic of Cancer is", "option_1": "23.5°", "option_2": "43.5°", "option_3": "47.0°", "option_4": "66.5°", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179549", "question": "कर्क रेखा नहीं गुजरती है\nThe Tropic of Cancer does not pass through", "option_1": "मिस्त्र से\nEgypt", "option_2": "भारत से\nIndia", "option_3": "ईरान से\nIran", "option_4": "म्यांमार से\nMyanmar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179550", "question": "निम्नलिखित देशों पर विचार कीजिए\nऑस्ट्रेलिया\nनामीबिया\nब्राजील\nचिली\nउपर्युक्त में से किन-किन से होकर मकर रेखा गुजरती है?\nConsider the following countries\nAustralia\nNamibia\nBrazil\nChile\nTropic of Capricorn passes through which of the following countries.\nCode", "option_1": "केवल 1\nOnly 1", "option_2": "2, 3 और 4\n2, 3 and 4", "option_3": "1,2 और 3\n1, 2 and 3", "option_4": "1,2, 3 और 4\n1, 2,3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179551", "question": "विषुव या इक्विनाक्स वर्ष के दो काल, जब दिन और रात बराबर होते हैं, होता है\nEquinox, the two periods in the year when day and night are equal, occurs on", "option_1": "21 मार्च और 23 सितंबर को\n21 March and 23 September", "option_2": "22 फरवरी और 23 अगस्ता को\n22 February and 23 August", "option_3": "15 अक्टूबर और 23 अप्रैल को\n15 October and 23 April", "option_4": "22 जुलाई और 22 दिसंबर को\n22 July and 22 December", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179552", "question": "उत्तरी गोलार्द्ध में कर्क संक्रांति के समय 12 घंटे का दिन होगा\nAt the time the summer solstice in the northern hemisphere the length of the day will be 12 hours at the", "option_1": "कर्क रेखा पर\nTropic of Cancer", "option_2": "मकर रेखा पर\nTropic of Capricorn", "option_3": "आर्कटिक वृत्त पर\nArctic Circle", "option_4": "विषुवत रेखा पर\nEquator", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179553", "question": "किस तारीख को सबसे बड़ा दिन होगा?\nWhich of the following is the longest day of the Year?", "option_1": "22 जुलाई\n22 July", "option_2": "25 दिसंबर\n25 December", "option_3": "21 जून\n21 June", "option_4": "23 मार्च\n23 March", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179554", "question": "निम्नलिखित तिथियों में से किस में दोपहर को आप की छाया सबसे छोटी होती है?\nOn which of the following dates your shadow at noon is the smallest?", "option_1": "दिसंबर 25\nDecember 25", "option_2": "मार्च 21\nMarch 21", "option_3": "जून 21\nJune 21", "option_4": "फरवरी 14\nFebruary 14", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179555", "question": "ग्रीष्म अयंनांत प्रतिवर्ष होता है\nSummer Solstice occurs every year on", "option_1": "23 सितंबर\n23 September", "option_2": "21 मार्च को\n21 March", "option_3": "4 जुलाई को\n4 July", "option_4": "21 जून को\n21 June", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179556", "question": "निम्न कालों में से किसे प्राय: ‘लघु हिमकाल’ माना गया है?\nWhich of the following periods has generally been considered to be the ‘Little Ice Age’?", "option_1": "750 से 850 ई.\n750 A.D. – 850 A.D.", "option_2": "950 से 1250 ई.\n950 A.D. – 1250 A.D.", "option_3": "1650 से 1870 ई.\n1650 A.D. – 1870 A.D.", "option_4": "आज से 8000 से 10,000 वर्ष पूर्व\n8000 to 10,000 years B.P. (Before present)", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179557", "question": "पृथ्वी पर मूलत: एक ही विशाल भूखंड था जिसे कहते हैं\nOn the earth, originally, there was only one huge landmass which is known as", "option_1": "पैंथालसा\nPanthalassa", "option_2": "पैंजिया\nPangea", "option_3": "लॉरेशिया\nLaurasia", "option_4": "गोंडवानालैंड\nGondwanaland", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179558", "question": "निम्नलिखित महाद्वीपों में से कौन-सा गोंडवानालैंड का भाग नहीं था?\nWhich one of the following continents was not a part of Gondwana Land?", "option_1": "उत्तरी अमेरिका\nNorth America", "option_2": "दक्षिणी अमेरिका\nSouth America", "option_3": "अफ्रीका\nAfrica", "option_4": "ऑस्ट्रेलिया\nAustralia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179559", "question": "राजस्थान मरूस्थल अथवा थार मरूस्थल निम्नलिखित में किसका विस्तार है?\nThe Rajasthan Desert or the Thar Desert is an extension of which of the following?", "option_1": "प्लीओसीन\nPleiocene", "option_2": "पैलियोसीन\nPaleocene", "option_3": "प्लीस्टोसीन एवं अभिनव जमाव\nPleistocene and innovative deposits", "option_4": "ओलिगोसीन\nOligocene", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179560", "question": "निम्नलिखित में से कौन विश्व का सबसे ऊंचा ज्वालामुखी पर्वत है?\nWhich one of the following is the highest volcanic mountain in the world?", "option_1": "माउंट पिनाटुबो\nMount Pinatubo", "option_2": "माउंट किलिमंजारो\nMount Kilimanjaro", "option_3": "माउंट ताल\nMount Tall", "option_4": "माउंट कोटोपैक्सी\nMount Cotopaxi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179561", "question": "‘ मौना लोआ’ एक सक्रिय ज्वालामुख है\nMauna Loa is an active volcano in", "option_1": "अलास्का का\nAlaska", "option_2": "हवाई का\nHawaii", "option_3": "इटली का\nItaly", "option_4": "जापान का\nJapan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179562", "question": "निम्नलिखित में से कौन-सक्रिय ज्वालामुखी है?\nअकांकागुआ\nकोटोपैक्सी\nएटना\nफ्यूजीयामा\nनीचे दिए गए कूट से सही उत्तर का चयन कीजिए\nWhich of the following are active volcanoes?\nAconcagua\nCotopaxi\nEtna\nFujiyama\nSelect the correct answer from the code given below", "option_1": "1 एवं 2\n1 and 2", "option_2": "3 एवं 4\n3 and 4", "option_3": "1, 2 एवं 3\n1,2 and 3", "option_4": "2, 3 एवं 4\n2, 3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179563", "question": "निम्नलिखित में से कौन-से क्रियाशील ज्वालामुखी हैं?\nअकांकागुआ\nएटना\nकिलिमंजारो\nविसुवियस\nनीचे दिए गए कूट से सही उत्तर का चयन कीजिए\nकूट\nWhich of the following are active Volcanoes?\nAconcagua\nEtna\nKilimanjaro\nVesuvius\nSelect the correct answer from the code given below", "option_1": "1 तथा 2\n1 and 2", "option_2": "1 तथा 3\n1 and 3", "option_3": "2 तथा 3\n2 and 3", "option_4": "2 तथा 4\n2 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179564", "question": "अफ्रीका का सर्वोच्च पर्वत शिखर माउंट किलिमंजारो अवस्थित है\nThe highest mountain peak of Africa, Kilimanjaro is situated in", "option_1": "केन्या में\nKenya", "option_2": "मलावी में\nMalawi", "option_3": "तंजानिया में\nTanzania", "option_4": "जाम्बिया में\nZambia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179565", "question": "निम्नलिखित ज्वालामुखियों में से किसे ‘भूमध्य सागर का प्रकाश स्तंभ ‘ कहा जाता है?\nWhich Volcano is called ‘the lighthouse’ of Mediterranean Sea?", "option_1": "एटना\nEtna", "option_2": "पेली\nPele", "option_3": "स्ट्राम्बोली\nStromboli", "option_4": "विसुवियस\nVesuvius", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179566", "question": "संसार का सर्वाधिक सक्रिय ज्वालामुखी है\nThe most active Volcano of the world is", "option_1": "कोटोपैक्सी\nCotopaxi", "option_2": "फ्यूजीयामा\nFujiyama", "option_3": "किलायू\nKilauea", "option_4": "विसुवियस\nVesuvius", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179567", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nएटना 1. रास द्वीप\nविसुवियस 2 इक्चेडोर\nयेरिबस 3. मेराइनर\nकोटोपैक्सी 4. हैली\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List - II\nEtna 1. Ross Island\nVesuvius 2. Ecuador\nErebus 3. Italy\ncotopaxi 4. Sicily\nCode", "option_1": "A-1, B-2, C-3, D-4", "option_2": "A-4. B-3, C-1, D-2", "option_3": "A-3. B-4, C-2, D-1", "option_4": "A-4. B-3, C-2, D-1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179568", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nमाउंट किनाबालू 1. अर्जेंटीना\nअल-बुर्ज 2 मलेशिया\nअकांकागुआ 3. तंजानिया\nकिलिमंजारो 4. ईरान\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List - II\nMount Kinabalu 1. Argentina\nElburz 2. Malaysia\nAconcagua 3. Tanzania\nKilimanjaro 4. Iran\nCode", "option_1": "A-1, B-4, C-2, D-3", "option_2": "A-3. B-2, C-1, D-4", "option_3": "A-2. B-4, C-3, D-1", "option_4": "A-2. B-4, C-1, D-3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179569", "question": "सूची – I (ज्वालामुखी)को सूची – II (देश) से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nसबनकाया 1. इटली\nमाइंट एटना 2 पेरू\nकोलिमा 3. इंडोनेशिया\nमेरापी 4. मेक्सिको\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(volcano) (Country)\nSabankaya 1. Italy\nMount Etna 2. Peru\nColima 3 Indonesia\nMerapi 4. Mexico\nCode", "option_1": "A-3, B-1, C-2, D-4", "option_2": "A-3. B-2, C-1, D-4", "option_3": "A-2. B-1, C-4, D-3", "option_4": "A-4. B-3, C-2, D-1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179570", "question": "‘ रिंग ऑफ फायर’ संबधित है\nभूकम्प से\nज्वालामुखी से\nप्रशांत महासागर से\nजंगल की आग से\nअपना उत्तर नीचे दिए गए कूट की सहायता से चुनिए\nकूट\nThe ‘Ring of Fire’ is associated with\nEarthquake\nVolcanoes\nPacific Ocean\nForest Fires\nChoose your answer with the held of codes given below\nCode", "option_1": "1,2 और3\n1,2 and 3", "option_2": "2 और 3\n2 and 3", "option_3": "2 और 4\n2 and 4", "option_4": "1,2,3 और 4\n1,2,3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179571", "question": "निम्नलिखित में से किस यंत्र का भूकम्प तरंगों के माप के लिए प्रयोग किया जाता है?\nWhich of the following instruments is used for the measurement of seismic waves?", "option_1": "सिस्मोग्राम\nSeismogram", "option_2": "सिस्मोग्राफ\nSeismograph", "option_3": "सिस्मोस्कोप\nSeismoscope", "option_4": "सिस्मोमीटर\nSeismometer", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179572", "question": "भारतीय उप-महाद्वीप का उत्तर- पश्चिम प्रदेश भूकम्प ग्रहणशील है, जिसका कारण है\nThe North-Western Region of the Indian Sub-Continent is susceptible to earthquake activity because of", "option_1": "ज्वालामुखी क्रिया\nVolcanic activity", "option_2": "प्लेट टेक्टॉनिक क्रिया\nPlate tectonic activity", "option_3": "मूंगे बनने की क्रिया\nCoral formation activity", "option_4": "उपर्युक्त सभी\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179573", "question": "निम्नलिखित महाद्वीपों में से किसमें देशों की संख्या अधिकतम है?\nWhich one of the following continents has the largest number of countries?", "option_1": "अफ्रीका\nAfrica", "option_2": "यूरोप\nEurope", "option_3": "एशिया\nAsia", "option_4": "दक्षिणी अमेरिका\nSouth America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179574", "question": "नीचे दिए गए कूट से अधोलिखित महाद्वीपों को क्षेत्रफल के अनुसार सही अवरोही क्रम में चुनिए\nयूरोप\nऑस्ट्रेलिया\nअफ्रीका\nदक्षिणी अमेरिका\nकूट\nFrom the code given below select the correct sequence of the following continents in terms of their area in descending order\nEurope\nAustralia\nAfrica\nSouth America\nCode", "option_1": "1,2,3,4", "option_2": "4,1,3,2", "option_3": "2,1,4,3", "option_4": "3,4,1,2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179575", "question": "निम्नलिखित में कौन महाद्वीपों के क्षेत्रफल का सही अनुक्रम (अवरोही क्रम में) प्रस्तुत करता है?\nWhich of the following presents the correct sequence 9in descending order) of the area of the continents?", "option_1": "एशिया, अफ्रीका, उत्तरी अमेरिका, यूरोप\nAsia, Africa, North America, Europe", "option_2": "अफ्रीका, एशिया, यूरोप, उत्तरी अमेरिका\nAfrica, Asia, Europe, North America", "option_3": "उत्तरी अमेरिका, अफ्रीका, एशिया, यूरोप\nNorth America, Africa, Asia, Europe", "option_4": "उत्तरी अमेरिका, एशिया, अफ्रीका, यूरोप\nNorth America, Asia, Africa, Europe", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179576", "question": "निम्न में से सबसे छोटा महाद्वीप कौन है?\nWhich one of the following is smallest continent?", "option_1": "अंटार्कटिका\nAntarctica", "option_2": "एशिया\nAsia", "option_3": "यूरोप\nEurope", "option_4": "ऑस्ट्रेलिया\nAustralia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179577", "question": "विश्व के दो सबसे छोटे महाद्वीप हैं\nThe two smallest continents of the world are", "option_1": "ऑस्ट्रेलिया और अंटार्कटिका\nAustralia and Antarctica", "option_2": "अंटार्कटिका और यूरोप\nAntarctica and Europe", "option_3": "ऑस्ट्रेलिया और यूरोप\nAustralia and Europe", "option_4": "ऑस्ट्रलिया और दक्षिण अमेरिका\nAustralia and South America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179578", "question": "निम्नलिखित में से किस एक महाद्वीप में उसके संपूर्ण क्षेत्रफल में मैदानी भाग का प्रतिशत सर्वाधिक है?\nWhich one of the following continents has the highest percentage of plains in its total area?", "option_1": "एशिया\nAsia", "option_2": "यूरोप\nEurope", "option_3": "उत्तरी अमेरिका\nNorth America", "option_4": "दक्षिणी अमेरिका\nSouth America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179579", "question": "निम्नलिखित में से किसे ‘पर्वतों का सागर ‘ कहा जाता है?\nWhich one of the following is known as the ‘Sea of mountains’?", "option_1": "जापान\nJapan", "option_2": "ब्रिटिश कोलम्बिया\nBritish Columbia", "option_3": "दक्षिण अमेरिका का पश्चिम तट\nWest Coast of South America", "option_4": "दक्षिण-पूर्व एशिया\nSouth-East Asia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179580", "question": "निम्नलिखित में से कौन-सी पर्वत श्रृंखला सबसे लंबी है?\nWhich one of the following is the longest mountain range?", "option_1": "रॉकी\nThe Rocky", "option_2": "आल्पस\nThe Alps", "option_3": "हिमालय\nThe Himalayas", "option_4": "एंडीज\nThe Andes", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179581", "question": "विश्व की निम्न पर्वत श्रृंखलाओं को उनकी लंबाई के अवरोही क्रम में रखिए तथा नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nएंडीज\nग्रेट डिवाइडिंग रेंज\nहिमालय\nरॉकी\nकूट\nArrange the following mountain ranges of the world in descending order of their length and select the correct answer from the codes given below.\nAndes\nGreat Dividing Range\nThe Himalaya\nThe Rocky\nCode", "option_1": "1 3 4 2", "option_2": "1 4 3 2", "option_3": "4 1 2 3", "option_4": "4 3 1 2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179582", "question": "निम्नलिखित पर्वतों में से कौन-सा जर्मनी में अवस्थित है?\nWhich of the following mountains is located in Germany?", "option_1": "ब्लैक फॉरेस्ट\nBlack Forest", "option_2": "एटलस\nAtlas", "option_3": "पैरेनीज\nPyrenees", "option_4": "एपीनाइंस\nApennines", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179583", "question": "निम्नलिखित पर्वतों में से कौन राइन नदी के किनारे अवस्थित है?\nWhich of the following mountains is located along the Rhine river?", "option_1": "पैरेनीज\nPyreness", "option_2": "एपीनाइंस\nApennines", "option_3": "कारपेथियान\nCarpathian", "option_4": "ब्लैक फॉरेस्ट\nBlack forest", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179584", "question": "निम्न पर्वतों में से कौन टर्शियरी पर्वतीकरण का परिणाम नहीं है?\nWhich one of the following mountains is not the result of Tertiary Mountains?", "option_1": "कुनलुन\nKunlun", "option_2": "अप्लेशियन\nApplachians", "option_3": "आल्पस\nAlps", "option_4": "एंडीज\nAndes", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179585", "question": "ड्राकेंसबर्ग पर्वत है\nDrakensberg is a mountain of", "option_1": "बोत्सवाना में\nBotswana", "option_2": "नामीबिया में\nNamibia", "option_3": "दक्षिण अफ्रीका में\nSouth Africa", "option_4": "जाम्बिया में\nZambia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179586", "question": "681. माउंट टिटलिस स्थित है\nMount Titlis is in", "option_1": "जर्मनी में\nGermany", "option_2": "फ्रांस में\nFrance", "option_3": "स्विट्जरलैंड में\nSwitzerland", "option_4": "संयुक्त राज्य अमेरिका में\nU.S.A.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179587", "question": "निम्न में से कौन’सा सबसे बड़ा पठार है?\nWhich one amongst the following is the largest plateau?", "option_1": "कोकोनिनो\nCoconino", "option_2": "एक्वेरियस\nAquarius", "option_3": "कोलोराडो\nColorado", "option_4": "कोलम्बिया\nColumbia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179588", "question": "संयुक्त राज्य अमेरिका के दक्षिण कैलिफोर्निया में स्थित ‘मृतक घाटी’ (डेथ वैली) निम्नलिखित में से किसका उदाहरण है?\ndeath Valley’ situated in South California in the U.S.A is an example of which of the following?", "option_1": "अपनतीय घाटी का\nAnticlinal Valley", "option_2": "अभिनति घाटी का\nIndian valley", "option_3": "पूर्ववर्ती घाटी का\nPristiclinal Valley", "option_4": "रिफ्ट घाटी का\nRift Valley", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179589", "question": "डेविल्स गोल्फ कोर्स नाम से प्रसिद्ध डेथ वैली स्थित है\nThe Death Valley is known as ‘Devil ‘s Golf Course’ is located in", "option_1": "यू.एस.ए. में\nU.S.A", "option_2": "चिली में\nChile", "option_3": "साइबेरिया में\nSiberia", "option_4": "अफगानिस्तान में\nAfghanistan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179590", "question": "डेथ वैली जानी जाती है, इसकी\nThe Death Valley is known for its", "option_1": "अत्यधिक उष्णता के लिए\nExcessive Heat (Hotness)", "option_2": "अत्यधिक ठंड के लिए\nExcessive Coldness", "option_3": "असामान्य गहराई के लिए\nAbnormal Depth", "option_4": "अत्यधिक लवणता के लिए\nExcessive salinity", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179591", "question": "संयुक्त राज्य अमेरिका की डेथ वैली अवस्थित है\nThe Death Valley of the U.S.A. lies in the State of", "option_1": "अलास्का\nAlaska", "option_2": "कैलीफोर्निया\nCalifornia", "option_3": "मेन\nMaine", "option_4": "अटलांटा\nAtlanta", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179592", "question": "टेलर घाटी अवस्थित है\nTaylor Valley is located in", "option_1": "ऑस्ट्रेलिया में\nAustralia", "option_2": "अंटार्कटिका में\nAntarctica", "option_3": "कनाडा में\nCanada", "option_4": "संयुक्त राजय अमेरिका में\nUnited States of America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179593", "question": "कथन (A):मरूस्थल शाश्वत ऊर्जा उत्पादन के प्रभावकारी स्त्रोत हो सकते हैं।\nकारण (R):जितनी ऊर्जा मानव जाति एक वर्ष में उपभोग करती है, उससे अधिक ऊर्जा मरूस्थल छह घंटों में सूर्य से प्राप्त कर लेते हैं।\nनीचे दिए गए कूट की सहायता से सही उत्तर का चयन कीजिए\nकूट\nAssertion (A) : Deserts can be effective sources for the production of perennial energy.\nReason (R) : As much energy consumed by mankind in one year, Desert can receive the energy more than that in only 6 hour from the sun.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं, तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179594", "question": "संसार का सबसे बड़ा मरूस्थल है\nThe biggest desert in the world is", "option_1": "कालाहारी\nKalahari", "option_2": "गोबी\nGobi", "option_3": "सहारा\nSahara", "option_4": "थार\nThaar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179595", "question": "संसार का सर्वाधिक जनसंख्या वाला मरूस्थल है\nThe most populated desert in the world is", "option_1": "सहारा\nSahara", "option_2": "गोबी\nGobi", "option_3": "थार\nThar", "option_4": "कालाहारी\nKalahari", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179596", "question": "तकला मकान मरूस्थल अवस्थित है\nTakla Makan desert located in", "option_1": "अफगानिस्तान में\nAfghanistan", "option_2": "चीन में\nChina", "option_3": "कजाख्स्तान में\nKazakistan", "option_4": "मंगोलिया में\nMongolia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179597", "question": "निम्नलिखित में से कौन सुमेलित नहीं है?\n(मरूस्थल) (देश)\nWhich of the following is not correctly matched?\nDesert country", "option_1": "सोनोरन संयुक्त राज्य अमेरिका\nSonoran - United States of America", "option_2": "तकलामकान चीन\nTaklamakan - China", "option_3": "कराकुम तुर्कमेनिस्तान\nKarakum - Turkmenistan", "option_4": "गिब्सन ब्राजील\nGibson - Brazil", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179598", "question": "दश्त-ए-लुट अवस्थित है\nDasht-e-Lut is located in", "option_1": "ईरान में\nIran", "option_2": "लीबिया में\nLibya", "option_3": "केन्या में\nKenya", "option_4": "नाइजीरिया में\nNigeria", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179599", "question": "गोबी मरूस्थल किस देश में स्थित है?\nIn which country is the Gobi desert located?", "option_1": "मेक्सिको\nMexico", "option_2": "सोमालिया\nSomalia", "option_3": "मंगोलिया\nMongolia", "option_4": "मिस्त्र\nEgypt", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179600", "question": "दक्षिण एशिया का सबसे बड़ा मरूस्थल है\nThe largest desert of South Asia is", "option_1": "अटाकामा\nAtacama", "option_2": "कोलोरैडो\nColorado", "option_3": "कालाहारी\nKalahari", "option_4": "थार\nThar", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179601", "question": "निम्नलिखित में से कौन- सा कथन अटाकामा के बारे में सही नहीं है?\nWhich one of the following statements is not true regarding the Atacama?", "option_1": "यह दक्षिण अमेरिका में एक मरूस्थल है ।\nIt is a desert in South America.", "option_2": "यह संसार का सबसे शुष्क मरूस्थल है।\nIt is World’s driest desert.", "option_3": "यह दक्षिणी चिली में अवस्थित है।\nIt lies in Southern Chile.", "option_4": "इसमें नाइट्रेट के प्रचुर भंडार हैं।\nIt has rich reserves of nitrates.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179602", "question": "निम्नलिखित में से कौन शीतोष्ण कटिबंधीय मरूस्थल है?\nWhich one of the following is a temperate desert?", "option_1": "अरब मरूस्थल\nArabian Desert", "option_2": "अटाकामा मरूस्थल\nAtacama Desert", "option_3": "कालाहारी मरूस्थल\nKalahari Desert", "option_4": "पैटागोनियन मरूस्थल\nPatagonian Desert", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179603", "question": "कालाहारी मरूस्थल अवस्थित है\nबोत्सवाना\nनामीबिया\nजैरे\nजाम्बिया\nनीचे दिए गए कूट से सही उत्तर चुनिए\nकूट\nThe kalahari Desert located in\nBotswana\nNamibia\nZaire\nZambia\nSelect the correct answer from the code given below\nCode", "option_1": "केवल 1\n1 only", "option_2": "केवल 2\n2 only", "option_3": "1 एवं 2\n1 and 2", "option_4": "3 एवं 4\n3 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179604", "question": "निम्नलिखित में से कौन-सा मरूस्थल दक्षिणी गोलार्द्ध में स्थित है?\nWhich of the following deserts is located in the Southern Hemisphere?", "option_1": "कालाहारी\nKalahari", "option_2": "गोबी\nGobi", "option_3": "चिहुआहुआन\nChihuahuan", "option_4": "सहारा\nSahara", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179605", "question": "निम्नलिखित में से कौन-सा मरूस्थल दक्षिणी गोलार्द्ध में स्थित है?\nWhich one of the following is not correctly matched?", "option_1": "प्रेयरीज - उत्तरी अमेरिका\nPrairies - North America", "option_2": "पम्पाज - दक्षिणी अमेरिका\nPampas - South America", "option_3": "स्टेपीज – यूरोप\nSteppes - Europe", "option_4": "वेल्ड – ऑस्ट्रेलिया\nVeld - Australia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179606", "question": "सूची – I (घास के मैदान) को सूची – II (महाद्वीप) से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nलानोज 1. उत्तरी अमेरिका\nस्टैपी 2 अफ्रीका\nप्रेयरीज 3. यूरोप\nवेल्ड 4. दक्षिणी अमेरिका\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(Grassland) (Continent)\nLlanos 1. North America\nSteppe 2. Africa\nPrairies 3 Europe\nVeld 4. South America\nCode", "option_1": "A-4, B-3, C-1, D-2", "option_2": "A-2. B-3, C-4, D-1", "option_3": "A-4. B-3, C-2, D-1", "option_4": "A-4. B-1, C-3, D-2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179607", "question": "सवाना का सर्वाधिक विस्तार है\nThe Savannas are most widespread in", "option_1": "अफ्रीका में\nAfrica", "option_2": "एशिया में\nAsia", "option_3": "दक्षिणी अमेरिका में\nNorth America", "option_4": "उत्तरी अमेरिका में\nSouth America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179608", "question": "दक्षिणी अमेरिका का चौड़ा वृक्ष रहित घास मैदान कहलाता है\nThe wide treeless grassy plain in South America are called", "option_1": "सेल्वा\nSelvas", "option_2": "पम्पास\nPampas", "option_3": "प्रेयरी\nPrairies", "option_4": "स्टेपीज\nSteppes", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179609", "question": "निम्नांकित में से कौन सही सुमेलित है?\nWhich of the following is correctly matched", "option_1": "कैम्पास - उत्तरी ब्राजील\nCampos - Northern Brazil", "option_2": "लानोज - वेनेजुएला\nLianos - Venezuela", "option_3": "पम्पास - चिली\nPampas - Chile", "option_4": "सेल्वास - दक्षिणी ब्राजील\nSelvas - Southern Brazil", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179610", "question": "निम्नलिखित में से कौन सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "डाउन्स -उष्णकटिबंधीय घास के मैदान\nDowns - Tropical grassland", "option_2": "स्टेपीज -शीतोष्ण कटिबंधीय घास का मैदान\nSteppes - Temperate grassland", "option_3": "सेल्वा - उष्ण कटिबंधीय वन\nSelva - Tropical forest", "option_4": "टैगा - शीतोष्ण कटिबंधीय वन\nTaiga - Temperate forest", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179611", "question": "निम्नलिखित में से कौन शीतोष्ण घास का मैदान नहीं है?\nWhich of the following is not a temperate grassland?", "option_1": "पम्पास\nPampas", "option_2": "वेल्ड\nVeld", "option_3": "डाउन्स\nDowns", "option_4": "सवाना\nSavanna", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179612", "question": "निम्न में से कौन – से शीतोष्ण घास के मैदान यूरेशिया में पाए जाते हैं?\nWhich of the following temperate grasslands are found in Eurasia?", "option_1": "डाउन्स\nDowns", "option_2": "वेल्डस\nVelds", "option_3": "स्टेपीज\nSteppes", "option_4": "प्रेयरीज\nPraires", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179613", "question": "क्षेत्रफल की दृष्टि से निम्न देशों का सही आरोही क्रम कौन-सा है?\nThe correct ascending order of the following countries in terms of area is", "option_1": "ब्राजील, अर्जेंटीना, ऑस्ट्रेलिया, भारत\nBrazil, Argentina, Australia, India", "option_2": "ऑस्ट्रेलिया, ब्राजील, भारत, अर्जेंटीना\nAustralia, Brazil, India, Argentina", "option_3": "अर्जेंटीना, भारत, ऑस्ट्रेलिया, ब्राजील\nArgentina, India, Australia, Brazil", "option_4": "भारत, ब्राजील, अर्जेंटीना, ऑस्ट्रेलिया\nIndia, Brazil, Argentina, Australia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179614", "question": "निम्नलिखित देशों में से किसकी समुद्रतट रेखा सर्वाधिक लंबी है?\nWhich one of the following countries has the longest coastal line?", "option_1": "भारत की\nIndia", "option_2": "कनाडा की\nCanada", "option_3": "ऑस्ट्रेलिया की\nAustralia", "option_4": "ब्राजील की\nBrazil", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179615", "question": "निम्न में से किन के साथ इजराइल की साझी सीमाएं हैं?\nIsrael has common borders with", "option_1": "लेबनान, सीरिया, जॉर्डन व मिस्त्र\nLebanon, Syria, Jordan and Egypt", "option_2": "लेबनान, सीरिया, तुर्की व जॉर्डन\nLebanon, Syria, Turkey and Jordan", "option_3": "साइप्रस, तुर्की, जॉर्डन व मिस्त्र\nCyprus, Turkey, Jordan and Egypt", "option_4": "तुर्की, सीरिया, ईराक व यमन\nTurkey, Syria, Iraq and Yemen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179616", "question": "‘हार्न ऑफ अफ्रीका’ के अंग हैं\nHorn of Africa’ consists of", "option_1": "अल्जीरिया, मोरक्को तथा पश्चिम सहारा\nAlgeria, Morocco and West Sahara", "option_2": "लीबिया, सूडान तथा मिस्त्र\nLibya, Sudan and Egypt", "option_3": "सोमालिया, इथओपिया तथा जिबूती\nSomalia, Ethiopia and Djibouti", "option_4": "जिम्बाब्वे,बोत्सवाना तथा अंगोला\nZimbabwe, Botswana and Angola", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179617", "question": "‘अफ्रीका की सींग’ में किसे सम्मिलित नहीं किया जाता है?\nThe Horn of Africa does not include", "option_1": "इथिओपिया\nEthiopia", "option_2": "इरीट्रिया\nEritrea", "option_3": "सोमालिया\nSomalia", "option_4": "सूडान\nSudan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179618", "question": "निम्नलिखित देशों में से अफगानिस्तान के साथ किस देश की सीमा नहीं मिलती है?\nAfghanistan does not have a common border with", "option_1": "ताजिकिस्तान\nTajikistan", "option_2": "तुर्कमेनिस्तान\nTurkmenistan", "option_3": "उज्बेकिस्तान\nUzbekistan", "option_4": "रूस\nRussia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179619", "question": "निम्नलिखित देशों में से कौन अफ्रीका महाद्वीप में नहीं स्थित है?\nWhich of the following countries is not located in the Africa continent?", "option_1": "गैबन\nGabon", "option_2": "गिनी\nGini", "option_3": "गिनी बिसाऊ\nGinny Bissau", "option_4": "गुयाना\nGuyana", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179620", "question": "निम्नलिखित में कौन-सा एक देश भौगोलिक रूप से अमेरिका में स्थित होने पर भी राजनैतिक दृष्टि से यूरोप का भाग है?\nWhich one of the following Country is geographically located in America but politically is a part of Europe?", "option_1": "आइसलैंड\nIceland", "option_2": "केनरी आइसलैंड्स\nCanary Iceland", "option_3": "ग्रीनलैंड\nGreenland", "option_4": "क्यूबा\nCuba", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179621", "question": "सूची – I (विश्व के द्वीप) को सूची – II (स्वामित्व वाला देश) से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nएल्यूशियन द्वीप 1. रूस\nवियर द्वीप 2 डेनमार्क\nग्रीनलैंड 3. नॉर्वे\nफ्रैंज जोसेफ द्वीप 4. यू.एस.ए.\nकूट\nMatch List-I (world Islands) with List-II (owner country) and select the correct answer from the code given below the list.\nList - I List – II\nAleutian Islands 1. Russia\nBear Islands 2. Denmark\nGreenland 3. Norway\nFranz Josef Island 4. U.S.A.\nCode", "option_1": "A-4, B-3, C-2, D-1", "option_2": "A-1. B-2, C-3, D-4", "option_3": "A-3. B-1, C-4, D-2", "option_4": "A-2. B-4, C-1, D-3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179622", "question": "निम्नलिखित देशों में से कौन-सा स्थल अवरूद्ध देश नहीं है?\nWhich of the following countries is not a land-locked country?", "option_1": "अफगानिस्तान\nAfghanistan", "option_2": "लाइबेरिया\nLiberia", "option_3": "लाओस\nLaos", "option_4": "लक्जमबर्ग\nLuxembourg", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179623", "question": "निम्नलिखित महाद्वीपों में से किसमें कोई स्थलरूद्ध देश नहीं है?\nWhich one of the following continents has no landlocked country?", "option_1": "अफ्रीका\nAfrica", "option_2": "एशिया\nAsia", "option_3": "यूरोप\nEurope", "option_4": "उत्तरी अमेरिका\nNorth America", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179624", "question": "निम्नलिखित देशों में से कौन देश स्थल बाधित हैं?\nअफगानिस्तान\nहंगरी\nमलेशिया\nस्विट्जरलैंड\nनीचे दिए गए कूटों में से सही उत्तर का चयन कीजिए\nकूट\nWhich of the following countries is a land-locked country?\nAfghanistan\nHungary\nMalaysia\nSwitzerland\nChoose the correct answer from the codes given below\nCode", "option_1": "1 और 2\n1 and 2", "option_2": "1,2 और 3\n1,2 and 3", "option_3": "2,3 और 4\n2,3 and 4", "option_4": "1, 2 और 4\n1,2 and 4", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179625", "question": "निम्नलिखित में से कौन एक भू-आबद्ध देश नहीं है?\nWhich one of the following is not a landlocked country?", "option_1": "उज्बेकिस्तान\nUzbekistan", "option_2": "किर्गिस्तान\nKyrgyzstan", "option_3": "ताजिकिस्तान\nTajikistan", "option_4": "अजरबैजान\nAzerbaijan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179626", "question": "निम्नलिखित में से कौन सही सुमेलित नहीं है?\nWhich of the following is not correctly matched?", "option_1": "रेडक्लिफ रेखा- भारत और पाकिस्तान के बीच\nRadcliffe Line - Between India and Pakistan", "option_2": "मैगीनोंट रेखा – फ्रांस और जर्मनी के बीच\nMaginont Line - Between France and Germany", "option_3": "डूरंड रेखा- बांग्लादेश और भारत के बीच\nDurand Line - Between Bangladesh and India", "option_4": "हिंडनबर्ग रेखा- बेल्जियम और जर्मनी के बीच\nHindenburg Line - Between Belgium and Germany", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179627", "question": "रियोग्रांडे नदी सीमा बनाती है\nRio Grande river makes boundary between", "option_1": "कनाडा एवं संयुक्त राज्य अमेरिका के मध्य\nCanada and USA", "option_2": "मेक्सिको एवं संयुक्त राज्य अमेरिका के मध्य\nMexico and USA", "option_3": "मेक्सिको एवं ग्वाटेमाला के मध्य\nMexico and Guatemala", "option_4": "ग्वाटेमाला एवं होंडुरास के मध्य\nGuatemala and Honduras", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179628", "question": "मैगीनॉट रेखा थी\nThe Maginot line was", "option_1": "फ्रांस और जर्मनी के बीच की सीमा\nThe border between France and Germany.", "option_2": "पूर्व जर्मनी और पोलैंड के बीच की सीमा\nThe border between East Germany and Poland.", "option_3": "अमेरिका और कनाडा के बीच की सीमा\nThe border between America and Canada.", "option_4": "भारत और अफगानिस्तान के बीच की सीमा\nThe border between India and Afghanistan.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179629", "question": "निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?\nWhich one of the following pairs is not correctly matched?", "option_1": "घाना – अक्रा\nGhana - Accra", "option_2": "केन्या – नैरोबी\nKenya - Nairobi", "option_3": "नामीबिया – विंडहाक\nNamibia - Windhoek", "option_4": "नाइजीरिया- रबात\nNigeria - Rabat", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179630", "question": "झुकी लाट के लिए प्रसिद्ध पीसा स्थित है\nPisa famous for leaning tower is located in", "option_1": "ऑस्ट्रेलिया में\nAustralia", "option_2": "फ्रांस में\nFrance", "option_3": "इटली में\nItaly\nItaly", "option_4": "स्पेन में\nSpain", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179631", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\nविंडहाक 1. केन्या\nअक्रा 2. नामीबिया\nनैरोबी 3. घाना\nलुसाका 4. जाम्बिया\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\nWindhoek 1. Kenya\nAccra 2. Namibia\nNairobi 3. Ghana\nLusaka 4. Zambia\nCode", "option_1": "A-1, B-2, C-3, D-4", "option_2": "A-2. B-3, C-1, D-4", "option_3": "A-3. B-2, C-4, D-1", "option_4": "A-.4 B-3, C-2, D-1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179632", "question": "निम्नलिखित में से कौन एक सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "कोपेनहेगन - डेनमार्क\nCopenhagen - Denmark", "option_2": "म्यूनिख - जर्मनी\nMunich - Germany", "option_3": "पेरिस - फ्रांस\nParis - France", "option_4": "ओस्लो - नॉर्वे\nOslo - Norway", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179633", "question": "निम्नलिखित में से कौन-सा एक युग्म सुमेलित नहीं है?\nWhich one of the following pair is not correctly matched?", "option_1": "अम्मान- जॉर्डन\nAmman - Jordon", "option_2": "बिश्केक – ताजिकिस्तान\nBishkek - Tajikistan", "option_3": "उलन बटोर- मंगोलिया\nUlan Bator - Mongolia", "option_4": "सना – यमन\nSana’a - Yemen", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179634", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(देश) (राजधानी)\nबुलगारिया 1. ओस्लो\nजॉर्जिया 2. रिक्याविक\nआइसलैंड 3. सोफिया\nनॉर्वे 4. तिब्लसी\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(country) (Capital)\nBulgaria 1. Oslo\nGeorgia 2. Reykjavik\nIceland 3. Sofia\nNorway 4. Tbillisi\nCode", "option_1": "A-3, B-4, C-2, D-1", "option_2": "A-4. B-2, C-3, D-1", "option_3": "A-3. B-4, C-1, D-2", "option_4": "A-.4 B-2, C-1, D-3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179635", "question": "निम्नलिखित में से कौन-सा युग्म सुमेलित है?\nWhich of the following pair is correctly matched?", "option_1": "साइप्रस - बगदाद\nCyprus - Baghdad", "option_2": "लेबनान - बेरूत\nLebanon - Beirut", "option_3": "टर्की - अस्खाबाद\nTurkey - Ashkhabad", "option_4": "यूक्रेन - अकमोला\nUkraine - Akmola", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179636", "question": "निम्नलिखित में कौन-सा सुमेलित नहीं है?\nWhich one of the following is not correctly matched?", "option_1": "चीन - शंघाई\nChina - Shanghai", "option_2": "कनाडा - ओटावा\nCanada - Ottawa", "option_3": "ऑस्ट्रेलिया - कैनबरा\nAustralia - Canberra", "option_4": "रूस - मॉस्को\nRussia - Moscow", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179637", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(देश) (राजधानी)\nअजरबैजान 1. बांजुल\nगैम्बिया 2. रिगा\nकजाख्स्तान 3. बाकू\nलाटाविया 4. अस्ताना\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(country) (Capital)\nAzerbaijan 1. Banjul\nGambia 2. Riga\nKazakhstan 3. Baku\nLatvia 4. Astana\nCode", "option_1": "A-3, B-1, C-4, D-2", "option_2": "A-3. B-4, C-1, D-2", "option_3": "A-4. B-1, C-2, D-3", "option_4": "A-.1 B-2, C-4, D-3", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179638", "question": "निम्नलिखित युग्मों में से कौन-सा सुमेलित नहीं है?\nWhich one of the following pairs is not correctly matched?", "option_1": "बुडापेस्ट - हंगरी\nBudapest - Hungary", "option_2": "किंशासा - जैरे\nKinshasa - Zaire", "option_3": "नैरोबी - केन्या\nNairobi - Kenya", "option_4": "क्राइस्टचर्च - न्यूजीलैंड\nChrist Church - New Zealand", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179639", "question": "निम्नलिखित में से कौन एक राष्ट्रीय राजधानी नहीं है?\nWhich one of the following is not a national capital?", "option_1": "काबुल\nkabul", "option_2": "कैनबरा\nCanberra", "option_3": "न्यूयॉर्क\nNew York", "option_4": "बीजिंग\nBeijing", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179640", "question": "हेलसिंकी राजधानी है?\nHelsinki is the capital of", "option_1": "डेनमार्क\nDenmark", "option_2": "फिनलैंड\nFinland", "option_3": "नॉर्वे\nNorway", "option_4": "स्वीडन\nSweden", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179641", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\n` सूची – I सूची – II\n(देश) (राजधानी)\nब्राजील 1. हवाना\nक्यूबा 2. ब्राजीलिया\nकेन्या 3. लुसाका\nजाम्बिया 4. नैरोबी\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(country) (Capital)\nBrazil 1. Havana\nCuba 2. Brasilia\nKenya 3. Lusaka\nZambia 4. Nairobi\nCode", "option_1": "A-1, B-2, C-3, D-4", "option_2": "A-2. B-1, C-4, D-3", "option_3": "A-2. B-3, C-1, D-4", "option_4": "A-.3 B-4, C-1, D-2", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179642", "question": "निम्नलिखित में से किसका सुमेल नहीं है?\nWhich one of the following is not correctly matched", "option_1": "फिजी - सुवा\nFiji - Suva", "option_2": "फिनलैंड - ओस्लो\nFinland - Oslo", "option_3": "गुयाना - जॉर्जटाउन\nGuyana - George Town", "option_4": "लेबनान - बेरूत\nLebanon - Beirut", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179643", "question": "सुमेलित कीजिए\nश्रीलंका 1. माले\nमालदीव 2. रंगून\nवर्मा 3. कोलम्बो\nजिम्बाब्वे 4. हरारे\nमॉरीशस 5. पोर्ट लुइस\nकूट\nA B C D E\nMatch the following\nSri Lanka 1. Male\nMaldives 2.Rangoon\nBurma 3. Colombo\nZimbabwe 4. Harare\nMauritius 5. Port Louis\nCode\nA B C D E", "option_1": "3 1 2 4 5", "option_2": "3 2 1 4 5", "option_3": "3 1 4 2 5", "option_4": "5 4 3 2 1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179644", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(देश) (राजधानी)\nऑस्ट्रेलिया 1. डोडोमा\nताजिकिस्तान 2. बर्न\nतंजानिया 3.दुशांबे\nस्विट्जरलैंड 4. कैनबरा\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(country) (Capital)\nAustralia 1. Dodoma\nTajikistan 2. Bern\nTanzania 3. Dushanbe\nSwitzerland 4. Canberra\nCode", "option_1": "A-1, B-2, C-3, D-4", "option_2": "A-3. B-4, C-1, D-2", "option_3": "A-4. B-3, C-1, D-2", "option_4": "A-.4 B-2, C-3, D-1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179645", "question": "निम्न में से कौन-सा युग्म सही सुमेलित है?\n(देश) (नगर)\nWhich one of the following pairs is correctly matched?\nCountry City", "option_1": "वेनेजुएला बगोटा\nVenezuela - Bogota", "option_2": "न्यूजीलैंड काराकस\nNew Zealand - Caracas", "option_3": "कोलम्बिया वेलिंगटन\nColombia - Wellington", "option_4": "साइप्रस निकोसिया\nCyprus - Nicosia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179646", "question": "निम्नलिखित युग्मों में कौन सही सुमेलित नहीं है?\nWhich of the following pairs is not correctly matched?\nCountry Capital", "option_1": "गिनी-बिसाऊ - बिसाऊ\nGuinea Bissau - Bissau", "option_2": "ताइवान - ताइपे\nTaiwan - Taipei", "option_3": "निकारागुआ - मानागुआ\nNicaragua - Managua", "option_4": "मालदीव - मालाबो\nMaldives - Malabo", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179647", "question": "निम्न वक्तव्यों पर विचार कीजिए तथा सही उत्तर का चयन नीचे दिए कूट से कीजिए\nकथन (A) : संसार के अधिकांश महानगर तटीय क्षेत्रों में अवस्थित हैं।\nकथन (R): वे अंतराराष्ट्रीय महासागरीय मार्गों के द्वार हैं।\nकूट\nAssertion (A) : Most of the mega cities of the world are located in coastal areas.\nReason (R) : They are the gateways to international ocean routes.\nSelect the correct answer from the following code", "option_1": "(A) तथा (R) दोनों सही हैं तथा (R), (A) की सही व्याख्या है।\nBoth (A) and (R) are true, and (R) is the correct explanation of (A).", "option_2": "(A) तथा (R) दोनों सही हैं, परंतु (R), (A) की सही व्याख्या नहीं है।\nBoth (A) and (R) are true, but (R) is not the correct explanation of (A).", "option_3": "(A) सही है, परंतु (R) गलत है।\n(A) is true, but (R) is false.", "option_4": "(A) गलत है, परंतु (R) सही है।\n(A) is false, but (R) is true.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179648", "question": "सूची – I को सूची – II से मिलान कीजिए और सूची के नीचे दिए गए कूट से सही उत्तर का चयन कीजिए।\nसूची – I सूची – II\n(झील) (नगर)\nइरी 1. डुलुथ\nमिशिगन 2. डेट्रायट\nओंटारियो 3.गैरी\nसुपीरियर 4. हैमिल्टन\nकूट\nMatch List-I with List-II and select the correct answer from the code given below the list.\nList - I List – II\n(Lake) (City)\nErie 1. Duluth\nMichigan 2. Detroit\nOntario 3 Gary\nSuperior 4. Hamilton\nCode", "option_1": "A-2, B-1, C-4, D-3", "option_2": "A-1. B-3, C-2, D-4", "option_3": "A-4. B-2, C-3, D-1", "option_4": "A-.2 B-3, C-4, D-1", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179649", "question": "निम्न में से कौन सबसे अधिक ऊंचे स्थल पर बसा है?\nWhich one of the following is situated at the highest altitude?", "option_1": "गारटोला\nGartola", "option_2": "काठमांडू\nKathmandu", "option_3": "ल्हासा\nLhasa", "option_4": "थिम्पू\nThimphu", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179650", "question": "मध्य रात्रि का सूर्य दिखाई देता है\nThe midnight sun appears at", "option_1": "उत्तरी ध्रुव पर\nNorth Pole", "option_2": "दक्षिणी ध्रुव पर\nSouth Pole", "option_3": "भूमध्य रेखा पर\nEquator", "option_4": "कर्क रेखा पर\nTropic of Cancer", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179651", "question": "निम्नलिखित में से कौन ‘पक्षियों का महाद्वीप‘ के नाम से जाना जाता है?\nWhich of the following is known as ‘the continent of Birds’?", "option_1": "यूरोप\nEurope", "option_2": "ऑस्ट्रेलिया\nAustralia", "option_3": "दक्षिणी अमेरिका\nSouth America", "option_4": "एशिया\nAsia", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179652", "question": "संयुक्त राज्य अमेरिका के किस राज्य को ब्लू ग्रास स्टेट भी कहा जाता है?\nWhich state of the U.S.A. is also known as the ‘Blue grass state’?", "option_1": "कैलिफोर्निया\nCalifornia", "option_2": "केनटुकी\nKentucky", "option_3": "मॉनटाना\nMontana", "option_4": "टेक्सास\nTexas", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179653", "question": "टर्की का कौन-सा नगर ‘पश्चिम का द्वार’ कहलाता है?\nWhich city of Turkey is known as the ‘Gateway to the west’?", "option_1": "अदन\nAdana", "option_2": "अंकारा\nAnkara", "option_3": "इस्तांबुल\nIstanbul", "option_4": "इजमीर\nIzmir", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179654", "question": "सूर्योदय का देश् नाम से कौन देश प्रसिद्ध है?\nWhich country is famous by the name of the land of the rising sun?", "option_1": "नॉर्व\nNorway", "option_2": "जापान\nJapan", "option_3": "ब्रिटेन\nBritain", "option_4": "फिनलैंड\nFinland", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}, {"id": "179655", "question": "निम्न देशों में से किसे ‘झीलों की वाटिका’ कहा जाता है?\nWhich of the following countries is called ‘garden of Lakes’?", "option_1": "पोलैंड\nPoland", "option_2": "फिनलैंड\nFinland", "option_3": "नीदरलैंडस\nNetherlands", "option_4": "स्वट्जरलैंड\nSwitzerland", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "1.33", "negative_marks": "0.44", "solution_text": "", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>

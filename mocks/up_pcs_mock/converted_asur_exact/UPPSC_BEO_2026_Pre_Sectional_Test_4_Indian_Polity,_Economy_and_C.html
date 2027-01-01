@@ -1,0 +1,1507 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>असुर Mock Test</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #6a5af9; --secondary: #5041d5; --accent: #f72585;
+    --bg-light: #f4f7fc; --bg-dark: #161925;
+    --surface-light: #ffffff; --surface-dark: #232a40;
+    --text-light: #212529; --text-dark: #e8eaed;
+    --border-light: rgba(0, 0, 0, 0.1); --border-dark: rgba(255, 255, 255, 0.1);
+    --glass-light: rgba(255, 255, 255, 0.7); --glass-dark: rgba(35, 42, 64, 0.7);
+    --success: #20c997; --danger: #e63946; --warning: #ffb703; --info: #0096c7;
+    --dynamic-size: 16px;
+  }
+
+  html {
+      font-size: 14px; 
+      -webkit-text-size-adjust: 100%;
+      height: 100%;
+  }
+
+  * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; 
+    height: 100%;
+    min-height: 100vh; 
+    min-height: -webkit-fill-available;
+  }
+  body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+
+  /* --- Home Screen --- */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding: 0 !important; 
+    overflow-y: auto;
+  }
+  .home-header {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2rem 1rem; 
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+  }
+  body.dark-mode .home-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+  }
+
+  .home-content-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+  }
+
+  .home-card h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+  }
+  .test-details p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.8rem;
+  }
+  body.dark-mode .test-details p {
+      border-bottom-color: var(--border-dark);
+  }
+  .test-details p span:first-child {
+      font-weight: 500;
+      opacity: 0.8;
+      white-space: nowrap;
+      margin-right: 15px;
+  }
+  .test-details p span:last-child {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word; 
+  }
+  .home-select {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+  }
+  body.dark-mode .home-select {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      border-color: var(--border-dark);
+  }
+  .shuffle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 0;
+  }
+  .shuffle-switch input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+  }
+
+  #startQuizBtn {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      touch-action: manipulation;
+      margin-top: 10px;
+  }
+  #startQuizBtn:hover:not(:disabled) {
+      background-color: var(--secondary);
+  }
+  #startQuizBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+  }
+
+  /* --- Main Layout --- */
+  .quiz-layout {
+    display: block; 
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .quiz-main {
+    padding: 0; 
+    position: relative;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+  }
+
+  /* --- POPUP MODAL FOR PALETTE --- */
+  .palette-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2000;
+      background-color: rgba(0, 0, 0, 0.7); 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
+      will-change: opacity;
+  }
+
+  .palette-modal.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease-out, visibility 0s linear 0s; 
+  }
+
+  .palette-content-box {
+      width: 90%;
+      max-width: 380px; 
+      max-height: 85vh;
+      background-color: var(--surface-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+  }
+  .palette-modal.show .palette-content-box {
+      transform: scale(1) translate3d(0, 0, 0);
+  }
+  body.dark-mode .palette-content-box {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+  }
+
+  .palette-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-header {
+      border-bottom-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  .palette-body {
+      padding: 15px;
+      overflow-y: auto;
+      flex-grow: 1;
+  }
+
+  .palette-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+  }
+  body.dark-mode .palette-footer {
+      border-top-color: var(--border-dark);
+      background: var(--bg-dark);
+  }
+
+  /* --- Shared Card Style --- */
+  .card-ui {
+    background-color: var(--surface-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  body.dark-mode .card-ui {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-section {
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 15px;
+  }
+  body.dark-mode .sidebar-section { border-bottom-color: var(--border-dark); }
+  .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .timer-box { text-align: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; }
+  body.dark-mode .timer-box { background: rgba(255,255,255,0.05); }
+  .timer-display { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; line-height: 1; margin-bottom: 5px; }
+  #timeProgress { height: 6px; border-radius: 3px; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .stat-item { 
+      text-align: center; 
+      background: rgba(0,0,0,0.03); 
+      padding: 4px 2px; 
+      border-radius: 6px; 
+  }
+  body.dark-mode .stat-item { background: rgba(255,255,255,0.05); }
+  .stat-item .value { font-weight: 700; font-size: 0.9rem; line-height: 1.2; } 
+  .stat-item .label { font-size: 0.65rem; opacity: 0.7; }
+  .value.correct { color: var(--success); }
+  .value.incorrect { color: var(--danger); }
+  .value.marked { color: var(--info); }
+  .value.unattempted { color: var(--warning); }
+
+  /* --- Main Content Area --- */
+  .quiz-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    flex-shrink: 0; 
+    background-color: var(--bg-light);
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+  }
+  body.dark-mode .quiz-main-header {
+      background-color: var(--bg-dark);
+  }
+
+  .header-timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 15px;
+      margin-right: auto;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+  }
+  .header-timer:active { transform: scale(0.95); opacity: 0.8; }
+  .header-timer::after { content: '⛶'; font-size: 0.8em; margin-left: 5px; opacity: 0.5; vertical-align: middle; }
+
+  .palette-trigger { 
+      background: none; 
+      border: none; 
+      font-size: 1.375rem; 
+      color: var(--text-light); 
+      padding: 5px; 
+      cursor: pointer; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+  body.dark-mode .palette-trigger { color: var(--text-dark); }
+  .palette-trigger:hover { color: var(--primary); }
+
+  .quiz-content-area {
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 0 90px 0; 
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+  }
+
+  .quiz-content-area .card-ui {
+      border-radius: 0; 
+      border-left: none;
+      border-right: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 15px 15px 15px; 
+  }
+  
+  .results-container.card-ui {
+      border-radius: 12px;
+      margin: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+  }
+
+  .thin-progress-bar {
+    height: 4px;
+    background-color: var(--border-light);
+    border-radius: 0; 
+    margin-bottom: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  body.dark-mode .thin-progress-bar {
+      background-color: var(--border-dark);
+  }
+  .thin-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: width 0.3s ease-in-out;
+  }
+
+  .q-text { 
+      font-size: var(--dynamic-size); 
+      font-weight: 500; 
+      margin: 0; 
+      line-height: 1.5; 
+      white-space: pre-line; 
+      word-wrap: break-word;
+  }
+
+  .option-btn {
+    width: 100%; text-align: left;
+    border: 1px solid var(--border-light);
+    background: transparent; color: inherit;
+    border-radius: 10px; padding: 12px 16px;
+    margin: 6px 0; transition: .2s ease all; 
+    font-size: var(--dynamic-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    white-space: normal; 
+  }
+  body.dark-mode .option-btn { border-color: var(--border-dark); }
+  .option-btn:hover { border-color: var(--primary); background: rgba(106,90,249, 0.05); transform: translateY(-1px); }
+  .option-btn.selected { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .option-btn.correct { background: var(--success) !important; color: #fff; border-color: var(--success) !important; }
+  .option-btn.incorrect { background: var(--danger) !important; color: #fff; border-color: var(--danger) !important; }
+
+  .user-check {
+      font-size: 1.1em;
+      margin-left: 10px;
+      display: none; 
+      flex-shrink: 0;
+  }
+  .option-btn.selected .user-check { display: inline-block; }
+
+  .explanation {
+    background: rgba(106,90,249, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px; padding: 12px; margin-top: 15px;
+    font-size: calc(var(--dynamic-size) * 0.9);
+    white-space: normal; 
+  }
+
+  .q-meta-container {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+  }
+  .q-meta-container h5 { font-size: 1.1rem; margin-bottom: 0; } 
+
+  .q-timer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(106,90,249, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+  }
+
+  .q-marks {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-light);
+  }
+  body.dark-mode .q-marks { background: rgba(255,255,255,0.1); color: var(--text-dark); }
+  .q-marks.positive { color: var(--success); background: rgba(32, 201, 151, 0.1); }
+  .q-marks.negative { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+
+  .quiz-nav-buttons { 
+      position: absolute; 
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex; 
+      justify-content: space-between; 
+      margin: 0;
+      padding: 15px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-light);
+      z-index: 500;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  }
+  body.dark-mode .quiz-nav-buttons {
+      border-top-color: var(--border-dark);
+      background: var(--surface-dark);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-nav { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; touch-action: manipulation; }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+  .q-tile {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: .2s ease all;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  body.dark-mode .q-tile { border-color: var(--border-dark); }
+  .q-tile:hover { transform: scale(1.08); }
+  .q-tile.current { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-tile.answered { background-color: var(--success); color: #fff; border-color: var(--success); }
+  .q-tile.marked { box-shadow: 0 0 0 2px var(--info) inset; }
+  .q-tile.review-correct { background-color: var(--success); color: #fff; border-color: transparent; }
+  .q-tile.review-incorrect { background-color: var(--danger); color: #fff; border-color: transparent; }
+  .q-tile.review-unattempted { background-color: var(--warning); color: #fff; border-color: transparent; }
+
+  .palette-legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 5px;
+      border: 1px solid var(--border-light);
+  }
+  body.dark-mode .palette-legend-box { border-color: var(--border-dark); }
+  .palette-legend-box.visit { background: transparent; }
+  .palette-legend-box.done { background: var(--success); border-color: var(--success); }
+  .palette-legend-box.mark { background: transparent; border-color: var(--info); box-shadow: 0 0 0 2px var(--info) inset; }
+  .palette-legend-box.curr { background: var(--primary); border-color: var(--primary); }
+
+  .results-container { text-align: center; }
+  .final-score { font-size: 4rem; font-weight: 800; color: var(--primary); }
+  .results-tabs .nav-link { color: inherit; opacity: 0.7; }
+  .results-tabs .nav-link.active { color: var(--primary); font-weight: 600; opacity: 1; border-bottom: 2px solid var(--primary); border-radius: 0; background: none; }
+  .chart-container { height: 250px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+    gap: 5px;
+  }
+  .action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0,0,0,0.05);
+  }
+  body.dark-mode .action-btn { color: var(--text-dark); }
+  body.dark-mode .action-btn:hover { background-color: rgba(255,255,255,0.1); }
+
+  #fontToggleBtn {
+      font-weight: 700;
+      font-family: serif;
+      width: auto;
+      padding: 0 10px;
+  }
+
+  #languageSwitch button {
+    font-weight: 700;
+    min-width: 50px;
+    padding: 0 5px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  body.dark-mode #languageSwitch button {
+    background-color: transparent;
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+  }
+  #languageSwitch button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+  }
+
+  @media (max-width: 992px) {
+    .header-timer { font-size: 1rem; margin-left: 10px; }
+    .quiz-main-header { padding: 15px 15px 10px 15px; }
+    .quiz-nav-buttons { padding: 15px 15px; }
+    .home-card, .results-container { border-radius: 12px; margin: 20px; width: auto; }
+    .home-card { margin: 0; border-radius: 0; width: 100%; }
+  }
+  
+  img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 10px auto;
+      border-radius: 8px;
+  }
+
+  /* === CBT PROFESSIONAL EXAM LAYOUT FIX === */
+  .quiz-content-area .card-ui {
+    max-width: 960px !important;
+    margin: 14px auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 20px 26px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+  body.dark-mode .quiz-content-area .card-ui {
+    border-color: var(--border-dark) !important;
+  }
+  .q-text {
+    font-size: var(--dynamic-size) !important;
+    line-height: 1.65 !important;
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    border-radius: 10px !important;
+  }
+  .quiz-nav-buttons {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 20px !important;
+  }
+  .quiz-nav-buttons > button {
+    min-width: 130px;
+  }
+  @media (max-width: 768px) {
+    .quiz-content-area .card-ui {
+      margin: 8px 10px !important;
+      padding: 14px 14px !important;
+    }
+    .quiz-nav-buttons {
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .quiz-nav-buttons > button {
+      min-width: auto;
+      padding: 9px 14px !important;
+      font-size: 0.88rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="home-screen">
+    <h1 class="home-header">असुर</h1>
+    <div class="card-ui home-card">
+        <div class="home-content-wrapper">
+            <h2>Test</h2>
+            <div class="test-details">
+                <p><span>Topic</span> <span id="homeTopic">Loading...</span></p>
+                <p><span>Q.</span> <span id="homeQuestions">Loading...</span></p>
+                <p><span>Timer</span> <span id="homeTime">Loading...</span></p>
+                <p>
+                  <span>N.Mark</span>
+                  <select id="negativeMarkSelect" class="home-select" aria-label="Select Negative Marking">
+                    <option value="0">No Negative (0)</option>
+                    <option value="0.25" selected>1/4 (-0.25)</option>
+                    <option value="0.33">1/3 (-0.33)</option>
+                    <option value="0.5">1/2 (-0.50)</option>
+                  </select>
+                </p>
+                <p>
+                  <span>Shuffle Options</span>
+                  <label class="shuffle-switch">
+                    <input type="checkbox" id="shuffleOptionsToggle" />
+                    <span id="shuffleStatusLabel">OFF</span>
+                  </label>
+                </p>
+            </div>
+            <button id="startQuizBtn" disabled>Loading Questions...</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-screen" style="display: none;">
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/269/269.wav" preload="auto"></audio>
+    <audio id="swipeSound" src="https://assets.mixkit.co/active_storage/sfx/1897/1897.wav" preload="auto"></audio>
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2870/2870.wav" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2964/2964.wav" preload="auto"></audio>
+
+    <div class="quiz-layout">
+      <main class="quiz-main">
+        <div class="quiz-main-header">
+          <div class="quiz-brand fw-bold text-primary m-0" style="font-size: 1.1rem;">असुर</div>
+          <div class="header-timer" id="headerTimerDisp" title="Click to Toggle Fullscreen">00:00</div>
+
+          <div class="header-actions">
+              <div id="languageSwitch">
+                  <button id="langToggleBtn">BILI</button>
+              </div>
+              <button class="action-btn" id="fontToggleBtn" aria-label="Cycle font size">Aa+</button>
+              <button class="action-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+
+          <button class="palette-trigger ms-2" id="openPaletteBtn" aria-label="Open Question Palette">
+              <i class="fas fa-th-large"></i>
+          </button>
+        </div>
+
+        <div class="thin-progress-bar">
+            <div id="thinProgressBarInner" class="thin-progress-bar-inner"></div>
+        </div>
+
+        <div class="quiz-content-area">
+            <div id="questionArea"></div>
+            <div id="resultsContainer" class="results-container card-ui" style="display: none;"></div>
+        </div>
+
+        <div id="quizNav" class="quiz-nav-buttons" style="display: none;"></div>
+      </main>
+    </div>
+
+    <div class="palette-modal" id="paletteModal">
+        <div class="palette-content-box">
+            <div class="palette-header">
+                <h5 class="fw-bold m-0">Quiz Control</h5>
+                <button class="palette-trigger" id="closePaletteBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="palette-body">
+                <div class="sidebar-section">
+                    <div class="timer-box mb-3">
+                        <div class="timer-display"><span id="minutes">00</span>:<span id="seconds">00</span></div>
+                        <div class="progress mt-2" style="height: 6px;">
+                          <div id="timeProgress" class="progress-bar bg-primary" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="value correct" id="statAnswered">0</div>
+                            <div class="label">Answered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value unattempted" id="statUnanswered">0</div>
+                            <div class="label">Left</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="value marked" id="statMarked">0</div>
+                            <div class="label">Marked</div>
+                        </div>
+                         <div class="stat-item">
+                            <div class="value" id="statTotal">0</div>
+                            <div class="label">Total</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3 mt-2">Question Palette</h6>
+                <div class="palette-grid" id="qList"></div>
+            </div>
+
+            <div class="palette-footer">
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3 justify-content-center">
+                    <div class="d-flex align-items-center"><div class="palette-legend-box visit"></div> Visit</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box done"></div> Done</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box mark"></div> Mark</div>
+                    <div class="d-flex align-items-center"><div class="palette-legend-box curr"></div> Curr</div>
+                </div>
+                <button id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// =========================================================================
+// ▼▼▼  सिर्फ़ यहीं 3 चीजें बदलनी हैं — नीचे के पूरे कोड को बिल्कुल मत छूना!  ▼▼▼
+// =========================================================================
+
+// 1. यहाँ अपने नए टेस्ट का नाम लिखो:
+const TEST_TOPIC = "UPPSC BEO 2026 Pre Sectional Test 4 - Indian Polity, Economy and Culture";
+
+// 2. [100% OFFLINE] अगर बिना इंटरनेट के हमेशा के लिए सेव रखना है,
+//    तो नीचे null को हटाकर पूरा JSON डेटा सीधे यहाँ पेस्ट कर दो:
+const EMBEDDED_JSON = [{"id": "29633", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिए\nI. समानता का अधिकार (अनुच्छेद 14-18)\nII. स्वतंत्रता का अधिकार (अनुच्छेद 19-22)\nIII. धर्म की स्वतंत्रता का अधिकार (अनुच्छेद 23-24)\nIV. शोषण के विरुद्ध अधिकार (अनुच्छेद 25-28)\nSelect the Correct Option from the following\nI. Right to Equality (Articles 14-18)\nII. Right to Freedom (Articles 19-22)\nIII. Right to Freedom of Religion (Articles 23-24)\nIV. Right against Exploitation (Articles 25-28)", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और IV\nOnly II and IV", "option_3": "केवल III और IV\nOnly III and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "समानता का अधिकार (अनुच्छेद 14-18)\nस्वतंत्रता का अधिकार (अनुच्छेद 19-22)\nशोषण के विरुद्ध अधिकार (अनुच्छेद 23-24)\nधर्म की स्वतंत्रता का अधिकार (अनुच्छेद 25-28)\nसांस्कृतिक और शैक्षिक अधिकार (अनुच्छेद 29-30)\nसंपत्ति का अधिकार (अनुच्छेद 31) (निरस्त)\nसंवैधानिक उपचारों का अधिकार (अनुच्छेद 32)\nRight to Equality (Articles 14-18)\nRight to Freedom (Articles 19-22)\nRight against Exploitation (Articles 23-24)\nRight to Freedom of Religion (Articles 25-28)\nCultural and Educational Rights (Articles 29-30)\nRight to Property (Article 31) (repealed)\nRight to Constitutional Remedies (Article 32)", "solution_video": ""}, {"id": "29634", "question": "निम्नलिखित में से कौन से प्रावधान संसद के विशेष बहुमत और राज्यों की सहमति से संशोधित किए जा सकते हैं?\nI. राष्ट्रपति का निर्वाचन और इसकी प्रक्रिया\nII. मौलिक अधिकार\nIII. राज्‍य के नीति निर्देशक सिद्धांत\nIV. संघ और राज्यों की कार्यकारी शक्ति का विस्तार\nWhich of the following provisions can be amended by the Special Majority of Parliament and Consent of States?\nI. Election of the President and its manner\nII. Fundamental Rights\nIII. Directive Principles of State Policy\nIV. Extent of the executive power of the Union and the states", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल I और IV\nOnly I and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संसद के विशेष बहुमत और राज्यों की सहमति से\nराष्ट्रपति का निर्वाचन और इसकी प्रक्रिया\nसंघ और राज्यों की कार्यकारी शक्ति का विस्तार\nसर्वोच्च न्यायालय और उच्च न्यायालय\nसंघ और राज्यों के बीच विधायी शक्तियों का वितरण\nवस्तु एवं सेवा कर परिषद\nसंसद के विशेष बहुमत द्वारा - मौलिक अधिकार और राज्‍य के नीति निर्देशक सिद्धांत\nBy Special Majority of Parliament and Consent of States\nElection of the President and its manner.\nExtent of the executive power of the Union and the states.\nSupreme Court and high courts.\nDistribution of legislative powers between the Union and the states.\nGoods and Services Tax Council\nBy Special Majority of Parliament - Fundamental Rights and Directive Principles of State Policy", "solution_video": ""}, {"id": "29635", "question": "'स्वतंत्र भारत की पहली कैबिनेट, 1947' के संबंध में निम्नलिखित में से कौन सा विकल्प सही है\nI. डॉ. राजेंद्र प्रसाद - खाद्य एवं कृषि\nII. मौलाना अबुल कलाम आज़ाद - संचार\nIII. डॉ जॉन मथाई - रेलवे और परिवहन\nIV. आर.के. षणमुघम चेट्टी - वित्त\nV. सरदार बलदेव सिंह - रक्षा\nVI. राज कुमारी अमृत कौर - स्वास्थ्य\nWhich among the following option regarding the 'First Cabinet of Free India, 1947' is correct\nI. Dr. Rajendra Prasad - Food & Agriculture\nII. Maulana Abul Kalam Azad - Communication\nIII. Dr. John Mathai - Railways & Transport\nIV. R.K. Shanmugham Chetty - Finance\nV. Sardar Baldev Singh - Defence\nVI. Raj Kumari Amrit Kaur - Health", "option_1": "I, II, III, IV और V\nI, II, III, IV and V", "option_2": "II, III, IV, V और VI\nII, III, IV, V and VI", "option_3": "I, III, IV, V और VI\nI, III, IV, V and VI", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "स्वतंत्र भारत का पहला मंत्रिमंडल, 1947\nडॉ. राजेंद्र प्रसाद - खाद्य एवं कृषि\nमौलाना अबुल कलाम आज़ाद - शिक्षा\nडॉ जॉन मथाई - रेलवे और परिवहन\nआर.के. षणमुघम चेट्टी - वित्त\nसरदार बलदेव सिंह - रक्षा\nराज कुमारी अमृत कौर - स्वास्थ्य\nसी.एच. भाभा - वाणिज्य\nरफी अहमद किदवई - संचार\nFirst Cabinet of Free India, 1947\nDr. Rajendra Prasad - Food & Agriculture\nMaulana Abul Kalam Azad - Education\nDr. John Mathai - Railways & Transport\nR.K. Shanmugham Chetty - Finance\nSardar Baldev Singh - Defence\nRaj Kumari Amrit Kaur - Health\nC.H. Bhabha - Commerce\nRafi Ahmed Kidwai – Communication", "solution_video": ""}, {"id": "29636", "question": "निम्नलिखित में से सही विकल्प का चयन कीजिए\nI. संविधान सभा ने मई 1949 में राष्ट्रमंडल में भारत की सदस्यता की पुष्टि की थी।\nII. संविधान सभा ने 22 जुलाई, 1947 को राष्ट्रीय ध्वज को अपनाया था।\nIII. संविधान सभा ने 24 जनवरी 1950 को राष्ट्रीय गीत को अपनाया था।\nIV. संविधान सभा ने 26 जनवरी, 1950 को डॉ राजेंद्र प्रसाद को भारत के पहले राष्ट्रपति के रूप में चुना था।\nSelect the Correct Option from the following\nI. Constituent Assembly had ratified the India’s membership of the Commonwealth in May 1949.\nII. Constituent Assembly had adopted the national flag on July 22, 1947.\nIII. Constituent Assembly had adopted the national song on January 24, 1950.\nIV. Constituent Assembly had elected Dr. Rajendra Prasad as the first President of India on January 26, 1950.", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, II और IV\nOnly I, II and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संविधान सभा ने मई 1949 में राष्ट्रमंडल में भारत की सदस्यता की पुष्टि की थी।\nसंविधान सभा ने 22 जुलाई, 1947 को राष्ट्रीय ध्वज को अपनाया था।\nसंविधान सभा ने 24 जनवरी, 1950 को राष्ट्रगान को अपनाया था।\nसंविधान सभा ने 24 जनवरी 1950 को राष्ट्रीय गीत को अपनाया था।\nसंविधान सभा ने 24 जनवरी, 1950 को डॉ राजेंद्र प्रसाद को भारत के पहले राष्ट्रपति के रूप में चुना था।\nConstituent Assembly had ratified the India’s membership of the Commonwealth in May 1949.\nConstituent Assembly had adopted the national flag on July 22, 1947.\nConstituent Assembly had adopted the national anthem on January 24, 1950.\nConstituent Assembly had adopted the national song on January 24, 1950.\nConstituent Assembly had elected Dr. Rajendra Prasad as the first President of India on January 24, 1950.", "solution_video": ""}, {"id": "29637", "question": "निम्न में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "अनुच्छेद 371ए - नागालैंड राज्य के संबंध में विशेष प्रावधान\nArticle 371A - Special provision with respect to the state of Nagaland", "option_2": "अनुच्छेद 371बी - मिजोरम राज्य के संबंध में विशेष प्रावधान\nArticle 371B - Special provision with respect to the state of Mizoram", "option_3": "अनुच्छेद 371सी - मणिपुर राज्य के संबंध में विशेष प्रावधान\nArticle 371C - Special provision with respect to the state of Manipur", "option_4": "अनुच्छेद 371एफ - सिक्किम राज्य के संबंध में विशेष प्रावधान\nArticle 371F - Special provisions with respect to the state of Sikkim", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 371ए - नागालैंड राज्य के संबंध में विशेष प्रावधान\nअनुच्छेद 371बी - असम राज्य के संबंध में विशेष प्रावधान\nअनुच्छेद 371सी - मणिपुर राज्य के संबंध में विशेष प्रावधान\nअनुच्छेद 371एफ - सिक्किम राज्य के संबंध में विशेष प्रावधान\nअनुच्छेद 371जी - मिजोरम राज्य के संबंध में विशेष प्रावधान\nअनुच्छेद 371एच - अरुणाचल प्रदेश राज्य के संबंध में विशेष प्रावधान\nArticle 371A - Special provision with respect to the state of Nagaland\nArticle 371B - Special provision with respect to the state of Assam\nArticle 371C - Special provision with respect to the state of Manipur\nArticle 371F - Special provisions with respect to the state of Sikkim\nArticle 371G - Special provision with respect to the state of Mizoram\nArticle 371H - Special provision with respect to the state of Arunachal Pradesh", "solution_video": ""}, {"id": "29638", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. अनुच्छेद 14 - कानून के समक्ष समानता\nII. अनुच्छेद 17 - अस्पृश्यता का उन्मूलन\nIII. अनुच्छेद 18 - प्रारंभिक शिक्षा का अधिकार\nIV. अनुच्छेद 20 - प्राण और दैहिक स्वतंत्रता का संरक्षण\nSelect the Correct Option from the following\nI. Article 14 - Equality before Law\nII. Article 17 - Abolition of Untouchability\nIII. Article 18 - Right to Elementary Education\nIV. Article 20 - Protection of Life and Personal Liberty", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 14 - कानून के समक्ष समानता\nअनुच्छेद 17 - अस्पृश्यता का उन्मूलन\nअनुच्छेद 18 - उपाधियों का उन्मूलन\nअनुच्छेद 20 - अपराधों के लिए दोषसिद्धि के संबंध में संरक्षण\nअनुच्छेद 21 - प्राण और दैहिक स्वतंत्रता का संरक्षण\nअनुच्छेद 21ए - प्रारंभिक शिक्षा का अधिकार\nअनुच्छेद 26 - धार्मिक मामलों के प्रबंधन की स्वतंत्रता\nArticle 14 - Equality before Law\nArticle 17 - Abolition of Untouchability\nArticle 18 - Abolition of Titles\nArticle 20 - Protection in respect of conviction for Offences\nArticle 21 - Protection of Life and Personal Liberty\nArticle 21A - Right to Elementary Education\nArticle 26 - Freedom to manage Religious Affairs", "solution_video": ""}, {"id": "29639", "question": "निम्न में से कौन सा विकल्प सही सुमेलित है?\nWhich of the following Option is correctly matched?", "option_1": "अनुच्छेद 51A - ग्राम पंचायतों का संगठन\nArticle 51A - Organisation of Village Panchayats", "option_2": "अनुच्छेद 44 - नागरिकों के लिए समान नागरिक संहिता\nArticle 44 - Uniform Civil Code for the Citizens", "option_3": "अनुच्छेद 40 - अंतर्राष्ट्रीय शांति और सुरक्षा को बढ़ावा देना\nArticle 40 - Promotion of International Peace and Security", "option_4": "अनुच्छेद 48 - कार्यपालिका से न्यायपालिका का पृथक्करण\nArticle 48 - Separation of Judiciary from Executive", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 51ए - मौलिक कर्तव्य\nअनुच्छेद 44 - नागरिकों के लिए समान नागरिक संहिता\nअनुच्छेद 40 - ग्राम पंचायतों का संगठन\nअनुच्छेद 48 - कृषि और पशुपालन का संगठन\nअनुच्छेद 50 - कार्यपालिका से न्यायपालिका का पृथक्करण\nअनुच्छेद 51 - अंतर्राष्ट्रीय शांति और सुरक्षा को बढ़ावा देना\nArticle 51A - Fundamental Duties\nArticle 44 - Uniform Civil Code for the Citizens\nArticle 40 - Organisation of Village Panchayats\nArticle 48 - Organisation of Agriculture and Animal Husbandry\nArticle 50 - Separation of Judiciary from Executive\nArticle 51 - Promotion of International Peace and Security", "solution_video": ""}, {"id": "29640", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "नौवीं अनुसूची को 5वें संशोधन अधिनियम, 1955 द्वारा जोड़ा गया था।\nNinth Schedule was added by the 5th Amendment Act, 1955.", "option_2": "दसवीं अनुसूची को 1985 के 52वें संशोधन अधिनियम द्वारा जोड़ा गया था।\nTenth Schedule was added by the 52nd Amendment Act of 1985.", "option_3": "ग्यारहवीं अनुसूची को 1992 के 73वें संशोधन अधिनियम द्वारा जोड़ा गया था।\nEleventh Schedule was added by the 73rd Amendment Act of 1992.", "option_4": "बारहवीं अनुसूची को 1992 के 74वें संशोधन अधिनियम द्वारा जोड़ा गया था।\nTwelfth Schedule was added by the 74th Amendment Act of 1992.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नौवीं अनुसूची को पहले संशोधन अधिनियम, 1951 द्वारा जोड़ा गया था।\nदसवीं अनुसूची को 1985 के 52वें संशोधन अधिनियम द्वारा जोड़ा गया था, जिसे दल-बदल विरोधी कानून के रूप में भी जाना जाता है।\nग्यारहवीं अनुसूची को 1992 के 73वें संशोधन अधिनियम द्वारा जोड़ा गया था।\nबारहवीं अनुसूची को 1992 के 74वें संशोधन अधिनियम द्वारा जोड़ा गया था।\nNinth Schedule was added by the 1st Amendment Act, 1951.\nTenth Schedule was added by the 52nd Amendment Act of 1985, also known as Anti-defection Law.\nEleventh Schedule was added by the 73rd Amendment Act of 1992.\nTwelfth Schedule was added by the 74th Amendment Act of 1992.", "solution_video": ""}, {"id": "29641", "question": "निम्न में से कौन सा विकल्प सही सुमेलित है?\nWhich of the following Option is correctly matched?", "option_1": "संविधान का भाग I - मौलिक कर्तव्य\nPart I of the Constitution - Fundamental Duties", "option_2": "संविधान का भाग II - नागरिकता\nPart II of the Constitution - Citizenship", "option_3": "संविधान का भाग III - संघ और उसका क्षेत्र\nPart III of the Constitution - The Union and its Territory", "option_4": "संविधान का भाग IV - मौलिक अधिकार\nPart IV of the Constitution - Fundamental Rights", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संविधान का भाग I - संघ और उसका क्षेत्र (1 से 4)\nसंविधान का भाग II - नागरिकता (5 से 11)\nसंविधान का भाग III - मौलिक अधिकार (12 से 35)\nसंविधान का भाग IV - राज्‍य के नीति निर्देशक सिद्धांत (36 से 51)\nसंविधान का भाग IVA - मौलिक कर्तव्य (51-ए)\nPart I of the Constitution - The Union and its Territory (1 to 4)\nPart II of the Constitution - Citizenship (5 to 11)\nPart III of the Constitution - Fundamental Rights (12 to 35)\nPart IV of the Constitution - Directive Principles of State Policy (36 to 51)\nPart IVA of the Constitution - Fundamental Duties (51-A)", "solution_video": ""}, {"id": "29642", "question": "निम्नलिखित में से गलत विकल्प का चयन करें: (भारतीय संविधान के संबंध में)\nSelect the Incorrect Option from the following: (Regarding the Indian Constitution)", "option_1": "समवर्ती सूची 'ऑस्ट्रेलियाई संविधान' से ली गई है।\nConcurrent List has been taken from the 'Australian Constitution.", "option_2": "आपातकाल के दौरान मौलिक अधिकारों के निलंबन को 'जर्मनी के वीमर संविधान' से लिया गया है।\nSuspension of Fundamental Rights during Emergency have been taken from the 'Weimar Constitution of Germany'.", "option_3": "मौलिक कर्तव्य रूसी संविधान से लिए गए हैं।\nFundamental Duties have been taken from Russian Constitution.", "option_4": "संविधान में संशोधन की प्रक्रिया जापानी संविधान से ली गई है।\nProcedure for amendment of the Constitution has been taken from the Japanese Constitution.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "ऑस्ट्रेलियाई संविधान - समवर्ती सूची और संसद के दोनों सदनों की संयुक्त बैठक\nजर्मनी का वीमर संविधान - आपातकाल के दौरान मौलिक अधिकारों का निलंबन\nरूसी संविधान - मौलिक कर्तव्य\nदक्षिण अफ्रीका का संविधान - संविधान में संशोधन की प्रक्रिया और राज्यसभा के सदस्यों के निर्वाचन\nजापानी संविधान - विधि द्वारा स्थापित प्रक्रिया\nAustralian Constitution - Concurrent List and Joint Sitting of the two Houses of Parliament\nWeimar Constitution of Germany - Suspension of Fundamental Rights during Emergency\nRussian Constitution - Fundamental Duties\nSouth African Constitution - Procedure for amendment of the Constitution and election of members of Rajya Sabha\nJapanese Constitution - Procedure established by Law", "solution_video": ""}, {"id": "29643", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "सिंधी भाषा को 1967 के 21वें संशोधन अधिनियम द्वारा संविधान में जोड़ा गया था।\nSindhi Language had been added by the 21st Amendment Act of 1967 to the Constitution.", "option_2": "कोंकणी, मणिपुरी और नेपाली भाषाओं को 1992 के 71वें संशोधन अधिनियम द्वारा संविधान में जोड़ा गया था।\nKonkani, Manipuri and Nepali Languages had been added by the 71st Amendment Act of 1992 to the Constitution.", "option_3": "बोडो, डोंगरी, मैथिली और कश्मीरी भाषाओं को 2003 के 92वें संशोधन अधिनियम द्वारा संविधान में जोड़ा गया था।\nBodo, Dongri, Maithili and Kashmiri Languages had been added by the 92nd Amendment Act of 2003 to the Constitution.", "option_4": "संविधान के 2011 के 96वें संशोधन अधिनियम द्वारा उड़िया भाषा का नाम बदलकर 'ओडिया' कर दिया गया था।\nOriya Language had been renamed as ‘Odia’ by the 96th Amendment Act of 2011 to the Constitution.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सिंधी भाषा को 1967 के 21वें संशोधन अधिनियम द्वारा संविधान में जोड़ा गया था।\nकोंकणी, मणिपुरी और नेपाली भाषाओं को 1992 के 71वें संशोधन अधिनियम द्वारा संविधान में जोड़ा गया था।\nबोडो, डोंगरी, मैथिली और संथाली भाषाओं को 2003 के 92वें संशोधन अधिनियम द्वारा संविधान में जोड़ा गया था।\nसंविधान के 2011 के 96वें संशोधन अधिनियम द्वारा उड़िया भाषा का नाम बदलकर 'ओडिया' कर दिया गया था।\nSindhi Language had been added by the 21st Amendment Act of 1967 to the Constitution.\nKonkani, Manipuri and Nepali Languages had been added by the 71st Amendment Act of 1992 to the Constitution.\nBodo, Dongri, Maithili and Santhali Languages had been added by the 92nd Amendment Act of 2003 to the Constitution.\nOriya Language had been renamed as ‘Odia’ by the 96th Amendment Act of 2011 to the Constitution.", "solution_video": ""}, {"id": "29644", "question": "निम्न में से कौन सा विकल्प सही सुमेलित नहीं है?\nराज्य - लोकसभा में सीटों की संख्या\nWhich of the following option is not correctly matched?\nState - Number of Seats in Lok Sabha", "option_1": "बिहार - 40\nBihar - 40", "option_2": "कर्नाटक - 28\nKarnataka - 28", "option_3": "तमिलनाडु - 29\nTamil Nadu - 29", "option_4": "महाराष्ट्र - 48\nMaharashtra - 48", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - राज्यसभा में सीटों की संख्या - लोकसभा में सीटों की संख्या\nबिहार - 16 - 40\nकर्नाटक - 12 - 28\nमध्य प्रदेश - 11 - 29\nमहाराष्ट्र - 19 - 48\nतमिलनाडु - 18 - 39\nउत्तर प्रदेश - 31 - 80\nपश्चिम बंगाल - 16 - 42\nState - No. of Seats in Rajya Sabha - No. of Seats in Lok Sabha\nBihar - 16 - 40\nKarnataka - 12 - 28\nMadhya Pradesh - 11 - 29\nMaharashtra - 19 - 48\nTamil Nadu - 18 - 39\nUttar Pradesh - 31 - 80\nWest Bengal - 16 – 42", "solution_video": ""}, {"id": "29645", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. 'नर्मदा जल विवाद अधिकरण' की स्थापना 1969 में की गई थी।\nII. राजस्थान, गुजरात, मध्य प्रदेश और उत्तर प्रदेश 'नर्मदा जल विवाद न्यायाधिकरण' में शामिल थे।\nनीचे दिए गए कूट का प्रयोग कर सही विकल्प का चयन करें\nकूट\nConsider the following Statements given below\nI. The 'Narmada Water Disputes Tribunal' was set up in 1969.\nII. Rajasthan, Gujarat, Madhya Pradesh and Uttar Pradesh were involved in the 'Narmada Water Disputes Tribunal'.\nSelect the correct Option by using the codes given below\nCode", "option_1": "केवल I\nOnly I", "option_2": "केवल II\nOnly II", "option_3": "I और II दोनों\nBoth I and II", "option_4": "न तो I ना ही II\nNeither I nor II", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'नर्मदा जल विवाद अधिकरण' की स्थापना 1969 में की गई थी।\nराजस्थान, गुजरात, मध्य प्रदेश और महाराष्ट्र 'नर्मदा जल विवाद न्यायाधिकरण' में शामिल थे।\nThe 'Narmada Water Disputes Tribunal' was set up in 1969.\nRajasthan, Gujarat, Madhya Pradesh and Maharashtra were involved in the 'Narmada Water Disputes Tribunal'.", "solution_video": ""}, {"id": "29646", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. 1976 में श्रीमती दया चौबे की अध्यक्षता में सामुदायिक विकास और पंचायती राज समिति का गठन किया गया था।\nII. 1966 में जी. रामचंद्रन की अध्यक्षता में पंचायती राज प्रशिक्षण केंद्रों पर एक समिति का गठन किया गया था।\nIII. 1965 में के संथानम की अध्यक्षता में पंचायती राज चुनावों पर एक समिति का गठन किया गया था।\nSelect the Correct Option from the following\nI. A committee on the Community Development and Panchayati Raj had been formed under the chairmanship of Smt Daya Choubey in 1976.\nII. A committee on the Panchayati Raj Training Centres had been formed under the chairmanship of G Ramachandran in 1966.\nIII. A committee on the Panchayati Raj Elections had been formed under the chairmanship of K Santhanam in 1965.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "1976 में श्रीमती दया चौबे की अध्यक्षता में सामुदायिक विकास और पंचायती राज समिति का गठन किया गया था।\n1966 में जी. रामचंद्रन की अध्यक्षता में पंचायती राज प्रशिक्षण केंद्रों पर एक समिति का गठन किया गया था।\n1965 में के संथानम की अध्यक्षता में पंचायती राज चुनावों पर एक समिति का गठन किया गया था।\nA committee on the Community Development and Panchayati Raj had been formed under the chairmanship of Smt Daya Choubey in 1976.\nA committee on the Panchayati Raj Training Centres had been formed under the chairmanship of G Ramachandran in 1966.\nA committee on the Panchayati Raj Elections had been formed under the chairmanship of K Santhanam in 1965.", "solution_video": ""}, {"id": "29647", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "नगरपालिका प्रशासन में बजटीय सुधार पर 1974 में गिरिजापति मुखर्जी की अध्यक्षता में एक समिति का गठन किया गया था।\nA committee on the Budgetary Reform in Municipal Administration was formed under the chairmanship of Girijapati Mukharji in 1974.", "option_2": "1963-66 के दौरान रफीक जकारिया की अध्यक्षता में ग्रामीण-शहरी संबंधों पर एक समिति का गठन किया गया था।\nA committee on the Rural-Urban Relationship was formed under the chairmanship of Rafiq Zakaria during 1963-66.", "option_3": "1985-88 के दौरान सी. एम. कोरिया की अध्यक्षता में शहरीकरण पर एक राष्ट्रीय आयोग का गठन किया गया था।\nA National Commission on Urbanisation was formed under the chairmanship of C. M. Correa during 1985-88.", "option_4": "1953-54 के दौरान जॉन मथाई की अध्यक्षता में एक कराधान जांच आयोग का गठन किया गया था।\nA Taxation Enquiry Commission was formed under the chairmanship of John Matthai during 1953-54.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नगरपालिका प्रशासन में बजटीय सुधार पर 1974 में गिरिजापति मुखर्जी की अध्यक्षता में एक समिति का गठन किया गया था।\n1963-66 के दौरान ए. पी. जैन की अध्यक्षता में ग्रामीण-शहरी संबंधों पर एक समिति का गठन किया गया था।\n1985-88 के दौरान सी. एम. कोरिया की अध्यक्षता में शहरीकरण पर एक राष्ट्रीय आयोग का गठन किया गया था।\n1953-54 के दौरान जॉन मथाई की अध्यक्षता में एक कराधान जांच आयोग का गठन किया गया था।\nA committee on the Budgetary Reform in Municipal Administration was formed under the chairmanship of Girijapati Mukharji in 1974.\nA committee on the Rural-Urban Relationship was formed under the chairmanship of A. P. Jain during 1963-66.\nA National Commission on Urbanisation was formed under the chairmanship of C. M. Correa during 1985-88.\nA Taxation Enquiry Commission was formed under the chairmanship of John Matthai during 1953-54.", "solution_video": ""}, {"id": "29648", "question": "निम्नलिखित में से कौन सा विकल्प सांविधिक निकाय नहीं है?\nWhich of the following option is not a Statutory Body?", "option_1": "राष्ट्रीय अनुसूचित जाति आयोग\nNational Commission for Scheduled Castes", "option_2": "राष्ट्रीय महिला आयोग\nNational Commission for Women", "option_3": "राष्ट्रीय अल्पसंख्यक आयोग\nNational Commission for Minorities", "option_4": "राष्ट्रीय मानवाधिकार आयोग\nNational Human Rights Commission", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राष्ट्रीय अनुसूचित जाति आयोग (1978) एक संवैधानिक निकाय है।\nराष्ट्रीय महिला आयोग (1992), राष्ट्रीय अल्पसंख्यक आयोग (1993), राष्ट्रीय मानवाधिकार आयोग (1993) और राष्ट्रीय बाल अधिकार संरक्षण आयोग (2007) सांविधिक निकाय हैं।\nThe National Commission for Scheduled Castes (1978) is a Constitutional Body.\nThe National Commission for Women (1992), the National Commission for Minorities (1993), the National Human Rights Commission (1993) and the National Commission for Protection of Child Rights (2007) are the Statutory Bodies.", "solution_video": ""}, {"id": "29649", "question": "नीचे दिए गए निम्नलिखित कथनों पर विचार करें\nI. अनुच्छेद 132 - आपराधिक मामलों में उच्च न्यायालयों से अपीलों में सर्वोच्च न्यायालय की अपीलीय अधिकारिता।\nII. अनुच्छेद 133 - कुछ मामलों के संबंध में उच्च न्यायालयों से अपील में उच्चतम न्यायालय की अपीलीय अधिकारिता।\nIII. अनुच्छेद 134 - सिविल मामलों के संबंध में उच्चतम न्यायालय की अपीलीय अधिकारिता।\nनीचे दिए गए कूट का प्रयोग कर गलत विकल्प का चयन करें\nConsider the following Statements given below\nI. Article 132 - Appellate jurisdiction of Supreme Court in appeals from high courts in Criminal Cases.\nII. Article 133 - Appellate jurisdiction of Supreme Court in appeals from high courts in regard to Certain Matters.\nIII. Article 134 - Appellate jurisdiction of Supreme Court in regard to Civil Matters.\nSelect the Incorrect Option by using the codes given below", "option_1": "उपरोक्त सभी\nAll of the Above", "option_2": "केवल II\nOnly II", "option_3": "केवल III\nOnly III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 132 - कुछ मामलों में उच्च न्यायालयों से अपीलों में सर्वोच्च न्यायालय की अपीलीय अधिकारिता।\nअनुच्छेद 133 - सिविल मामलों के संबंध में उच्च न्यायालयों से अपील में उच्चतम न्यायालय की अपीलीय अधिकारिता।\nअनुच्छेद 134 - आपराधिक मामलों के संबंध में उच्चतम न्यायालय की अपीलीय अधिकारिता।\nArticle 132 - Appellate jurisdiction of Supreme Court in appeals from high courts in Certain Cases.\nArticle 133 - Appellate jurisdiction of Supreme Court in appeals from high courts in regard to Civil Matters.\nArticle 134 - Appellate jurisdiction of Supreme Court in regard to Criminal Matters.", "solution_video": ""}, {"id": "29650", "question": "संविधान सभा की प्रमुख समितियों के संबंध में गलत विकल्प का चयन करें\nसमितियाँ - अध्यक्ष\nSelect the Incorrect Option regarding the Major Committees of the Constituent Assembly\nCommittees - Chairmen", "option_1": "संघ शक्ति समिति - जवाहरलाल नेहरू\nUnion Powers Committee - Jawaharlal Nehru", "option_2": "प्रांतीय संविधान समिति - सरदार पटेल\nProvincial Constitution Committee - Sardar Patel", "option_3": "प्रारूप समिति - डॉ. बी.आर. अम्बेडकर\nDrafting Committee - Dr. B.R. Ambedkar", "option_4": "प्रक्रिया नियम समिति - डॉ. के.एम. मुंशी\nRules of Procedure Committee - Dr. K.M. Munshi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संविधान सभा की प्रमुख समितियाँ\nसंघ शक्ति समिति - जवाहरलाल नेहरू\nसंघीय संविधान समिति -जवाहरलाल नेहरू\nप्रांतीय संविधान समिति - सरदार पटेल\nप्रारूप समिति - डॉ. बी. आर. अम्बेडकर\nप्रक्रिया नियम समिति - डॉ. राजेन्द्र प्रसाद\nसंचालन समिति - डॉ. राजेन्द्र प्रसाद\nMajor Committees of the Constituent Assembly\nUnion Powers Committee - Jawaharlal Nehru\nUnion Constitution Committee -Jawaharlal Nehru\nProvincial Constitution Committee -Sardar Patel\nDrafting Committee - Dr. B. R. Ambedkar\nRules of Procedure Committee - Dr. Rajendra Prasad\nSteering Committee - Dr. Rajendra Prasad", "solution_video": ""}, {"id": "29651", "question": "निम्न में से कौन सा विकल्प सही नहीं है?\nWhich of the following Option is not correct?", "option_1": "हाथी को संविधान सभा के प्रतीक के रूप में अपनाया गया था।\nElephant was adopted as the symbol of the Constituent Assembly.", "option_2": "सर बी.एन. राव को संविधान सभा का संवैधानिक सलाहकार नियुक्त किया गया था।\nSir B.N. Rau was appointed as the constitutional advisor to the Constituent Assembly.", "option_3": "नंद लाल बोस संविधान सभा के सचिव थे।\nNand Lal Bose was the Secretary to the Constituent Assembly.", "option_4": "एस.एन. मुखर्जी संविधान सभा में संविधान के मुख्य प्रारूपकार थे।\nS.N. Mukerjee was the chief draftsman of the constitution in the Constituent Assembly.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "हाथी को संविधान सभा के प्रतीक (मुहर) के रूप में अपनाया गया था।\nसर बी.एन. राव को संविधान सभा का संवैधानिक सलाहकार (कानूनी सलाहकार) नियुक्त किया गया था।\nएच. वी. आर. अयंगर संविधान सभा के सचिव थे।\nएस.एन. मुखर्जी संविधान सभा में संविधान के मुख्य प्रारूपकार थे।\nElephant was adopted as the symbol (seal) of the Constituent Assembly.\nSir B.N. Rau was appointed as the constitutional advisor (Legal advisor) to the Constituent Assembly.\nH. V. R. Iyengar was the Secretary to the Constituent Assembly.\nS.N. Mukerjee was the chief draftsman of the constitution in the Constituent Assembly.", "solution_video": ""}, {"id": "29652", "question": "निम्न में से कौन सा विकल्प सही सुमेलित है?\nWhich of the following option is correctly matched?", "option_1": "अनुच्छेद 124 - राष्ट्रीय न्यायिक नियुक्ति आयोग\nArticle 124 -National Judicial Appointments Commission", "option_2": "अनुच्छेद 87 - राज्यपाल द्वारा विशेष अभिभाषण\nArticle 87 - Special address by the Governor", "option_3": "अनुच्छेद 76 - भारत के महान्यायवादी\nArticle 76 - Attorney-General for India", "option_4": "अनुच्छेद 61 - भारत के नियंत्रक एवं महालेखा परीक्षक\nArticle 61 - Comptroller and Auditor General of India", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अनुच्छेद 124 - सर्वोच्च न्यायालय की स्थापना और गठन\nअनुच्छेद 124ए - राष्ट्रीय न्यायिक नियुक्ति आयोग\nअनुच्छेद 87 - राष्ट्रपति द्वारा विशेष अभिभाषण\nअनुच्छेद 76 - भारत के महान्यायवादी\nअनुच्छेद 61 - राष्ट्रपति के महाभियोग की प्रक्रिया\nअनुच्छेद 148 - भारत के नियंत्रक एवं महालेखा परीक्षक\nअनुच्छेद 176 - राज्यपाल द्वारा विशेष अभिभाषण\nArticle 124 - Establishment and Constitution of Supreme Court\nArticle 124A - National Judicial Appointments Commission\nArticle 87 - Special address by the President\nArticle 76 - Attorney-General for India\nArticle 61 - Procedure for impeachment of the President\nArticle 148 - Comptroller and Auditor General of India\nArticle 176 - Special address by the Governor", "solution_video": ""}, {"id": "29653", "question": "निम्नलिखित में से कौन सा विकल्प सही सुमेलित है? (भारतीय शास्त्रीय नृत्य - संबंधित राज्य)\nI. भरतनाट्यम - तमिलनाडु\nII. कथकली - केरल\nIII. कुचिपुड़ी - आंध्र प्रदेश\nIV. मोहिनीअट्टम - कर्नाटक\nV. सत्त्रिया - सिक्किम\nWhich of the following option is correctly matched? (Indian Classical Dances - Related States)\nI. Bharatanatyam - Tamil Nadu\nII. Kathakali - Kerala\nIII. Kuchipudi - Andhra Pradesh\nIV. Mohiniyattam - Karnataka\nV. Sattriya - Sikkim", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय शास्त्रीय नृत्य - संबंधित राज्य\nभरतनाट्यम - तमिलनाडु\nकथक - उत्तरी भारत\nकथकली - केरल\nकुचिपुड़ी - आंध्र प्रदेश\nमणिपुरी - मणिपुर\nमोहिनीअट्टम - केरल\nओडिसी - ओडिशा\nसत्त्रिया - असम\nIndian Classical Dances - Related States\nBharatanatyam - Tamil Nadu\nKathak - Northern India\nKathakali - Kerala\nKuchipudi - Andhra Pradesh\nManipuri - Manipur\nMohiniyattam - Kerala\nOdissi - Odisha\nSattriya – Assam", "solution_video": ""}, {"id": "29654", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nराज्य - संबंधित लोक नृत्य\nI. मणिपुर - होजागिरी\nII. सिक्किम - टप्पेटा गुल्लू\nIII. कर्नाटक - टिप्पनी जुरीयन\nIV. गोवा - तरंगमेल\nV. जम्मू और कश्मीर - कूद डांडी नाच\nSelect the Correct Option from the following\nStates - Related Folk Dance\nI. Manipur - Hozagiri\nII. Sikkim -Tappeta Gullu\nIII. Karnataka - Tippani Juriun\nIV. Goa - Tarangamel\nV. Jammu & Kashmir - Kud Dandi Nach", "option_1": "I और II\nI and II", "option_2": "II और III\nII and III", "option_3": "III और IV\nIII and IV", "option_4": "IV और V\nIV and V", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - संबंधित लोक नृत्य\nत्रिपुरा - होजागिरी\nआंध्र प्रदेश - टप्पेटा गुल्लू\nअरुणाचल प्रदेश - वांचो और पासी कोंगकी\nअसम - बिहू और बागुरुम्बा\nछत्तीसगढ़ - गौर मारिया और राउत नाचा\nगुजरात - टिप्पनी जुरीयन\nगोवा - तरंगमेल\nजम्मू और कश्मीर - कूद डांडी नाच\nकर्नाटक - यक्षगान\nमणिपुर - डोल चोलम\nसिक्किम - सिंघी चाम और ताशी यांगकू\nStates - Related Folk Dance\nTripura - Hozagiri\nAndhra Pradesh -Tappeta Gullu\nArunachal Pradesh - Wancho and Pasi Kongki\nAssam - Bihu and Bagurumba\nChhattisgarh - Gaur Maria and Raut Nacha\nGujarat - Tippani Juriun\nGoa - Tarangamel\nJammu & Kashmir - Kud Dandi Nach\nKarnataka - Yakshagana\nManipur - Dol Cholam\nSikkim - Singhi Chaam and Tashi Yangku", "solution_video": ""}, {"id": "29655", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nलोक गीत - संबंधित राज्य\nSelect the Incorrect option from the following\nFolk Songs - Related States", "option_1": "जा-जिन-जा - अरुणाचल प्रदेश\nJa-jin-ja - Arunachal Pradesh", "option_2": "बाउल - राजस्थान\nBaul - Rajasthan", "option_3": "वनावन - कश्मीर\nWanawan - Kashmir", "option_4": "पनिहारी – राजस्थान\nPanihari - Rajasthan", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "लोक गीत - संबंधित राज्य\nजा-जिन-जा - अरुणाचल प्रदेश\nबाउल - पश्चिम बंगाल\nवनावन - कश्मीर\nपनिहारी - राजस्थान\nपोवाड़ा - महाराष्ट्र\nटिकिर - असम\nमांड राजस्थान\nखोंगजोम पर्व - मणिपुर\nFolk Songs - Related States\nJa-jin-ja - Arunachal Pradesh\nBaul - West Bengal\nWanawan - Kashmir\nPanihari - Rajasthan\nPowada - Maharashtra\nTikir - Assam\nMaand - Rajasthan\nKhongjom Parva – Manipur", "solution_video": ""}, {"id": "29656", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. 'कृष्णट्टम' केरल का एक लोक रंगमंच है।\nII. 'भंड पाथेर' कश्मीर का एक पारंपरिक रंगमंच रूप है।\nIII. 'भाओना' एक रंगमंच रूप है जिसकी उत्पत्ति असम में हुई थी।\nIV. 'माच' मध्य प्रदेश का पारंपरिक नाट्य रूप है।\nV. 'भवाई' गुजरात का पारंपरिक नाट्य रूप है।\nSelect the Correct Option from the following\nI. The 'Krishnattam' is a Folk Theatre of Kerala\nII. The 'Bhand Pather' is a Traditional Theatre Form of Kashmir.\nIII. The 'Bhaona' is a Theatre form originated in Assam.\nIV. The 'Maach' is a traditional theatre form of Madhya Pradesh.\nV. The 'Bhavai' is a traditional theatre form of Gujarat.", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "'थेरुकुथु' तमिलनाडु का सबसे लोकप्रिय लोक नाटक है।\n'कूडियाट्टम' केरल का एक पारंपरिक रंगमंच रूप है।\n'मुडियेट्टू' केरल का एक पारंपरिक लोक रंगमंच है।\n'कृष्णट्टम' केरल का एक लोक रंगमंच है।\n'दशावतार' गोवा और कोंकण क्षेत्रों का एक नाट्य रूप है।\n'तमाशा' महाराष्ट्र का एक पारंपरिक लोक रंगमंच है।\n'भंड पाथेर' कश्मीर का एक पारंपरिक रंगमंच रूप है।\n'सांग/स्वांग' राजस्थान, हरियाणा, उत्तर प्रदेश और मध्य प्रदेश के मालवा क्षेत्र में एक लोक नृत्य-नाट्य रूप है।\n'भाओना' एक रंगमंच रूप है जिसकी उत्पत्ति असम में हुई थी।\n'माच' मध्य प्रदेश का पारंपरिक नाट्य रूप है।\n'भवाई' गुजरात का पारंपरिक नाट्य रूप है।\nThe 'Therukoothu' is a most popular Folk Drama of Tamil Nadu\nThe 'Koodiyaattam' is a Traditional Theatre Form of Kerala.\nThe 'Mudiyettu' is a Traditional Folk Theatre of Kerala.\nThe 'Krishnattam' is a Folk Theatre of Kerala\nThe 'Dashavatar' is a Theatre Form of Goa and Konkan regions.\nThe 'Tamasha' is a Traditional Folk Theatre of Maharashtra.\nThe 'Bhand Pather' is a Traditional Theatre Form of Kashmir.\nThe 'Saang/Swang' is a folk dance–theatre form in Rajasthan, Haryana, Uttar Pradesh, and Malwa region of Madhya Pradesh.\nThe 'Bhaona' is a Theatre form originated in Assam.\nThe 'Maach' is a traditional theatre form of Madhya Pradesh.\nThe 'Bhavai' is a traditional theatre form of Gujarat.", "solution_video": ""}, {"id": "29657", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nराज्य - त्यौहार\nSelect the Incorrect Option from the following\nStates -Festivals", "option_1": "असम - अम्बुबाची और भोगाली बिहू\nAssam - Ambubachi and Bhogali Bihu", "option_2": "अरुणाचल प्रदेश - मोनपा महोत्सव\nArunachal Pradesh - Monpa Festival", "option_3": "ओडिशा - माघी पूर्णिमा\nOdisha - Maghi Purnima", "option_4": "कर्नाटक - उगादी\nKarnataka - Ugadi", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - त्यौहार\nअसम - अम्बुबाची और भोगाली बिहू\nअरुणाचल प्रदेश - मोनपा महोत्सव\nछत्तीसगढ़ - माघी पूर्णिमा\nकर्नाटक - उगादी\nStates -Festivals\nAssam - Ambubachi and Bhogali Bihu\nArunachal Pradesh - Monpa Festival\nChhattisgarh - Maghi Purnima\nKarnataka - Ugadi", "solution_video": ""}, {"id": "29658", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. प्रिंसिपल ऑफ इकोनॉमिक्स - अल्फ्रेड मार्शल\nII. नेचर एण्ड सिग्निफिकेंस ऑफ इकोनॉमिक साइंसेज - लियोनेल रॉबिन्स\nIII. द थ्योरी ऑफ इन्कम, एम्प्लायमेंट एण्ड इंटरेस्ट - जॉन मेनार्ड कीन्स\nSelect the Incorrect Option from the following\nI. Principles of Economics - Alfred Marshall\nII. An Essay on the Nature and Significance of Economic Sciences - Lionel Robbins\nIII. The General Theory of Employment, Interest and Money - John Maynard Keynes", "option_1": "I, II और III\nI, II and III", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "इनमें से कोई नहीं\nNone of these", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रिंसिपल ऑफ इकोनॉमिक्स - अल्फ्रेड मार्शल\nनेचर एण्ड सिग्निफिकेंस ऑफ इकोनॉमिक साइंसेज - लियोनेल रॉबिन्स\nद थ्योरी ऑफ इन्कम, एम्प्लायमेंट एण्ड इंटरेस्ट - जॉन मेनार्ड कीन्स\nPrinciples of Economics - Alfred Marshall\nAn Essay on the Nature and Significance of Economic Sciences - Lionel Robbins\nThe General Theory of Employment, Interest and Money - John Maynard Keynes", "solution_video": ""}, {"id": "29659", "question": "निम्न में से कौन से क्षेत्र 'प्राथमिक क्षेत्र' के अंतर्गत आतें हैं?\nI. कृषि\nII. वानिकी\nIII. पशुपालन\nIV. बीमा\nV. भण्डारण\nWhich of the following Areas come under the 'Primary Sector'?\nI. Agriculture\nII. Forestry\nIII. Animal Husbandry\nIV. Insurance\nV. Warehousing", "option_1": "I, II और III\nI, II and III", "option_2": "II III और IV\nII, III and IV", "option_3": "III, IV और V\nIII, IV and V", "option_4": "उपरोक्त सभी\nAll of the Above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्राथमिक क्षेत्रक के अन्तर्गत सम्मिलित क्षेत्र\nकृषि, वानिकी, पशुपालन, मत्स्यन, खनन (ऊर्ध्वाधर), खनन, (क्षैतिज)\nतृतीयक क्षेत्रक के अन्तर्गत सम्मिलित क्षेत्र\nपरिवहन एवं संचार, बैंकिंग, बीमा, भण्डारण, व्यापार तथा सामुदायिक सेवाएं\nAreas included under Primary Sector\nAgriculture, Forestry, Animal Husbandry, Fishing, Mining (vertical), Mining, (horizontal)\nAreas included under Tertiary Sector\nTransport and Communication, Banking, Insurance, Warehousing, Trade and Community Services", "solution_video": ""}, {"id": "29660", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "ऐसी वस्तुएं जिन्हे कुछ निश्चित समय के बाद बदल दिया जाता है, उन्हें नारंगी वस्तुओं की श्रेणी में रखा जाता है।\nSuch goods, which are replaced after a certain period of time, are kept in the category of Orange Goods.", "option_2": "ऐसी वस्तुएं जो तीव्र दर से परिवर्तनीय होती हैं तथा जो निम्न लाभांश सीमा प्रदान करती हैं, उन्हें लाल वस्तुओं की श्रेणी में रखा जाता है।\nSuch goods, which are highly convertible and offer low dividend margins are kept in the category of Red Goods.", "option_3": "ऐसे उत्पाद जो निम्न लाभांश सीमा प्रदान करते हैं तथा एक लम्बे समय के बाद बदले जाते हैं, उन्हें येलो गुड्स की श्रेणी में रखा जाता है।\nSuch products which provide low profit margin and are replaced after a long period of time, they are kept in the category of Yellow Goods.", "option_4": "जब किसी आवश्यकता को पूरा करने के लिए दो या दो से अधिक वस्तुओं की मांग करनी पड़ती है तो उन्हें पूरक वस्तुएँ कहते हैं।\nWhen two or more goods have to be demanded to satisfy a need, they are called Complementary Goods.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "नारंगी वस्तुएं - ऐसी वस्तुएं जिन्हे कुछ निश्चित समय के बाद बदल दिया जाता है, उन्हें नारंगी वस्तुओं की श्रेणी में रखा जाता है।\nलाल वस्तुएं - ऐसी वस्तुएं जो तीव्र दर से परिवर्तनीय होती हैं तथा जो निम्न लाभांश सीमा प्रदान करती हैं, उन्हें लाल वस्तुओं की श्रेणी में रखा जाता है।\nपीली वस्तुएं - ऐसे उत्पाद जो अधिक लाभांश सीमा प्रदान करते हैं तथा एक लम्बे समय के बाद बदले जाते हैं, उन्हें येलो गुड्स की श्रेणी में रखा जाता है।\nपूरक वस्तुएं - जब किसी आवश्यकता को पूरा करने के लिए दो या दो से अधिक वस्तुओं की मांग करनी पड़ती है तो उन्हें पूरक वस्तुएँ कहते हैं।\nOrange Goods - Such goods, which are replaced after a certain period of time, are kept in the category of Orange Goods.\nRed Goods - Such goods, which are highly convertible and offer low dividend margins are kept in the category of Red Goods.\nYellow Goods - Such products which provide high profit margin and are replaced after a long period of time, they are kept in the category of Yellow Goods.\nComplementary Goods - When two or more goods have to be demanded to satisfy a need, they are called Complementary Goods.", "solution_video": ""}, {"id": "29661", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. वर्ष 1990 में संयुक्त राष्ट्र विकास कार्यक्रम द्वारा 'मानव विकास सूचकांक' को प्रस्तुत किया गया था।\nII. मानव विकास सूचकांक एक सांख्यिकीय उपकरण है जिसका उपयोग किसी देश की सामाजिक और आर्थिक आयामों में समग्र उपलब्धि को मापने के लिए किया जाता है।\nIII. 'मानव विकास सूचकांक' को पाकिस्तानी अर्थशास्त्री महबूब-उल-हक और भारतीय अर्थशास्त्री अमर्त्य सेन ने विकसित किया था।\nSelect the Correct Option from the following\nI. The 'Human Development Index' was introduced by the United Nations Development Program in the year 1990.\nII. The Human Development Index is a statistical tool used to measure a country's overall achievement in Social and Economic Dimensions.\nIII. The 'Human Development Index' was developed by economist Mahbub-ul-Haq and Indian economist Amartya Sen.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वर्ष 1990 में संयुक्त राष्ट्र विकास कार्यक्रम द्वारा 'मानव विकास सूचकांक' को प्रस्तुत किया गया था।\nमानव विकास सूचकांक एक सांख्यिकीय उपकरण है जिसका उपयोग किसी देश की सामाजिक और आर्थिक आयामों में समग्र उपलब्धि को मापने के लिए किया जाता है।\n'मानव विकास सूचकांक' को पाकिस्तानी अर्थशास्त्री महबूब-उल-हक और भारतीय अर्थशास्त्री अमर्त्य सेन ने विकसित किया था।\nThe 'Human Development Index' was introduced by the United Nations Development Program in the year 1990.\nThe Human Development Index is a statistical tool used to measure a country's overall achievement in Social and Economic Dimensions.\nThe 'Human Development Index' was developed by Pakistani economist Mahbub-ul-Haq and Indian economist Amartya Sen.", "solution_video": ""}, {"id": "29662", "question": "निम्नलिखित में से सही विकल्प का चयन करें: (वैश्विक खुशहाली रिपोर्ट 2022 के संबंध में)\nदेश - रैंक\nI. फिनलैंड - पहली रैंक\nII. डेनमार्क - दूसरी रैंक\nIII. आइसलैंड - तीसरी रैंक\nIV. भारत - 139वीं रैंक\nSelect the Correct Option from the following: (Regarding the World Happiness Report, 2022)\nCountries - Ranks\nI. Finland - First Rank\nII. Denmark - Second Rank\nIII. Iceland - Third Rank\nIV. India - 139th Rank", "option_1": "केवल I, II और III\nOnly I, II and III", "option_2": "केवल II, III और IV\nOnly II, III and IV", "option_3": "केवल I, II और IV\nOnly I, II and IV", "option_4": "I, II, III और IV\nI, II, III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वैश्विक खुशहाली रिपोर्ट, 2022\nदेश - रैंक\nफिनलैंड - पहली रैंक\nडेनमार्क - दूसरी रैंक\nआइसलैंड - तीसरी रैंक\nभारत - 136वीं रैंक\nWorld Happiness Report, 2022\nCountries - Ranks\nFinland - First Rank\nDenmark - Second Rank\nIceland - Third Rank\nIndia - 136th Rank", "solution_video": ""}, {"id": "29663", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. वैश्विक भुखमरी सूचकांक, 2022 में भारत की रैंक - 107वीं\nII. वैश्विक लैंगिक अंतराल सूचकांक, 2022 में भारत की रैंक - 135वीं\nIII. सामाजिक प्रगति सूचकांक, 2022 में भारत की रैंक - 110वीं\nSelect the Correct Option from the following\nI. India's rank in Global Hunger Index, 2022 - 107th\nII. India's rank in Global Gender Gap Index, 2022 - 135th\nIII. India's rank in Social Progress Index, 2022 - 110th", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वैश्विक भुखमरी सूचकांक, 2022 में भारत की रैंक - 107वीं\nवैश्विक लैंगिक अंतराल सूचकांक, 2022 में भारत की रैंक - 135वीं\nसामाजिक प्रगति सूचकांक, 2022 में भारत की रैंक - 110वीं\nIndia's rank in Global Hunger Index, 2022 - 107th\nIndia's rank in Global Gender Gap Index, 2022 - 135th\nIndia's rank in Social Progress Index, 2022 - 110th", "solution_video": ""}, {"id": "29664", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "भंडारी समिति - क्षेत्रीय ग्रामीण बैंकों का पुनर्निर्माण\nBhandari Committee - Reconstruction of Regional Rural Banks", "option_2": "दामोदरन समिति - बैंकों में ग्राहक सेवाओं में सुधार\nDamodaran Committee - Improving Customer Services in Banks", "option_3": "केलकर समिति - आईटी क्षेत्र में कराधान नीतियों की जांच\nKelkar Committee - Examining the Taxation Policies in IT Sector", "option_4": "यूके शर्मा समिति - आरआरबी में नाबार्ड की भूमिका के लिए\nU. K. Sharma Committee - For the role of NABARD in Regional Rural Banks", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भंडारी समिति - क्षेत्रीय ग्रामीण बैंकों का पुनर्निर्माण\nदामोदरन समिति - बैंकों में ग्राहक सेवाओं में सुधार\nएन रंगाचारी समिति - आईटी क्षेत्र में कराधान नीतियों की जांच\nयूके शर्मा समिति - आरआरबी में नाबार्ड की भूमिका के लिए\nकेलकर समिति - कर संरचना में सुधार\nजानकीरमन समिति - बैंक के सुरक्षा लेनदेन की जांच कर रही है\nएसपी तलवार समिति - कमजोर सार्वजनिक क्षेत्र के बैंकों का पुनर्गठन\nBhandari Committee - Reconstruction of Regional Rural Banks\nDamodaran Committee - Improving Customer Services in Banks\nN Rangachary Committee - Examining the Taxation Policies in IT Sector\nUK Sharma Committee - For the role of NABARD in Regional Rural Banks\nKelkar Committee - Reforms the Tax Structure\nJanakiraman Committee - Probing the Security Transactions of the Bank\nS P Talwar Committee - Restructuring Weak Public Sector Banks", "solution_video": ""}, {"id": "29665", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nअंतर्राष्ट्रीय संगठन - मुख्यालय\nSelect the Incorrect Option from the following\nInternational Organizations - Headquarters", "option_1": "संयुक्त राष्ट्र पर्यावास - बॉन, जर्मनी\nUnited Nations Habitat - Bonn, Germany", "option_2": "उत्तरी अटलांटिक संधि संगठन - ब्रुसेल्स, बेल्जियम\nNorth Atlantic Treaty Organisation - Brussels, Belgium", "option_3": "ट्रांसपेरेंसी इंटरनेशनल - बर्लिन, जर्मनी\nTransparency International - Berlin, Germany", "option_4": "एमनेस्टी इंटरनेशनल - लंदन, यूनाइटेड किंगडम\nAmnesty International - London, United Kingdom", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "अंतर्राष्ट्रीय संगठन - मुख्यालय\nसंयुक्त राष्ट्र पर्यावास - नैरोबी, केन्या\nउत्तरी अटलांटिक संधि संगठन - ब्रुसेल्स, बेल्जियम\nट्रांसपेरेंसी इंटरनेशनल - बर्लिन, जर्मनी\nएमनेस्टी इंटरनेशनल - लंदन, यूनाइटेड किंगडम\nजर्मनवॉच - बॉन, जर्मनी\nInternational Organizations - Headquarters\nUnited Nations Habitat - Nairobi, Kenya\nNorth Atlantic Treaty Organisation - Brussels, Belgium\nTransparency International - Berlin, Germany\nAmnesty International - London, United Kingdom\nGermanwatch - Bonn, Germany", "solution_video": ""}, {"id": "29666", "question": "कालानुक्रमिक क्रम में निम्नलिखित को व्यवस्थित करें\nI. संयुक्त राष्ट्र जनसंख्या कोष\nII. संयुक्त राष्ट्र विकास कार्यक्रम\nIII. संयुक्त राष्ट्र पर्यावरण कार्यक्रम\nIV. संयुक्त राष्ट्र शैक्षिक वैज्ञानिक और सांस्कृतिक संगठन\nArrange the following in chronological order\nI. United Nations Population Fund\nII. United Nations Development Programme\nIII. United Nations Environment Programme\nIV. United Nations Educational Scientific and Cultural Organisation", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, IV, I और II\nIII, IV, I and II", "option_4": "IV, II, I और III\nIV, II, I and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "संयुक्त राष्ट्र जनसंख्या कोष (1969) - न्यूयॉर्क, यूएसए\nसंयुक्त राष्ट्र विकास कार्यक्रम (1965) - न्यूयॉर्क, यूएसए\nसंयुक्त राष्ट्र पर्यावरण कार्यक्रम (1972) - नैरोबी, केन्या\nअंतर्राष्ट्रीय रेड क्रॉस समिति (1863) - जिनेवा, स्विट्जरलैंड\nसंयुक्त राष्ट्र शैक्षिक वैज्ञानिक और सांस्कृतिक संगठन (1945) - पेरिस, फ्रांस\nUnited Nations Population Fund (1969) - New York, USA\nUnited Nations Development Programme (1965) -New York, USA\nUnited Nations Environment Programme (1972) - Nairobi, Kenya\nInternational Committee of the Red Cross (1863) - Geneva, Switzerland\nUnited Nations Educational Scientific and Cultural Organisation (1945) - Paris, France", "solution_video": ""}, {"id": "29667", "question": "निम्नलिखित में से कौन सा विकल्प सही है?\nWhich of the following option is not correctly matched?", "option_1": "वैश्विक प्रतिस्पर्धात्मकता रिपोर्ट विश्व आर्थिक मंच द्वारा प्रकाशित की जाती है।\nGlobal Competitiveness Report is published by World Economic Forum.", "option_2": "भ्रष्टाचार धारणा सूचकांक ट्रांसपेरेंसी इंटरनेशनल द्वारा प्रकाशित किया जाता है।\nCorruption Perception Index is published by Transparency International.", "option_3": "जलवायु परिवर्तन प्रदर्शन सूचकांक जर्मन वॉच द्वारा प्रकाशित किया जाता है।\nClimate Change Performance Index is published by German Watch.", "option_4": "उपर्युक्त सभी\nAll of the above", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "वैश्विक प्रतिस्पर्धात्मकता रिपोर्ट और वैश्विक लैंगिक अंतराल सूचकांक - विश्व आर्थिक मंच\nवैश्विक भ्रष्टाचार रिपोर्ट और भ्रष्टाचार धारणा सूचकांक - ट्रांसपेरेंसी इंटरनेशनल\nजलवायु परिवर्तन प्रदर्शन सूचकांक - जर्मनवॉच\nवैश्विक खुशहाली रिपोर्ट - सतत विकास समाधान नेटवर्क\nGlobal Competitiveness Report and Global Gender Gap Index - World Economic Forum\nGlobal Corruption Report and Corruption Perception Index - Transparency International\nClimate Change Performance Index - German Watch\nWorld Happiness Report - Sustainable Development Solutions Network", "solution_video": ""}, {"id": "29668", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "त्योहार 'ओणम' आम तौर पर अगस्त के महीने में मनाया जाता है।\nThe Festival 'Onam' is generally celebrated in the month of August.", "option_2": "त्योहार 'पोंगल' आम तौर पर जनवरी के महीने में मनाया जाता है।\nThe Festival 'Pongal' is generally celebrated in the month of January.", "option_3": "त्योहार 'उगादी' आम तौर पर मार्च के महीने में मनाया जाता है।\nThe Festival 'Ugadi' is generally celebrated in the month of March.", "option_4": "त्योहार 'विशु' आम तौर पर जून के महीने में मनाया जाता है।\nThe Festival 'Vishu' is generally celebrated in the month of June.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "त्योहार 'ओणम' आम तौर पर अगस्त के महीने में मनाया जाता है।\nत्योहार 'पोंगल' आम तौर पर जनवरी के महीने में मनाया जाता है।\nत्योहार 'उगादी' आम तौर पर मार्च के महीने में मनाया जाता है।\nत्योहार 'विशु' आम तौर पर अप्रैल के महीने में मनाया जाता है।\nThe festival 'Onam' is generally celebrated in the month of August.\nThe festival 'Pongal' is generally celebrated in the month of January.\nThe festival 'Ugadi' is generally celebrated in the month of March.\nThe festival 'Vishu' is generally celebrated in the month of April.", "solution_video": ""}, {"id": "29669", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "असम के गमोसा को हाल ही में कृषि की श्रेणी में जीआई टैग दिया गया है।\nGamosa of Assam has recently been given the G I Tag in the category of Agricultural.", "option_2": "तेलंगाना के 'तंदूर रेडग्राम' को हाल ही में कृषि की श्रेणी में जीआई टैग दिया गया है।\n'Tandur Redgram' of Telangana has recently been given the G I Tag in the category of Agricultural.", "option_3": "बिहार के 'मिथिला मखाना' को हाल ही में कृषि की श्रेणी में जीआई टैग दिया गया है।\n'Mithila Makhana' of Bihar has recently been given the G I Tag in the category of Agricultural.", "option_4": "पश्चिम बंगाल के 'अलीबाग के सफेद प्याज' को हाल ही में कृषि श्रेणी में जीआई टैग दिया गया है।\n'Alibag White Onion' of West Bengal has recently been given the G I Tag in the category of Agricultural.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "असम के गमोसा को हाल ही में कृषि की श्रेणी में जीआई टैग दिया गया है।\nतेलंगाना के 'तंदूर रेडग्राम' को हाल ही में कृषि की श्रेणी में जीआई टैग दिया गया है।\nबिहार के 'मिथिला मखाना' को हाल ही में कृषि की श्रेणी में जीआई टैग दिया गया है।\nमहाराष्ट्र के 'अलीबाग के सफेद प्याज' को हाल ही में कृषि श्रेणी में जीआई टैग दिया गया है।\nGamosa of Assam has recently been given the G I Tag in the category of Agricultural.\n'Tandur Redgram' of Telangana has recently been given the G I Tag in the category of Agricultural.\n'Mithila Makhana' of Bihar has recently been given the G I Tag in the category of Agricultural.\n'Alibag White Onion' of Maharashtra has recently been given the G I Tag in the category of Agricultural.", "solution_video": ""}, {"id": "29670", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "राष्ट्रीय सांख्यिकी दिवस हर साल 29 जून को प्रशांत चंद्र महालनोबिस के जन्मदिन पर मनाया जाता है।\nNational Statistics Day is celebrated every year on 29 June on the birthday of Prashant Chandra Mahalanobis.", "option_2": "राष्ट्रीय आय की गणना करने का प्रथम प्रयास दादाभाई नौरोजी ने 1863 में किया था।\nThe first attempt to calculate national income was made by Dadabhai Naoroji in the year 1863.", "option_3": "वर्ष 2002 में सी. रंगराजन की अध्यक्षता में राष्ट्रीय सांख्यिकी आयोग का गठन किया गया था।\nIn the year 2002, the National Statistical Commission was formed under the chairmanship of C. Rangarajan.", "option_4": "वर्ष 2005 में, राष्ट्रीय सांख्यिकी आयोग को पूर्णकालिक आयोग में परिवर्तित कर दिया गया और सुरेश तेंदुलकर को इसके पहले अध्यक्ष के रूप में नियुक्त किया गया था।\nIn the year 2005, the National Statistical Commission was converted into a full-time commission and Suresh Tendulkar was appointed as its first chairman.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राष्ट्रीय सांख्यिकी दिवस हर साल 29 जून को प्रशांत चंद्र महालनोबिस के जन्मदिन पर मनाया जाता है।\nराष्ट्रीय आय की गणना करने का प्रथम प्रयास दादाभाई नौरोजी ने 1863 में किया था।\nवर्ष 2000 में सी. रंगराजन की अध्यक्षता में राष्ट्रीय सांख्यिकी आयोग का गठन किया गया था।\nवर्ष 2005 में, राष्ट्रीय सांख्यिकी आयोग को पूर्णकालिक आयोग में परिवर्तित कर दिया गया और सुरेश तेंदुलकर को इसके पहले अध्यक्ष के रूप में नियुक्त किया गया था।\nNational Statistics Day is celebrated every year on 29 June on the birthday of Prashant Chandra Mahalanobis.\nThe first attempt to calculate national income was made by Dadabhai Naoroji in the year 1863.\nIn the year 2000, the National Statistical Commission was formed under the chairmanship of C. Rangarajan.\nIn the year 2005, the National Statistical Commission was converted into a full-time commission and Suresh Tendulkar was appointed as its first chairman.", "solution_video": ""}, {"id": "29671", "question": "निम्नलिखित में से कौन सा विकल्प सही है?\nI. सकल राष्ट्रीय उत्पाद में से मूल्य ह्रास को घटाने के बाद जो आय बचती है, उसे ही किसी अर्थव्यवस्था का 'शुद्ध राष्ट्रीय उत्पाद' कहा जाता है।\nII. जब शुद्ध राष्ट्रीय उत्पाद का मूल्यांकन साधन लागत पर किया जाता हैं तो उसे ही 'राष्ट्रीय आय' कहा जाता है।\nIII. अंतर्राष्ट्रीय मुद्रा कोष के अनुसार, कोई देश विकसित तब माना जाता है जब उसका 'सकल राष्ट्रीय उत्पाद' उसके 'सकल घरेलू उत्पाद' से कम होता है।\nWhich of the following option is correct?\nI. The income that remains after deducting Depreciation from the Gross National Product is called the 'Net National Product' of an economy.\nII. When the Net National Product is evaluated at Factor Cost, it is called 'National Income'.\nIII. According to the International Monetary Fund, a country is considered developed when its 'Gross National Product' is less than its 'Gross Domestic Product'.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "सकल राष्ट्रीय उत्पाद में से मूल्य ह्रास को घटाने के बाद जो आय बचती है, उसे ही किसी अर्थव्यवस्था का 'शुद्ध राष्ट्रीय उत्पाद' कहा जाता है।\nजब शुद्ध राष्ट्रीय उत्पाद का मूल्यांकन साधन लागत पर किया जाता हैं तो उसे ही 'राष्ट्रीय आय' कहा जाता है।\nअंतर्राष्ट्रीय मुद्रा कोष के अनुसार, कोई देश विकसित तब माना जाता है जब उसका 'सकल राष्ट्रीय उत्पाद' उसके 'सकल घरेलू उत्पाद' से अधिक होता है।\nThe income that remains after deducting Depreciation from the Gross National Product is called the 'Net National Product' of an economy.\nWhen the Net National Product is evaluated at Factor Cost, it is called 'National Income'.\nAccording to the International Monetary Fund, a country is considered developed when its 'Gross National Product' is greater than its 'Gross Domestic Product'.", "solution_video": ""}, {"id": "29672", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. केंद्रीय सांख्यिकी कार्यालय की स्थापना 1951 में हुई थी।\nII. केन्द्रीय सांख्यिकी कार्यालय, \"सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय\" का एक विभाग है।\nIII. भारत में राष्ट्रीय आय का अनुमान केन्द्रीय सांख्यिकी कार्यालय द्वारा किया जाता है।\nSelect the Incorrect Option from the following\nI. The Central Statistics Office was established in 1951.\nII. The Central Statistics Office is a department of the \"Ministry of Statistics and Program Implementation\".\nIII. National income in India is estimated by the Central Statistics Office.", "option_1": "इनमें से कोई नहीं\nNone of these", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I और III\nOnly I and III", "option_4": "I, II और III\nI, II and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "केंद्रीय सांख्यिकी कार्यालय की स्थापना 1951 में हुई थी।\nकेन्द्रीय सांख्यिकी कार्यालय, \"सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय\" का एक विभाग है. भारत में राष्ट्रीय आय का अनुमान केन्द्रीय सांख्यिकी कार्यालय द्वारा किया जाता है।\nThe Central Statistics Office was established in 1951.\nThe Central Statistics Office is a department of the \"Ministry of Statistics and Program Implementation\". National income in India is estimated by the Central Statistics Office.", "solution_video": ""}, {"id": "29673", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "1 जून, 2005 को केन्द्र सरकार ने सी. रंगराजन समिति, 2001 की अनुशंसा पर 'राष्ट्रीय सांख्यिकी आयोग' की स्थापना का प्रस्ताव स्वीकार किया था।\nOn June 1, 2005, the Central Government had accepted the proposal of establishment of 'National Statistical Commission' on the recommendation of C. Rangarajan Committee, 2001.", "option_2": "प्रोफेसर सुरेश तेंदुलकर की अध्यक्षता में राष्ट्रीय सांख्यिकी आयोग की स्थापना 12 जुलाई, 2004 को की गई थी।\nThe National Statistical Commission was established on 12 July 2004 under the chairmanship of Professor Suresh Tendulkar.", "option_3": "1 जनवरी, 2015 को योजना आयोग का नाम बदलकर 'नीति आयोग' कर दिया गया था।\nOn January 1, 2015, the name of the Planning Commission was changed to 'Niti Aayog'.", "option_4": "भारत में अनवरत योजना की शुरुआत जनता पार्टी सरकार द्वारा वर्ष 1978 में की गई थी।\nIn India, the Rolling Scheme was started in the year 1978 by the Janata Party government.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "1 जनवरी, 2015 को योजना आयोग का नाम बदलकर 'नीति आयोग' कर दिया गया था।\nभारत में अनवरत योजना की शुरुआत जनता पार्टी सरकार द्वारा वर्ष 1978 में की गई थी।\n1 जून, 2005 को केन्द्र सरकार ने सी. रंगराजन समिति, 2001 की अनुशंसा पर 'राष्ट्रीय सांख्यिकी आयोग' की स्थापना का प्रस्ताव स्वीकार किया था।\nप्रोफेसर सुरेश तेंदुलकर की अध्यक्षता में राष्ट्रीय सांख्यिकी आयोग की स्थापना 12 जुलाई, 2006 को की गई थी।\nOn January 1, 2015, the name of the Planning Commission was changed to 'Niti Aayog'.\nIn India, the Rolling Scheme was started in the year 1978 by the Janata Party government.\nOn June 1, 2005, the Central Government had accepted the proposal of establishment of 'National Statistical Commission' on the recommendation of C. Rangarajan Committee, 2001.\nThe National Statistical Commission was established on 12 July 2006 under the chairmanship of Professor Suresh Tendulkar.", "solution_video": ""}, {"id": "29674", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nI. बॉम्बे योजना को वर्ष 1944 में शुरू किया गया था।\nII. गांधीवादी योजना को वर्ष 1944 में शुरू किया गया था।\nIII. जन योजना को वर्ष 1944 में शुरू किया गया था।\nIV. सर्वोदय योजना को वर्ष 1944 में शुरू किया गया था।\nSelect the Incorrect Option from the following\nI. The Bombay Plan was started in the year 1944.\nII. The Gandhian Plan was started in the year 1944.\nIII. The People's Plan was started in the year 1944.\nIV. Sarvodaya Plan was started in the year 1944.", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "बॉम्बे योजना को वर्ष 1944 में शुरू किया गया था।\nराष्ट्रीय नियोजन समिति का गठन वर्ष 1938 में किया गया था।\nराष्ट्रीय नियोजन समिति के अध्यक्ष जवाहर लाला नेहरू थे।\nगांधीवादी योजना को वर्ष 1944 में शुरू किया गया था।\nजन योजना को वर्ष 1945 में शुरू किया गया था। इसके प्रतिवादक एम एन रॉय थे।\nसर्वोदय योजना को वर्ष 1950 में शुरू किया गया था। इसके प्रतिवादक जय प्रकाश नारायण थे।\nThe Bombay Plan was started in the year 1944.\nThe National Planning Committee was formed in the year 1938.\nJawaharlal Nehru was the chairman of the National Planning Committee.\nThe Gandhian Plan was started in the year 1944.\nThe People's Plan was started in the year 1945. Its defendant was MN Roy.\nSarvodaya Plan was started in the year 1950. Its defendant was Jai Prakash Narayan.", "solution_video": ""}, {"id": "29675", "question": "निम्नलिखित में से सही विकल्प का चयन करें\nI. प्रथम पंचवर्षीय योजना - हेरॉड डोमर मॉडल\nII. द्वितीय पंचवर्षीय योजना - महालनोबिस मॉडल\nIII. तृतीय पंचवर्षीय योजना - डी. आर. गाडगिल मॉडल\nIV. चतुर्थ पंचवर्षीय योजना - जॉन डब्ल्यू मिलर मॉडल\nSelect the Correct Option from the following\nI. First Five Year Plan - Harrod Domar Model\nII. Second Five Year Plan - Mahalanobis Model\nIII. Third Five Year Plan - D. R. Gadgil Model\nIV. Fourth Five Year Plan - John W. Miller Model", "option_1": "केवल I और II\nOnly I and II", "option_2": "केवल II और III\nOnly II and III", "option_3": "केवल I, II और III\nOnly I, II and III", "option_4": "केवल III और IV\nOnly III and IV", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "प्रथम पंचवर्षीय योजना - हेरॉड डोमर मॉडल\nद्वितीय पंचवर्षीय योजना - महालनोबिस मॉडल\nचतुर्थ पंचवर्षीय योजना - डी. आर. गाडगिल मॉडल\nसातवीं पंचवर्षीय योजना - जॉन डब्ल्यू मिलर मॉडल\nFirst Five-Year Plan - Harrod Domar Model\nSecond Five-Year Plan - Mahalanobis Model\nFourth Five-Year Plan - D. R. Gadgil Model\nSeventh Five-Year Plan - John W. Miller Model", "solution_video": ""}, {"id": "29676", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "चौथी पंचवर्षीय योजना के दौरान, 1969 में 14 वाणिज्यिक बैंकों का राष्ट्रीयकरण किया गया था।\nDuring the Fourth five-year plan, 14 commercial banks were nationalized in the year 1969.", "option_2": "तीसरी पंचवर्षीय योजना के दौरान, झारखंड में स्थित 'बोकारो आयरन एंड स्टील कंपनी' की स्थापना वर्ष 1964 में की गई थी।\nDuring the Third five-year plan, the 'Bokaro Iron & Steel Company' located in Jharkhand was established in the year 1964.", "option_3": "छठी पंचवर्षीय योजना के दौरान 'गरीबी हटाओ' का नारा दिया गया था।\nThe Slogan 'Garibi Hatao' was given during the Sixth five-year plan.", "option_4": "ऑपरेशन ब्लैक बोर्ड और राष्ट्रीय पोषण सहायता कार्यक्रम आठवीं पंचवर्षीय योजना के दौरान शुरू किए गए थे।\nOperation Black Board and National Nutrition Support Programme were started during the Eighth Five Year Plan.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "चौथी पंचवर्षीय योजना के दौरान वर्ष 1969 में 14 वाणिज्यिक बैंकों का राष्ट्रीयकरण किया गया था।\nतीसरी पंचवर्षीय योजना के दौरान वर्ष 1964 [सोवियत संघ (रूस) के सहयोग से] झारखंड में स्थित 'बोकारो आयरन एवं स्टील कंपनी' की स्थापना की गई थी।\nपांचवी पंचवर्षीय योजना के दौरान 'गरीबी हटाओ' (1971) का नारा दिया गया था।\nऑपरेशन ब्लैक बोर्ड और राष्ट्रीय पोषण सहायता कार्यक्रम (1995) आठवीं पंचवर्षीय योजना के दौरान शुरू किए गए थे।\nDuring the Fourth five-year plan, 14 commercial banks were nationalized in the year 1969.\nDuring the Third five-year plan, the 'Bokaro Iron & Steel Company' located in Jharkhand was established in the year 1964 [with the cooperation of the Soviet Union (Russia).\nThe Slogan 'Garibi Hatao' (1971) was given during the Fifth five-year plan.\nOperation Black Board and National Nutrition Support Programme (1995) were started during the Eighth Five Year Plan.", "solution_video": ""}, {"id": "29677", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "9वीं पंचवर्षीय योजना का मुख्य लक्ष्य 'न्यायपूर्ण वितरण एवं समानता के साथ विकास' करना था।\nThe main goal of the 9th Five Year Plan was 'Growth with Equality and Distributive Justice'.", "option_2": "'सामुदायिक विकास कार्यक्रम' को 10वीं पंचवर्षीय योजना के दौरान शुरू किया गया था।\n'Community Development Programme' was started during the 10th Five Year plan.", "option_3": "5वी पंचवर्षीय योजना के दौरान '20 सूत्री कार्यक्रम', राष्ट्रीय न्यूनतम आवश्यकता कार्यक्रम तथा 'काम के बदले अनाज कार्यक्रम' शुरू किए गए थे।\nDuring the 5th Five Year Plan, '20 Point Programme', National Minimum Needs Program and 'Food for Work Programme' were started.", "option_4": "चौथी पंचवर्षीय योजना के दौरान वर्ष 1974 में भूमिगत नाभिकीय परीक्षण किया गया था।\nUnderground nuclear testing was done in the year 1974 during the 4th five-year plan.", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "2", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "9वीं पंचवर्षीय योजना का मुख्य लक्ष्य 'न्यायपूर्ण वितरण एवं समानता के साथ विकास' करना था।\n'सर्व शिक्षा अभियान' को 10वीं पंचवर्षीय योजना के दौरान शुरू किया गया था।\n5वी पंचवर्षीय योजना के दौरान '20 सूत्री कार्यक्रम', राष्ट्रीय न्यूनतम आवश्यकता कार्यक्रम (1974) तथा 'काम के बदले अनाज कार्यक्रम' शुरू किए गए थे।\nचौथी पंचवर्षीय योजना के दौरान वर्ष 1974 में भूमिगत नाभिकीय परीक्षण किया गया था।\nपहली पंचवर्षीय योजना के दौरान 2 अक्टूबर 1952 को 'सामुदायिक विकास कार्यक्रम' शुरू किया गया था।\nThe main goal of the 9th Five Year Plan was 'Growth with Equality and Distributive Justice'.\n'Sarva Shiksha Abhiyan' was started during the 10th Five Year plan.\nDuring the 5th Five Year Plan, '20 Point Programme', National Minimum Needs Program (1974) and 'Food for Work Programme' were started.\nUnderground nuclear testing was done in the year 1974 during the 4th Five Year plan.\nThe 'Community Development Programme' was started on 2 October 1952 during the 1st Five Year plan.", "solution_video": ""}, {"id": "29678", "question": "निम्नलिखित में से कौन सी जनजाति मुख्य रूप से एक केंद्र शासित प्रदेश में निवास करती है?\nWhich of the following Tribe is mainly resides in a Union Territory?", "option_1": "लम्बाडा\nLambada", "option_2": "इरुलर\nIrular", "option_3": "अपातानी\nApatani", "option_4": "जारवा\nJarawa", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "4", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "राज्य - जनजातियाँ\nराजस्थान - भील, मीना और लम्बाडा\nसिक्किम - भूटिया और लेप्चा\nतमिलनाडु - इरुलर और कनिकर\nतेलंगाना - चेंचू\nअरुणाचल प्रदेश - अपातानी\nछोटा अंडमान - जारवा\nStates - Tribes\nRajasthan - Bhils, Meena/Mina and Lambada\nSikkim - Bhutia and Lepcha\nTamil Nadu - Irular and Kanikar\nTelangana - Chenchu\nArunachal Pradesh - Apatanis\nLittle Andaman – Jarawa", "solution_video": ""}, {"id": "29679", "question": "निम्नलिखित को कालानुक्रमिक क्रम में व्यवस्थित करें: (यूनेस्को सांस्कृतिक विश्व धरोहर स्थलों के संबंध में)\nI. काकतीय रुद्रेश्वर (रामप्पा) मंदिर, तेलंगाना\nII. जयपुर शहर, राजस्थान\nIII. अहमदाबाद का ऐतिहासिक शहर, गुजरात\nIV. मुंबई का विक्टोरियन और आर्ट डेको एन्सेम्बल, महाराष्ट्र\nArrange the following in chronological order: (Regarding the UNESCO Cultural World Heritage Sites)\nI. Kakatiya Rudreshwara (Ramappa) Temple, Telangana\nII. Jaipur City, Rajasthan\nIII. Historic City of Ahmedabad, Gujarat\nIV. Victorian and Art Deco Ensemble of Mumbai, Maharashtra", "option_1": "I, III, II और IV\nI, III, II and IV", "option_2": "III, I, II और IV\nIII, I, II and IV", "option_3": "III, IV, II और I\nIII, IV, II and I", "option_4": "II, IV, III और I\nII, IV, III and I", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "यूनेस्को सांस्कृतिक विश्व धरोहर स्थल\nधोलावीरा, गुजरात - 2021\nकाकतीय रुद्रेश्वर (रामप्पा) मंदिर, तेलंगाना - 2021\nजयपुर शहर, राजस्थान - 2020\nअहमदाबाद का ऐतिहासिक शहर, गुजरात - 2017\nमुंबई का विक्टोरियन और आर्ट डेको एन्सेम्बल, महाराष्ट्र - 2018\nUNESCO Cultural World Heritage Sites\nDholavira, Gujarat - 2021\nKakatiya Rudreshwara (Ramappa) Temple, Telangana - 2021\nJaipur City, Rajasthan - 2020\nHistoric City of Ahmedabad, Gujarat - 2017\nVictorian and Art Deco Ensemble of Mumbai, Maharashtra – 2018", "solution_video": ""}, {"id": "29680", "question": "'शास्त्रीय भाषा' का दर्जा देने के वर्ष के आधार पर कालानुक्रमिक क्रम में निम्नलिखित भाषाओं को व्यवस्थित करें\nI. तमिल\nII. संस्कृत\nIII. कन्नड़\nIV. मलयालम\nArrange the following Languages in chronological order on the basis of their year of giving the status of ‘Classical Language’\nI. Tamil\nII. Sanskrit\nIII. Kannada\nIV. Malayalam", "option_1": "I, II, III और IV\nI, II, III and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, IV, I और II\nIII, IV, I and II", "option_4": "IV, II, I और III\nIV, II, I and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारत में छह भाषाएँ ऐसी हैं जिन्हें 'शास्त्रीय भाषा' का दर्जा दिया गया है। वे हैं\nतमिल (2004 में घोषित), संस्कृत (2005), कन्नड़ (2008), तेलुगु (2008), मलयालम (2013), और ओडिया (2014).\nThere are six languages that have been given the status of ‘Classical Language’ in India. that are\nTamil (declared in 2004), Sanskrit (2005), Kannada (2008), Telugu (2008), Malayalam (2013), and Odia (2014).", "solution_video": ""}, {"id": "29681", "question": "कालानुक्रमिक क्रम में निम्नलिखित को व्यवस्थित करें\nI. भारतीय पुरातत्व सर्वेक्षण\nII. भारतीय राष्ट्रीय अभिलेखागार\nIII. भारतीय भूवैज्ञानिक सर्वेक्षण\nIV. केंद्रीय फिल्म प्रमाणन बोर्ड\nArrange the following in chronological order\nI. Archaeological Survey of India\nII. National Archives of India\nIII. Geological Survey of India\nIV. Central Board of Film Certification", "option_1": "III, I, II और IV\nIII, I, II and IV", "option_2": "II, III, IV और I\nII, III, IV and I", "option_3": "III, IV, I और II\nIII, IV, I and II", "option_4": "IV, II, I और III\nIV, II, I and III", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "1", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "भारतीय पुरातत्व सर्वेक्षण, नई दिल्ली - 1861\nभारतीय राष्ट्रीय अभिलेखागार, नई दिल्ली - 1891\nभारतीय भूवैज्ञानिक सर्वेक्षण, कोलकाता, पश्चिम बंगाल - 1851\nकेंद्रीय फिल्म प्रमाणन बोर्ड, मुंबई महाराष्ट्र - 1951\nArchaeological Survey of India, New Delhi - 1861\nNational Archives of India, New Delhi - 1891\nGeological Survey of India, Kolkata, West Bengal - 1851\nCentral Board of Film Certification, Mumbai Maharashtra - 1951", "solution_video": ""}, {"id": "29682", "question": "निम्नलिखित में से गलत विकल्प का चयन करें\nSelect the Incorrect Option from the following", "option_1": "मातमगी - पहली मणिपुरी फिल्म\nMatamgi - First Manipuri Film", "option_2": "नजराना - पहली राजस्थानी फिल्म\nNazrana - First Rajasthani Film", "option_3": "नरसिंह मेहता - पहली ओडिया फिल्म\nNarsinh Mehta - First Odia Film", "option_4": "जॉयमोती - पहली असमिया फिल्म\nJoymoti - First Assamese Film", "option_5": "", "option_6": "", "option_7": "", "option_8": "", "option_9": "", "option_10": "", "answer": "3", "positive_marks": "2.50", "negative_marks": "0.83", "solution_text": "मातमगी - 1972 - पहली मणिपुरी फिल्म\nनजराना - 1942 - पहली राजस्थानी फिल्म\nसीता विवाह - 1936 - पहली ओडिया फिल्म\nजॉयमोती - 1935 - पहली असमिया फिल्म\nनरसिंह मेहता - 1932 - पहली गुजराती फिल्म\nMatamgi - 1972 - First Manipuri Film\nNazrana - 1942 - First Rajasthani Film\nSita Bibaha - 1936 - First Odia Film\nJoymoti - 1935 - First Assamese Film\nNarsinh Mehta - 1932 - First Gujarati Film", "solution_video": ""}];
+
+// 3. [ONLINE LINK] अगर ऊपर EMBEDDED_JSON को null छोड़ा है,
+//    तो सिंगल कोट्स के बीच अपनी पुरानी HTML वाला JSON_URL पेस्ट कर दो:
+const JSON_URL = 'https://testseries-assets-v3.classx.co.in/test_title_question/hindibodh_db/68/68_questions0.042302290691491606.json';
+
+// (ऑप्शनल) कितने मिनट का टाइमर रखना है (डिफ़ॉल्ट 60 मिनट):
+const DEFAULT_TIMER_MINUTES = 60;
+
+// =========================================================================
+// ▲▲▲  यहाँ से नीचे कोई भी बदलाव करने की ज़रूरत नहीं है  ▲▲▲
+// =========================================================================
+
+const quizData = {
+  settings: {
+    topic: TEST_TOPIC,
+    totalTimeSec: DEFAULT_TIMER_MINUTES * 60,
+    positiveMarkPerCorrect: 1.0,
+    negativeMarkPerWrong: 0.25
+  },
+  questions: []
+};
+
+(function(){
+  const POS_MARK = quizData.settings.positiveMarkPerCorrect || 1;
+  const DEFAULT_NEGATIVE = quizData.settings.negativeMarkPerWrong || 0.25;
+
+  const state = {
+    current: 0,
+    answers: [],
+    markedForReview: [],
+    startTime: new Date(),
+    timePerQ: [],
+    submitted: false,
+    inReviewMode: false,
+    darkMode: false,
+    totalTime: DEFAULT_TIMER_MINUTES * 60,
+    negativeMark: DEFAULT_NEGATIVE,
+    avgTime: 0,
+    timerInterval: null,
+    qTimerInterval: null,
+    lastSoundIdx: -1,
+    currentLang: 'both',
+    currentFontSize: 16
+  };
+
+  const questionArea = document.getElementById('questionArea');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const qListGrid = document.getElementById('qList');
+  const themeToggle = document.getElementById('themeToggle');
+  const clickSound = document.getElementById('clickSound');
+  const correctSound = document.getElementById('correctSound');
+  const wrongSound = document.getElementById('wrongSound');
+  const quizNav = document.getElementById('quizNav');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  const negativeMarkSelect = document.getElementById('negativeMarkSelect');
+  const shuffleOptionsToggle = document.getElementById('shuffleOptionsToggle');
+  const shuffleStatusLabel = document.getElementById('shuffleStatusLabel');
+
+  document.title = TEST_TOPIC + " - असुर";
+  document.getElementById('homeTopic').textContent = TEST_TOPIC;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadQuizQuestions();
+    startQuizBtn.addEventListener('click', startQuiz);
+    shuffleOptionsToggle.addEventListener('change', () => {
+      shuffleStatusLabel.textContent = shuffleOptionsToggle.checked ? 'ON' : 'OFF';
+    });
+  });
+
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  // HTML से फालतू style / @font-face हटाकर साफ़ टेक्स्ट निकालने वाला हेल्पर
+  function cleanHtmlSnippet(html) {
+    if (!html || typeof html !== 'string') return '';
+    return html;
+  }
+
+  async function loadQuizQuestions() {
+    try {
+      let data;
+      if (EMBEDDED_JSON) {
+        data = EMBEDDED_JSON;
+      } else {
+        const res = await fetch(JSON_URL);
+        data = await res.json();
+      }
+
+      const rawQuestions = Array.isArray(data) ? data : (data.data || []);
+
+      if (rawQuestions.length === 0) {
+        startQuizBtn.textContent = "No Questions Found";
+        alert('कोई प्रश्न नहीं मिला। कृपया EMBEDDED_JSON या JSON_URL की जाँच करें।');
+        return;
+      }
+
+      const totalMinutes = parseInt(data.total_time_minutes || DEFAULT_TIMER_MINUTES);
+      quizData.settings.totalTimeSec = totalMinutes * 60;
+      state.totalTime = quizData.settings.totalTimeSec;
+
+      quizData.questions = rawQuestions.map((q) => {
+        let qText = cleanHtmlSnippet(q.question || "");
+
+        // प्रश्न की इमेज सुरक्षित रखना
+        const imgFields = ['image_url', 'question_image', 'question_img', 'img', 'image1', 'image_link_1', 'image_link_2', 'image_link_3'];
+        imgFields.forEach(k => {
+          if (q[k]) {
+            let width = q.image_width || (q.image_size && q.image_size.width) || '100%';
+            let height = q.image_height || (q.image_size && q.image_size.height) || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            qText += `<img src="${q[k]}" alt="Question Image" style="width:${width}; height:${height};">`;
+          }
+        });
+
+        // सभी विकल्प सुरक्षित रखना
+        const options = [];
+        for (let j = 1; j <= 10; j++) {
+          if (q['option_' + j]) {
+            let optText = cleanHtmlSnippet(q['option_' + j]);
+            if (q['option_image_' + j]) {
+              optText += `<img src="${q['option_image_' + j]}" alt="Option ${j} Image">`;
+            }
+            options.push(optText);
+          }
+        }
+
+        // Explanation / Solution / Video सुरक्षित रखना
+        let explanation = '';
+        if (q.solution) explanation += `<div>${cleanHtmlSnippet(q.solution)}</div>`;
+        else if (q.solution_text) explanation += `<div>${cleanHtmlSnippet(q.solution_text)}</div>`;
+
+        for (let k = 1; k <= 10; k++) {
+          const key = 'solution_image_' + k;
+          if (q[key]) {
+            let width = q['solution_image_' + k + '_width'] || q['solution_image_width'] || '100%';
+            let height = q['solution_image_' + k + '_height'] || q['solution_image_height'] || 'auto';
+            if (!isNaN(width)) width += 'px';
+            if (!isNaN(height)) height += 'px';
+            explanation += `<div><img src="${q[key]}" alt="Solution Image ${k}" style="width:${width}; height:${height};"></div>`;
+          }
+        }
+        if (q.solution_video) {
+          explanation += `<div style="margin-top:8px;"><b>Video:</b><br><video controls src="${q.solution_video}"></video></div>`;
+        }
+
+        return {
+          text: qText,
+          options: options,
+          correctIndex: parseInt(q.answer) - 1,
+          explanation: explanation || 'Not available.',
+          reference: ''
+        };
+      });
+
+      state.answers = Array(quizData.questions.length).fill(null);
+      state.markedForReview = Array(quizData.questions.length).fill(false);
+      state.timePerQ = Array(quizData.questions.length).fill(0);
+
+      document.getElementById('homeTopic').textContent = quizData.settings.topic;
+      document.getElementById('homeQuestions').textContent = quizData.questions.length;
+      document.getElementById('homeTime').textContent = `${totalMinutes} Minutes`;
+
+      startQuizBtn.textContent = "Start";
+      startQuizBtn.disabled = false;
+    } catch (e) {
+      startQuizBtn.textContent = "Failed to load";
+      alert('प्रश्न लोड करने में दिक्कत आई: ' + e);
+    }
+  }
+
+  function shuffleQuestionOptions() {
+    quizData.questions.forEach((q) => {
+      if (!Array.isArray(q.options) || q.options.length < 2) return;
+      const indexed = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = temp;
+      }
+      q.options = indexed.map(item => item.text);
+      q.correctIndex = indexed.findIndex(item => item.isCorrect);
+    });
+  }
+
+  function startQuiz() {
+    if (quizData.questions.length === 0) return;
+
+    state.negativeMark = parseFloat(negativeMarkSelect.value);
+    if (isNaN(state.negativeMark)) state.negativeMark = 0;
+
+    if (shuffleOptionsToggle.checked) {
+      shuffleQuestionOptions();
+    }
+
+    state.startTime = new Date();
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    initQuiz();
+  }
+
+  function initQuiz() {
+    buildQuestionTiles();
+    renderQuestion(0);
+    initTimer();
+    initNav();
+    initFullscreen();
+    initFontSizeControls();
+    initLanguageSwitcher();
+    initSwipeNavigation();
+    updateStats();
+    quizNav.style.display = 'flex';
+  }
+
+  function initNav(){
+    submitBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to submit the quiz?')) {
+            submitQuiz();
+        }
+    });
+
+    const paletteModal = document.getElementById('paletteModal');
+    document.getElementById('openPaletteBtn').addEventListener('click', () => paletteModal.classList.add('show'));
+    document.getElementById('closePaletteBtn').addEventListener('click', () => paletteModal.classList.remove('show'));
+    paletteModal.addEventListener('click', (e) => {
+        if(e.target === paletteModal) paletteModal.classList.remove('show');
+    });
+
+    document.addEventListener('keydown',(e)=>{
+      if(e.target.tagName === 'INPUT') return;
+      if(e.key==='ArrowLeft') go(-1);
+      if(e.key==='ArrowRight') go(1);
+    });
+  }
+
+  function initTheme(){
+    const saved = localStorage.getItem('qa_theme');
+    if(saved==='dark'){ 
+        document.body.classList.add('dark-mode'); 
+        state.darkMode=true; 
+    }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', ()=>{
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      localStorage.setItem('qa_theme', state.darkMode?'dark':'light');
+      updateThemeIcon();
+      if(state.submitted) buildCharts(state.lastResultData);
+    });
+  }
+  function updateThemeIcon(){
+    const i = themeToggle.querySelector('i');
+    i.classList.toggle('fa-moon', !state.darkMode);
+    i.classList.toggle('fa-sun',  state.darkMode);
+  }
+
+  function initFullscreen() {
+    const timerDisplay = document.getElementById('headerTimerDisp');
+    if (!timerDisplay) return;
+    timerDisplay.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.error(err));
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    });
+  }
+
+  function initFontSizeControls() {
+      const fontBtn = document.getElementById('fontToggleBtn');
+      const fontSizes = [16, 18, 20, 22, 24];
+      let fontIndex = 0;
+      fontBtn.addEventListener('click', () => {
+          fontIndex = (fontIndex + 1) % fontSizes.length;
+          state.currentFontSize = fontSizes[fontIndex];
+          document.documentElement.style.setProperty('--dynamic-size', state.currentFontSize + 'px');
+      });
+  }
+
+  function initLanguageSwitcher() {
+      const langOrder = ['both', 'hn', 'en'];
+      langToggleBtn.addEventListener('click', () => {
+          const currentIndex = langOrder.indexOf(state.currentLang);
+          state.currentLang = langOrder[(currentIndex + 1) % langOrder.length];
+          let label = 'BILI';
+          if (state.currentLang === 'hn') label = 'HIN';
+          if (state.currentLang === 'en') label = 'ENG';
+          langToggleBtn.textContent = label;
+          renderQuestion(state.current);
+      });
+  }
+
+  function translateText(text) {
+      if (!text || state.currentLang === 'both') return text;
+
+      const lines = text.split('\n');
+      const devanagariRegex = /[\u0900-\u097F]/;
+      const englishRegex = /[A-Za-z]/;
+
+      const filtered = lines.map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return '';
+          const hasHi = devanagariRegex.test(trimmed);
+          const hasEn = englishRegex.test(trimmed);
+
+          // अगर एक ही लाइन में हिंदी और इंग्लिश दोनों हैं
+          if (hasHi && hasEn) {
+              if (state.currentLang === 'hn') {
+                  return trimmed
+                      .replace(/\b[A-Za-z]{2,}(?:[\s\-\/][A-Za-z]+)*\b/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+              if (state.currentLang === 'en') {
+                  return trimmed
+                      .replace(/[\u0900-\u097F]+/g, '')
+                      .replace(/\s{2,}/g, ' ')
+                      .trim();
+              }
+          }
+
+          // अगर हिंदी और इंग्लिश अलग-अलग लाइन पर हैं
+          if (state.currentLang === 'hn') {
+              return hasHi ? trimmed : '';
+          }
+          if (state.currentLang === 'en') {
+              return hasEn ? trimmed : '';
+          }
+          return trimmed;
+      }).filter(Boolean);
+
+      return filtered.length > 0 ? filtered.join('\n') : text;
+  }
+
+  function walkAndTranslate(node) {
+      if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (val && val.includes(' / ')) {
+              const parts = val.split(' / ');
+              if (parts.length >= 2) {
+                  node.nodeValue = state.currentLang === 'hn' ? parts.slice(1).join(' / ').trim() : parts[0].trim();
+              }
+          }
+      } else if (node.nodeType === 1) {
+          for (let i = 0; i < node.childNodes.length; i++) walkAndTranslate(node.childNodes[i]);
+      }
+  }
+
+  function initSwipeNavigation() {
+    let touchStartX = 0, touchEndX = 0, touchStartY = 0, touchEndY = 0;
+    const swipeThreshold = 50;
+    const swipeRatio = 0.5;
+    const swipeArea = document.querySelector('.quiz-main');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        if (state.submitted && !state.inReviewMode) return;
+        const dx = touchEndX - touchStartX;
+        const dy = touchEndY - touchStartY;
+        if (Math.abs(dx) > swipeThreshold && Math.abs(dy) < Math.abs(dx) * swipeRatio) {
+            if (dx < 0) go(1);
+            else go(-1);
+        }
+    }, { passive: true });
+  }
+
+  function initTimer(){
+    const start = Date.now();
+    const duration = state.totalTime * 1000;
+    const end = start + duration;
+    tick(); state.timerInterval = setInterval(tick, 1000);
+    function tick(){
+      const now = Date.now();
+      const left = Math.max(0, end - now);
+      const m = String(Math.floor(left/60000)).padStart(2,'0');
+      const s = String(Math.floor((left%60000)/1000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+      const headerTimer = document.getElementById('headerTimerDisp');
+      if(headerTimer) headerTimer.textContent = `${m}:${s}`;
+      const pct = (left/duration)*100;
+      const bar = document.getElementById('timeProgress');
+      bar.style.width = pct + '%';
+      if(left<=0){ clearInterval(state.timerInterval); submitQuiz(); }
+      else if(pct<25) bar.className='progress-bar bg-danger';
+      else if(pct<50) bar.className='progress-bar bg-warning';
+      else bar.className='progress-bar bg-primary';
+    }
+  }
+
+  function buildQuestionTiles(){
+    qListGrid.innerHTML = '';
+    quizData.questions.forEach((_,i)=>{
+      const d = document.createElement('div');
+      d.className='q-tile'; d.textContent=i+1;
+      d.addEventListener('click', ()=>{
+        document.getElementById('paletteModal').classList.remove('show');
+        if(!state.submitted) updateTime();
+        renderQuestion(i);
+      });
+      qListGrid.appendChild(d);
+    });
+  }
+
+  function updateTiles(){
+    document.querySelectorAll('.q-tile').forEach((el,idx)=>{
+      el.className='q-tile';
+      if(state.submitted){
+          if(state.answers[idx] === quizData.questions[idx].correctIndex) el.classList.add('review-correct');
+          else if(state.answers[idx] !== null) el.classList.add('review-incorrect');
+          else el.classList.add('review-unattempted');
+      } else {
+        if(state.answers[idx] !== null) el.classList.add('answered');
+        if(state.markedForReview[idx]) el.classList.add('marked');
+      }
+      if(idx === state.current) el.classList.add('current');
+    });
+  }
+
+  function renderQuestion(idx){
+    if (idx < 0 || idx >= quizData.questions.length) return;
+    if (state.qTimerInterval) clearInterval(state.qTimerInterval);
+    state.current = idx;
+    const q = quizData.questions[idx];
+
+    let markHtml = '';
+    if (!state.submitted) {
+        markHtml = `<span class="q-marks" title="Marking Scheme"><i class="fas fa-star-half-alt me-1"></i>+${POS_MARK} / -${state.negativeMark}</span>`;
+    } else {
+        const userAns = state.answers[idx];
+        if (userAns === null) markHtml = `<span class="q-marks text-muted">0</span>`;
+        else if (userAns === q.correctIndex) markHtml = `<span class="q-marks positive">+${POS_MARK}</span>`;
+        else markHtml = `<span class="q-marks negative">-${state.negativeMark}</span>`;
+    }
+
+    let questionHtml = `
+      <div class="card-ui">
+        <div class="d-flex justify-content-between align-items-center mb-0 pb-0 border-bottom-0" style="min-height: 24px;">
+            <div class="q-meta-container">
+                <h5 class="fw-bold m-0" style="line-height:1;">Question ${idx+1}</h5>
+                <span class="q-timer"><i class="fas fa-stopwatch me-1"></i><span id="qTimerDisp">0s</span></span>
+                ${markHtml}
+            </div>
+        </div>
+        <div class="q-text mt-2">${translateText(q.text)}</div>
+        <div class="options">`;
+    q.options.forEach((opt,i)=>{
+      let cls='option-btn';
+      if(state.answers[idx]===i) cls+=' selected';
+      if(state.submitted){
+        if(i===q.correctIndex) cls+=' correct';
+        else if(state.answers[idx]===i) cls+=' incorrect';
+      }
+      questionHtml += `<button class="${cls}" data-i="${i}">
+          <span>${translateText(opt)}</span>
+          <span class="user-check"><i class="fas fa-check-circle"></i></span>
+      </button>`;
+    });
+    questionHtml += `</div>
+        ${state.submitted ? `<div class="explanation mt-3"><strong>Explanation:</strong> ${translateText(q.explanation || 'Not available.')}</div>` : ''}
+      </div>`;
+    questionArea.innerHTML = questionHtml;
+
+    if (!state.submitted) {
+        let secondsSpent = Math.floor(state.timePerQ[idx] || 0);
+        const timerEl = document.getElementById('qTimerDisp');
+        if(timerEl) {
+            timerEl.textContent = secondsSpent + 's';
+            state.qTimerInterval = setInterval(() => {
+                secondsSpent++;
+                timerEl.textContent = secondsSpent + 's';
+            }, 1000);
+        }
+    } else {
+         const timerEl = document.getElementById('qTimerDisp');
+         if(timerEl) timerEl.textContent = Math.floor(state.timePerQ[idx] || 0) + 's';
+    }
+
+    quizNav.innerHTML = `
+      <button id="prevBtn" class="btn btn-outline-secondary btn-nav"><i class="fas fa-chevron-left me-2"></i>Previous</button>
+      <button id="markBtn" class="btn btn-outline-info btn-nav">
+          ${state.markedForReview[idx] ? '<i class="fas fa-bookmark me-2"></i>Unmark' : '<i class="far fa-bookmark me-2"></i>Mark for Review'}
+      </button>
+      <button id="nextBtn" class="btn btn-primary btn-nav">Next<i class="fas fa-chevron-right ms-2"></i></button>
+    `;
+
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('markBtn').addEventListener('click', toggleMark);
+    if(state.submitted) document.getElementById('markBtn').style.display = 'none';
+
+    document.querySelectorAll('.option-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(state.submitted) return;
+        clickSound.currentTime=0; clickSound.play();
+        const i = parseInt(btn.dataset.i);
+        state.answers[state.current] = (state.answers[state.current] === i) ? null : i;
+        renderQuestion(state.current);
+        updateStats();
+        updateTiles();
+      });
+    });
+
+    updateTiles();
+    updateProgress();
+
+    if(state.inReviewMode && state.lastSoundIdx!==idx){
+      state.lastSoundIdx=idx;
+      const isAttempted = state.answers[idx]!==null;
+      const isCorrect = isAttempted && state.answers[idx]===q.correctIndex;
+      if(isAttempted) setTimeout(()=>{ (isCorrect?correctSound:wrongSound).play(); }, 250);
+    }
+  }
+
+  function go(dir){
+    const i = state.current + dir;
+    if(i>=0 && i<quizData.questions.length){
+      if(!state.submitted) updateTime();
+      renderQuestion(i);
+    }
+  }
+
+  function toggleMark() {
+    state.markedForReview[state.current] = !state.markedForReview[state.current];
+    renderQuestion(state.current);
+    updateTiles();
+    updateStats();
+  }
+
+  function updateTime(){
+    const now = new Date();
+    state.timePerQ[state.current] += (now - state.startTime)/1000;
+    state.startTime = now;
+  }
+
+  function updateStats() {
+    const answeredCount = state.answers.filter(a => a !== null).length;
+    const markedCount = state.markedForReview.filter(m => m).length;
+    const totalCount = quizData.questions.length;
+    document.getElementById('statAnswered').textContent = answeredCount;
+    document.getElementById('statUnanswered').textContent = totalCount - answeredCount;
+    document.getElementById('statMarked').textContent = markedCount;
+    document.getElementById('statTotal').textContent = totalCount;
+  }
+
+  function updateProgress() {
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const totalCount = quizData.questions.length;
+      const percent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+      const progressBar = document.getElementById('thinProgressBarInner');
+      if (progressBar) progressBar.style.width = `${percent}%`;
+  }
+
+  function submitQuiz(){
+    if(state.submitted) return;
+    document.getElementById('paletteModal').classList.remove('show');
+    clearInterval(state.timerInterval);
+    if(state.qTimerInterval) clearInterval(state.qTimerInterval);
+    updateTime();
+    state.submitted=true;
+
+    let correct=0, incorrect=0, unattempted=0, score=0, neg=0;
+    state.answers.forEach((a,i)=>{
+      if(a===null){ unattempted++; }
+      else if(a===quizData.questions[i].correctIndex){ correct++; score+=POS_MARK; }
+      else { incorrect++; score-=state.negativeMark; neg+=state.negativeMark; }
+    });
+
+    state.avgTime = state.timePerQ.reduce((s,t)=>s+t,0)/quizData.questions.length;
+    const pct = (score/(quizData.questions.length*POS_MARK))*100;
+
+    questionArea.style.display = 'none';
+    quizNav.style.display = 'none';
+    submitBtn.style.display = 'none';
+    document.querySelector('.quiz-main-header').style.display = 'none';
+
+    renderResults({correct, incorrect, unattempted, score, neg, pct});
+    resultsContainer.style.display = 'block';
+    updateTiles();
+
+    if(pct>=70){ confetti(); correctSound.play(); }
+    else if(pct<50){ wrongSound.play(); }
+  }
+
+  function renderResults(resData) {
+      const { correct, incorrect, unattempted, score, neg, pct } = resData;
+      const total = quizData.questions.length;
+      state.lastResultData = resData;
+
+      resultsContainer.innerHTML = `
+        <div class="text-center">
+            <h2 class="fw-bold">Quiz Completed!</h2>
+            <p>Here is your performance summary.</p>
+            <div class="final-score">${pct.toFixed(1)}%</div>
+            <div class="fs-4 fw-bold mb-4">${score.toFixed(2)} / ${total * POS_MARK}</div>
+        </div>
+        <ul class="nav nav-pills justify-content-center mb-3 results-tabs" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-summary-tab" data-bs-toggle="pill" data-bs-target="#pills-summary" type="button" role="tab">Summary</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="pills-analysis-tab" data-bs-toggle="pill" data-bs-target="#pills-analysis" type="button" role="tab">Analysis</button></li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active" id="pills-summary" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Total Questions</span><span class="fw-bold">${total}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Correct</span><span class="fw-bold text-success">${correct}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Incorrect</span><span class="fw-bold text-danger">${incorrect}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Unattempted</span><span class="fw-bold text-warning">${unattempted}</span></div></div>
+                <div class="col-md-6"><div class="p-3 bg-light rounded d-flex justify-content-between"><span>Negative Marks</span><span class="fw-bold text-danger">-${neg.toFixed(2)}</span></div></div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-analysis" role="tabpanel">
+            <div class="chart-container mb-3"><canvas id="performanceChart"></canvas></div>
+            <div class="chart-container" style="height: 300px;"><canvas id="timeAnalysisChart"></canvas></div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+            <button id="reviewBtn" class="btn btn-primary btn-lg"><i class="fas fa-search me-2"></i>Review Answers</button>
+        </div>`;
+
+      document.getElementById('reviewBtn').addEventListener('click', reviewMode);
+      document.getElementById('pills-analysis-tab').addEventListener('shown.bs.tab', () => buildCharts(resData), { once: true });
+  }
+
+  let performanceChartInstance, timeAnalysisChartInstance;
+  function buildCharts(res){
+    const {correct, incorrect, unattempted} = res;
+    Chart.defaults.color = state.darkMode ? '#e8eaed' : '#6c757d';
+
+    if (performanceChartInstance) performanceChartInstance.destroy();
+    performanceChartInstance = new Chart(document.getElementById('performanceChart').getContext('2d'),{
+      type:'doughnut',
+      data:{ labels:['Correct','Incorrect','Unattempted'],
+        datasets:[{ data:[correct,incorrect,unattempted],
+          backgroundColor:['#20c997','#e63946','#ffb703'], borderWidth: 0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}} }
+    });
+
+    const labels = Array.from({length:quizData.questions.length},(_,i)=>`Q${i+1}`);
+    const correctTimes = state.timePerQ.map((t,i) => state.answers[i] === quizData.questions[i].correctIndex ? t : 0);
+    const incorrectTimes = state.timePerQ.map((t,i) => (state.answers[i] !== null && state.answers[i] !== quizData.questions[i].correctIndex) ? t : 0);
+
+    if(timeAnalysisChartInstance) timeAnalysisChartInstance.destroy();
+    timeAnalysisChartInstance = new Chart(document.getElementById('timeAnalysisChart').getContext('2d'),{
+      type:'bar',
+      data:{ labels,
+        datasets:[
+          {label:'Correct', data:correctTimes, backgroundColor:'rgba(32, 201, 151, 0.7)'},
+          {label:'Incorrect', data:incorrectTimes, backgroundColor:'rgba(230, 57, 70, 0.7)'}
+        ]},
+      options:{ responsive:true, maintainAspectRatio:false, indexAxis: 'x',
+        scales:{ x:{stacked:true, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}},
+                 y:{stacked:true, title:{display:true,text:'Time (s)'}, grid: {color: state.darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}} },
+      }
+    });
+  }
+
+  function reviewMode(){
+    state.inReviewMode=true; state.lastSoundIdx=-1;
+    questionArea.style.display='block';
+    quizNav.style.display = 'flex';
+    resultsContainer.style.display='none';
+    document.querySelector('.quiz-main-header').style.display = 'flex';
+    renderQuestion(0);
+  }
+
+  function confetti(){
+    const colors=['#6a5af9','#f72585','#20c997','#ffb703'];
+    for(let i=0;i<100;i++){
+      const d=document.createElement('div');
+      d.style.cssText=`position:fixed;width:10px;height:10px;top:-10px;left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};z-index:1300;`;
+      document.body.appendChild(d);
+      const dy = Math.random()*500+500, rot = Math.random()*360;
+      const anim = d.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${dy}px) rotate(${rot}deg)`,opacity:0}],
+        {duration:Math.random()*2000+2000, easing:'ease-out'});
+      anim.onfinish=()=>d.remove();
+    }
+  }
+})();
+</script>
+
+<script src="../../mock-bar.js"></script>
+</body>
+</html>
