@@ -8,6 +8,7 @@
    - Per-Question Save Button (Clean Text + No Duplicate Options)
    - Maximum 5 Attempts Limit per Mock
    - Complete Attempt-wise Review Snapshot (#1..#5)
+   - Global Auto-Fraction (Converts 2/3, 3/8 etc. into Book Style)
    ===================================================================== */
 (function () {
   if (window.__ASUR_MOCK_BAR_LOADED__) return;
@@ -62,7 +63,7 @@
     localStorage.setItem(getSavedKey(), JSON.stringify(arr));
   }
 
-  // --- Inject Styles for Top Bar, Layout Fix, Custom Timer, Save Button & Review Screen ---
+  // --- Inject Styles for Top Bar, Layout Fix, Custom Timer, Save Button, Review Screen & Auto-Fraction ---
   const style = document.createElement('style');
   style.textContent = `
     html, body {
@@ -176,12 +177,54 @@
     }
     body.dark-mode .rev-tab { background: #1c2026; color: #e2e8f0; border-color: #334155; }
     .rev-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    /* Global Auto-Fraction Style */
+    .asur-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 3px;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+    .asur-frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px 3px;
+    }
+    .asur-frac > span:last-child {
+      padding: 1px 3px 0 3px;
+    }
     @media (max-width: 520px) {
       .asur-bar-title { max-width: 28vw; font-size: 0.75rem; }
       .asur-bar-btn { padding: 4px 7px; font-size: 0.72rem; }
     }
   `;
   document.head.appendChild(style);
+
+  // --- Global Auto-Fraction Helper ---
+  const FRAC_SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE', 'PRE']);
+  const FRAC_REGEX = /\b(\d+)\s*\/\s*(\d+)\b/g;
+
+  function formatFractionsInNode(node) {
+    if (!node) return;
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parent = node.parentElement;
+      if (!parent || FRAC_SKIP_TAGS.has(parent.tagName) || parent.closest('.asur-frac')) return;
+      if (!parent.closest('.q-text, .option-btn, .explanation, .question, .options, .rev-q-card')) return;
+
+      const text = node.nodeValue;
+      if (!text || !FRAC_REGEX.test(text)) return;
+      FRAC_REGEX.lastIndex = 0;
+
+      const wrapper = document.createElement('span');
+      wrapper.innerHTML = text.replace(FRAC_REGEX, '<span class="asur-frac"><span>$1</span><span>$2</span></span>');
+      node.replaceWith(...wrapper.childNodes);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      if (FRAC_SKIP_TAGS.has(node.tagName) || node.classList.contains('asur-frac')) return;
+      Array.from(node.childNodes).forEach(formatFractionsInNode);
+    }
+  }
 
   // --- Create Top Control Bar ---
   const bar = document.createElement('div');
@@ -314,6 +357,7 @@
       </div>
     `;
     document.body.appendChild(screen);
+    formatFractionsInNode(screen);
 
     document.getElementById('closeRevBtn').addEventListener('click', () => screen.remove());
     screen.querySelectorAll('.rev-tab').forEach(btn => {
@@ -606,7 +650,11 @@
 
     const qArea = document.getElementById('questionArea');
     if (qArea) {
-      const obs = new MutationObserver(() => injectSaveButton());
+      formatFractionsInNode(qArea);
+      const obs = new MutationObserver(() => {
+        injectSaveButton();
+        formatFractionsInNode(qArea);
+      });
       obs.observe(qArea, { childList: true, subtree: true });
     }
     const resArea = document.getElementById('resultsContainer');
