@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP SI हिंदी भाषा, उपभाषा, बोलियाँ एवं राजभाषा (भाग-17) - 40 मानक प्रश्न क्विज़</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eefc 50%, #f5f3ff 100%);
+            min-height: 100vh;
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased py-4 px-3 sm:py-8 sm:px-6">
+
+    <!-- Main Container -->
+    <div class="max-w-3xl mx-auto">
+
+        <!-- Header Card -->
+        <header class="bg-white/90 backdrop-blur-md rounded-2xl shadow-lg border border-indigo-100 p-5 sm:p-6 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 mb-2">
+                        UP SI विशेष • मानक हिंदी क्विज़
+                    </span>
+                    <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                        UP SI हिंदी भाषा, उपभाषा, बोलियाँ एवं राजभाषा (भाग-17)
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        कुल 40 प्रामाणिक एवं परीक्षा-उपयोगी प्रश्न • ऑफ़लाइन अभ्यास हेतु उपयुक्त
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl px-4 py-2 text-center">
+                        <div class="text-xs text-indigo-600 font-medium">स्कोर</div>
+                        <div id="live-score" class="text-xl font-extrabold text-indigo-700">0</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-center">
+                        <div class="text-xs text-slate-500 font-medium">प्रगति</div>
+                        <div id="question-counter" class="text-xl font-extrabold text-slate-800">1 / 40</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-4">
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-600 h-2.5 rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quiz Card -->
+        <main id="quiz-container" class="bg-white rounded-2xl shadow-xl border border-slate-100 p-5 sm:p-8 fade-in">
+            <!-- Question Header -->
+            <div class="flex items-center justify-between mb-4">
+                <span id="q-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg">
+                    प्रश्न 1
+                </span>
+                <button id="skip-btn" onclick="skipQuestion()" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors px-3 py-1.5 rounded-lg hover:bg-slate-100">
+                    छोड़ें (Skip) →
+                </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="question-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                प्रश्न लोड हो रहा है...
+            </h2>
+
+            <!-- Options Grid -->
+            <div id="options-container" class="grid grid-cols-1 gap-3 mb-6">
+                <!-- Options injected by JS -->
+            </div>
+
+            <!-- Instant Feedback Banner -->
+            <div id="feedback-box" class="hidden rounded-xl p-4 mb-6 text-sm sm:text-base font-medium border">
+                <!-- Feedback injected by JS -->
+            </div>
+
+            <!-- Footer Navigation -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button onclick="confirmRestart()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    ↺ क्विज़ रीस्टार्ट करें
+                </button>
+                <button id="next-btn" onclick="nextQuestion()" disabled class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed shadow-md shadow-indigo-200 transition-all">
+                    अगला प्रश्न →
+                </button>
+            </div>
+        </main>
+
+        <!-- Result Summary Screen -->
+        <section id="result-container" class="hidden bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-8 fade-in">
+            <div class="text-center mb-6">
+                <div id="result-emoji" class="text-5xl mb-3">🏆</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">क्विज़ परिणाम सारांश</h2>
+                <p id="result-subtitle" class="text-sm sm:text-base text-slate-500 mt-1">आपने सभी 40 प्रश्न पूरे कर लिए हैं।</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-semibold text-indigo-600 mb-1">कुल स्कोर</div>
+                    <div id="final-score" class="text-2xl sm:text-3xl font-extrabold text-indigo-700">0/40</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-semibold text-emerald-600 mb-1">सटीकता (Accuracy)</div>
+                    <div id="final-accuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0%</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-semibold text-rose-600 mb-1">गलत उत्तर</div>
+                    <div id="final-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-semibold text-amber-600 mb-1">छोड़े गए (Skipped)</div>
+                    <div id="final-skipped" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <button id="toggle-review-btn" onclick="toggleReview()" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors">
+                    गलत/छोड़े गए प्रश्नों की समीक्षा देखें
+                </button>
+                <button onclick="restartQuiz()" class="w-full sm:w-auto px-8 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-lg shadow-indigo-200 transition-all">
+                    🔄 क्विज़ फिर से शुरू करें
+                </button>
+            </div>
+
+            <!-- Review Section -->
+            <div id="review-section" class="hidden border-t border-slate-200 pt-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">समीक्षा सूची (गलत एवं छोड़े गए प्रश्न)</h3>
+                <div id="review-list" class="space-y-4">
+                    <!-- Review items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Restart Modal (No alert/confirm) -->
+        <div id="restart-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+                <div class="text-3xl mb-2">🔄</div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">क्विज़ रीस्टार्ट करें?</h3>
+                <p class="text-sm text-slate-500 mb-5">आपका वर्तमान स्कोर रीसेट हो जाएगा और क्विज़ प्रश्न 1 से दोबारा शुरू होगी।</p>
+                <div class="flex gap-3">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                        रद्द करें
+                    </button>
+                    <button onclick="restartQuiz(); closeModal();" class="flex-1 py-2.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors">
+                        हाँ, शुरू करें
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-xs text-slate-400 mt-6 pb-4">
+            UP SI मानक हिंदी अभ्यास सेट • इस फ़ाइल को सेव कर आप कभी भी ऑफ़लाइन अभ्यास कर सकते हैं।
+        </footer>
+    </div>
+
+    <script>
+        // सभी 40 मानक प्रश्न और उनके 4-4 विकल्प
+        const quizData = [
+            {
+                q: "निम्नलिखित में से कौन-सी बोली 'पश्चिमी हिंदी' उपभाषा वर्ग के अंतर्गत नहीं आती है?",
+                options: ["बघेली", "ब्रजभाषा", "खड़ी बोली", "बुंदेली"],
+                answer: "बघेली"
+            },
+            {
+                q: "संविधान के किस अनुच्छेद में हिंदी को संघ की 'राजभाषा' और लिपि को 'देवनागरी' घोषित किया गया है?",
+                options: ["अनुच्छेद 343(1)", "अनुच्छेद 344", "अनुच्छेद 345", "अनुच्छेद 351"],
+                answer: "अनुच्छेद 343(1)"
+            },
+            {
+                q: "हिंदी की 'पूर्वी हिंदी' उपभाषा का विकास किस अपभ्रंश से हुआ है?",
+                options: ["अर्द्धमागधी अपभ्रंश", "शौरसेनी अपभ्रंश", "मागधी अपभ्रंश", "खस अपभ्रंश"],
+                answer: "अर्द्धमागधी अपभ्रंश"
+            },
+            {
+                q: "उत्तर प्रदेश के वाराणसी, गाजीपुर, बलिया और जौनपुर जिलों में मुख्य रूप से कौन-सी बोली बोली जाती है?",
+                options: ["भोजपुरी", "अवधी", "ब्रजभाषा", "बघेली"],
+                answer: "भोजपुरी"
+            },
+            {
+                q: "राजस्थानी हिंदी उपभाषा वर्ग की कौन-सी बोली को 'जयपुरी' नाम से भी जाना जाता है?",
+                options: ["ढूंढाड़ी", "मारवाड़ी", "मेवाती", "मालवी"],
+                answer: "ढूंढाड़ी"
+            },
+            {
+                q: "भाषा के विकास का सही ऐतिहासिक अनुक्रम कौन-सा है?",
+                options: [
+                    "संस्कृत → पाली → प्राकृत → अपभ्रंश → हिंदी",
+                    "संस्कृत → प्राकृत → पाली → अपभ्रंश → हिंदी",
+                    "पाली → संस्कृत → प्राकृत → अपभ्रंश → हिंदी",
+                    "संस्कृत → पाली → अपभ्रंश → प्राकृत → हिंदी"
+                ],
+                answer: "संस्कृत → पाली → प्राकृत → अपभ्रंश → हिंदी"
+            },
+            {
+                q: "निम्नलिखित में से किस बोली का विकास 'शौरसेनी अपभ्रंश' से नहीं हुआ है?",
+                options: ["मैथिली", "ब्रजभाषा", "खड़ी बोली", "राजस्थानी"],
+                answer: "मैथिली"
+            },
+            {
+                q: "गोस्वामी तुलसीदास द्वारा रचित महाकाव्य 'रामचरितमानस' किस बोली में लिखा गया है?",
+                options: ["अवधी", "ब्रजभाषा", "खड़ी बोली", "भोजपुरी"],
+                answer: "अवधी"
+            },
+            {
+                q: "मथुरा, आगरा, अलीगढ़ और फिरोजाबाद जिलों में मुख्य रूप से कौन-सी बोली बोली जाती है?",
+                options: ["ब्रजभाषा", "खड़ी बोली", "कन्नौजी", "अवधी"],
+                answer: "ब्रजभाषा"
+            },
+            {
+                q: "मानक हिंदी में कुल कितनी 'उपभाषाएँ' और 'बोलियाँ' सर्वमान्य रूप से मानी जाती हैं?",
+                options: [
+                    "5 उपभाषाएँ और 17 या 18 बोलियाँ",
+                    "4 उपभाषाएँ और 15 बोलियाँ",
+                    "6 उपभाषाएँ और 22 बोलियाँ",
+                    "5 उपभाषाएँ और 14 बोलियाँ"
+                ],
+                answer: "5 उपभाषाएँ और 17 या 18 बोलियाँ"
+            },
+            {
+                q: "निम्नलिखित में से किस बोली का एक अन्य नाम 'कौरवी' भी है?",
+                options: ["खड़ी बोली", "हरियाणवी", "ब्रजभाषा", "कन्नौजी"],
+                answer: "खड़ी बोली"
+            },
+            {
+                q: "हिंदी की 'बिहारी हिंदी' उपभाषा वर्ग का विकास किस अपभ्रंश से हुआ है?",
+                options: ["मागधी अपभ्रंश", "अर्द्धमागधी अपभ्रंश", "शौरसेनी अपभ्रंश", "पैशाची अपभ्रंश"],
+                answer: "मागधी अपभ्रंश"
+            },
+            {
+                q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत हिंदी के विकास के लिए विशेष निदेश दिए गए हैं?",
+                options: ["अनुच्छेद 351", "अनुच्छेद 343", "अनुच्छेद 348", "अनुच्छेद 350"],
+                answer: "अनुच्छेद 351"
+            },
+            {
+                q: "निम्नलिखित में से कौन-सी बोली 'पश्चिमी हिंदी' उपभाषा के अंतर्गत नहीं आती है?",
+                options: ["अवधी", "हरियाणवी (बाँगरू)", "कन्नौजी", "बुंदेली"],
+                answer: "अवधी"
+            },
+            {
+                q: "उत्तर प्रदेश के मेरठ, बिजनौर, मुजफ्फरनगर और सहारनपुर जिलों में मुख्य रूप से कौन-सी बोली बोली जाती है?",
+                options: ["खड़ी बोली", "ब्रजभाषा", "अवधी", "कन्नौजी"],
+                answer: "खड़ी बोली"
+            },
+            {
+                q: "प्रसिद्ध भक्त कवयित्री मीराबाई के पद मुख्य रूप से किस भाषा/बोली में रचित हैं?",
+                options: ["राजस्थानी मिश्रित ब्रजभाषा", "अवधी", "खड़ी बोली", "मैथिली"],
+                answer: "राजस्थानी मिश्रित ब्रजभाषा"
+            },
+            {
+                q: "संविधान की आठवीं अनुसूची में प्रारंभ में (मूल संविधान में) कुल कितनी भाषाएँ शामिल थीं?",
+                options: ["14 भाषाएँ", "18 भाषाएँ", "22 भाषाएँ", "15 भाषाएँ"],
+                answer: "14 भाषाएँ"
+            },
+            {
+                q: "निम्नलिखित में से किस बोली को 'दक्षिणी राजस्थानी' के नाम से जाना जाता है?",
+                options: ["मालवी", "मेवाती", "मारवाड़ी", "ढूंढाड़ी"],
+                answer: "मालवी"
+            },
+            {
+                q: "निम्नलिखित में से किस बोली का विकास 'खस अपभ्रंश' से हुआ है?",
+                options: ["गढ़वाली", "अवधी", "भोजपुरी", "बुंदेली"],
+                answer: "गढ़वाली"
+            },
+            {
+                q: "'हिंदी दिवस' प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["14 सितंबर", "10 जनवरी", "14 नवंबर", "26 जनवरी"],
+                answer: "14 सितंबर"
+            },
+            {
+                q: "निम्नलिखित में से कौन-सी बोली 'पूर्वी हिंदी' उपभाषा वर्ग के अंतर्गत नहीं आती है?",
+                options: ["मगही", "अवधी", "बघेली", "छत्तीसगढ़ी"],
+                answer: "मगही"
+            },
+            {
+                q: "भारतीय संविधान के किस अनुच्छेद में 'राजभाषा आयोग' और संसद की 'राजभाषा समिति' के गठन का प्रावधान है?",
+                options: ["अनुच्छेद 344", "अनुच्छेद 343", "अनुच्छेद 346", "अनुच्छेद 347"],
+                answer: "अनुच्छेद 344"
+            },
+            {
+                q: "हिंदी की आदि जननी किस भाषा को माना जाता है?",
+                options: ["संस्कृत", "पाली", "प्राकृत", "अपभ्रंश"],
+                answer: "संस्कृत"
+            },
+            {
+                q: "निम्नलिखित में से किस बोली का एक अन्य नाम 'बाँगरू' भी है?",
+                options: ["हरियाणवी", "कन्नौजी", "बुंदेली", "मालवी"],
+                answer: "हरियाणवी"
+            },
+            {
+                q: "संविधान के 71वें संशोधन (1992) द्वारा आठवीं अनुसूची में कौन-सी तीन भाषाएँ जोड़ी गईं?",
+                options: [
+                    "नेपाली, मणिपुरी, कोंकणी",
+                    "बोडो, डोगरी, मैथिली",
+                    "सिंधी, नेपाली, मणिपुरी",
+                    "कोंकणी, संथाली, डोगरी"
+                ],
+                answer: "नेपाली, मणिपुरी, कोंकणी"
+            },
+            {
+                q: "उत्तर प्रदेश के लखनऊ, बाराबंकी, रायबरेली, सीतापुर और अयोध्या जिलों में मुख्य रूप से कौन-सी बोली बोली जाती है?",
+                options: ["अवधी", "भोजपुरी", "बुंदेली", "बघेली"],
+                answer: "अवधी"
+            },
+            {
+                q: "'विश्व हिंदी दिवस' प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["10 जनवरी", "14 सितंबर", "21 फरवरी", "5 सितंबर"],
+                answer: "10 जनवरी"
+            },
+            {
+                q: "निम्नलिखित में से किस बोली को 'दशार्ण' या 'बनाफरी' जैसी उपबोलियों से जोड़ा जाता है तथा जिसका विकास शौरसेनी अपभ्रंश से हुआ है?",
+                options: ["बुंदेली", "बघेली", "अवधी", "कन्नौजी"],
+                answer: "बुंदेली"
+            },
+            {
+                q: "देवनागरी लिपि का विकास किस प्राचीन लिपि से हुआ है?",
+                options: ["ब्राह्मी लिपि", "खरोष्ठी लिपि", "शारदा लिपि", "गुरुमुखी लिपि"],
+                answer: "ब्राह्मी लिपि"
+            },
+            {
+                q: "संसद में प्रयोग की जाने वाली भाषा (हिंदी या अंग्रेज़ी) का उल्लेख संविधान के किस अनुच्छेद में किया गया है?",
+                options: ["अनुच्छेद 120", "अनुच्छेद 210", "अनुच्छेद 343", "अनुच्छेद 348"],
+                answer: "अनुच्छेद 120"
+            },
+            {
+                q: "निम्नलिखित में से किस संविधान संशोधन द्वारा 'सिंधी' भाषा को आठवीं अनुसूची में जोड़ा गया था?",
+                options: [
+                    "21वाँ संविधान संशोधन (1967)",
+                    "71वाँ संविधान संशोधन (1992)",
+                    "92वाँ संविधान संशोधन (2003)",
+                    "42वाँ संविधान संशोधन (1976)"
+                ],
+                answer: "21वाँ संविधान संशोधन (1967)"
+            },
+            {
+                q: "निम्नलिखित में से कौन-सी बोली 'पश्चिमी हिंदी' की 'आकारांत' बोली मानी जाती है?",
+                options: ["खड़ी बोली (कौरवी)", "ब्रजभाषा", "कन्नौजी", "बुंदेली"],
+                answer: "खड़ी बोली (कौरवी)"
+            },
+            {
+                q: "संविधान के किस अनुच्छेद में राज्य के विधानमंडल (विधानसभा/विधानपरिषद) में प्रयोग की जाने वाली भाषा का उल्लेख है?",
+                options: ["अनुच्छेद 210", "अनुच्छेद 120", "अनुच्छेद 345", "अनुच्छेद 346"],
+                answer: "अनुच्छेद 210"
+            },
+            {
+                q: "कन्नौजी बोली उत्तर प्रदेश के निम्नलिखित में से किस जिला-समूह में मुख्य रूप से बोली जाती है?",
+                options: [
+                    "फर्रुखाबाद, कन्नौज, इटावा और औरैया",
+                    "वाराणसी, गाजीपुर, बलिया और जौनपुर",
+                    "मेरठ, बिजनौर, मुजफ्फरनगर और सहारनपुर",
+                    "लखनऊ, बाराबंकी, रायबरेली और सीतापुर"
+                ],
+                answer: "फर्रुखाबाद, कन्नौज, इटावा और औरैया"
+            },
+            {
+                q: "संविधान के किस अनुच्छेद के अनुसार कोई भी व्यक्ति किसी शिकायत के निवारण के लिए संघ या राज्य के किसी अधिकारी को भारत में प्रयोग होने वाली किसी भी भाषा में अभ्यावेदन दे सकता है?",
+                options: ["अनुच्छेद 350", "अनुच्छेद 348", "अनुच्छेद 349", "अनुच्छेद 351"],
+                answer: "अनुच्छेद 350"
+            },
+            {
+                q: "प्रसिद्ध सूफी महाकाव्य 'पद्मावत' (रचयिता: मलिक मुहम्मद जायसी) किस बोली में लिखा गया है?",
+                options: ["अवधी", "ब्रजभाषा", "खड़ी बोली", "भोजपुरी"],
+                answer: "अवधी"
+            },
+            {
+                q: "निम्नलिखित में से कौन-सी भाषा भारतीय संविधान की आठवीं अनुसूची में शामिल नहीं है?",
+                options: ["भोजपुरी", "मैथिली", "संथाली", "डोगरी"],
+                answer: "भोजपुरी"
+            },
+            {
+                q: "राजस्थानी हिंदी उपभाषा वर्ग के अंतर्गत 'उत्तरी राजस्थानी' के नाम से कौन-सी बोली जानी जाती है?",
+                options: ["मेवाती", "मालवी", "मारवाड़ी", "ढूंढाड़ी"],
+                answer: "मेवाती"
+            },
+            {
+                q: "प्रथम विश्व हिंदी सम्मेलन (1975) का आयोजन भारत के किस शहर में हुआ था?",
+                options: ["नागपुर", "भोपाल", "नई दिल्ली", "वाराणसी"],
+                answer: "नागपुर"
+            },
+            {
+                q: "हिंदी शब्द मूलतः किस भाषा का शब्द है?",
+                options: ["फ़ारसी", "संस्कृत", "अरबी", "तुर्की"],
+                answer: "फ़ारसी"
+            }
+        ];
+
+        // State Variables
+        let currentIndex = 0;
+        let score = 0;
+        let wrongCount = 0;
+        let skippedCount = 0;
+        let answered = false;
+        let userHistory = []; // Stores { q, userAnswer, correctAnswer, status: 'correct'|'wrong'|'skipped' }
+        let currentShuffledOptions = [];
+
+        // Utility: Fisher-Yates shuffle
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Load Question
+        function loadQuestion() {
+            answered = false;
+            const currentQ = quizData[currentIndex];
+            const total = quizData.length;
+
+            // Update Header Info
+            document.getElementById('question-counter').textContent = `${currentIndex + 1} / ${total}`;
+            document.getElementById('q-badge').textContent = `प्रश्न ${currentIndex + 1}`;
+            document.getElementById('live-score').textContent = score;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            // Update Question Text
+            document.getElementById('question-text').textContent = currentQ.q;
+
+            // Reset Feedback & Next Button
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.className = "hidden rounded-xl p-4 mb-6 text-sm sm:text-base font-medium border";
+            feedbackBox.innerHTML = "";
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.textContent = (currentIndex === total - 1) ? "परिणाम देखें →" : "अगला प्रश्न →";
+
+            document.getElementById('skip-btn').disabled = false;
+            document.getElementById('skip-btn').classList.remove('opacity-40', 'cursor-not-allowed');
+
+            // Render Shuffled Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = "";
+            currentShuffledOptions = shuffleArray(currentQ.options);
+
+            const labels = ["क", "ख", "ग", "घ"];
+
+            currentShuffledOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50/70 hover:border-indigo-400 hover:bg-indigo-50/50 flex items-start gap-3 text-sm sm:text-base font-medium text-slate-800 cursor-pointer";
+                btn.innerHTML = `
+                    <span class="shrink-0 w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-700">${labels[idx]}</span>
+                    <span class="leading-snug">${opt}</span>
+                `;
+                btn.onclick = () => selectOption(btn, opt, currentQ.answer);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Handle Option Selection
+        function selectOption(selectedBtn, selectedOption, correctAnswer) {
+            if (answered) return;
+            answered = true;
+
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/50', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+            });
+
+            document.getElementById('skip-btn').disabled = true;
+            document.getElementById('skip-btn').classList.add('opacity-40', 'cursor-not-allowed');
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const isCorrect = (selectedOption === correctAnswer);
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.remove('border-slate-200', 'bg-slate-50/70');
+                selectedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                selectedBtn.querySelector('span').classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+
+                feedbackBox.className = "rounded-xl p-4 mb-6 text-sm sm:text-base font-medium border border-emerald-200 bg-emerald-50 text-emerald-800 fade-in";
+                feedbackBox.innerHTML = `<strong>✅ बिल्कुल सही!</strong> आपका उत्तर <strong>"${correctAnswer}"</strong> सही है।`;
+
+                userHistory.push({
+                    qNo: currentIndex + 1,
+                    q: quizData[currentIndex].q,
+                    userAnswer: selectedOption,
+                    correctAnswer: correctAnswer,
+                    status: 'correct'
+                });
+            } else {
+                wrongCount++;
+                selectedBtn.classList.remove('border-slate-200', 'bg-slate-50/70');
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                selectedBtn.querySelector('span').classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+
+                // Highlight Correct Option
+                allBtns.forEach((btn, idx) => {
+                    if (currentShuffledOptions[idx] === correctAnswer) {
+                        btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                        btn.querySelector('span').classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                    }
+                });
+
+                feedbackBox.className = "rounded-xl p-4 mb-6 text-sm sm:text-base font-medium border border-rose-200 bg-rose-50 text-rose-800 fade-in";
+                feedbackBox.innerHTML = `<strong>❌ गलत उत्तर!</strong> सही उत्तर है: <strong>"${correctAnswer}"</strong>`;
+
+                userHistory.push({
+                    qNo: currentIndex + 1,
+                    q: quizData[currentIndex].q,
+                    userAnswer: selectedOption,
+                    correctAnswer: correctAnswer,
+                    status: 'wrong'
+                });
+            }
+
+            document.getElementById('live-score').textContent = score;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        // Skip Question
+        function skipQuestion() {
+            if (answered) return;
+            skippedCount++;
+            userHistory.push({
+                qNo: currentIndex + 1,
+                q: quizData[currentIndex].q,
+                userAnswer: "छोड़ा गया (Skipped)",
+                correctAnswer: quizData[currentIndex].answer,
+                status: 'skipped'
+            });
+            nextQuestion();
+        }
+
+        // Next Question or Show Results
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show Final Summary Screen
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.classList.remove('hidden');
+
+            const total = quizData.length;
+            const accuracy = Math.round((score / total) * 100);
+
+            document.getElementById('final-score').textContent = `${score} / ${total}`;
+            document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('final-wrong').textContent = wrongCount;
+            document.getElementById('final-skipped').textContent = skippedCount;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const subtitleEl = document.getElementById('result-subtitle');
+
+            if (accuracy >= 85) {
+                emojiEl.textContent = "🏆";
+                subtitleEl.textContent = "शानदार प्रदर्शन! आपकी UP SI की तैयारी बेहतरीन स्तर पर है।";
+            } else if (accuracy >= 65) {
+                emojiEl.textContent = "👍";
+                subtitleEl.textContent = "बहुत अच्छा प्रयास! थोड़ी और रिवीज़न से आप 90%+ स्कोर कर सकते हैं।";
+            } else {
+                emojiEl.textContent = "📚";
+                subtitleEl.textContent = "निरंतर अभ्यास से सुधार होगा। गलत प्रश्नों की समीक्षा ज़रूर करें।";
+            }
+
+            // Prepare Review List
+            const reviewItems = userHistory.filter(item => item.status !== 'correct');
+            const reviewList = document.getElementById('review-list');
+            const toggleBtn = document.getElementById('toggle-review-btn');
+            reviewList.innerHTML = "";
+
+            if (reviewItems.length === 0) {
+                toggleBtn.classList.add('hidden');
+            } else {
+                toggleBtn.classList.remove('hidden');
+                toggleBtn.textContent = `गलत/छोड़े गए प्रश्नों की समीक्षा देखें (${reviewItems.length})`;
+
+                reviewItems.forEach(item => {
+                    const card = document.createElement('div');
+                    const isWrong = item.status === 'wrong';
+                    card.className = `p-4 rounded-xl border ${isWrong ? 'border-rose-200 bg-rose-50/50' : 'border-amber-200 bg-amber-50/50'}`;
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold ${isWrong ? 'text-rose-700' : 'text-amber-700'}">प्रश्न ${item.qNo} • ${isWrong ? 'गलत उत्तर' : 'छोड़ा गया'}</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-semibold text-slate-900 mb-2">${item.q}</p>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <p class="${isWrong ? 'text-rose-700' : 'text-amber-700'}"><strong>आपका उत्तर:</strong> ${item.userAnswer}</p>
+                            <p class="text-emerald-700"><strong>सही उत्तर:</strong> ${item.correctAnswer}</p>
+                        </div>
+                    `;
+                    reviewList.appendChild(card);
+                });
+            }
+        }
+
+        // Toggle Review Section
+        function toggleReview() {
+            const section = document.getElementById('review-section');
+            section.classList.toggle('hidden');
+        }
+
+        // Modal controls
+        function confirmRestart() {
+            document.getElementById('restart-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('restart-modal').classList.add('hidden');
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            currentIndex = 0;
+            score = 0;
+            wrongCount = 0;
+            skippedCount = 0;
+            userHistory = [];
+
+            document.getElementById('review-section').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize on load
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
